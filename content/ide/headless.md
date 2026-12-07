@@ -5,15 +5,15 @@ a real Linux machine or under systemd. The script has been checked with
 shellcheck and run with `--no-service` and without systemd in a Debian
 container. Signing in to Claude with no browser has not been tried either.
 
-There is no release. You build the program yourself and copy it to the machine.
+There is no release yet. You build the program yourself and copy it to the machine.
 The machine needs git and Claude Code 2.1.269 or later (2.1.336 for Allow and
 Deny), and you need a shell on it: SSH or the console.
 
 Remote access also needs a relay that serves the IDE's tunnel and the browser
 client. The addresses built in are `https://remote.flockdeck.ai` and
-`https://app.flockdeck.ai`; neither has been checked to serve the IDE yet. The
-host sends no join code or invite when it registers, so a relay that requires
-one refuses it. See [your own relay](#your-own-relay).
+`https://app.flockdeck.ai`; neither has been checked to serve the IDE yet. A
+relay that wants a join code or an invite is given one when you turn remote
+access on (see step 4). See [your own relay](#your-own-relay).
 
 ## 1. Build and copy
 
@@ -29,6 +29,9 @@ Use `GOARCH=arm64` for an ARM machine. Without `make web` the program has no
 client in it, and its local page only says so.
 
 ## 2. Install
+
+A release's Linux archive holds `flockdeck`, `install.sh` and
+`flockdeck.service` together: unpack it and run `sh install.sh flockdeck`.
 
 On the machine, as the user who will own the sessions:
 
@@ -85,7 +88,17 @@ flockdeck remote enable
 flockdeck remote status
 ```
 
-`status` should say `connected`. It can take a moment after `enable`.
+`status` should say `connected`. It can take a moment after `enable`. Both
+commands print the account line, with the relay's masked email address.
+
+A relay that wants a join code or an invite reads it from the command's
+environment: `FLOCKDECK_REMOTE_JOIN` (a code from a machine already on your
+account) or `FLOCKDECK_REMOTE_INVITE`. It is used to register and not kept.
+Set it for the one command, so that it stays out of the service's environment:
+
+```sh
+FLOCKDECK_REMOTE_JOIN=... flockdeck remote enable
+```
 
 The `flockdeck remote` commands find the host through
 `~/.config/flockdeck-ide`, or `$XDG_CONFIG_HOME/flockdeck-ide`. If your shell
@@ -136,6 +149,40 @@ the service overrides a subscription sign-in. Claude also asks you to trust each
 new folder, in the same terminal. Flockdeck never asks for your Claude
 password.
 
+## In a container
+
+`ide/deploy/Dockerfile` builds a host image and `ide/deploy/helm/flockdeck-ide-host`
+installs it. Neither has been built or run yet. The image opens no port, so turn
+remote access on and pair from a shell in the container:
+
+```sh
+docker build -f ide/deploy/Dockerfile -t flockdeck-ide-host .
+docker run -d --name flockdeck -v flockdeck-home:/home/flockdeck flockdeck-ide-host
+docker exec -it flockdeck bash -c 'curl -fsSL https://claude.ai/install.sh | bash'
+docker exec -it flockdeck claude auth login
+docker exec -it flockdeck flockdeck remote enable
+docker exec -it flockdeck flockdeck remote pair
+docker exec -it flockdeck flockdeck remote verify
+```
+
+With the chart, use `kubectl exec -it deploy/<release>-ide-host --` in place of
+`docker exec -it flockdeck`. The home volume holds the state, the keys, Claude
+and your projects. A restart ends the running sessions.
+
+## Published hashes of the browser client
+
+Whoever hosts the client can change it, so publish what it should be:
+
+```sh
+cd ide/web
+FLOCKDECK_RELAY=wss://relay.example npm run build:remote
+npm run -s hash:remote > hashes.txt
+npm run -s hash:remote -- hashes.txt   # after a second build: does it match?
+```
+
+Two builds on one Windows machine matched. A match between two machines or
+operating systems is untested.
+
 ## Your own relay
 
 ```sh
@@ -143,10 +190,15 @@ flockdeck remote enable --relay https://relay.example
 ```
 
 The relay address must be https, except on loopback. Pairing links point at
-`https://app.flockdeck.ai` unless `clientOrigin` is set. To change it, stop the
-host, add `"clientOrigin":"https://app.relay.example"` to `remote.json` in the
-state directory, and start the host again. `make web-remote
-RELAY=wss://relay.example` builds the client to host there.
+`https://app.flockdeck.ai` unless you say where your client is:
+
+```sh
+flockdeck remote enable --client-origin https://app.relay.example
+```
+
+Passkeys belong to that origin, so devices paired under another one have to pair
+again. `make web-remote RELAY=wss://relay.example` builds the client to host
+there.
 
 ## What the relay can see
 
@@ -156,8 +208,7 @@ is a documented limit.
 
 ## Update and remove
 
-With a release installed by hand, use Settings, Updates in the browser. With a
-build of your own, copy it over and run `sh install.sh` again, then
+To update, copy a new build over and run `sh install.sh` again, then
 `systemctl --user restart flockdeck` when no session is busy.
 
 To remove it:
