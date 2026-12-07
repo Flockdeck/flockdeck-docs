@@ -5,8 +5,8 @@ a real Linux machine or under systemd. The script has been checked with
 shellcheck and run with `--no-service` and without systemd in a Debian
 container. Signing in to Claude with no browser has not been tried either.
 
-There is no release yet. You build the program yourself and copy it to the machine.
-The machine needs git and Claude Code 2.1.269 or later (2.1.336 for Allow and
+You copy a release's Linux archive to the machine, or build the program
+yourself. The machine needs git and Claude Code 2.1.269 or later (2.1.336 for Allow and
 Deny), and you need a shell on it: SSH or the console.
 
 Remote access also needs a relay that serves the IDE's tunnel and the browser
@@ -15,9 +15,18 @@ client. The addresses built in are `https://remote.flockdeck.ai` and
 relay that wants a join code or an invite is given one when you turn remote
 access on (see step 4). See [your own relay](#your-own-relay).
 
-## 1. Build and copy
+## 1. Copy the program
 
-On a computer with Go and Node, in the repository:
+Download `flockdeck_ide-vX.Y.Z_linux_amd64.tar.gz` (`arm64` for an ARM machine)
+and `checksums.txt` from the [releases](https://github.com/Flockdeck/flockdeck/releases),
+check it as in [first run](first-run.md#check-the-download), and copy the
+archive to the machine:
+
+```sh
+scp flockdeck_ide-vX.Y.Z_linux_amd64.tar.gz you@build-01:
+```
+
+To build it yourself instead, on a computer with Go and Node, in the repository:
 
 ```sh
 make web
@@ -30,14 +39,16 @@ client in it, and its local page only says so.
 
 ## 2. Install
 
-A release's Linux archive holds `flockdeck`, `install.sh` and
-`flockdeck.service` together: unpack it and run `sh install.sh flockdeck`.
-
-On the machine, as the user who will own the sessions:
+On the machine, as the user who will own the sessions, unpack the archive and
+run the script it holds:
 
 ```sh
-sh install.sh flockdeck-linux
+tar -xzf flockdeck_ide-vX.Y.Z_linux_amd64.tar.gz
+sh install.sh flockdeck
 ```
+
+For a build of your own, run `sh install.sh flockdeck-linux` in the folder you
+copied it to.
 
 It copies the program to `~/.local/bin/flockdeck`, installs
 `~/.config/systemd/user/flockdeck.service`, starts it and tries to turn on

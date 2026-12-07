@@ -1,9 +1,9 @@
 # Docs for the new Flockdeck IDE (draft)
 
 `docgen` builds these pages into the site's "Flockdeck IDE (preview)" section,
-in the order of `ideOrder` in its `main.go`. This README is not a page. Nothing
-here should be published before an `ide-v*` release exists and the install
-steps have been run on each system.
+in the order of `ideOrder` in its `main.go`. This README is not a page. The first
+release, `ide-v0.1.0-rc.1`, is a pre-release. The install steps have not yet
+been run on each system.
 
 Not tried: the Windows installer, the Linux packages and install script on a
 real machine, anything on macOS, and a remote connection through the hosted

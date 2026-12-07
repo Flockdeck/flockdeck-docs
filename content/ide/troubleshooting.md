@@ -2,7 +2,7 @@
 
 The log is under Settings, "Help and logs". The file is `logs/host.log` in the
 state directory: `%APPDATA%\flockdeck-ide` on Windows, `~/.config/flockdeck-ide`
-on Linux. [First run](first-run.md#troubleshooting) has more on starting the
+on Linux and `~/Library/Application Support/flockdeck-ide` on macOS. [First run](first-run.md#troubleshooting) has more on starting the
 host.
 
 | Problem | What to do |
