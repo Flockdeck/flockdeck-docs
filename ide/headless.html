@@ -112,16 +112,22 @@
 a real Linux machine or under systemd. The script has been checked with
 shellcheck and run with <code>--no-service</code> and without systemd in a Debian
 container. Signing in to Claude with no browser has not been tried either.</p>
-<p>There is no release yet. You build the program yourself and copy it to the machine.
-The machine needs git and Claude Code 2.1.269 or later (2.1.336 for Allow and
+<p>You copy a release's Linux archive to the machine, or build the program
+yourself. The machine needs git and Claude Code 2.1.269 or later (2.1.336 for Allow and
 Deny), and you need a shell on it: SSH or the console.</p>
 <p>Remote access also needs a relay that serves the IDE's tunnel and the browser
 client. The addresses built in are <code>https://remote.flockdeck.ai</code> and
 <code>https://app.flockdeck.ai</code>; neither has been checked to serve the IDE yet. A
 relay that wants a join code or an invite is given one when you turn remote
 access on (see step 4). See <a href="#your-own-relay">your own relay</a>.</p>
-<h2 id="1-build-and-copy">1. Build and copy</h2>
-<p>On a computer with Go and Node, in the repository:</p>
+<h2 id="1-copy-the-program">1. Copy the program</h2>
+<p>Download <code>flockdeck_ide-vX.Y.Z_linux_amd64.tar.gz</code> (<code>arm64</code> for an ARM machine)
+and <code>checksums.txt</code> from the <a href="https://github.com/Flockdeck/flockdeck/releases">releases</a>,
+check it as in <a href="first-run.html#check-the-download">first run</a>, and copy the
+archive to the machine:</p>
+<pre><code class="language-sh">scp flockdeck_ide-vX.Y.Z_linux_amd64.tar.gz you@build-01:
+</code></pre>
+<p>To build it yourself instead, on a computer with Go and Node, in the repository:</p>
 <pre><code class="language-sh">make web
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o flockdeck-linux ./ide/cmd/flockdeck
 scp flockdeck-linux ide/deploy/install.sh ide/deploy/flockdeck.service you@build-01:
@@ -129,11 +135,13 @@ scp flockdeck-linux ide/deploy/install.sh ide/deploy/flockdeck.service you@build
 <p>Use <code>GOARCH=arm64</code> for an ARM machine. Without <code>make web</code> the program has no
 client in it, and its local page only says so.</p>
 <h2 id="2-install">2. Install</h2>
-<p>A release's Linux archive holds <code>flockdeck</code>, <code>install.sh</code> and
-<code>flockdeck.service</code> together: unpack it and run <code>sh install.sh flockdeck</code>.</p>
-<p>On the machine, as the user who will own the sessions:</p>
-<pre><code class="language-sh">sh install.sh flockdeck-linux
+<p>On the machine, as the user who will own the sessions, unpack the archive and
+run the script it holds:</p>
+<pre><code class="language-sh">tar -xzf flockdeck_ide-vX.Y.Z_linux_amd64.tar.gz
+sh install.sh flockdeck
 </code></pre>
+<p>For a build of your own, run <code>sh install.sh flockdeck-linux</code> in the folder you
+copied it to.</p>
 <p>It copies the program to <code>~/.local/bin/flockdeck</code>, installs
 <code>~/.config/systemd/user/flockdeck.service</code>, starts it and tries to turn on
 lingering so that it runs with nobody logged in. It downloads nothing. A
