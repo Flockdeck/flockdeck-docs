@@ -148,7 +148,7 @@ still has an <code>api</code> block, or <code>&quot;runner&quot;: &quot;api&quot
 so.</p>
 <h2>Structured agents</h2>
 <blockquote>
-<p>Direction (27 Oct 2026, updated 6 Nov 2026): new Claude Code and opencode panes start structured. The shell inbox, <code>flockdeck msg</code> and typed wake are the mail routes of terminal panes, which stay as the opt-out and for agents with no structured route. A structured pane sends with <code>send_message</code>, looks at the team with <code>list_peers</code>, and gets mail as prompts. The task board was removed in 0.10. See docs/acp-direction.md in the repository.</p>
+<p>Direction (27 Oct 2026, updated 6 Nov 2026): new Claude Code and opencode panes start structured. The shell inbox, <code>flockdeck msg</code> and typed wake are the mail routes of terminal panes, which stay as the opt-out and for agents with no structured route. A structured pane sends with <code>send_message</code>, looks at the team with <code>list_peers</code>, and gets mail as prompts. The task board is a planned removal. See docs/acp-direction.md in the repository.</p>
 </blockquote>
 <p>A structured agent is one Flockdeck talks to over the Agent Client Protocol
 instead of in a terminal. Its pane has no screen: the drawer
@@ -257,20 +257,14 @@ shown, because the agent's report does not have them. Each reply has a Copy butt
 Copy last reply, in the strip's More menu (the three dots), copies the newest one as plain text; a code block
 has its own Copy. The search button next to More opens the conversation search.</p>
 <p>Going back and forking (the claude and codex agents only; other agents do not show it): type
-<code>/rewind</code> or <code>/fork</code> in the prompt box, or press Esc twice while the agent is idle. The list shows the prompts
-you can go back to. &quot;Go back to before this&quot; asks first, then removes that prompt and everything after it from the
-conversation and from the agent, and puts the prompt's text in the box to edit and send again. On its own it does
-not put back files the agent changed. When the folder is in a git repository, Flockdeck saves its files each time you type a prompt (not for a prompt another agent sent), and &quot;Show files to put back&quot; lists every file that differs from how it was then: edited files get their earlier content, deleted files come back, and files created since are deleted. &quot;Go back and put these files back&quot; does that for exactly the files you saw. If any of them changed after you saw the list, nothing is changed and you get the new list to confirm. Files that git ignores, files behind a link, submodules and nested repositories are never touched. If putting a file back would overwrite an ignored file, delete a folder with ignored files in it, or run a git filter, the files are not put back and the panel lists those files. Git LFS files are always in that last group: checking one out would run the LFS filter, so a restore that lists one is refused, and you restore those files by hand or go back without the files. LFS is common on Windows, so expect to see this. Before writing, Flockdeck saves the current files in git under a ref it names, so a restore can be undone with <code>git checkout &lt;ref&gt; -- .</code> (that does not delete files the restore wrote, and ignored files are not in it). If the files cannot all be put back, the saved files of the prompt are kept under another ref, which the panel names. The refs are ordinary refs, so <code>git push --mirror</code> sends them; Flockdeck keeps the newest 50 and removes them after 30 days, without telling you. Only the last 40 prompts keep files. Nothing is saved, and only the conversation goes back, in a folder that is not in a git repository, without git, during a merge or rebase, with over 3000 changed or untracked files, one over 32 MB, or over 128 MB of them together, or when saving takes over 15 seconds; the panel says which, and names the file when one file is the cause. The limits apply when a prompt is sent: if the agent later leaves more or larger files, the list still opens. After a save that failed or took over 10 seconds, the next 3 prompts are not saved, and the panel says so. &quot;Fork from before this&quot; and &quot;Fork the whole conversation&quot; start a new pane beside this one, labelled Fork, with
+<code>/rewind</code> or <code>/fork</code> in the prompt box. The list shows the prompts you can go back to. &quot;Go back to before
+this&quot; asks first, then removes that prompt and everything after it from the conversation and from the agent,
+and puts the prompt's text in the box to edit and send again. It does not put back files the agent changed.
+&quot;Fork from before this&quot; and &quot;Fork the whole conversation&quot; start a new pane beside this one, labelled Fork, with
 the conversation up to that point; this pane is not changed. Both wait until the agent is idle. The first
 prompt, and a prompt that follows a stopped turn, have no point before them. A fork works in the same folder
 as the original, so two agents can edit the same files, and its window starts empty. Both are on the machine
 Flockdeck runs on.</p>
-<p>Past conversations: type <code>/resume</code>, or choose Conversations in the strip's More menu, to list the conversations this
-folder has had, newest first (up to 30, each with its first prompt and when it last changed). Resume opens one in
-the same pane and shows its earlier messages. Only the claude agent lists them for now; for others the panel says so.
-<code>/new</code>, or New conversation in the same panel, starts a clean conversation in the pane for any agent: the old
-messages stay above a line, and the agent does not remember them. Both end a running turn and drop the prompts waiting
-behind it, so Flockdeck asks first when there are any. They are on the machine Flockdeck runs on.</p>
 <p>Export, in the More menu, saves the conversation as a Markdown file. Type the full
 path of a folder that exists; Flockdeck makes a new file there named <code>flockdeck-</code> and the pane's
 name and the time, never replacing one, and says where. The file holds your prompts, the
@@ -306,22 +300,9 @@ the pane or quit is answered <em>cancelled</em>.</li>
 <li><strong>A card shows what you are approving.</strong> A request to leave plan mode shows the
 plan, and a request to edit a file shows the diff. Both are text the agent wrote,
 drawn as plain text and cut when long. When the agent asks you questions (Claude
-Code does), the card shows each one as a group of options: round buttons when one
-answer is allowed, boxes when several are, and <em>Other</em> as the last option, which
-opens a box for your own answer. Click an option, or use the arrow keys and Space,
-or press 1 to 9 to choose option by number. A list under the questions shows what
-you have chosen, and <em>Send answers</em> sends them all at once (Enter does the same
-once every question is answered). <em>Skip</em> tells the agent you did not answer.</li>
-<li><strong>A terminal pane's question is answered in its own screen.</strong> Claude Code's
-question screen has no mouse. The card reads that screen, moves its cursor with
-the arrow keys, picks with Enter or Space, goes through the review step and
-presses <em>Submit answers</em> for you. Before every key it checks the screen. If the
-terminal is showing something else, a question you already moved by hand, or text
-typed in an <em>Other</em> row, the card types nothing more, says so, and leaves the
-rest to you in the terminal. Before it submits it checks that the review lists
-exactly your answers. To cancel, or to chat about the question, use the terminal.
-Your own answer must fit on one row of the terminal; the card says so when it
-does not. A phone gets no question card and cannot send these keys.</li>
+Code does), the card lists them with their options. Choose one or more, or type
+your own answer, and press <em>Send answers</em>; <em>Skip</em> tells the agent you did not
+answer.</li>
 <li><strong>opencode is started to ask, which a repository can override.</strong> opencode, as
 shipped, runs commands and edits files without a question, so Flockdeck starts it
 with <code>bash</code> and <code>edit</code> set to ask, and each arrives as a permission card. This
@@ -344,9 +325,8 @@ directory and, only if a command could still run without a card, the drawer head
 a repository you do not trust in a terminal pane, not a structured one.</li>
 <li><strong>Mail arrives as prompts.</strong> A structured agent has no <code>flockdeck</code> command, so
 it cannot run <code>flockdeck inbox</code> or <code>flockdeck msg</code>; those are for terminal
-panes. It sends with the <code>send_message</code> tool, looks at the team with
-<code>list_peers</code> and starts helpers with the <code>spawn</code> tool, which follows the rules of
-<code>flockdeck spawn</code>. A message sent to it arrives as a prompt, with the first line
+panes. It sends with the <code>send_message</code> tool and looks at the team with
+<code>list_peers</code>. A message sent to it arrives as a prompt, with the first line
 <code>Flockdeck message from agent &quot;&lt;role&gt;&quot;:</code> (<code>the user</code> for a message you wrote)
 and the text on one line after a fixed marker. This puts text written by
 another agent in front of an agent that may run commands, as if it were a turn
@@ -374,8 +354,8 @@ the agent printed. The same words come back from a refused spawn.</li>
 the agent was restarted. If the new agent cannot be started, they stay too, with
 a line giving the reason.</li>
 <li><strong>Rewind and Always do less than in a terminal.</strong> Going back removes the
-conversation after a prompt, and puts files back only when the folder is in a git
-repository (see above). There is no <code>/undo</code>. <strong>Always</strong> on a permission card covers
+conversation after a prompt and does not put back files the agent changed.
+There is no Esc Esc and no <code>/undo</code>. <strong>Always</strong> on a permission card covers
 shell commands only, the exact command only, and is forgotten when the pane
 restarts, which Flockdeck does on an update; the agent then asks again.
 Choosing the accept-edits mode in the mode selector asks less for edits.</li>
@@ -517,11 +497,12 @@ spawn says which rule it hit.</p>
 <p>The briefing follows those limits. A pane in a role that may start nothing, such as <code>worker</code>
 or <code>reviewer</code>, gets no section on starting agents. A pane in a role with <code>spawns</code> gets
 examples that name those roles, such as <code>flockdeck spawn -role worker -worktree &lt;branch&gt; &quot;&lt;task&gt;&quot;</code>, and is told to use the pane id that <code>spawn</code> prints, or <code>flockdeck team -json</code>
-shows, when it hands out work or sends a message, because pane names are shared.</p>
+shows, when it assigns a task or sends a message, because pane names are shared.</p>
 <p>The pane is briefed for its role: the briefing gains a &quot;Your role&quot; section with the
 role's text (and, for a role that may start others, the ids of every role in the catalog), and the pane's environment
 carries <code>FLOCKDECK_ROLE</code>. The role is saved with the layout, so a restored pane is
-briefed for the same job. Agents in a project can see each other and message each other.</p>
+briefed for the same job. Agents in a project can see each other, message each other and
+share a task board (see below).</p>
 <p>A role may name an <code>agent</code> and a <code>model</code>, or a <code>tier</code> (<code>small</code>, <code>mid</code> or <code>top</code>) in
 place of a model. They apply only to a spawn that names neither <code>-agent</code> nor
 <code>-model</code>: a spawn that names an agent keeps it. A role's model goes only to the agent
@@ -628,10 +609,10 @@ then starts the rest. With no <code>manager</code> role in the catalog the dialo
 <h3>What a manager does on its own</h3>
 <p>Given a goal, a manager works through it without being asked at each step:</p>
 <ol>
-<li>It breaks the goal into steps and keeps its own list of them, starting a <code>planner</code>
+<li>It breaks the goal into tasks and puts them on the task board, starting a <code>planner</code>
 first when the goal is more than one obvious change.</li>
 <li>It starts a <code>worker</code> for each task with <code>spawn -role worker</code>, so each is given a branch
-of its own, and puts the whole assignment in the helper's task: the title, the details, the branch and who it reports to. Planners and reviewers read and share the
+of its own, and assigns the task to it. Planners and reviewers read and share the
 manager's checkout. Every agent it starts for one task gets the same
 <code>-tab &quot;&lt;task title&gt;&quot;</code>, so the planner, worker, reviewer and tester for a task share one
 tab named after it, and another task gets another tab. The tab is forgotten when Flockdeck
@@ -646,12 +627,12 @@ only when it exits. Only Claude Code is known to be woken this way; an agent wit
 inside its turn with <code>inbox -wait 90s</code> (90 seconds stays inside the 120 second limit of an
 agent's shell command). The other roles arm the stream too, and stop once they have reported.
 Flockdeck writes to the manager's inbox when a
-helper sends a message, exits, or finishes a turn and stays idle. A worker tells its
-reviewer and the manager that its change is ready, or blocked, with a message.</li>
+helper sends a message, exits, or finishes a turn and stays idle, and when a task is
+blocked or ready for review.</li>
 <li>It starts a <code>reviewer</code>, and a <code>tester</code> if the change needs one, on each worker's
-branch, marks the step done in its list when the verdict is good, and sends work that needs
+branch, moves a task to <code>done</code> when the verdict is good, and sends work that needs
 changes back.</li>
-<li>It closes a step's helpers when it is done, which also removes the step's tab,
+<li>It closes a task's helpers when the task is done, which also removes the task's tab,
 and reports to you: what is done and on which branches, what is blocked, and what it
 needs you to decide.</li>
 </ol>
@@ -692,11 +673,28 @@ answer a question or change a task, and planners, workers, reviewers, testers an
 write to the manager when they are blocked. Planners, workers, reviewers, testers and docs
 agents also send their final report to the manager with SendMessage, because the
 manager cannot read their panes; it is still their last message too.</p>
+<h3>The task board</h3>
+<p>Each project has one task board, which every agent in it reaches with <code>flockdeck task</code>
+whatever worktree it works in. A task has a title, a body, an owner role and pane, a state, a
+branch, an optional baton id for context and a thread of notes. A task points at a baton and
+does not replace it: a baton stays the handoff document it was written as. The states, the
+table of who may move a task where, the messages a change sends and how the board is stored
+are in <a href="/app/cli.html">The command line</a>.</p>
+<p>The built-in roles use it this way. The planner adds a task for each step of a plan. The
+manager assigns them to the workers it starts, and moves a task to <code>done</code> once a reviewer
+says the change is good. A worker moves its task to <code>in-progress</code> when it starts, sets the
+branch, and moves it to <code>in-review</code> when the change is committed, which messages the
+reviewers and testers. A reviewer or tester reads a task in <code>in-review</code> and either adds a
+note and tells the manager, or moves it back to <code>in-progress</code> with a note that says why,
+which messages the worker. Every agent's briefing has a &quot;Task board&quot; section with the
+commands and a snapshot of the counts for that pane, such as &quot;2 tasks assigned to you,
+1 in review&quot;, or &quot;2 tasks for your role, none claimed yet&quot; for tasks assigned to a role that
+no pane has started.</p>
 <h3>The Team panel</h3>
-<p><kbd data-key="team">Ctrl+Shift+M</kbd> opens a sheet for the project on screen, with two tabs: Messages and
+<p><kbd data-key="team">Ctrl+Shift+M</kbd> opens a sheet for the project on screen, with three tabs: Tasks, Messages and
 Agents. It shows what the command line shows, and lets you steer from the window. It updates as
-the team works: a message that arrives and a pane that starts, stops or
-changes status appear without reopening it, and the text you are typing and your
+the team works: a task that moves, a message that arrives and a pane that starts, stops or
+changes status appear without reopening it, and an open task, the text you are typing and your
 place in the list stay as they were.</p>
 <p><strong>Agents</strong> lists every agent pane of the project with its name, role, what it is doing and how
 many messages it has not read. The Team view shows the rest of a pane's detail. <strong>Close</strong> and
@@ -704,6 +702,19 @@ many messages it has not read. The Team view shows the rest of a pane's detail. 
 first, and each pane is checked again as it closes, so one that has started working since the
 list was drawn is left open. A pane locked against closing keeps its button disabled. To start
 an agent, use the agent picker; the sheet has no button for it.</p>
+<p><strong>Tasks</strong> is the board, one column for each of planned, assigned, in progress, in review and
+done. In a window narrower than 900 pixels the columns are one list, grouped by state. Blocked and
+cancelled tasks are behind a button. Each card shows the id, title, who the task is for, the
+branch and the number of notes; the arrow keys move between cards and Enter opens one. Open a task
+to read its details, notes and history and to assign it to a role or a pane, set its branch, add a
+note, or move it. <strong>Move</strong> offers only the moves the rules allow you for that task, and a move that
+undoes progress needs a note in the note box. <strong>Add task</strong> adds one, and <strong>Prune finished…</strong>
+removes done and cancelled tasks last changed over 30 days ago.</p>
+<p>You act as the manager, whether or not a pane has that role, and as no pane: a task you add or a
+note you write shows <strong>you</strong> as its author, and the agents are told it was the user. The
+notices are the ones a manager pane's change would send, so an agent hears when a task is assigned
+to it, goes to review, is blocked or done, or gets a note. Agents see you as <code>the user (at the window)</code>, in notices, <code>flockdeck task show</code> and <code>flockdeck inbox</code>; an agent that names itself <code>the user</code>, <code>you</code>
+or <code>flockdeck</code> is shown as <code>(agent) the user</code>, so no agent can sign as you.</p>
 <p><strong>Messages</strong> lists the project's messages, newest first, with sender, recipient, time, text and
 whether the recipient has read it. The filter narrows them to a pane or a role. Message text is
 shown as plain text. Write to a pane, or to every pane in a role, in the box above the list: the
@@ -713,7 +724,7 @@ message shows two marks: whether its recipient has read it, and whether you have
 seen</strong> sets only your own mark and the count on the tab; the agent's inbox and its unread count
 are unchanged.</p>
 <p>The panel works on the machine Flockdeck runs on. A window reached through the relay is refused
-its commands.</p>
+its commands. A board of more than 300 open tasks lists the newest 300, with a button for the rest.</p>
 <h2>Routing</h2>
 <p>Helpers multiply whatever their model costs, and many of their tasks are
 mechanical: run the tests, rename a symbol, fix a typo. Routing pre-sets the
@@ -794,8 +805,10 @@ lost that way.</p>
 rest of the pane's state does, to your own paired devices when Flockdeck Remote
 is on. Helpers and first prompts are not logged. An older version
 that routed fan-out rows kept its choices in <code>routing.jsonl</code> in the state
-directory. Nothing writes to it and Flockdeck no longer reads it; delete it if
-you want it gone. To turn routing off, set every project to <strong>Off</strong>. A file that does not parse is a notice in the
+directory (the last 10,000 lines, never the task), and nothing writes to it
+now. Settings still lists each rule beside how often that log shows it
+overridden, once it has decided at least once. Settings has <strong>Clear routing
+history</strong>, and to turn all of it off, set every project to <strong>Off</strong>. A file that does not parse is a notice in the
 interface and nothing worse: the built-in agents carry on, because a typo in a
 settings file is not a reason to be unable to start work.</p>
 
