@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>First run | Flockdeck docs</title>
-<meta name="description" content="How to build the IDE, start it and try each part once. Every command here was run on Windows 11 in PowerShell, on the ide branch at b4ccf626, on 7 December 2026. Linux and macOS have not been tried.">
+<meta name="description" content="How to install a release of the IDE, start it and try each part once. Building it yourself is in build from source at the end.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="First run | Flockdeck docs">
-<meta property="og:description" content="How to build the IDE, start it and try each part once. Every command here was run on Windows 11 in PowerShell, on the ide branch at b4ccf626, on 7 December 2026. Linux and macOS have not been tried.">
+<meta property="og:description" content="How to install a release of the IDE, start it and try each part once. Building it yourself is in build from source at the end.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/first-run.html">
 <meta name="twitter:card" content="summary">
@@ -108,43 +108,153 @@
   <article class="prose">
     <p class="eyebrow">Flockdeck IDE (preview)</p>
 <h1 id="first-run">First run</h1>
-<p class="doc-lede">How to build the IDE, start it and try each part once. Every command here was
-run on Windows 11 in PowerShell, on the <code>ide</code> branch at b4ccf626, on 7 December
-2026. Linux and macOS have not been tried.</p>
+<p class="doc-lede">How to install a release of the IDE, start it and try each part once.
+Building it yourself is in <a href="#build-from-source">build from source</a> at the end.</p>
+<p>The Windows steps were run on Windows 11 in PowerShell with <code>ide-v0.1.0-rc.1</code>
+on 7 December 2026. Steps marked &quot;not run on this machine&quot; were not: nothing
+here has been run on macOS or Linux, and the Windows installer has not been
+run.</p>
 <h2 id="what-you-need">What you need</h2>
 <ul>
-<li>Go 1.27 (the version in <code>go.mod</code>). <code>go version</code> printed <code>go1.27.0 windows/amd64</code>.</li>
-<li>Node 24. <code>node --version</code> printed <code>v24.20.0</code>.</li>
 <li>git. 2.43 was used.</li>
 <li>Claude Code 2.1.269 or later on your PATH, signed in. Permission cards need
 2.1.336 or later.</li>
 <li>A browser.</li>
 </ul>
-<p><code>make</code> is not needed. The commands below are what <code>make build</code> runs.</p>
-<h2 id="build">Build</h2>
-<p>From the repository root:</p>
-<pre><code class="language-powershell">cd ide\web
-npm ci
-npm run build
-cd ..\..
-$env:CGO_ENABLED = '0'
-go build -o flockdeck.exe ./ide/cmd/flockdeck
+<h2 id="download">Download</h2>
+<p>Releases are on GitHub, tagged <code>ide-v*</code>, and marked as pre-releases:
+<a href="https://github.com/Flockdeck/flockdeck/releases">https://github.com/Flockdeck/flockdeck/releases</a>. The first is
+<a href="https://github.com/Flockdeck/flockdeck/releases/tag/ide-v0.1.0-rc.1">ide-v0.1.0-rc.1</a>.
+The download section of the site, <a href="https://flockdeck.ai/#ide">https://flockdeck.ai/#ide</a>, links the same
+files once it is published.</p>
+<p>Download <code>checksums.txt</code> and one file for your system:</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows, Intel or AMD</td>
+<td><code>flockdeck_ide-v0.1.0-rc.1_windows_amd64.zip</code></td>
+</tr>
+<tr>
+<td>Windows on Arm</td>
+<td><code>flockdeck_ide-v0.1.0-rc.1_windows_arm64.zip</code></td>
+</tr>
+<tr>
+<td>Windows, installer for either</td>
+<td><code>flockdeck_ide-v0.1.0-rc.1_windows_installer.exe</code></td>
+</tr>
+<tr>
+<td>macOS, Apple silicon</td>
+<td><code>flockdeck_ide-v0.1.0-rc.1_darwin_arm64.tar.gz</code> (or <code>.zip</code>)</td>
+</tr>
+<tr>
+<td>macOS, Intel</td>
+<td><code>flockdeck_ide-v0.1.0-rc.1_darwin_amd64.tar.gz</code> (or <code>.zip</code>)</td>
+</tr>
+<tr>
+<td>Debian, Ubuntu</td>
+<td><code>flockdeck_ide-v0.1.0-rc.1_linux_amd64.deb</code> (<code>arm64</code> for Arm)</td>
+</tr>
+<tr>
+<td>Fedora, RHEL</td>
+<td><code>flockdeck_ide-v0.1.0-rc.1_linux_amd64.rpm</code> (<code>arm64</code> for Arm)</td>
+</tr>
+<tr>
+<td>Other Linux</td>
+<td><code>flockdeck_ide-v0.1.0-rc.1_linux_amd64.tar.gz</code> (<code>arm64</code> for Arm)</td>
+</tr>
+</tbody>
+</table>
+<p>Each holds two programs: <code>flockdeck</code>, the host, and <code>flockdeck-app</code>, a desktop
+window onto it. You can use the host alone with any browser. The <code>_web</code> files
+are the browser client for remote access and are not needed here.</p>
+<h2 id="check-the-download">Check the download</h2>
+<p>Run these in the folder you downloaded to. Each compares the file's SHA-256
+with its line in <code>checksums.txt</code>.</p>
+<p>Windows, in PowerShell:</p>
+<pre><code class="language-powershell">$f = 'flockdeck_ide-v0.1.0-rc.1_windows_amd64.zip'
+$want = ((Select-String -SimpleMatch $f checksums.txt).Line -split '\s+')[0]
+(Get-FileHash $f -Algorithm SHA256).Hash -eq $want
 </code></pre>
-<p><code>npm run build</code> warns that some chunks are larger than 500 kB. That is
-expected. Skipping it leaves the program with no client inside, and its page
-says so.</p>
-<p>Check the build:</p>
-<pre><code class="language-powershell">.\flockdeck.exe version
+<p>It prints <code>True</code>. Put the name of the file you downloaded in <code>$f</code>.</p>
+<p>macOS:</p>
+<pre><code class="language-sh">shasum -a 256 --ignore-missing -c checksums.txt
 </code></pre>
-<p>A local build prints <code>dev</code>.</p>
+<p>Linux:</p>
+<pre><code class="language-sh">sha256sum --ignore-missing -c checksums.txt
+</code></pre>
+<p>Both print the file's name and <code>OK</code>. They were run here in Git Bash
+(<code>shasum</code> 6.02 and GNU <code>sha256sum</code>), not on a Mac or a Linux machine.</p>
+<p><code>checksums.txt.sig</code> is an Ed25519 signature of <code>checksums.txt</code>. Flockdeck's
+updater checks it against a key built into the program before it installs an
+update. This guide has no steps for checking it by hand.</p>
+<h2 id="install">Install</h2>
+<p>The programs are not code signed, so Windows and macOS warn the first time
+you open them.</p>
+<h3 id="windows">Windows</h3>
+<p>The zip has no folder inside it, so unpack it into one:</p>
+<pre><code class="language-powershell">Expand-Archive flockdeck_ide-v0.1.0-rc.1_windows_amd64.zip -DestinationPath flockdeck
+cd flockdeck
+.\flockdeck.exe version
+</code></pre>
+<p>It prints <code>ide-v0.1.0-rc.1</code>.</p>
+<p>The installer puts both programs in <code>%LOCALAPPDATA%\Programs\Flockdeck IDE</code>,
+for you only, and adds Flockdeck to the Start menu, which opens the desktop
+window. Not run on this machine.</p>
+<p>If Windows shows &quot;Windows protected your PC&quot; when you open the installer or
+one of the programs, click More info, then Run anyway. Not seen on this
+machine: the files were downloaded with <code>gh</code>, and Windows only warns about
+files a browser downloaded.</p>
+<h3 id="macos">macOS</h3>
+<p>Not run on a Mac. The <code>tar</code> line was tried in Git Bash.</p>
+<pre><code class="language-sh">mkdir flockdeck
+tar -xzf flockdeck_ide-v0.1.0-rc.1_darwin_arm64.tar.gz -C flockdeck
+cd flockdeck
+./flockdeck version
+</code></pre>
+<p>If macOS will not open <code>flockdeck</code> because it cannot check the developer,
+Control-click it in Finder, choose Open, then Open again. If that offers no
+Open button, open System Settings, then Privacy &amp; Security, and click Open
+Anyway beside the message about <code>flockdeck</code>, then run it again. Do the same
+for <code>flockdeck-app</code> if you use the window.</p>
+<h3 id="linux">Linux</h3>
+<p>Not run on Linux. The <code>tar</code> line was tried in Git Bash. The packages install <code>/usr/bin/flockdeck</code>,
+<code>/usr/bin/flockdeck-app</code> and a systemd user unit, and start nothing. They
+conflict with the old app's package, <code>flockdeck</code>, so remove that first.</p>
+<pre><code class="language-sh">sudo apt install ./flockdeck_ide-v0.1.0-rc.1_linux_amd64.deb
+</code></pre>
+<pre><code class="language-sh">sudo dnf install ./flockdeck_ide-v0.1.0-rc.1_linux_amd64.rpm
+</code></pre>
+<p>From the tar.gz:</p>
+<pre><code class="language-sh">mkdir flockdeck
+tar -xzf flockdeck_ide-v0.1.0-rc.1_linux_amd64.tar.gz -C flockdeck
+cd flockdeck
+./install.sh --no-service ./flockdeck
+</code></pre>
+<p><code>install.sh</code> copies the host to <code>~/.local/bin/flockdeck</code>. Without
+<code>--no-service</code> it also installs and starts the systemd user unit, which keeps
+the address line out of the journal; for that, see
+<a href="headless.html">a machine with no screen</a>. The desktop window needs GTK 4 and
+WebKitGTK 6.0; the host does not.</p>
 <h2 id="start">Start</h2>
+<p>Start the host from a terminal. On Windows, in the folder you unpacked:</p>
 <pre><code class="language-powershell">.\flockdeck.exe serve
 </code></pre>
-<p>It prints one line:</p>
+<p>On macOS, <code>./flockdeck serve</code> in its folder; on Linux, <code>flockdeck serve</code>.</p>
+<p>It prints one line in that terminal:</p>
 <pre><code>Flockdeck is at http://127.0.0.1:63942/#token=7a898b06...
 </code></pre>
 <p>Open that whole address in your browser. The port is picked at random and
 changes each time the host starts, and so does the token.</p>
+<p>The desktop window, <code>flockdeck-app</code> (Flockdeck in the Start menu after the
+installer), starts the host if none is running and shows the page itself, so
+no address is printed. Closing the window leaves the host running. Not run on
+this machine.</p>
 <p>The part after <code>#</code> is the access token. Treat it like a password: anyone on
 this computer who has it can use your sessions and terminals. The browser does
 not send it in requests, but it is in the address bar, your history and the
@@ -270,6 +380,27 @@ that works. The host reads PATH once, when it starts.</p>
 opens a terminal that runs <code>claude auth login</code>. Follow Claude's prompts there.
 Flockdeck never asks for your Claude password. An <code>ANTHROPIC_API_KEY</code> in the
 host's environment overrides a subscription sign-in.</p>
+<h2 id="build-from-source">Build from source</h2>
+<p>You need Go 1.27 (the version in <code>go.mod</code>; <code>go version</code> printed
+<code>go1.27.0 windows/amd64</code>) and Node 24 (<code>node --version</code> printed <code>v24.20.0</code>),
+as well as what is listed in <a href="#what-you-need">what you need</a>. These steps
+were run on Windows 11 in PowerShell, on the <code>ide</code> branch at b4ccf626.
+<code>make</code> is not needed. The commands below are what <code>make build</code> runs.</p>
+<p>From the repository root:</p>
+<pre><code class="language-powershell">cd ide\web
+npm ci
+npm run build
+cd ..\..
+$env:CGO_ENABLED = '0'
+go build -o flockdeck.exe ./ide/cmd/flockdeck
+</code></pre>
+<p><code>npm run build</code> warns that some chunks are larger than 500 kB. That is
+expected. Skipping it leaves the program with no client inside, and its page
+says so.</p>
+<p>Check the build:</p>
+<pre><code class="language-powershell">.\flockdeck.exe version
+</code></pre>
+<p>A local build prints <code>dev</code>. Start it as in <a href="#start">start</a>.</p>
 
   </article>
 </main>
