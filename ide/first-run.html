@@ -1,0 +1,426 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First run | Flockdeck docs</title>
+<meta name="description" content="How to install a release of the IDE, start it and try each part once. Building it yourself is in build from source at the end.">
+<link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0F1418">
+<meta property="og:title" content="First run | Flockdeck docs">
+<meta property="og:description" content="How to install a release of the IDE, start it and try each part once. Building it yourself is in build from source at the end.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://docs.flockdeck.ai/ide/first-run.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://docs.flockdeck.ai/ide/first-run.html">
+<link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.css">
+
+</head>
+<body>
+
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="wordmark" href="/"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><circle fill="#93A1A9" cx="9" cy="5.5" r="3.3"/><circle fill="#93A1A9" cx="16" cy="10.75" r="3.3"/><circle fill="#93A1A9" cx="16" cy="21.25" r="3.3"/><circle fill="#93A1A9" cx="9" cy="26.5" r="3.3"/><circle fill="#4FD1DB" cx="23" cy="16" r="3.3"/></svg>Flockdeck <span class="tag">docs</span></a>
+  <nav aria-label="Site">
+    <a href="/app/getting-started.html">Using Flockdeck</a>
+    <a href="/self-hosting/overview.html">Self-hosting</a>
+    <a href="https://flockdeck.ai/">flockdeck.ai</a>
+    <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
+  </nav>
+</header>
+
+
+<main class="wrap docs-shell" id="main">
+  
+<nav class="docs-nav" aria-label="Documentation">
+  
+  <div class="docs-nav-group">
+    <p class="eyebrow">Using Flockdeck</p>
+    <ol>
+      <li><a href="/app/getting-started.html">Getting started</a></li>
+      <li><a href="/app/panes.html">Panes and tabs</a></li>
+      <li><a href="/app/agents.html">Agents and models</a></li>
+      <li><a href="/app/status.html">Knowing who needs you</a></li>
+      <li><a href="/app/auto-approve.html">Auto-approve read-only</a></li>
+      <li><a href="/app/spend.html">Spend and limits</a></li>
+      <li><a href="/app/rearranging.html">Rearranging what is already running</a></li>
+      <li><a href="/app/broadcast.html">Broadcast and the prompt bar</a></li>
+      <li><a href="/app/worktrees.html">Git worktrees</a></li>
+      <li><a href="/app/changes.html">Review, commit and push</a></li>
+      <li><a href="/app/views.html">The team views</a></li>
+      <li><a href="/app/github.html">GitHub</a></li>
+      <li><a href="/app/history.html">Resume</a></li>
+      <li><a href="/app/baton.html">Handing work to another agent</a></li>
+      <li><a href="/app/baton-details.html">Baton details</a></li>
+      <li><a href="/app/recording.html">Recording a pane</a></li>
+      <li><a href="/app/projects.html">Projects</a></li>
+      <li><a href="/app/persistence.html">What comes back, and what keeps running</a></li>
+      <li><a href="/app/remote.html">Flockdeck Remote</a></li>
+      <li><a href="/app/settings.html">Settings</a></li>
+      <li><a href="/app/shortcuts.html">Keyboard shortcuts</a></li>
+      <li><a href="/app/cli.html">The command line</a></li>
+      <li><a href="/app/troubleshooting.html">When something is wrong</a></li>
+      
+    </ol>
+  </div>
+  
+  <div class="docs-nav-group">
+    <p class="eyebrow">Self-hosting</p>
+    <ol>
+      <li><a href="/self-hosting/overview.html">Self-hosting the Flockdeck relay</a></li>
+      <li><a href="/self-hosting/requirements.html">Requirements</a></li>
+      <li><a href="/self-hosting/deploying-the-relay.html">Deploying the relay</a></li>
+      <li><a href="/self-hosting/configuration.html">Configuration</a></li>
+      <li><a href="/self-hosting/storage-and-data.html">Storage and data</a></li>
+      <li><a href="/self-hosting/admin-and-invites.html">Admin and invites</a></li>
+      <li><a href="/self-hosting/connecting-desktops.html">Connecting desktops</a></li>
+      <li><a href="/self-hosting/security-and-privacy.html">Security and privacy</a></li>
+      <li><a href="/self-hosting/upgrading.html">Upgrading</a></li>
+      <li><a href="/self-hosting/troubleshooting.html">Troubleshooting</a></li>
+      
+    </ol>
+  </div>
+  
+  <div class="docs-nav-group">
+    <p class="eyebrow">Flockdeck IDE (preview)</p>
+    <ol>
+      <li><a href="/ide/install.html">Install</a></li>
+      <li><a href="/ide/first-run.html" aria-current="page">First run</a></li>
+      <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
+      <li><a href="/ide/pairing.html">Pairing and roles</a></li>
+      <li><a href="/ide/phone.html">Phone</a></li>
+      <li><a href="/ide/language-servers.html">Language servers</a></li>
+      <li><a href="/ide/keys.html">Keys</a></li>
+      <li><a href="/ide/settings.html">Settings</a></li>
+      <li><a href="/ide/security.html">Security and encryption</a></li>
+      <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
+      
+    </ol>
+  </div>
+  
+</nav>
+
+  <article class="prose">
+    <p class="eyebrow">Flockdeck IDE (preview)</p>
+<h1 id="first-run">First run</h1>
+<p class="doc-lede">How to install a release of the IDE, start it and try each part once.
+Building it yourself is in <a href="#build-from-source">build from source</a> at the end.</p>
+<p>The Windows steps were run on Windows 11 in PowerShell with <code>ide-v0.1.0-rc.1</code>
+on 7 December 2026. Steps marked &quot;not run on this machine&quot; were not: nothing
+here has been run on macOS or Linux, and the Windows installer has not been
+run.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li>git. 2.43 was used.</li>
+<li>Claude Code 2.1.269 or later on your PATH, signed in. Permission cards need
+2.1.336 or later.</li>
+<li>A browser.</li>
+</ul>
+<h2 id="download">Download</h2>
+<p>Releases are on GitHub, tagged <code>ide-v*</code>, and marked as pre-releases:
+<a href="https://github.com/Flockdeck/flockdeck/releases">https://github.com/Flockdeck/flockdeck/releases</a>. The first is
+<a href="https://github.com/Flockdeck/flockdeck/releases/tag/ide-v0.1.0-rc.1">ide-v0.1.0-rc.1</a>.
+The download section of the site, <a href="https://flockdeck.ai/#ide">https://flockdeck.ai/#ide</a>, links the same
+files once it is published.</p>
+<p>Download <code>checksums.txt</code> and one file for your system:</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows, Intel or AMD</td>
+<td><code>flockdeck_ide-v0.1.0-rc.1_windows_amd64.zip</code></td>
+</tr>
+<tr>
+<td>Windows on Arm</td>
+<td><code>flockdeck_ide-v0.1.0-rc.1_windows_arm64.zip</code></td>
+</tr>
+<tr>
+<td>Windows, installer for either</td>
+<td><code>flockdeck_ide-v0.1.0-rc.1_windows_installer.exe</code></td>
+</tr>
+<tr>
+<td>macOS, Apple silicon</td>
+<td><code>flockdeck_ide-v0.1.0-rc.1_darwin_arm64.tar.gz</code> (or <code>.zip</code>)</td>
+</tr>
+<tr>
+<td>macOS, Intel</td>
+<td><code>flockdeck_ide-v0.1.0-rc.1_darwin_amd64.tar.gz</code> (or <code>.zip</code>)</td>
+</tr>
+<tr>
+<td>Debian, Ubuntu</td>
+<td><code>flockdeck_ide-v0.1.0-rc.1_linux_amd64.deb</code> (<code>arm64</code> for Arm)</td>
+</tr>
+<tr>
+<td>Fedora, RHEL</td>
+<td><code>flockdeck_ide-v0.1.0-rc.1_linux_amd64.rpm</code> (<code>arm64</code> for Arm)</td>
+</tr>
+<tr>
+<td>Other Linux</td>
+<td><code>flockdeck_ide-v0.1.0-rc.1_linux_amd64.tar.gz</code> (<code>arm64</code> for Arm)</td>
+</tr>
+</tbody>
+</table>
+<p>Each holds two programs: <code>flockdeck</code>, the host, and <code>flockdeck-app</code>, a desktop
+window onto it. You can use the host alone with any browser. The <code>_web</code> files
+are the browser client for remote access and are not needed here.</p>
+<h2 id="check-the-download">Check the download</h2>
+<p>Run these in the folder you downloaded to. Each compares the file's SHA-256
+with its line in <code>checksums.txt</code>.</p>
+<p>Windows, in PowerShell:</p>
+<pre><code class="language-powershell">$f = 'flockdeck_ide-v0.1.0-rc.1_windows_amd64.zip'
+$want = ((Select-String -SimpleMatch $f checksums.txt).Line -split '\s+')[0]
+(Get-FileHash $f -Algorithm SHA256).Hash -eq $want
+</code></pre>
+<p>It prints <code>True</code>. Put the name of the file you downloaded in <code>$f</code>.</p>
+<p>macOS:</p>
+<pre><code class="language-sh">shasum -a 256 --ignore-missing -c checksums.txt
+</code></pre>
+<p>Linux:</p>
+<pre><code class="language-sh">sha256sum --ignore-missing -c checksums.txt
+</code></pre>
+<p>Both print the file's name and <code>OK</code>. They were run here in Git Bash
+(<code>shasum</code> 6.02 and GNU <code>sha256sum</code>), not on a Mac or a Linux machine.</p>
+<p><code>checksums.txt.sig</code> is an Ed25519 signature of <code>checksums.txt</code>. Flockdeck's
+updater checks it against a key built into the program before it installs an
+update. This guide has no steps for checking it by hand.</p>
+<h2 id="install">Install</h2>
+<p>The programs are not code signed, so Windows and macOS warn the first time
+you open them.</p>
+<h3 id="windows">Windows</h3>
+<p>The zip has no folder inside it, so unpack it into one:</p>
+<pre><code class="language-powershell">Expand-Archive flockdeck_ide-v0.1.0-rc.1_windows_amd64.zip -DestinationPath flockdeck
+cd flockdeck
+.\flockdeck.exe version
+</code></pre>
+<p>It prints <code>ide-v0.1.0-rc.1</code>.</p>
+<p>The installer puts both programs in <code>%LOCALAPPDATA%\Programs\Flockdeck IDE</code>,
+for you only, and adds Flockdeck to the Start menu, which opens the desktop
+window. Not run on this machine.</p>
+<p>If Windows shows &quot;Windows protected your PC&quot; when you open the installer or
+one of the programs, click More info, then Run anyway. Not seen on this
+machine: the files were downloaded with <code>gh</code>, and Windows only warns about
+files a browser downloaded.</p>
+<h3 id="macos">macOS</h3>
+<p>Not run on a Mac. The <code>tar</code> line was tried in Git Bash.</p>
+<pre><code class="language-sh">mkdir flockdeck
+tar -xzf flockdeck_ide-v0.1.0-rc.1_darwin_arm64.tar.gz -C flockdeck
+cd flockdeck
+./flockdeck version
+</code></pre>
+<p>If macOS will not open <code>flockdeck</code> because it cannot check the developer,
+Control-click it in Finder, choose Open, then Open again. If that offers no
+Open button, open System Settings, then Privacy &amp; Security, and click Open
+Anyway beside the message about <code>flockdeck</code>, then run it again. Do the same
+for <code>flockdeck-app</code> if you use the window.</p>
+<h3 id="linux">Linux</h3>
+<p>Not run on Linux. The <code>tar</code> line was tried in Git Bash. The packages install <code>/usr/bin/flockdeck</code>,
+<code>/usr/bin/flockdeck-app</code> and a systemd user unit, and start nothing. They
+conflict with the old app's package, <code>flockdeck</code>, so remove that first.</p>
+<pre><code class="language-sh">sudo apt install ./flockdeck_ide-v0.1.0-rc.1_linux_amd64.deb
+</code></pre>
+<pre><code class="language-sh">sudo dnf install ./flockdeck_ide-v0.1.0-rc.1_linux_amd64.rpm
+</code></pre>
+<p>From the tar.gz:</p>
+<pre><code class="language-sh">mkdir flockdeck
+tar -xzf flockdeck_ide-v0.1.0-rc.1_linux_amd64.tar.gz -C flockdeck
+cd flockdeck
+./install.sh --no-service ./flockdeck
+</code></pre>
+<p><code>install.sh</code> copies the host to <code>~/.local/bin/flockdeck</code>. Without
+<code>--no-service</code> it also installs and starts the systemd user unit, which keeps
+the address line out of the journal; for that, see
+<a href="headless.html">a machine with no screen</a>. The desktop window needs GTK 4 and
+WebKitGTK 6.0; the host does not.</p>
+<h2 id="start">Start</h2>
+<p>Start the host from a terminal. On Windows, in the folder you unpacked:</p>
+<pre><code class="language-powershell">.\flockdeck.exe serve
+</code></pre>
+<p>On macOS, <code>./flockdeck serve</code> in its folder; on Linux, <code>flockdeck serve</code>.</p>
+<p>It prints one line in that terminal:</p>
+<pre><code>Flockdeck is at http://127.0.0.1:63942/#token=7a898b06...
+</code></pre>
+<p>Open that whole address in your browser. The port is picked at random and
+changes each time the host starts, and so does the token.</p>
+<p>The desktop window, <code>flockdeck-app</code> (Flockdeck in the Start menu after the
+installer), starts the host if none is running and shows the page itself, so
+no address is printed. Closing the window leaves the host running. Not run on
+this machine.</p>
+<p>The part after <code>#</code> is the access token. Treat it like a password: anyone on
+this computer who has it can use your sessions and terminals. The browser does
+not send it in requests, but it is in the address bar, your history and the
+window you started the host in. Do not paste it into chats or issues, and do
+not redirect the host's output to a file other people can read.</p>
+<p>The host listens on 127.0.0.1 only. <code>--addr 127.0.0.1:8080</code> picks a fixed port.
+It refuses an address other machines could reach.</p>
+<p>The host writes <code>lsp: gopls is not installed</code> to the window if gopls is
+missing. It still runs; Go files get no language server.</p>
+<h2 id="try-it">Try it</h2>
+<ol>
+<li>
+<p>Open a project. The first screen says &quot;Open a project&quot;. Type the full
+path of a git folder into &quot;Folder path&quot; and press Enter. The file tree shows
+on the left, and files with uncommitted changes say &quot;changed&quot;. The middle
+says &quot;No sessions in demo&quot; (your folder's name) with New session and Resume.</p>
+</li>
+<li>
+<p>Open a file. Click a file in the tree. It opens in a tab with line
+numbers and syntax colours. Changed lines have a mark in the margin.</p>
+</li>
+<li>
+<p>Start a session. Click &quot;+ New session&quot; at the top right. Pick &quot;New
+worktree&quot; (a new branch in its own folder) or the project folder itself
+(&quot;shared&quot;), then Start session. The form shows the exact <code>claude</code> command it
+will run. The session opens in a tab with Claude's terminal, and its state
+(&quot;working&quot;, &quot;waiting&quot;, &quot;finished&quot;) shows on the tab.</p>
+</li>
+<li>
+<p>Answer a permission card. When Claude asks to run a tool, the tab shows
+&quot;waiting: Bash&quot; (or the tool's name) and the status bar says &quot;1 session
+waiting&quot;. On the desktop layout you answer in the session's terminal as
+usual; the desktop has no Allow and Deny card, by design. In a narrow window
+(a phone, or the browser at about 400 px wide) the page switches to the
+phone layout: &quot;Needs you&quot; lists the request, and opening it shows a card
+with the command and Allow and Deny. Allow sends the answer to Claude
+straight away. Answer within 10 minutes: after that the host stops holding
+the request and sends Claude no answer, so Claude keeps asking in the
+terminal. The card then says &quot;Timed out&quot; and to answer in the terminal.</p>
+</li>
+<li>
+<p>Look at changes. Alt+3 opens Changes: each changed file with a Revert
+link, a commit message box and Commit. Click a file for a side-by-side diff
+against HEAD. Commit uses the message box.</p>
+</li>
+<li>
+<p>Make a worktree and merge it. Alt+4 opens Worktrees. Type a branch name
+and click Create worktree. The new folder is made next to your project,
+named <code>&lt;project&gt;-&lt;branch&gt;</code>. Work in it (a session started there, or your own
+commits), then click Review on its row. The left column shows &quot;Merge into
+main&quot; with Approve merge, and a &quot;Merge confirm&quot; pane shows the commit count,
+files and checks. Approve merge opens a dialog with the exact commit and the
+commit it goes into; Merge does it. If main has uncommitted changes the card
+says &quot;Blocked: main has uncommitted changes&quot; until you commit or revert them.
+A commit made outside the IDE, in any of the project's folders, shows in
+Worktrees within a few seconds: a merged branch with a new commit says
+&quot;clean&quot; again, not &quot;merged&quot;.</p>
+</li>
+<li>
+<p>Usage. Click Usage at the top right. It has one switch, &quot;Read limits
+from the status line&quot;. Limits show for Pro and Max sign-ins, cost only with
+an API key, and only for sessions started after you turn it on.</p>
+</li>
+<li>
+<p>Settings. Settings is the upper of the two icons at the bottom left; the
+lower one is the terminal. Sections: Appearance, keys,
+terminal; Claude and API keys; Notifications; Remote and account; Devices;
+Audit log; Updates; Help and logs. Shortcuts can be changed here.</p>
+</li>
+<li>
+<p>Shortcuts. F1 opens the Keys list. Shift twice searches files, sessions
+and actions; Ctrl P goes to a file; Alt+1 to Alt+5 open Files, Sessions,
+Changes, Worktrees and Team; Alt+0 shows the terminal; Alt+J and Alt+K jump
+to the next and previous session that needs you.</p>
+</li>
+</ol>
+<h2 id="what-does-not-work-yet">What does not work yet</h2>
+<ul>
+<li>Remote access and the phone on another device. They need the relay deployed
+and the browser client hosted, and neither is done. The phone layout works
+in a narrow window on this computer.</li>
+<li>Linux and macOS. Nothing on this page has been run there.</li>
+<li>Installers and updates. No installer or update has been run end to end.</li>
+<li>Claude Code may print a warning about a plugin prompt when a session starts.
+It comes from Claude, not Flockdeck.</li>
+</ul>
+<h2 id="stop">Stop</h2>
+<p>Settings, Updates, &quot;Stop every session and quit&quot;, then Quit. The dialog says
+how many sessions are running; their current turns are lost and the
+conversations can be resumed. The host exits and the browser tab says &quot;Lost
+connection&quot;: Flockdeck was quit and its sessions were stopped, and to use it
+again, run <code>flockdeck serve</code> and open the address it prints. A new host has a
+new token, so the tab then asks for that address. Ctrl+C in the window that
+runs the host was not tried for this page.</p>
+<h2 id="reset">Reset</h2>
+<p>Everything the IDE keeps is in one folder: <code>%APPDATA%\flockdeck-ide</code> on
+Windows. It holds open projects, sessions, settings, the audit log, logs and
+device keys. To start again from the first screen, stop the host, then:</p>
+<pre><code class="language-powershell">Remove-Item -Recurse -Force &quot;$env:APPDATA\flockdeck-ide&quot;
+</code></pre>
+<p>Worktree folders are not in it; remove them in Worktrees or with
+<code>git worktree remove</code>. Claude's own settings and sign-in are not touched. The
+old desktop app's folder is separate and the IDE does not read it.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="the-port-is-taken">The port is taken</h3>
+<p>With <code>--addr</code>, a port in use fails with
+<code>bind: Only one usage of each socket address ... is normally permitted</code>. Pick
+another port, or leave <code>--addr</code> out to get a free one.</p>
+<h3 id="a-host-is-already-running">A host is already running</h3>
+<p>A second <code>serve</code> stops with
+<code>a Flockdeck host is already running for this user</code> and names the address it
+listens on, without the token. Use the address the first one printed, or stop
+it first. To run a second, separate host for testing, give it its own state
+folder by setting <code>APPDATA</code> to an empty folder in that window.</p>
+<h3 id="claude-was-not-found">Claude was not found</h3>
+<p>If <code>claude</code> is not on the PATH the host started
+with, New session shows &quot;Claude did not start: Claude Code was not found on
+PATH&quot;, with links to install and sign in. Install Claude Code, check
+<code>claude --version</code> in a new window, and start the host from a window where
+that works. The host reads PATH once, when it starts.</p>
+<h3 id="signing-in">Signing in</h3>
+<p>&quot;Sign in to Claude&quot; on the first screen, or in the F1 list,
+opens a terminal that runs <code>claude auth login</code>. Follow Claude's prompts there.
+Flockdeck never asks for your Claude password. An <code>ANTHROPIC_API_KEY</code> in the
+host's environment overrides a subscription sign-in.</p>
+<h2 id="build-from-source">Build from source</h2>
+<p>You need Go 1.27 (the version in <code>go.mod</code>; <code>go version</code> printed
+<code>go1.27.0 windows/amd64</code>) and Node 24 (<code>node --version</code> printed <code>v24.20.0</code>),
+as well as what is listed in <a href="#what-you-need">what you need</a>. These steps
+were run on Windows 11 in PowerShell, on the <code>ide</code> branch at b4ccf626.
+<code>make</code> is not needed. The commands below are what <code>make build</code> runs.</p>
+<p>From the repository root:</p>
+<pre><code class="language-powershell">cd ide\web
+npm ci
+npm run build
+cd ..\..
+$env:CGO_ENABLED = '0'
+go build -o flockdeck.exe ./ide/cmd/flockdeck
+</code></pre>
+<p><code>npm run build</code> warns that some chunks are larger than 500 kB. That is
+expected. Skipping it leaves the program with no client inside, and its page
+says so.</p>
+<p>Check the build:</p>
+<pre><code class="language-powershell">.\flockdeck.exe version
+</code></pre>
+<p>A local build prints <code>dev</code>. Start it as in <a href="#start">start</a>.</p>
+
+  </article>
+</main>
+
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Flockdeck documentation.<br>
+       <span class="foot-note">The desktop app is free, with its source available for noncommercial use.</span></p>
+    <nav aria-label="Footer">
+      <a href="https://flockdeck.ai/">flockdeck.ai</a>
+      <a href="https://flockdeck.ai/privacy.html">Privacy</a>
+      <a href="https://flockdeck.ai/terms.html">Terms</a>
+      <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
+    </nav>
+    <div class="foot-legal">
+      <p>© 2026 Jim Wright</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

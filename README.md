@@ -32,6 +32,15 @@ The order pages appear in is `selfHostOrder` in `docgen`'s `main.go`. A
 page has to be listed there to be picked up, and a file present but
 unlisted fails the build rather than going unlinked from the nav.
 
+## The IDE (`ide/`, from `content/ide/`)
+
+Draft pages for the new Flockdeck IDE, written by hand the same way, in
+`content/ide/*.md`. `docgen` writes them to `ide/` when that directory exists;
+their order is `ideOrder` in its `main.go`, with the same rule about listing
+every page. `content/ide/README.md` is for readers of this repository and is
+not a page. A link from one page to another is written as `page.md`, so it
+works on GitHub too, and `docgen` points it at `page.html`.
+
 ## Everything else
 
 `index.html`, `docs.css`, the fonts and the icons are generated too, from
