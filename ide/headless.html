@@ -112,44 +112,79 @@
 a real Linux machine or under systemd. The script has been checked with
 shellcheck and run with <code>--no-service</code> and without systemd in a Debian
 container. Signing in to Claude with no browser has not been tried either.</p>
-<p>You copy a release's Linux archive to the machine, or build the program
-yourself. The machine needs git and Claude Code 2.1.269 or later (2.1.336 for Allow and
-Deny), and you need a shell on it: SSH or the console.</p>
+<p>The current release is <code>ide-v0.1.2</code>, published as a
+GitHub pre-release. Expect rough edges. The machine needs git and Claude Code
+2.1.269 or later (2.1.336 for Allow and Deny), and you need a shell on it: SSH
+or the console.</p>
 <p>Remote access also needs a relay that serves the IDE's tunnel and the browser
 client. The addresses built in are <code>https://remote.flockdeck.ai</code> and
-<code>https://app.flockdeck.ai</code>. Both are live: the relay accepts the WebSocket only
-from the origin <code>https://app.flockdeck.ai</code>, and the client files match the hashes of
-release <code>ide-v0.1.2</code>. A first <code>flockdeck remote enable</code> against the live relay
-creates an account only for a verified email, so the first run has you confirm an
-address you can read (see step 4). Pairing a real device through the live client has not been
-tried end to end; the same flow passed against a relay run on one computer. A
-relay that wants a join code or an invite is given one when you turn remote
-access on (see step 4). See <a href="#your-own-relay">your own relay</a>.</p>
-<h2 id="1-copy-the-program">1. Copy the program</h2>
-<p>Download <code>flockdeck_ide-vX.Y.Z_linux_amd64.tar.gz</code> (<code>arm64</code> for an ARM machine)
-and <code>checksums.txt</code> from the <a href="https://github.com/Flockdeck/flockdeck/releases">releases</a>,
-check it as in <a href="first-run.html#check-the-download">first run</a>, and copy the
-archive to the machine:</p>
-<pre><code class="language-sh">scp flockdeck_ide-vX.Y.Z_linux_amd64.tar.gz you@build-01:
+<code>https://app.flockdeck.ai</code>. The relay at <code>remote.flockdeck.ai</code> serves the IDE
+tunnel and accepts the WebSocket only from the origin
+<code>https://app.flockdeck.ai</code>, where the browser client is served. Both are live.
+A first <code>flockdeck remote enable</code> against the live relay creates an account
+only for a verified email, so the first run has you confirm an address you can
+read (see step 4). A relay that wants a join code or an invite is given one when you
+turn remote access on (see step 4).</p>
+<p>Pairing a real device through the live client has not been tried end to end.
+The same flow passed against a relay run on one computer
+(16 of 16 checks). If a step fails on the live pair, say so in an
+issue.</p>
+<h2 id="1-download-and-check">1. Download and check</h2>
+<p>Releases are on <a href="https://github.com/Flockdeck/flockdeck/releases">https://github.com/Flockdeck/flockdeck/releases</a>, tagged
+<code>ide-v*</code>. The download section of <a href="https://flockdeck.ai/#ide">https://flockdeck.ai/#ide</a> links the same
+files and lists each one's SHA-256. On the machine, download <code>checksums.txt</code>
+and the archive for its processor:</p>
+<table>
+<thead>
+<tr>
+<th>Machine</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux, Intel or AMD</td>
+<td><code>flockdeck_ide-v0.1.2_linux_amd64.tar.gz</code></td>
+</tr>
+<tr>
+<td>Linux, Arm</td>
+<td><code>flockdeck_ide-v0.1.2_linux_arm64.tar.gz</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-sh">base=https://github.com/Flockdeck/flockdeck/releases/download/ide-v0.1.2
+curl -fLO &quot;$base/flockdeck_ide-v0.1.2_linux_amd64.tar.gz&quot;
+curl -fLO &quot;$base/checksums.txt&quot;
+sha256sum --ignore-missing -c checksums.txt
 </code></pre>
-<p>To build it yourself instead, on a computer with Go and Node, in the repository:</p>
+<p><code>sha256sum</code> prints the archive's name and <code>OK</code>. <code>checksums.txt.sig</code> is an
+Ed25519 signature of <code>checksums.txt</code>, made with the same release key as the
+old app's releases. Flockdeck's updater checks it before it installs an
+update; there are no steps here for checking it by hand.</p>
+<p>The <code>.deb</code> and <code>.rpm</code> packages install <code>/usr/bin/flockdeck</code> and a systemd user
+unit that runs it, and start nothing; see <a href="first-run.html#linux">first run</a>. The
+steps below use the archive.</p>
+<p>To build the program yourself instead, on a computer with Go and Node, in the
+repository:</p>
 <pre><code class="language-sh">make web
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o flockdeck-linux ./ide/cmd/flockdeck
 scp flockdeck-linux ide/deploy/install.sh ide/deploy/flockdeck.service you@build-01:
 </code></pre>
 <p>Use <code>GOARCH=arm64</code> for an ARM machine. Without <code>make web</code> the program has no
-client in it, and its local page only says so.</p>
+client in it, and its local page only says so. Then run
+<code>sh install.sh flockdeck-linux</code> in step 2.</p>
 <h2 id="2-install">2. Install</h2>
-<p>On the machine, as the user who will own the sessions, unpack the archive and
-run the script it holds:</p>
-<pre><code class="language-sh">tar -xzf flockdeck_ide-vX.Y.Z_linux_amd64.tar.gz
+<p>On the machine, as the user who will own the sessions:</p>
+<pre><code class="language-sh">mkdir flockdeck
+tar -xzf flockdeck_ide-v0.1.2_linux_amd64.tar.gz -C flockdeck
+cd flockdeck
 sh install.sh flockdeck
 </code></pre>
-<p>For a build of your own, run <code>sh install.sh flockdeck-linux</code> in the folder you
-copied it to.</p>
-<p>It copies the program to <code>~/.local/bin/flockdeck</code>, installs
-<code>~/.config/systemd/user/flockdeck.service</code>, starts it and tries to turn on
-lingering so that it runs with nobody logged in. It downloads nothing. A
+<p>The archive holds <code>flockdeck</code>, <code>flockdeck-app</code> (the desktop window, not needed
+here), <code>install.sh</code>, <code>flockdeck.service</code>, <code>LICENSE</code> and <code>THIRD-PARTY-NOTICES.md</code>.
+<code>install.sh</code> copies the program to <code>~/.local/bin/flockdeck</code>, installs
+<code>flockdeck.service</code> in <code>~/.config/systemd/user</code> (<code>$XDG_CONFIG_HOME/systemd/user</code>
+if that is set), starts it and tries to turn on lingering so that it runs with nobody logged in. It downloads nothing. A
 different program or unit already there is kept with <code>.old</code> added.
 <code>--no-service</code> installs the program only.</p>
 <p>Install Claude Code by its own instructions. If <code>command -v claude</code> or
@@ -189,8 +224,9 @@ email address there. The address goes to the relay and never to the host.</li>
 <li>Open the link the relay emails you.</li>
 <li>Enter the confirmation code <code>enable</code> printed, on the page that opens.</li>
 </ol>
-<p><code>enable</code> finishes by itself once the relay has verified the address. The
-registration lasts about 30 minutes. Ctrl+C cancels it and registers nothing. A
+<p><code>enable</code> finishes by itself once the relay has verified the address. It prints
+the time it waits until, which the relay sets. Ctrl+C cancels it and registers
+nothing. A
 second machine joins the same account with a join code instead and needs no
 email (see below). In the IDE's settings, the Remote section shows the same
 three steps while it waits.</p>
@@ -215,14 +251,14 @@ minutes. Name the device. It shows a 40 digit safety code.</p>
 <h2 id="6-verify-it">6. Verify it</h2>
 <pre><code class="language-sh">flockdeck remote verify
 </code></pre>
-<p>Compare the two codes. Answer <code>y</code> only if every digit matches; anything else
-refuses the device and removes it. A verified device can watch. To let it type,
+<p>Compare the two codes. <code>verify</code> needs a terminal for its input. Answer <code>y</code> only
+if every digit matches; anything else refuses the device and removes it. A verified device can watch. To let it type,
 write and commit:</p>
 <pre><code class="language-sh">flockdeck remote role &quot;Work laptop&quot; owner
 </code></pre>
 <p>Pairing, verifying and roles are shell commands because nothing is trusted until
-someone with access to the machine says so. <code>pair</code>, <code>verify</code> and <code>role</code> refuse
-to run inside Claude Code. <code>flockdeck remote list</code> shows the devices and
+someone with access to the machine says so. <code>pair</code>, <code>verify</code>, <code>role</code>, <code>notices --seen</code> and
+<code>enable --client-origin</code> refuse to run inside Claude Code. <code>flockdeck remote list</code> shows the devices and
 <code>flockdeck remote revoke &lt;device&gt;</code> removes one.</p>
 <h2 id="7-sign-in-to-claude">7. Sign in to Claude</h2>
 <p>In the browser on the paired Owner device, use &quot;Open a folder&quot; and give the
@@ -276,8 +312,9 @@ there.</p>
 relay serves the browser client's code, so a hostile relay could change it. This
 is a documented limit.</p>
 <h2 id="update-and-remove">Update and remove</h2>
-<p>To update, copy a new build over and run <code>sh install.sh</code> again, then
-<code>systemctl --user restart flockdeck</code> when no session is busy.</p>
+<p>To update, download and check the new archive, unpack it and run
+<code>sh install.sh flockdeck</code> again, then <code>systemctl --user restart flockdeck</code> when
+no session is busy.</p>
 <p>To remove it:</p>
 <pre><code class="language-sh">flockdeck remote disable
 systemctl --user disable --now flockdeck
