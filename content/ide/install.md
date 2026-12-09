@@ -5,8 +5,8 @@ optional desktop window, `flockdeck-app`. You need git and Claude Code 2.1.269
 or later (2.1.336 for Allow and Deny). The programs are not code signed.
 
 Downloads are the GitHub releases tagged `ide-v*`, marked as pre-releases:
-<https://github.com/Flockdeck/flockdeck/releases>. The first is
-`ide-v0.1.0-rc.1`. [First run](first-run.md) lists the file for each system and
+<https://github.com/Flockdeck/flockdeck/releases>. The current one is
+`ide-v0.1.0`. [First run](first-run.md) lists the file for each system and
 how to check it against `checksums.txt`. To build it yourself, see the end of
 that page, or [a machine with no screen](headless.md).
 

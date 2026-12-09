@@ -13,7 +13,7 @@ Remote access also needs a relay that serves the IDE's tunnel and the browser
 client. The addresses built in are `https://remote.flockdeck.ai` and
 `https://app.flockdeck.ai`. Both are live: the relay accepts the WebSocket only
 from the origin `https://app.flockdeck.ai`, and the client files match the hashes of
-release `ide-v0.1.0-rc.1`. A first `flockdeck remote enable` against the live relay
+release `ide-v0.1.0`. A first `flockdeck remote enable` against the live relay
 creates an account only for a verified email, so it emails you a link and you need
 an address you can read. Pairing a real device through the live client has not been
 tried end to end; the same flow passed against a relay run on one computer. A
