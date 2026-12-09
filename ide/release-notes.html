@@ -127,7 +127,7 @@
 </ul>
 <h2 id="commands-that-are-gone">Commands that are gone</h2>
 <p><code>flockdeck msg</code>, <code>inbox</code>, <code>task</code>, <code>baton</code>, <code>spawn</code>, <code>team</code>, <code>close</code>, <code>pane-name</code>, <code>peer-name</code>, <code>recordings</code>, <code>agents</code>, <code>keys</code>, <code>knowledge</code>, <code>wake</code> and <code>helpers</code> are not in this version. Each one says so and exits with code 2. Some may come back later; no date is set.</p>
-<p>In their place, for some of them:</p>
+<p>Some have replacements:</p>
 <ul>
 <li>A session whose role may start helpers has the <code>spawn</code>, <code>wait</code> and <code>result</code> tools. A helper's answer goes back to the session that started it. There are no messages between other sessions and no task board.</li>
 <li>Roles and API keys are set in the app.</li>
@@ -137,7 +137,7 @@
 <p>The v0.9.4 updater installs the <code>flockdeck</code> program and no desktop window, so the first start after updating opens in your browser. Flockdeck then downloads the window of the same release, checks its signature and checksum, and uses it from the next start. If that fails it tries again on a later day and keeps using the browser. <code>FLOCKDECK_UPDATE=off</code> stops the download.</p>
 <p>On Linux, a copy installed from the old <code>.deb</code> or <code>.rpm</code> cannot update itself. Remove the <code>flockdeck</code> package and install the <code>flockdeck-ide</code> one.</p>
 <h2 id="not-tested">Not tested</h2>
-<p>The update from an installed v0.9.4 to this release has not been run from start to finish. Neither have installs on macOS or Linux. The programs are not code signed, so Windows and macOS may warn when you first open one.</p>
+<p>The update from a real v0.9.4 build to this release was run from start to finish against a test copy of the update feed, not the live one. Installs on macOS and Linux have not been run. The programs are not code signed, so Windows and macOS may warn when you first open one.</p>
 
   </article>
 </main>
