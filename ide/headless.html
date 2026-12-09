@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Running on a machine with no screen | Flockdeck docs</title>
-<meta name="description" content="Linux is unproven. The install script and the systemd unit have not been run on a real Linux machine or under systemd. The script has been checked with shellcheck and run with --no-service and without systemd in a Debian container. Signing in to Claude with no browser has not been tried either.">
+<meta name="description" content="Use the latest release. Parts of this page have never been run on a real Linux machine: see not tested yet. The machine needs git and Claude Code 2.1.269 or later (2.1.336 for Allow and Deny), and you need a shell on it: SSH or the console.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Running on a machine with no screen | Flockdeck docs">
-<meta property="og:description" content="Linux is unproven. The install script and the systemd unit have not been run on a real Linux machine or under systemd. The script has been checked with shellcheck and run with --no-service and without systemd in a Debian container. Signing in to Claude with no browser has not been tried either.">
+<meta property="og:description" content="Use the latest release. Parts of this page have never been run on a real Linux machine: see not tested yet. The machine needs git and Claude Code 2.1.269 or later (2.1.336 for Allow and Deny), and you need a shell on it: SSH or the console.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/headless.html">
 <meta name="twitter:card" content="summary">
@@ -87,9 +87,10 @@
   </div>
   
   <div class="docs-nav-group">
-    <p class="eyebrow">Flockdeck IDE (preview)</p>
+    <p class="eyebrow">Flockdeck IDE</p>
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
+      <li><a href="/ide/updating.html">Updating from the desktop app</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
       <li><a href="/ide/headless.html" aria-current="page">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
@@ -99,6 +100,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.0</a></li>
       
     </ol>
   </div>
@@ -106,32 +108,22 @@
 </nav>
 
   <article class="prose">
-    <p class="eyebrow">Flockdeck IDE (preview)</p>
+    <p class="eyebrow">Flockdeck IDE</p>
 <h1 id="running-on-a-machine-with-no-screen">Running on a machine with no screen</h1>
-<p class="doc-lede">Linux is unproven. The install script and the systemd unit have not been run on
-a real Linux machine or under systemd. The script has been checked with
-shellcheck and run with <code>--no-service</code> and without systemd in a Debian
-container. Signing in to Claude with no browser has not been tried either.</p>
-<p>The current release is <code>ide-v0.1.3</code>, published as a
-GitHub pre-release. Expect rough edges. The machine needs git and Claude Code
+<p class="doc-lede">Use the <a href="https://github.com/Flockdeck/flockdeck/releases/latest">latest release</a>.
+Parts of this page have never been run on a real Linux machine: see
+<a href="#not-tested-yet">not tested yet</a>. The machine needs git and Claude Code
 2.1.269 or later (2.1.336 for Allow and Deny), and you need a shell on it: SSH
 or the console.</p>
 <p>Remote access also needs a relay that serves the IDE's tunnel and the browser
 client. The addresses built in are <code>https://remote.flockdeck.ai</code> and
-<code>https://app.flockdeck.ai</code>. The relay at <code>remote.flockdeck.ai</code> serves the IDE
-tunnel and accepts the WebSocket only from the origin
-<code>https://app.flockdeck.ai</code>, where the browser client is served. Both are live.
-A first <code>flockdeck remote enable</code> against the live relay creates an account
-only for a verified email, so the first run has you confirm an address you can
-read (see step 4). A relay that wants a join code or an invite is given one when you
-turn remote access on (see step 4).</p>
-<p>Pairing a real device through the live client has not been tried end to end.
-The same flow passed against a relay run on one computer
-(16 of 16 checks). If a step fails on the live pair, say so in an
-issue.</p>
+<code>https://app.flockdeck.ai</code>. The relay accepts the tunnel's WebSocket only from
+the origin <code>https://app.flockdeck.ai</code>, where the browser client is served.
+Step 4 covers the email address, join code or invite a relay may ask for.</p>
 <h2 id="1-download-and-check">1. Download and check</h2>
 <p>Releases are on <a href="https://github.com/Flockdeck/flockdeck/releases">https://github.com/Flockdeck/flockdeck/releases</a>, tagged
-<code>ide-v*</code>. The download section of <a href="https://flockdeck.ai/#ide">https://flockdeck.ai/#ide</a> links the same
+<code>v*</code>. In the names below, <code>&lt;version&gt;</code> is the release's tag, such as <code>v1.0.0</code>.
+The download section of <a href="https://flockdeck.ai/#ide">https://flockdeck.ai/#ide</a> links the same
 files and lists each one's SHA-256. On the machine, download <code>checksums.txt</code>
 and the archive for its processor:</p>
 <table>
@@ -144,16 +136,17 @@ and the archive for its processor:</p>
 <tbody>
 <tr>
 <td>Linux, Intel or AMD</td>
-<td><code>flockdeck_ide-v0.1.3_linux_amd64.tar.gz</code></td>
+<td><code>flockdeck_&lt;version&gt;_linux_amd64.tar.gz</code></td>
 </tr>
 <tr>
 <td>Linux, Arm</td>
-<td><code>flockdeck_ide-v0.1.3_linux_arm64.tar.gz</code></td>
+<td><code>flockdeck_&lt;version&gt;_linux_arm64.tar.gz</code></td>
 </tr>
 </tbody>
 </table>
-<pre><code class="language-sh">base=https://github.com/Flockdeck/flockdeck/releases/download/ide-v0.1.3
-curl -fLO &quot;$base/flockdeck_ide-v0.1.3_linux_amd64.tar.gz&quot;
+<pre><code class="language-sh">v=v1.0.0   # the version to install
+base=https://github.com/Flockdeck/flockdeck/releases/download/$v
+curl -fLO &quot;$base/flockdeck_${v}_linux_amd64.tar.gz&quot;
 curl -fLO &quot;$base/checksums.txt&quot;
 sha256sum --ignore-missing -c checksums.txt
 </code></pre>
@@ -168,7 +161,7 @@ steps below use the archive.</p>
 repository:</p>
 <pre><code class="language-sh">make web
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o flockdeck-linux ./ide/cmd/flockdeck
-scp flockdeck-linux ide/deploy/install.sh ide/deploy/flockdeck.service you@build-01:
+scp flockdeck-linux ide/deploy/install.sh ide/build/linux/flockdeck.service you@build-01:
 </code></pre>
 <p>Use <code>GOARCH=arm64</code> for an ARM machine. Without <code>make web</code> the program has no
 client in it, and its local page only says so. Then run
@@ -176,13 +169,15 @@ client in it, and its local page only says so. Then run
 <h2 id="2-install">2. Install</h2>
 <p>On the machine, as the user who will own the sessions:</p>
 <pre><code class="language-sh">mkdir flockdeck
-tar -xzf flockdeck_ide-v0.1.3_linux_amd64.tar.gz -C flockdeck
+tar -xzf flockdeck_${v}_linux_amd64.tar.gz -C flockdeck
 cd flockdeck
-sh install.sh flockdeck
+sh install.sh --no-app flockdeck
 </code></pre>
 <p>The archive holds <code>flockdeck</code>, <code>flockdeck-app</code> (the desktop window, not needed
 here), <code>install.sh</code>, <code>flockdeck.service</code>, <code>LICENSE</code> and <code>THIRD-PARTY-NOTICES.md</code>.
-<code>install.sh</code> copies the program to <code>~/.local/bin/flockdeck</code>, installs
+<code>install.sh</code> copies the program to <code>~/.local/bin/flockdeck</code> (and, without
+<code>--no-app</code>, <code>flockdeck-app</code> from beside it, which a machine with no screen does
+not need), installs
 <code>flockdeck.service</code> in <code>~/.config/systemd/user</code> (<code>$XDG_CONFIG_HOME/systemd/user</code>
 if that is set), starts it and tries to turn on lingering so that it runs with nobody logged in. It downloads nothing. A
 different program or unit already there is kept with <code>.old</code> added.
@@ -216,8 +211,8 @@ flockdeck remote status
 </code></pre>
 <p><code>status</code> should say <code>connected</code>. It can take a moment after <code>enable</code>. Both
 commands print the account line, with the relay's masked email address.</p>
-<p>The first time, the live relay makes an account only for a verified email, and
-<code>enable</code> prints three steps and then waits:</p>
+<p>The first time, the live relay needs a verified email address to create an
+account, and <code>enable</code> prints three steps and then waits:</p>
 <ol>
 <li>Open the address it prints, on any computer with a browser, and type your
 email address there. The address goes to the relay and never to the host.</li>
@@ -230,9 +225,6 @@ nothing. A
 second machine joins the same account with a join code instead and needs no
 email (see below). In the IDE's settings, the Remote section shows the same
 three steps while it waits.</p>
-<p>This registration flow was tested against a relay run on one computer with a
-fake mailer. It has not been run against <code>remote.flockdeck.ai</code>, so the first
-real run may meet a problem the test did not. If it does, say so in an issue.</p>
 <p>A relay that wants a join code or an invite reads it from the command's
 environment: <code>FLOCKDECK_REMOTE_JOIN</code> (a code from a machine already on your
 account) or <code>FLOCKDECK_REMOTE_INVITE</code>. It is used to register and not kept.
@@ -275,8 +267,8 @@ new folder, in the same terminal. Flockdeck never asks for your Claude
 password.</p>
 <h2 id="in-a-container">In a container</h2>
 <p><code>ide/deploy/Dockerfile</code> builds a host image and <code>ide/deploy/helm/flockdeck-ide-host</code>
-installs it. Neither has been built or run yet. The image opens no port, so turn
-remote access on and pair from a shell in the container:</p>
+installs it. The image opens no port, so turn remote access on and pair from a
+shell in the container:</p>
 <pre><code class="language-sh">docker build -f ide/deploy/Dockerfile -t flockdeck-ide-host .
 docker run -d --name flockdeck -v flockdeck-home:/home/flockdeck flockdeck-ide-host
 docker exec -it flockdeck bash -c 'curl -fsSL https://claude.ai/install.sh | bash'
@@ -295,8 +287,6 @@ FLOCKDECK_RELAY=wss://relay.example npm run build:remote
 npm run -s hash:remote &gt; hashes.txt
 npm run -s hash:remote -- hashes.txt   # after a second build: does it match?
 </code></pre>
-<p>Two builds on one Windows machine matched. A match between two machines or
-operating systems is untested.</p>
 <h2 id="your-own-relay">Your own relay</h2>
 <pre><code class="language-sh">flockdeck remote enable --relay https://relay.example
 </code></pre>
@@ -308,9 +298,9 @@ operating systems is untested.</p>
 again. <code>make web-remote RELAY=wss://relay.example</code> builds the client to host
 there.</p>
 <h2 id="what-the-relay-can-see">What the relay can see</h2>
-<p>Who connects and when. Terminal, file and git traffic is sealed end to end. The
-relay serves the browser client's code, so a hostile relay could change it. This
-is a documented limit.</p>
+<p>Who connects and when. Terminal, file and git traffic is encrypted end to end.
+The relay serves the browser client's code, so whoever controls the relay could
+change it.</p>
 <h2 id="update-and-remove">Update and remove</h2>
 <p>To update, download and check the new archive, unpack it and run
 <code>sh install.sh flockdeck</code> again, then <code>systemctl --user restart flockdeck</code> when
@@ -321,6 +311,20 @@ systemctl --user disable --now flockdeck
 rm ~/.config/systemd/user/flockdeck.service ~/.local/bin/flockdeck
 </code></pre>
 <p>Device records and keys stay in <code>~/.config/flockdeck-ide</code> until you delete it.</p>
+<h2 id="not-tested-yet">Not tested yet</h2>
+<ul>
+<li>The install script and the systemd unit on a real Linux machine or under
+systemd. The script passes shellcheck and has run with <code>--no-service</code> and
+without systemd in a Debian container.</li>
+<li>Signing in to Claude with no browser.</li>
+<li>Pairing a real device through the live client at <code>app.flockdeck.ai</code>.</li>
+<li>Registering against <code>remote.flockdeck.ai</code>. The flow has only run against a
+local relay with a fake mailer.</li>
+<li>Building and running the container image and the Helm chart.</li>
+<li>Whether two machines or operating systems build the same browser client.
+Two builds on one Windows machine matched.</li>
+</ul>
+<p>If a step fails, please report it in an issue.</p>
 
   </article>
 </main>

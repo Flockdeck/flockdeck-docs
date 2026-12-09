@@ -87,9 +87,10 @@
   </div>
   
   <div class="docs-nav-group">
-    <p class="eyebrow">Flockdeck IDE (preview)</p>
+    <p class="eyebrow">Flockdeck IDE</p>
     <ol>
       <li><a href="/ide/install.html" aria-current="page">Install</a></li>
+      <li><a href="/ide/updating.html">Updating from the desktop app</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
@@ -99,6 +100,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.0</a></li>
       
     </ol>
   </div>
@@ -106,23 +108,24 @@
 </nav>
 
   <article class="prose">
-    <p class="eyebrow">Flockdeck IDE (preview)</p>
+    <p class="eyebrow">Flockdeck IDE</p>
 <h1 id="install">Install</h1>
 <p class="doc-lede">Flockdeck is one host per user, <code>flockdeck serve</code>, with a browser page and an
 optional desktop window, <code>flockdeck-app</code>. You need git and Claude Code 2.1.269
 or later (2.1.336 for Allow and Deny). The programs are not code signed.</p>
-<p>Downloads are the GitHub releases tagged <code>ide-v*</code>, marked as pre-releases:
+<p>Downloads are the GitHub releases tagged <code>v*</code>:
 <a href="https://github.com/Flockdeck/flockdeck/releases">https://github.com/Flockdeck/flockdeck/releases</a>. The current one is
-<code>ide-v0.1.3</code>. <a href="first-run.html">First run</a> lists the file for each system and
+<code>v1.0.0</code>. <a href="first-run.html">First run</a> lists the file for each system and
 how to check it against <code>checksums.txt</code>. To build it yourself, see the end of
 that page, or <a href="headless.html">a machine with no screen</a>.</p>
 <h2 id="windows">Windows</h2>
-<p>Run <code>flockdeck_ide-vX.Y.Z_windows_installer.exe</code>. It installs for you only, in
+<p>Run <code>flockdeck_v1.0.0_windows-installer.exe</code>. It installs for you only, in
 <code>%LOCALAPPDATA%\Programs\Flockdeck IDE</code>, and adds a Start menu entry. Windows
 warns that the publisher is unknown. Or unpack the zip for your processor
 (amd64 or arm64) anywhere.</p>
 <h2 id="linux">Linux</h2>
-<p>Install the <code>.deb</code> or <code>.rpm</code>. To keep the host running:</p>
+<p>Install the <code>.deb</code> or <code>.rpm</code>. The package is <code>flockdeck-ide</code>, and it conflicts
+with the old app's <code>flockdeck</code> package. To keep the host running:</p>
 <pre><code class="language-sh">systemctl --user enable --now flockdeck
 loginctl enable-linger &quot;$USER&quot;
 </code></pre>
@@ -132,9 +135,10 @@ A copy installed by a package is updated by the package manager.</p>
 <p>Unpack the zip. The programs are not signed or notarised, so macOS blocks the
 first run until you allow it in System Settings, under Privacy &amp; Security.</p>
 <h2 id="coming-from-the-old-app">Coming from the old app</h2>
-<p>Nothing is migrated. The new host does not read or delete the old app's data.
-Pair devices again. Earlier Claude conversations can be resumed. Both programs
-are called <code>flockdeck</code>, so keep them in different folders.</p>
+<p><a href="updating.html">Updating from the desktop app</a> says what moves across, what does
+not, and how to go back. Earlier Claude conversations can be resumed. Both
+programs are called <code>flockdeck</code>, so to keep both, put them in different
+folders.</p>
 
   </article>
 </main>

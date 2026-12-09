@@ -68,10 +68,11 @@ docs honest. Each is its own job, so a failure says which:
 | --- | --- | --- |
 | **Generated files match** (`docs-guards.yml`) | every PR | A hand edit of `app/*.html` or `self-hosting/*.html`, or `content/` changed without regenerating. Compares against the *stamped* flockdeck, never the newest release, so a flockdeck release cannot turn an unrelated PR red. |
 | **Relay flags are documented** | every PR | The relay's `serve -h`, as checked in under `tools/docdrift/snapshot` (see below), against `content/self-hosting/configuration.md`: every flag documented or in `tools/docdrift/allow-relay-flags.txt` with a reason; every documented flag still exists; stated defaults and env vars agree. Fails only on findings the PR *adds* (the base branch's page is checked the same way and diffed). Needs no credential. |
-| **Desktop commands are documented** | every PR | The released desktop's `flockdeck -h` subcommands against `app/cli.html`; same base-branch rule, allowlist in `allow-desktop-commands.txt`. |
+| **Desktop commands are documented** | every PR | The v0.9.4 desktop's `flockdeck -h` subcommands against `app/cli.html`; same base-branch rule, allowlist in `allow-desktop-commands.txt`. |
 | **Docs drift** (`docs-drift.yml`) | daily, and on demand | The site behind the latest flockdeck release, or the config/CLI pages disagreeing with the latest relay/desktop: keeps one tracking issue per check, closes it when clean, and does not comment when nothing changed. |
 
-The desktop's commands are read from the linux amd64 release tarball,
+The desktop's commands are read from the linux amd64 tarball of v0.9.4, the
+last release of the desktop app (`DESKTOP_TAG` in the two workflows),
 verified against `checksums.txt`. None of the guards is a required check by
 default: add the job names above to branch protection to make them gating
 (leave `Check the site` as it is).

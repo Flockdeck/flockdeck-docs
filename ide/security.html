@@ -87,9 +87,10 @@
   </div>
   
   <div class="docs-nav-group">
-    <p class="eyebrow">Flockdeck IDE (preview)</p>
+    <p class="eyebrow">Flockdeck IDE</p>
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
+      <li><a href="/ide/updating.html">Updating from the desktop app</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
@@ -99,6 +100,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html" aria-current="page">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.0</a></li>
       
     </ol>
   </div>
@@ -106,12 +108,12 @@
 </nav>
 
   <article class="prose">
-    <p class="eyebrow">Flockdeck IDE (preview)</p>
+    <p class="eyebrow">Flockdeck IDE</p>
 <h1 id="security-and-encryption">Security and encryption</h1>
 <p class="doc-lede">The host listens on 127.0.0.1 only, and its page address carries an access
 token. No port is opened to the network.</p>
 <p>Remote devices connect through a relay. Terminal, file and git traffic is
-sealed end to end between the device and the host. The relay sees who connects
+encrypted end to end between the device and the host. The relay sees who connects
 and when.</p>
 <p>One limit matters: the relay serves the code the browser runs. A hostile or
 compromised relay could change that code and read what the browser reads. The
