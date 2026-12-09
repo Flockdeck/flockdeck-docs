@@ -112,7 +112,8 @@
 Building it yourself is in <a href="#build-from-source">build from source</a> at the end.</p>
 <p>The Windows steps were run on Windows 11 in PowerShell with <code>ide-v0.1.0-rc.1</code>
 on 7 December 2026. The <code>ide-v0.1.0</code> Windows zip was checked to report
-<code>ide-v0.1.0</code>, but the steps were not run again with it. Steps marked &quot;not run on this machine&quot; were not: nothing
+<code>ide-v0.1.0</code>, and the <code>ide-v0.1.1</code> zip was checked to start and print <code>ide-v0.1.1</code>,
+but the steps were not run again with either. Steps marked &quot;not run on this machine&quot; were not: nothing
 here has been run on macOS or Linux, and the Windows installer has not been
 run.</p>
 <h2 id="what-you-need">What you need</h2>
@@ -125,7 +126,7 @@ run.</p>
 <h2 id="download">Download</h2>
 <p>Releases are on GitHub, tagged <code>ide-v*</code>, and marked as pre-releases:
 <a href="https://github.com/Flockdeck/flockdeck/releases">https://github.com/Flockdeck/flockdeck/releases</a>. The current one is
-<a href="https://github.com/Flockdeck/flockdeck/releases/tag/ide-v0.1.0">ide-v0.1.0</a>.
+<a href="https://github.com/Flockdeck/flockdeck/releases/tag/ide-v0.1.1">ide-v0.1.1</a>.
 The download section of the site, <a href="https://flockdeck.ai/#ide">https://flockdeck.ai/#ide</a>, links the same
 files once it is published.</p>
 <p>Download <code>checksums.txt</code> and one file for your system:</p>
@@ -139,35 +140,35 @@ files once it is published.</p>
 <tbody>
 <tr>
 <td>Windows, Intel or AMD</td>
-<td><code>flockdeck_ide-v0.1.0_windows_amd64.zip</code></td>
+<td><code>flockdeck_ide-v0.1.1_windows_amd64.zip</code></td>
 </tr>
 <tr>
 <td>Windows on Arm</td>
-<td><code>flockdeck_ide-v0.1.0_windows_arm64.zip</code></td>
+<td><code>flockdeck_ide-v0.1.1_windows_arm64.zip</code></td>
 </tr>
 <tr>
 <td>Windows, installer for either</td>
-<td><code>flockdeck_ide-v0.1.0_windows_installer.exe</code></td>
+<td><code>flockdeck_ide-v0.1.1_windows_installer.exe</code></td>
 </tr>
 <tr>
 <td>macOS, Apple silicon</td>
-<td><code>flockdeck_ide-v0.1.0_darwin_arm64.tar.gz</code> (or <code>.zip</code>)</td>
+<td><code>flockdeck_ide-v0.1.1_darwin_arm64.tar.gz</code> (or <code>.zip</code>)</td>
 </tr>
 <tr>
 <td>macOS, Intel</td>
-<td><code>flockdeck_ide-v0.1.0_darwin_amd64.tar.gz</code> (or <code>.zip</code>)</td>
+<td><code>flockdeck_ide-v0.1.1_darwin_amd64.tar.gz</code> (or <code>.zip</code>)</td>
 </tr>
 <tr>
 <td>Debian, Ubuntu</td>
-<td><code>flockdeck_ide-v0.1.0_linux_amd64.deb</code> (<code>arm64</code> for Arm)</td>
+<td><code>flockdeck_ide-v0.1.1_linux_amd64.deb</code> (<code>arm64</code> for Arm)</td>
 </tr>
 <tr>
 <td>Fedora, RHEL</td>
-<td><code>flockdeck_ide-v0.1.0_linux_amd64.rpm</code> (<code>arm64</code> for Arm)</td>
+<td><code>flockdeck_ide-v0.1.1_linux_amd64.rpm</code> (<code>arm64</code> for Arm)</td>
 </tr>
 <tr>
 <td>Other Linux</td>
-<td><code>flockdeck_ide-v0.1.0_linux_amd64.tar.gz</code> (<code>arm64</code> for Arm)</td>
+<td><code>flockdeck_ide-v0.1.1_linux_amd64.tar.gz</code> (<code>arm64</code> for Arm)</td>
 </tr>
 </tbody>
 </table>
@@ -178,7 +179,7 @@ are the browser client for remote access and are not needed here.</p>
 <p>Run these in the folder you downloaded to. Each compares the file's SHA-256
 with its line in <code>checksums.txt</code>.</p>
 <p>Windows, in PowerShell:</p>
-<pre><code class="language-powershell">$f = 'flockdeck_ide-v0.1.0_windows_amd64.zip'
+<pre><code class="language-powershell">$f = 'flockdeck_ide-v0.1.1_windows_amd64.zip'
 $want = ((Select-String -SimpleMatch $f checksums.txt).Line -split '\s+')[0]
 (Get-FileHash $f -Algorithm SHA256).Hash -eq $want
 </code></pre>
@@ -199,11 +200,11 @@ update. This guide has no steps for checking it by hand.</p>
 you open them.</p>
 <h3 id="windows">Windows</h3>
 <p>The zip has no folder inside it, so unpack it into one:</p>
-<pre><code class="language-powershell">Expand-Archive flockdeck_ide-v0.1.0_windows_amd64.zip -DestinationPath flockdeck
+<pre><code class="language-powershell">Expand-Archive flockdeck_ide-v0.1.1_windows_amd64.zip -DestinationPath flockdeck
 cd flockdeck
 .\flockdeck.exe version
 </code></pre>
-<p>It prints <code>ide-v0.1.0</code>.</p>
+<p>It prints <code>ide-v0.1.1</code>.</p>
 <p>The installer puts both programs in <code>%LOCALAPPDATA%\Programs\Flockdeck IDE</code>,
 for you only, and adds Flockdeck to the Start menu, which opens the desktop
 window. Not run on this machine.</p>
@@ -214,7 +215,7 @@ files a browser downloaded.</p>
 <h3 id="macos">macOS</h3>
 <p>Not run on a Mac. The <code>tar</code> line was tried in Git Bash.</p>
 <pre><code class="language-sh">mkdir flockdeck
-tar -xzf flockdeck_ide-v0.1.0_darwin_arm64.tar.gz -C flockdeck
+tar -xzf flockdeck_ide-v0.1.1_darwin_arm64.tar.gz -C flockdeck
 cd flockdeck
 ./flockdeck version
 </code></pre>
@@ -227,13 +228,13 @@ for <code>flockdeck-app</code> if you use the window.</p>
 <p>Not run on Linux. The <code>tar</code> line was tried in Git Bash. The packages install <code>/usr/bin/flockdeck</code>,
 <code>/usr/bin/flockdeck-app</code> and a systemd user unit, and start nothing. They
 conflict with the old app's package, <code>flockdeck</code>, so remove that first.</p>
-<pre><code class="language-sh">sudo apt install ./flockdeck_ide-v0.1.0_linux_amd64.deb
+<pre><code class="language-sh">sudo apt install ./flockdeck_ide-v0.1.1_linux_amd64.deb
 </code></pre>
-<pre><code class="language-sh">sudo dnf install ./flockdeck_ide-v0.1.0_linux_amd64.rpm
+<pre><code class="language-sh">sudo dnf install ./flockdeck_ide-v0.1.1_linux_amd64.rpm
 </code></pre>
 <p>From the tar.gz:</p>
 <pre><code class="language-sh">mkdir flockdeck
-tar -xzf flockdeck_ide-v0.1.0_linux_amd64.tar.gz -C flockdeck
+tar -xzf flockdeck_ide-v0.1.1_linux_amd64.tar.gz -C flockdeck
 cd flockdeck
 ./install.sh --no-service ./flockdeck
 </code></pre>

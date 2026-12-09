@@ -6,7 +6,7 @@ or later (2.1.336 for Allow and Deny). The programs are not code signed.
 
 Downloads are the GitHub releases tagged `ide-v*`, marked as pre-releases:
 <https://github.com/Flockdeck/flockdeck/releases>. The current one is
-`ide-v0.1.0`. [First run](first-run.md) lists the file for each system and
+`ide-v0.1.1`. [First run](first-run.md) lists the file for each system and
 how to check it against `checksums.txt`. To build it yourself, see the end of
 that page, or [a machine with no screen](headless.md).
 
