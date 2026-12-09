@@ -4,9 +4,9 @@ How to install a release of the IDE, start it and try each part once.
 Building it yourself is in [build from source](#build-from-source) at the end.
 
 The Windows steps were run on Windows 11 in PowerShell with `ide-v0.1.0-rc.1`
-on 7 December 2026. The `ide-v0.1.0` Windows zip was checked to report
-`ide-v0.1.0`, and the `ide-v0.1.2` zip was checked to start and print `ide-v0.1.2`,
-but the steps were not run again with either. Steps marked "not run on this machine" were not: nothing
+on 7 December 2026. The `ide-v0.1.0` Windows zip was checked to report `ide-v0.1.0`,
+and the `ide-v0.1.2` zip was checked to start and print `ide-v0.1.2`, but the
+steps were not run again with either. Steps marked "not run on this machine" were not: nothing
 here has been run on macOS or Linux, and the Windows installer has not been
 run.
 
@@ -23,7 +23,7 @@ Releases are on GitHub, tagged `ide-v*`, and marked as pre-releases:
 <https://github.com/Flockdeck/flockdeck/releases>. The current one is
 [ide-v0.1.2](https://github.com/Flockdeck/flockdeck/releases/tag/ide-v0.1.2).
 The download section of the site, <https://flockdeck.ai/#ide>, links the same
-files once it is published.
+files and lists each one's SHA-256.
 
 Download `checksums.txt` and one file for your system:
 
@@ -38,8 +38,9 @@ Download `checksums.txt` and one file for your system:
 | Fedora, RHEL | `flockdeck_ide-v0.1.2_linux_amd64.rpm` (`arm64` for Arm) |
 | Other Linux | `flockdeck_ide-v0.1.2_linux_amd64.tar.gz` (`arm64` for Arm) |
 
-Each holds two programs: `flockdeck`, the host, and `flockdeck-app`, a desktop
-window onto it. You can use the host alone with any browser. The `_web` files
+Each holds the two programs `flockdeck`, the host, and `flockdeck-app`, a
+desktop window onto it, with the licence files. The Linux archive also holds the
+headless install script and unit, and the macOS archive a launch agent file. You can use the host alone with any browser. The `_web` files
 are the browser client for remote access and are not needed here.
 
 ## Check the download
@@ -243,18 +244,18 @@ missing. It still runs; Go files get no language server.
 
 ## What does not work yet
 
-- Remote access and the phone on another device. The relay
-  at `remote.flockdeck.ai` and the browser client at `app.flockdeck.ai` are both
-  live, but pairing a real device through them has not been tried end to end. It
-  passed against a relay run on one computer. The phone layout also works in a
-  narrow window on this computer.
+- Remote access and the phone on another device. The relay at
+  `remote.flockdeck.ai` and the browser client at `app.flockdeck.ai` are both
+  live, but pairing a real device through them has not been tried end to end.
+  It passed against a relay run on one computer. The phone layout also works
+  in a narrow window on this computer.
 - Registering a first machine on the live relay. `flockdeck remote enable` (or
   Settings, Remote and account) shows the relay's page, where you type your
   email address, and a confirmation code. You open the link the relay emails
   you and enter the code on the page that opens. The host then finishes by
   itself. This was tested against a relay run on one computer with a fake
   mailer, and not against `remote.flockdeck.ai`. The steps are in
-  [a machine with no screen](headless.md#4-turn-on-remote-access).
+  [headless.md](headless.md#4-turn-on-remote-access).
 - Linux and macOS. Nothing on this page has been run there.
 - Installers and updates. No installer or update has been run end to end.
 - Claude Code may print a warning about a plugin prompt when a session starts.

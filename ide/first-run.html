@@ -111,9 +111,9 @@
 <p class="doc-lede">How to install a release of the IDE, start it and try each part once.
 Building it yourself is in <a href="#build-from-source">build from source</a> at the end.</p>
 <p>The Windows steps were run on Windows 11 in PowerShell with <code>ide-v0.1.0-rc.1</code>
-on 7 December 2026. The <code>ide-v0.1.0</code> Windows zip was checked to report
-<code>ide-v0.1.0</code>, and the <code>ide-v0.1.2</code> zip was checked to start and print <code>ide-v0.1.2</code>,
-but the steps were not run again with either. Steps marked &quot;not run on this machine&quot; were not: nothing
+on 7 December 2026. The <code>ide-v0.1.0</code> Windows zip was checked to report <code>ide-v0.1.0</code>,
+and the <code>ide-v0.1.2</code> zip was checked to start and print <code>ide-v0.1.2</code>, but the
+steps were not run again with either. Steps marked &quot;not run on this machine&quot; were not: nothing
 here has been run on macOS or Linux, and the Windows installer has not been
 run.</p>
 <h2 id="what-you-need">What you need</h2>
@@ -128,7 +128,7 @@ run.</p>
 <a href="https://github.com/Flockdeck/flockdeck/releases">https://github.com/Flockdeck/flockdeck/releases</a>. The current one is
 <a href="https://github.com/Flockdeck/flockdeck/releases/tag/ide-v0.1.2">ide-v0.1.2</a>.
 The download section of the site, <a href="https://flockdeck.ai/#ide">https://flockdeck.ai/#ide</a>, links the same
-files once it is published.</p>
+files and lists each one's SHA-256.</p>
 <p>Download <code>checksums.txt</code> and one file for your system:</p>
 <table>
 <thead>
@@ -172,8 +172,9 @@ files once it is published.</p>
 </tr>
 </tbody>
 </table>
-<p>Each holds two programs: <code>flockdeck</code>, the host, and <code>flockdeck-app</code>, a desktop
-window onto it. You can use the host alone with any browser. The <code>_web</code> files
+<p>Each holds the two programs <code>flockdeck</code>, the host, and <code>flockdeck-app</code>, a
+desktop window onto it, with the licence files. The Linux archive also holds the
+headless install script and unit, and the macOS archive a launch agent file. You can use the host alone with any browser. The <code>_web</code> files
 are the browser client for remote access and are not needed here.</p>
 <h2 id="check-the-download">Check the download</h2>
 <p>Run these in the folder you downloaded to. Each compares the file's SHA-256
@@ -335,18 +336,18 @@ to the next and previous session that needs you.</p>
 </ol>
 <h2 id="what-does-not-work-yet">What does not work yet</h2>
 <ul>
-<li>Remote access and the phone on another device. The relay
-at <code>remote.flockdeck.ai</code> and the browser client at <code>app.flockdeck.ai</code> are both
-live, but pairing a real device through them has not been tried end to end. It
-passed against a relay run on one computer. The phone layout also works in a
-narrow window on this computer.</li>
+<li>Remote access and the phone on another device. The relay at
+<code>remote.flockdeck.ai</code> and the browser client at <code>app.flockdeck.ai</code> are both
+live, but pairing a real device through them has not been tried end to end.
+It passed against a relay run on one computer. The phone layout also works
+in a narrow window on this computer.</li>
 <li>Registering a first machine on the live relay. <code>flockdeck remote enable</code> (or
 Settings, Remote and account) shows the relay's page, where you type your
 email address, and a confirmation code. You open the link the relay emails
 you and enter the code on the page that opens. The host then finishes by
 itself. This was tested against a relay run on one computer with a fake
 mailer, and not against <code>remote.flockdeck.ai</code>. The steps are in
-<a href="headless.html#4-turn-on-remote-access">a machine with no screen</a>.</li>
+<a href="headless.html#4-turn-on-remote-access">headless.md</a>.</li>
 <li>Linux and macOS. Nothing on this page has been run there.</li>
 <li>Installers and updates. No installer or update has been run end to end.</li>
 <li>Claude Code may print a warning about a plugin prompt when a session starts.
