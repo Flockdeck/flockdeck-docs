@@ -117,7 +117,12 @@ yourself. The machine needs git and Claude Code 2.1.269 or later (2.1.336 for Al
 Deny), and you need a shell on it: SSH or the console.</p>
 <p>Remote access also needs a relay that serves the IDE's tunnel and the browser
 client. The addresses built in are <code>https://remote.flockdeck.ai</code> and
-<code>https://app.flockdeck.ai</code>; neither has been checked to serve the IDE yet. A
+<code>https://app.flockdeck.ai</code>. Both are live: the relay accepts the WebSocket only
+from the origin <code>https://app.flockdeck.ai</code>, and the client files match the hashes of
+release <code>ide-v0.1.0-rc.1</code>. A first <code>flockdeck remote enable</code> against the live relay
+creates an account only for a verified email, so it emails you a link and you need
+an address you can read. Pairing a real device through the live client has not been
+tried end to end; the same flow passed against a relay run on one computer. A
 relay that wants a join code or an invite is given one when you turn remote
 access on (see step 4). See <a href="#your-own-relay">your own relay</a>.</p>
 <h2 id="1-copy-the-program">1. Copy the program</h2>
