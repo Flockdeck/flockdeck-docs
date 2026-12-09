@@ -111,9 +111,11 @@
 <p class="doc-lede">How to install a release of the IDE, start it and try each part once.
 Building it yourself is in <a href="#build-from-source">build from source</a> at the end.</p>
 <p>The Windows steps were run on Windows 11 in PowerShell with <code>ide-v0.1.0-rc.1</code>
-on 7 December 2026. The <code>ide-v0.1.0</code> Windows zip was checked to report <code>ide-v0.1.0</code>,
-and the <code>ide-v0.1.2</code> zip was checked to start and print <code>ide-v0.1.2</code>, but the
-steps were not run again with either. Steps marked &quot;not run on this machine&quot; were not: nothing
+on 7 December 2026. On 9 December 2026 the <code>ide-v0.1.2</code> Windows zip was
+downloaded, checked, unpacked and walked through from &quot;Check the download&quot; to
+&quot;Stop&quot;, in a headless Edge, with a stand-in for <code>claude</code> that prints a line and
+writes a file. A stand-in sends no hook events, so the permission card (step 4)
+and the &quot;working&quot; and &quot;finished&quot; states were not seen. Steps marked &quot;not run on this machine&quot; were not: nothing
 here has been run on macOS or Linux, and the Windows installer has not been
 run.</p>
 <h2 id="what-you-need">What you need</h2>
@@ -126,7 +128,7 @@ run.</p>
 <h2 id="download">Download</h2>
 <p>Releases are on GitHub, tagged <code>ide-v*</code>, and marked as pre-releases:
 <a href="https://github.com/Flockdeck/flockdeck/releases">https://github.com/Flockdeck/flockdeck/releases</a>. The current one is
-<a href="https://github.com/Flockdeck/flockdeck/releases/tag/ide-v0.1.2">ide-v0.1.2</a>.
+<a href="https://github.com/Flockdeck/flockdeck/releases/tag/ide-v0.1.3">ide-v0.1.3</a>.
 The download section of the site, <a href="https://flockdeck.ai/#ide">https://flockdeck.ai/#ide</a>, links the same
 files and lists each one's SHA-256.</p>
 <p>Download <code>checksums.txt</code> and one file for your system:</p>
@@ -140,35 +142,35 @@ files and lists each one's SHA-256.</p>
 <tbody>
 <tr>
 <td>Windows, Intel or AMD</td>
-<td><code>flockdeck_ide-v0.1.2_windows_amd64.zip</code></td>
+<td><code>flockdeck_ide-v0.1.3_windows_amd64.zip</code></td>
 </tr>
 <tr>
 <td>Windows on Arm</td>
-<td><code>flockdeck_ide-v0.1.2_windows_arm64.zip</code></td>
+<td><code>flockdeck_ide-v0.1.3_windows_arm64.zip</code></td>
 </tr>
 <tr>
 <td>Windows, installer for either</td>
-<td><code>flockdeck_ide-v0.1.2_windows_installer.exe</code></td>
+<td><code>flockdeck_ide-v0.1.3_windows_installer.exe</code></td>
 </tr>
 <tr>
 <td>macOS, Apple silicon</td>
-<td><code>flockdeck_ide-v0.1.2_darwin_arm64.tar.gz</code> (or <code>.zip</code>)</td>
+<td><code>flockdeck_ide-v0.1.3_darwin_arm64.tar.gz</code> (or <code>.zip</code>)</td>
 </tr>
 <tr>
 <td>macOS, Intel</td>
-<td><code>flockdeck_ide-v0.1.2_darwin_amd64.tar.gz</code> (or <code>.zip</code>)</td>
+<td><code>flockdeck_ide-v0.1.3_darwin_amd64.tar.gz</code> (or <code>.zip</code>)</td>
 </tr>
 <tr>
 <td>Debian, Ubuntu</td>
-<td><code>flockdeck_ide-v0.1.2_linux_amd64.deb</code> (<code>arm64</code> for Arm)</td>
+<td><code>flockdeck_ide-v0.1.3_linux_amd64.deb</code> (<code>arm64</code> for Arm)</td>
 </tr>
 <tr>
 <td>Fedora, RHEL</td>
-<td><code>flockdeck_ide-v0.1.2_linux_amd64.rpm</code> (<code>arm64</code> for Arm)</td>
+<td><code>flockdeck_ide-v0.1.3_linux_amd64.rpm</code> (<code>arm64</code> for Arm)</td>
 </tr>
 <tr>
 <td>Other Linux</td>
-<td><code>flockdeck_ide-v0.1.2_linux_amd64.tar.gz</code> (<code>arm64</code> for Arm)</td>
+<td><code>flockdeck_ide-v0.1.3_linux_amd64.tar.gz</code> (<code>arm64</code> for Arm)</td>
 </tr>
 </tbody>
 </table>
@@ -180,7 +182,7 @@ are the browser client for remote access and are not needed here.</p>
 <p>Run these in the folder you downloaded to. Each compares the file's SHA-256
 with its line in <code>checksums.txt</code>.</p>
 <p>Windows, in PowerShell:</p>
-<pre><code class="language-powershell">$f = 'flockdeck_ide-v0.1.2_windows_amd64.zip'
+<pre><code class="language-powershell">$f = 'flockdeck_ide-v0.1.3_windows_amd64.zip'
 $want = ((Select-String -SimpleMatch $f checksums.txt).Line -split '\s+')[0]
 (Get-FileHash $f -Algorithm SHA256).Hash -eq $want
 </code></pre>
@@ -201,11 +203,11 @@ update. This guide has no steps for checking it by hand.</p>
 you open them.</p>
 <h3 id="windows">Windows</h3>
 <p>The zip has no folder inside it, so unpack it into one:</p>
-<pre><code class="language-powershell">Expand-Archive flockdeck_ide-v0.1.2_windows_amd64.zip -DestinationPath flockdeck
+<pre><code class="language-powershell">Expand-Archive flockdeck_ide-v0.1.3_windows_amd64.zip -DestinationPath flockdeck
 cd flockdeck
 .\flockdeck.exe version
 </code></pre>
-<p>It prints <code>ide-v0.1.2</code>.</p>
+<p>It prints <code>ide-v0.1.3</code>.</p>
 <p>The installer puts both programs in <code>%LOCALAPPDATA%\Programs\Flockdeck IDE</code>,
 for you only, and adds Flockdeck to the Start menu, which opens the desktop
 window. Not run on this machine.</p>
@@ -216,7 +218,7 @@ files a browser downloaded.</p>
 <h3 id="macos">macOS</h3>
 <p>Not run on a Mac. The <code>tar</code> line was tried in Git Bash.</p>
 <pre><code class="language-sh">mkdir flockdeck
-tar -xzf flockdeck_ide-v0.1.2_darwin_arm64.tar.gz -C flockdeck
+tar -xzf flockdeck_ide-v0.1.3_darwin_arm64.tar.gz -C flockdeck
 cd flockdeck
 ./flockdeck version
 </code></pre>
@@ -229,13 +231,13 @@ for <code>flockdeck-app</code> if you use the window.</p>
 <p>Not run on Linux. The <code>tar</code> line was tried in Git Bash. The packages install <code>/usr/bin/flockdeck</code>,
 <code>/usr/bin/flockdeck-app</code> and a systemd user unit, and start nothing. They
 conflict with the old app's package, <code>flockdeck</code>, so remove that first.</p>
-<pre><code class="language-sh">sudo apt install ./flockdeck_ide-v0.1.2_linux_amd64.deb
+<pre><code class="language-sh">sudo apt install ./flockdeck_ide-v0.1.3_linux_amd64.deb
 </code></pre>
-<pre><code class="language-sh">sudo dnf install ./flockdeck_ide-v0.1.2_linux_amd64.rpm
+<pre><code class="language-sh">sudo dnf install ./flockdeck_ide-v0.1.3_linux_amd64.rpm
 </code></pre>
 <p>From the tar.gz:</p>
 <pre><code class="language-sh">mkdir flockdeck
-tar -xzf flockdeck_ide-v0.1.2_linux_amd64.tar.gz -C flockdeck
+tar -xzf flockdeck_ide-v0.1.3_linux_amd64.tar.gz -C flockdeck
 cd flockdeck
 ./install.sh --no-service ./flockdeck
 </code></pre>
@@ -270,8 +272,9 @@ missing. It still runs; Go files get no language server.</p>
 <h2 id="try-it">Try it</h2>
 <ol>
 <li>
-<p>Open a project. The first screen says &quot;Open a project&quot;. Type the full
-path of a git folder into &quot;Folder path&quot; and press Enter. The file tree shows
+<p>Open a project. The first screen says &quot;Open a project&quot; and &quot;Choose a
+folder.&quot; Click the box under that line (screen readers call it &quot;Folder path&quot;),
+type the full path of a git folder and press Enter. The file tree shows
 on the left, and files with uncommitted changes say &quot;changed&quot;. The middle
 says &quot;No sessions in demo&quot; (your folder's name) with New session and Resume.</p>
 </li>
@@ -280,9 +283,11 @@ says &quot;No sessions in demo&quot; (your folder's name) with New session and R
 numbers and syntax colours. Changed lines have a mark in the margin.</p>
 </li>
 <li>
-<p>Start a session. Click &quot;+ New session&quot; at the top right. Pick &quot;New
-worktree&quot; (a new branch in its own folder) or the project folder itself
-(&quot;shared&quot;), then Start session. The form shows the exact <code>claude</code> command it
+<p>Start a session. Click &quot;+ New session&quot; at the top right. &quot;New worktree&quot;
+(a new branch in its own folder) is selected first and needs a branch name;
+Start session stays grey and says &quot;Name the branch&quot; until you type one. To
+work in the project folder itself, pick the button named after the project
+and &quot;(shared)&quot;, then Start session. The form shows the exact <code>claude</code> command it
 will run. The session opens in a tab with Claude's terminal, and its state
 (&quot;working&quot;, &quot;waiting&quot;, &quot;finished&quot;) shows on the tab.</p>
 </li>
@@ -299,9 +304,11 @@ the request and sends Claude no answer, so Claude keeps asking in the
 terminal. The card then says &quot;Timed out&quot; and to answer in the terminal.</p>
 </li>
 <li>
-<p>Look at changes. Alt+3 opens Changes: each changed file with a Revert
-link, a commit message box and Commit. Click a file for a side-by-side diff
-against HEAD. Commit uses the message box.</p>
+<p>Look at changes. Alt+3 opens Changes: each changed file with a tick box
+and a Revert link, a commit message box, and Review, Fetch, Pull and Push
+buttons. Click a file's name for a side-by-side diff against HEAD. The
+Commit button counts the ticked files (&quot;Commit 2&quot;) and stays grey until
+there is a message.</p>
 </li>
 <li>
 <p>Make a worktree and merge it. Alt+4 opens Worktrees. Type a branch name
@@ -312,13 +319,15 @@ main&quot; with Approve merge, and a &quot;Merge confirm&quot; pane shows the co
 files and checks. Approve merge opens a dialog with the exact commit and the
 commit it goes into; Merge does it. If main has uncommitted changes the card
 says &quot;Blocked: main has uncommitted changes&quot; until you commit or revert them.
+After a merge the card says &quot;Merged as <commit>&quot; and, under &quot;Blocked:&quot;, that
+there is nothing to merge, because the branch has no commits main lacks.
 A commit made outside the IDE, in any of the project's folders, shows in
 Worktrees within a few seconds: a merged branch with a new commit says
 &quot;clean&quot; again, not &quot;merged&quot;.</p>
 </li>
 <li>
-<p>Usage. Click Usage at the top right. It has one switch, &quot;Read limits
-from the status line&quot;. Limits show for Pro and Max sign-ins, cost only with
+<p>Usage. Click Usage at the top right. It lists each session's context,
+cost, CPU and memory, and has one switch, &quot;Read limits from the status line&quot;. Limits show for Pro and Max sign-ins, cost only with
 an API key, and only for sessions started after you turn it on.</p>
 </li>
 <li>
@@ -356,8 +365,8 @@ It comes from Claude, not Flockdeck.</li>
 <h2 id="stop">Stop</h2>
 <p>Settings, Updates, &quot;Stop every session and quit&quot;, then Quit. The dialog says
 how many sessions are running; their current turns are lost and the
-conversations can be resumed. The host exits and the browser tab says &quot;Lost
-connection&quot;: Flockdeck was quit and its sessions were stopped, and to use it
+conversations can be resumed. The host exits and the page shows a &quot;Lost connection to
+<computer>&quot; box: Flockdeck was quit and its sessions were stopped, and to use it
 again, run <code>flockdeck serve</code> and open the address it prints. A new host has a
 new token, so the tab then asks for that address. Ctrl+C in the window that
 runs the host was not tried for this page.</p>
