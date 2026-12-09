@@ -13,9 +13,9 @@ Remote access also needs a relay that serves the IDE's tunnel and the browser
 client. The addresses built in are `https://remote.flockdeck.ai` and
 `https://app.flockdeck.ai`. Both are live: the relay accepts the WebSocket only
 from the origin `https://app.flockdeck.ai`, and the client files match the hashes of
-release `ide-v0.1.1`. A first `flockdeck remote enable` against the live relay
-creates an account only for a verified email, so it emails you a link and you need
-an address you can read. Pairing a real device through the live client has not been
+release `ide-v0.1.2`. A first `flockdeck remote enable` against the live relay
+creates an account only for a verified email, so the first run has you confirm an
+address you can read (see step 4). Pairing a real device through the live client has not been
 tried end to end; the same flow passed against a relay run on one computer. A
 relay that wants a join code or an invite is given one when you turn remote
 access on (see step 4). See [your own relay](#your-own-relay).
@@ -106,6 +106,24 @@ flockdeck remote status
 
 `status` should say `connected`. It can take a moment after `enable`. Both
 commands print the account line, with the relay's masked email address.
+
+The first time, the live relay makes an account only for a verified email, and
+`enable` prints three steps and then waits:
+
+1. Open the address it prints, on any computer with a browser, and type your
+   email address there. The address goes to the relay and never to the host.
+2. Open the link the relay emails you.
+3. Enter the confirmation code `enable` printed, on the page that opens.
+
+`enable` finishes by itself once the relay has verified the address. The
+registration lasts about 30 minutes. Ctrl+C cancels it and registers nothing. A
+second machine joins the same account with a join code instead and needs no
+email (see below). In the IDE's settings, the Remote section shows the same
+three steps while it waits.
+
+This registration flow was tested against a relay run on one computer with a
+fake mailer. It has not been run against `remote.flockdeck.ai`, so the first
+real run may meet a problem the test did not. If it does, say so in an issue.
 
 A relay that wants a join code or an invite reads it from the command's
 environment: `FLOCKDECK_REMOTE_JOIN` (a code from a machine already on your
