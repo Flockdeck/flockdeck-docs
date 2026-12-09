@@ -2,7 +2,7 @@
 
 `docgen` builds these pages into the site's "Flockdeck IDE (preview)" section,
 in the order of `ideOrder` in its `main.go`. This README is not a page. The latest
-release, `ide-v0.1.1`, is a pre-release. The install steps have not yet
+release, `ide-v0.1.2`, is a pre-release. The install steps have not yet
 been run on each system.
 
 Not tried: the Windows installer, the Linux packages and install script on a

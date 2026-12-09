@@ -119,9 +119,9 @@ Deny), and you need a shell on it: SSH or the console.</p>
 client. The addresses built in are <code>https://remote.flockdeck.ai</code> and
 <code>https://app.flockdeck.ai</code>. Both are live: the relay accepts the WebSocket only
 from the origin <code>https://app.flockdeck.ai</code>, and the client files match the hashes of
-release <code>ide-v0.1.1</code>. A first <code>flockdeck remote enable</code> against the live relay
-creates an account only for a verified email, so it emails you a link and you need
-an address you can read. Pairing a real device through the live client has not been
+release <code>ide-v0.1.2</code>. A first <code>flockdeck remote enable</code> against the live relay
+creates an account only for a verified email, so the first run has you confirm an
+address you can read (see step 4). Pairing a real device through the live client has not been
 tried end to end; the same flow passed against a relay run on one computer. A
 relay that wants a join code or an invite is given one when you turn remote
 access on (see step 4). See <a href="#your-own-relay">your own relay</a>.</p>
@@ -181,6 +181,22 @@ flockdeck remote status
 </code></pre>
 <p><code>status</code> should say <code>connected</code>. It can take a moment after <code>enable</code>. Both
 commands print the account line, with the relay's masked email address.</p>
+<p>The first time, the live relay makes an account only for a verified email, and
+<code>enable</code> prints three steps and then waits:</p>
+<ol>
+<li>Open the address it prints, on any computer with a browser, and type your
+email address there. The address goes to the relay and never to the host.</li>
+<li>Open the link the relay emails you.</li>
+<li>Enter the confirmation code <code>enable</code> printed, on the page that opens.</li>
+</ol>
+<p><code>enable</code> finishes by itself once the relay has verified the address. The
+registration lasts about 30 minutes. Ctrl+C cancels it and registers nothing. A
+second machine joins the same account with a join code instead and needs no
+email (see below). In the IDE's settings, the Remote section shows the same
+three steps while it waits.</p>
+<p>This registration flow was tested against a relay run on one computer with a
+fake mailer. It has not been run against <code>remote.flockdeck.ai</code>, so the first
+real run may meet a problem the test did not. If it does, say so in an issue.</p>
 <p>A relay that wants a join code or an invite reads it from the command's
 environment: <code>FLOCKDECK_REMOTE_JOIN</code> (a code from a machine already on your
 account) or <code>FLOCKDECK_REMOTE_INVITE</code>. It is used to register and not kept.
