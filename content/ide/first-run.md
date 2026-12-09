@@ -4,9 +4,11 @@ How to install a release of the IDE, start it and try each part once.
 Building it yourself is in [build from source](#build-from-source) at the end.
 
 The Windows steps were run on Windows 11 in PowerShell with `ide-v0.1.0-rc.1`
-on 7 December 2026. The `ide-v0.1.0` Windows zip was checked to report `ide-v0.1.0`,
-and the `ide-v0.1.2` zip was checked to start and print `ide-v0.1.2`, but the
-steps were not run again with either. Steps marked "not run on this machine" were not: nothing
+on 7 December 2026. On 9 December 2026 the `ide-v0.1.2` Windows zip was
+downloaded, checked, unpacked and walked through from "Check the download" to
+"Stop", in a headless Edge, with a stand-in for `claude` that prints a line and
+writes a file. A stand-in sends no hook events, so the permission card (step 4)
+and the "working" and "finished" states were not seen. Steps marked "not run on this machine" were not: nothing
 here has been run on macOS or Linux, and the Windows installer has not been
 run.
 
@@ -21,7 +23,7 @@ run.
 
 Releases are on GitHub, tagged `ide-v*`, and marked as pre-releases:
 <https://github.com/Flockdeck/flockdeck/releases>. The current one is
-[ide-v0.1.2](https://github.com/Flockdeck/flockdeck/releases/tag/ide-v0.1.2).
+[ide-v0.1.3](https://github.com/Flockdeck/flockdeck/releases/tag/ide-v0.1.3).
 The download section of the site, <https://flockdeck.ai/#ide>, links the same
 files and lists each one's SHA-256.
 
@@ -29,14 +31,14 @@ Download `checksums.txt` and one file for your system:
 
 | System | File |
 | --- | --- |
-| Windows, Intel or AMD | `flockdeck_ide-v0.1.2_windows_amd64.zip` |
-| Windows on Arm | `flockdeck_ide-v0.1.2_windows_arm64.zip` |
-| Windows, installer for either | `flockdeck_ide-v0.1.2_windows_installer.exe` |
-| macOS, Apple silicon | `flockdeck_ide-v0.1.2_darwin_arm64.tar.gz` (or `.zip`) |
-| macOS, Intel | `flockdeck_ide-v0.1.2_darwin_amd64.tar.gz` (or `.zip`) |
-| Debian, Ubuntu | `flockdeck_ide-v0.1.2_linux_amd64.deb` (`arm64` for Arm) |
-| Fedora, RHEL | `flockdeck_ide-v0.1.2_linux_amd64.rpm` (`arm64` for Arm) |
-| Other Linux | `flockdeck_ide-v0.1.2_linux_amd64.tar.gz` (`arm64` for Arm) |
+| Windows, Intel or AMD | `flockdeck_ide-v0.1.3_windows_amd64.zip` |
+| Windows on Arm | `flockdeck_ide-v0.1.3_windows_arm64.zip` |
+| Windows, installer for either | `flockdeck_ide-v0.1.3_windows_installer.exe` |
+| macOS, Apple silicon | `flockdeck_ide-v0.1.3_darwin_arm64.tar.gz` (or `.zip`) |
+| macOS, Intel | `flockdeck_ide-v0.1.3_darwin_amd64.tar.gz` (or `.zip`) |
+| Debian, Ubuntu | `flockdeck_ide-v0.1.3_linux_amd64.deb` (`arm64` for Arm) |
+| Fedora, RHEL | `flockdeck_ide-v0.1.3_linux_amd64.rpm` (`arm64` for Arm) |
+| Other Linux | `flockdeck_ide-v0.1.3_linux_amd64.tar.gz` (`arm64` for Arm) |
 
 Each holds the two programs `flockdeck`, the host, and `flockdeck-app`, a
 desktop window onto it, with the licence files. The Linux archive also holds the
@@ -51,7 +53,7 @@ with its line in `checksums.txt`.
 Windows, in PowerShell:
 
 ```powershell
-$f = 'flockdeck_ide-v0.1.2_windows_amd64.zip'
+$f = 'flockdeck_ide-v0.1.3_windows_amd64.zip'
 $want = ((Select-String -SimpleMatch $f checksums.txt).Line -split '\s+')[0]
 (Get-FileHash $f -Algorithm SHA256).Hash -eq $want
 ```
@@ -87,12 +89,12 @@ you open them.
 The zip has no folder inside it, so unpack it into one:
 
 ```powershell
-Expand-Archive flockdeck_ide-v0.1.2_windows_amd64.zip -DestinationPath flockdeck
+Expand-Archive flockdeck_ide-v0.1.3_windows_amd64.zip -DestinationPath flockdeck
 cd flockdeck
 .\flockdeck.exe version
 ```
 
-It prints `ide-v0.1.2`.
+It prints `ide-v0.1.3`.
 
 The installer puts both programs in `%LOCALAPPDATA%\Programs\Flockdeck IDE`,
 for you only, and adds Flockdeck to the Start menu, which opens the desktop
@@ -109,7 +111,7 @@ Not run on a Mac. The `tar` line was tried in Git Bash.
 
 ```sh
 mkdir flockdeck
-tar -xzf flockdeck_ide-v0.1.2_darwin_arm64.tar.gz -C flockdeck
+tar -xzf flockdeck_ide-v0.1.3_darwin_arm64.tar.gz -C flockdeck
 cd flockdeck
 ./flockdeck version
 ```
@@ -127,18 +129,18 @@ Not run on Linux. The `tar` line was tried in Git Bash. The packages install `/u
 conflict with the old app's package, `flockdeck`, so remove that first.
 
 ```sh
-sudo apt install ./flockdeck_ide-v0.1.2_linux_amd64.deb
+sudo apt install ./flockdeck_ide-v0.1.3_linux_amd64.deb
 ```
 
 ```sh
-sudo dnf install ./flockdeck_ide-v0.1.2_linux_amd64.rpm
+sudo dnf install ./flockdeck_ide-v0.1.3_linux_amd64.rpm
 ```
 
 From the tar.gz:
 
 ```sh
 mkdir flockdeck
-tar -xzf flockdeck_ide-v0.1.2_linux_amd64.tar.gz -C flockdeck
+tar -xzf flockdeck_ide-v0.1.3_linux_amd64.tar.gz -C flockdeck
 cd flockdeck
 ./install.sh --no-service ./flockdeck
 ```
@@ -187,17 +189,20 @@ missing. It still runs; Go files get no language server.
 
 ## Try it
 
-1. Open a project. The first screen says "Open a project". Type the full
-   path of a git folder into "Folder path" and press Enter. The file tree shows
+1. Open a project. The first screen says "Open a project" and "Choose a
+   folder." Click the box under that line (screen readers call it "Folder path"),
+   type the full path of a git folder and press Enter. The file tree shows
    on the left, and files with uncommitted changes say "changed". The middle
    says "No sessions in demo" (your folder's name) with New session and Resume.
 
 2. Open a file. Click a file in the tree. It opens in a tab with line
    numbers and syntax colours. Changed lines have a mark in the margin.
 
-3. Start a session. Click "+ New session" at the top right. Pick "New
-   worktree" (a new branch in its own folder) or the project folder itself
-   ("shared"), then Start session. The form shows the exact `claude` command it
+3. Start a session. Click "+ New session" at the top right. "New worktree"
+   (a new branch in its own folder) is selected first and needs a branch name;
+   Start session stays grey and says "Name the branch" until you type one. To
+   work in the project folder itself, pick the button named after the project
+   and "(shared)", then Start session. The form shows the exact `claude` command it
    will run. The session opens in a tab with Claude's terminal, and its state
    ("working", "waiting", "finished") shows on the tab.
 
@@ -212,9 +217,11 @@ missing. It still runs; Go files get no language server.
    the request and sends Claude no answer, so Claude keeps asking in the
    terminal. The card then says "Timed out" and to answer in the terminal.
 
-5. Look at changes. Alt+3 opens Changes: each changed file with a Revert
-   link, a commit message box and Commit. Click a file for a side-by-side diff
-   against HEAD. Commit uses the message box.
+5. Look at changes. Alt+3 opens Changes: each changed file with a tick box
+   and a Revert link, a commit message box, and Review, Fetch, Pull and Push
+   buttons. Click a file's name for a side-by-side diff against HEAD. The
+   Commit button counts the ticked files ("Commit 2") and stays grey until
+   there is a message.
 
 6. Make a worktree and merge it. Alt+4 opens Worktrees. Type a branch name
    and click Create worktree. The new folder is made next to your project,
@@ -224,12 +231,14 @@ missing. It still runs; Go files get no language server.
    files and checks. Approve merge opens a dialog with the exact commit and the
    commit it goes into; Merge does it. If main has uncommitted changes the card
    says "Blocked: main has uncommitted changes" until you commit or revert them.
+   After a merge the card says "Merged as <commit>" and, under "Blocked:", that
+   there is nothing to merge, because the branch has no commits main lacks.
    A commit made outside the IDE, in any of the project's folders, shows in
    Worktrees within a few seconds: a merged branch with a new commit says
    "clean" again, not "merged".
 
-7. Usage. Click Usage at the top right. It has one switch, "Read limits
-   from the status line". Limits show for Pro and Max sign-ins, cost only with
+7. Usage. Click Usage at the top right. It lists each session's context,
+   cost, CPU and memory, and has one switch, "Read limits from the status line". Limits show for Pro and Max sign-ins, cost only with
    an API key, and only for sessions started after you turn it on.
 
 8. Settings. Settings is the upper of the two icons at the bottom left; the
@@ -265,8 +274,8 @@ missing. It still runs; Go files get no language server.
 
 Settings, Updates, "Stop every session and quit", then Quit. The dialog says
 how many sessions are running; their current turns are lost and the
-conversations can be resumed. The host exits and the browser tab says "Lost
-connection": Flockdeck was quit and its sessions were stopped, and to use it
+conversations can be resumed. The host exits and the page shows a "Lost connection to
+<computer>" box: Flockdeck was quit and its sessions were stopped, and to use it
 again, run `flockdeck serve` and open the address it prints. A new host has a
 new token, so the tab then asks for that address. Ctrl+C in the window that
 runs the host was not tried for this page.

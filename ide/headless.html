@@ -112,7 +112,7 @@
 a real Linux machine or under systemd. The script has been checked with
 shellcheck and run with <code>--no-service</code> and without systemd in a Debian
 container. Signing in to Claude with no browser has not been tried either.</p>
-<p>The current release is <code>ide-v0.1.2</code>, published as a
+<p>The current release is <code>ide-v0.1.3</code>, published as a
 GitHub pre-release. Expect rough edges. The machine needs git and Claude Code
 2.1.269 or later (2.1.336 for Allow and Deny), and you need a shell on it: SSH
 or the console.</p>
@@ -144,16 +144,16 @@ and the archive for its processor:</p>
 <tbody>
 <tr>
 <td>Linux, Intel or AMD</td>
-<td><code>flockdeck_ide-v0.1.2_linux_amd64.tar.gz</code></td>
+<td><code>flockdeck_ide-v0.1.3_linux_amd64.tar.gz</code></td>
 </tr>
 <tr>
 <td>Linux, Arm</td>
-<td><code>flockdeck_ide-v0.1.2_linux_arm64.tar.gz</code></td>
+<td><code>flockdeck_ide-v0.1.3_linux_arm64.tar.gz</code></td>
 </tr>
 </tbody>
 </table>
-<pre><code class="language-sh">base=https://github.com/Flockdeck/flockdeck/releases/download/ide-v0.1.2
-curl -fLO &quot;$base/flockdeck_ide-v0.1.2_linux_amd64.tar.gz&quot;
+<pre><code class="language-sh">base=https://github.com/Flockdeck/flockdeck/releases/download/ide-v0.1.3
+curl -fLO &quot;$base/flockdeck_ide-v0.1.3_linux_amd64.tar.gz&quot;
 curl -fLO &quot;$base/checksums.txt&quot;
 sha256sum --ignore-missing -c checksums.txt
 </code></pre>
@@ -176,7 +176,7 @@ client in it, and its local page only says so. Then run
 <h2 id="2-install">2. Install</h2>
 <p>On the machine, as the user who will own the sessions:</p>
 <pre><code class="language-sh">mkdir flockdeck
-tar -xzf flockdeck_ide-v0.1.2_linux_amd64.tar.gz -C flockdeck
+tar -xzf flockdeck_ide-v0.1.3_linux_amd64.tar.gz -C flockdeck
 cd flockdeck
 sh install.sh flockdeck
 </code></pre>
