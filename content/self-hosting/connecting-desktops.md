@@ -68,13 +68,6 @@ Type your email address on that page, open the link the relay emails you, and
 enter the code on the page it opens. If the address already has an account,
 the computer joins it, with the same plan.
 
-## Coming from v0.9.4
-
-A computer updated from the old desktop app keeps its account and its relay,
-but its client origin is `https://app.flockdeck.ai` until you set yours. Run
-`flockdeck remote enable --client-origin https://app.relay.example.com` on it,
-then pair its devices again.
-
 ## Moving a computer to another relay
 
 Run `flockdeck remote enable` with the other relay's `--relay` and
