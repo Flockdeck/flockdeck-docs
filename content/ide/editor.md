@@ -1,0 +1,82 @@
+# Editing
+
+Click a file in the tree, or find it with Ctrl+P, to open it in a tab. Errors,
+hover, go to definition and the other code features come from
+[language servers](language-servers.md). [Keys](keys.md) lists every key.
+
+## Several carets
+
+- Alt+click adds a caret.
+- Alt+Shift+drag, or a drag with the middle mouse button, selects a column.
+- Alt+J selects the word at the caret, then adds each next occurrence of it.
+  Alt+Shift+J takes the newest one out again.
+- Ctrl+Alt+Shift+J selects every occurrence.
+
+While the editor has the focus, Alt+J is the editor's. Anywhere else it still
+goes to the next session that needs you.
+
+## Folding
+
+Click the marker beside a line number to fold or unfold a block. From the
+keyboard, Ctrl+- folds the block the caret is in and Ctrl+= unfolds it. With
+Shift they fold and unfold every block. Where the language server says which
+lines fold, its blocks are used, and the syntax gives the rest.
+
+To hide the markers, turn off "Fold markers beside the line numbers" in
+Settings, "Appearance, keys, terminal", under Editor.
+
+## Reformat code
+
+Ctrl+Alt+L, or "Reformat code" in the editor's menu, formats the selection, or
+the whole file when nothing is selected. The language server does the
+formatting, so a file with no server has no "Reformat code". Some servers
+format only whole files: clear the selection first. The changes are one edit,
+which one undo takes back, and the file is left unsaved.
+
+## Replace in files
+
+Ctrl+Shift+H opens "Replace in files". It is also in Search (Ctrl+P), as the
+"Replace in files" action, and as "Replace..." beside a "Text in files"
+search, which takes the search with it.
+
+1. Type what to find and what to replace it with. Choose Match case, Whole
+   word or Regex. With Regex on, `$1` in the replacement is the first group,
+   `${name}` a named group, and `$$` a dollar sign.
+2. Press Preview. It lists every match, file by file, with the line around it
+   and what the match becomes. It lists up to 1,000 matches. For more, replace
+   those, then preview again.
+3. Untick the matches, or whole files, to leave as they are.
+4. Press Replace. It says how many matches it replaced in how many files.
+
+A file that changed after the preview is left as it is and listed with the
+reason. So is a file open in the editor with unsaved edits: save or close it,
+then preview again. If you change the search or the replacement after a
+preview, preview again before replacing. Replace needs an Owner device.
+
+## Local history
+
+The host keeps earlier versions of the text files in your open projects, on
+the computer it runs on. It keeps a version when a file is opened, saved,
+renamed or deleted, when a Claude session edits it, when git changes it (a
+revert, pull, merge or resolved conflict), and when it changes on disk. Files
+in `.git`, files git ignores, binary files and files over 1 MB are not kept.
+
+"Local history" in a file's tab menu, or in the file tree's menu on a file,
+lists the file's versions, newest first. Each says when it was written and by
+whom: You, the session's name, Git, or "Changed on disk" when the host cannot
+tell. The newest version is shown beside the file as it is now. Choose another
+to compare that one.
+
+"Restore this version" puts the version back. The file as it was is kept
+first, so a restore can be undone the same way. A Watch device can look at the
+history but cannot restore.
+
+"Show history for this folder", in the file tree's menu on a folder or on the
+empty space below the files, lists the files under the folder that have
+versions kept, newest change first. A deleted file is marked "(deleted)".
+Open it and restore a version to bring it back.
+
+Settings, "Appearance, keys, terminal", under Local history, sets how long
+versions are kept (7 to 365 days, 30 by default) and how much space they may
+take (64 MB to 4 GB, 256 MB by default). The oldest versions go first when
+either limit is reached.

@@ -47,6 +47,8 @@
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html" aria-current="page">Pairing and roles</a></li>
       <li><a href="/ide/phone.html">Phone</a></li>
+      <li><a href="/ide/editor.html">Editing</a></li>
+      <li><a href="/ide/review.html">Git and review</a></li>
       <li><a href="/ide/language-servers.html">Language servers</a></li>
       <li><a href="/ide/keys.html">Keys</a></li>
       <li><a href="/ide/settings.html">Settings</a></li>
@@ -100,8 +102,29 @@ device it added. Settings has the same list under &quot;Devices&quot;, and what 
 devices did under &quot;Audit log&quot;.</p>
 <p>Some things work only at the computer itself, among them turning remote access
 on, changing the relay and quitting the host.</p>
-<p>If your account offers pairing by email, set it under Settings, &quot;Remote and
-account&quot;, &quot;Pair by email&quot;.</p>
+<h2 id="desktops-on-your-account">Desktops on your account</h2>
+<p>Each computer that runs Flockdeck with remote access on is a desktop on your
+relay account. Settings, &quot;Remote and account&quot;, lists them under Desktops, each
+with its state: &quot;This computer&quot;, &quot;Online&quot;, &quot;Last seen&quot; and a date, or &quot;Not seen
+yet&quot;. From the command line:</p>
+<pre><code class="language-sh">flockdeck remote desktops
+</code></pre>
+<p>prints one line for each desktop: its id, its name and its state, with &quot;(this
+computer)&quot; after this one's name.</p>
+<p>To put another computer on the same account, press &quot;Create code&quot; under &quot;Join
+code for another computer&quot;. It shows a code that works once, when it expires,
+and the command to run on the other computer:</p>
+<pre><code class="language-sh">FLOCKDECK_REMOTE_JOIN=&lt;code&gt; flockdeck remote enable
+</code></pre>
+<p>To take a desktop off the account, press Remove beside it, or run
+<code>flockdeck remote remove &lt;desktop&gt;</code> with its name or id. Both ask first. Only
+that desktop goes. The desktops and devices it added stay. With no desktop
+named, <code>flockdeck remote remove</code> removes this computer: remote access turns off
+and its relay credential is deleted. Paired devices are kept, and
+<code>flockdeck remote enable</code> joins an account again. <code>remote remove</code> cannot be run
+inside Claude Code.</p>
+<p>Removing the computer you are connected to from a phone or browser ends that
+connection. Only someone at that computer can turn remote access on again.</p>
 
   </article>
 </main>

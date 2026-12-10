@@ -1,7 +1,7 @@
 # Language servers
 
-Errors, hover, go to definition, find usages, quick fixes and symbol search
-come from language servers on the machine that runs the host. Flockdeck does
+Errors, hover, completion, go to definition, find usages, rename, quick fixes,
+symbol search, formatting and folding come from language servers on the machine that runs the host. Flockdeck does
 not ship or download them.
 
 ## Install
@@ -25,6 +25,19 @@ Keep `typescript@5`: TypeScript 7 has no `tsserver.js`, which the server needs.
 
 The host looks for `typescript-language-server` on `PATH`. A host run by
 systemd has its own `PATH`; see [headless.md](headless.md) for adding to it.
+
+Python, with basedpyright:
+
+```sh
+pip install basedpyright
+```
+
+The host runs `basedpyright-langserver` from `PATH` for `.py` and `.pyi` files.
+It checks in standard mode unless the project's `pyrightconfig.json` or
+`pyproject.toml` sets another. It uses the first Python on `PATH` that is
+outside the project, never one inside it, such as the project's `.venv`. A
+virtual environment named with `venvPath` and `venv` in the project's
+configuration is still read for its packages, but its Python is not run.
 
 Restart the host after changing its `PATH`. A server installed into a folder
 already on it is found the next time you open a file.

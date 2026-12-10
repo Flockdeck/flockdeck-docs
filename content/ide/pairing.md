@@ -23,5 +23,35 @@ devices did under "Audit log".
 Some things work only at the computer itself, among them turning remote access
 on, changing the relay and quitting the host.
 
-If your account offers pairing by email, set it under Settings, "Remote and
-account", "Pair by email".
+## Desktops on your account
+
+Each computer that runs Flockdeck with remote access on is a desktop on your
+relay account. Settings, "Remote and account", lists them under Desktops, each
+with its state: "This computer", "Online", "Last seen" and a date, or "Not seen
+yet". From the command line:
+
+```sh
+flockdeck remote desktops
+```
+
+prints one line for each desktop: its id, its name and its state, with "(this
+computer)" after this one's name.
+
+To put another computer on the same account, press "Create code" under "Join
+code for another computer". It shows a code that works once, when it expires,
+and the command to run on the other computer:
+
+```sh
+FLOCKDECK_REMOTE_JOIN=<code> flockdeck remote enable
+```
+
+To take a desktop off the account, press Remove beside it, or run
+`flockdeck remote remove <desktop>` with its name or id. Both ask first. Only
+that desktop goes. The desktops and devices it added stay. With no desktop
+named, `flockdeck remote remove` removes this computer: remote access turns off
+and its relay credential is deleted. Paired devices are kept, and
+`flockdeck remote enable` joins an account again. `remote remove` cannot be run
+inside Claude Code.
+
+Removing the computer you are connected to from a phone or browser ends that
+connection. Only someone at that computer can turn remote access on again.

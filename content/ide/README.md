@@ -2,7 +2,7 @@
 
 `docgen` builds these pages into the site's "Using Flockdeck" section, in the
 order of `ideOrder` in its `main.go`. This README is not a page. The pages
-describe release `v1.0.3`, and this is their only copy: the flockdeck
+describe the latest release, and this is their only copy: the flockdeck
 repository's `ide/docs` holds developer documents only.
 
 - [Install](install.md)
@@ -10,6 +10,8 @@ repository's `ide/docs` holds developer documents only.
 - [A machine with no screen](headless.md)
 - [Pairing and roles](pairing.md)
 - [Phone](phone.md)
+- [Editing](editor.md)
+- [Git and review](review.md)
 - [Language servers](language-servers.md)
 - [Keys](keys.md)
 - [Settings](settings.md)

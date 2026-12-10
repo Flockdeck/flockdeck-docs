@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Language servers | Flockdeck docs</title>
-<meta name="description" content="Errors, hover, go to definition, find usages, quick fixes and symbol search come from language servers on the machine that runs the host. Flockdeck does not ship or download them.">
+<meta name="description" content="Errors, hover, completion, go to definition, find usages, rename, quick fixes, symbol search, formatting and folding come from language servers on the machine that runs the host. Flockdeck does not ship or download them.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Language servers | Flockdeck docs">
-<meta property="og:description" content="Errors, hover, go to definition, find usages, quick fixes and symbol search come from language servers on the machine that runs the host. Flockdeck does not ship or download them.">
+<meta property="og:description" content="Errors, hover, completion, go to definition, find usages, rename, quick fixes, symbol search, formatting and folding come from language servers on the machine that runs the host. Flockdeck does not ship or download them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/language-servers.html">
 <meta name="twitter:card" content="summary">
@@ -47,6 +47,8 @@
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
       <li><a href="/ide/phone.html">Phone</a></li>
+      <li><a href="/ide/editor.html">Editing</a></li>
+      <li><a href="/ide/review.html">Git and review</a></li>
       <li><a href="/ide/language-servers.html" aria-current="page">Language servers</a></li>
       <li><a href="/ide/keys.html">Keys</a></li>
       <li><a href="/ide/settings.html">Settings</a></li>
@@ -79,8 +81,8 @@
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
 <h1 id="language-servers">Language servers</h1>
-<p class="doc-lede">Errors, hover, go to definition, find usages, quick fixes and symbol search
-come from language servers on the machine that runs the host. Flockdeck does
+<p class="doc-lede">Errors, hover, completion, go to definition, find usages, rename, quick fixes,
+symbol search, formatting and folding come from language servers on the machine that runs the host. Flockdeck does
 not ship or download them.</p>
 <h2 id="install">Install</h2>
 <p>Go, with gopls:</p>
@@ -94,6 +96,15 @@ not ship or download them.</p>
 <code>typescript-language-server</code> 6.1 needs Node 22.22.2 or later.</p>
 <p>The host looks for <code>typescript-language-server</code> on <code>PATH</code>. A host run by
 systemd has its own <code>PATH</code>; see <a href="headless.html">headless.md</a> for adding to it.</p>
+<p>Python, with basedpyright:</p>
+<pre><code class="language-sh">pip install basedpyright
+</code></pre>
+<p>The host runs <code>basedpyright-langserver</code> from <code>PATH</code> for <code>.py</code> and <code>.pyi</code> files.
+It checks in standard mode unless the project's <code>pyrightconfig.json</code> or
+<code>pyproject.toml</code> sets another. It uses the first Python on <code>PATH</code> that is
+outside the project, never one inside it, such as the project's <code>.venv</code>. A
+virtual environment named with <code>venvPath</code> and <code>venv</code> in the project's
+configuration is still read for its packages, but its Python is not run.</p>
 <p>Restart the host after changing its <code>PATH</code>. A server installed into a folder
 already on it is found the next time you open a file.</p>
 <h2 id="what-runs">What runs</h2>
