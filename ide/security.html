@@ -85,12 +85,11 @@
 token. It opens no port to the network.</p>
 <p>Remote devices connect through a relay. Terminal, file and git traffic is
 encrypted end to end between the device and the host. The relay sees which
-devices connect and when. A device can do nothing until someone at the
-computer has compared its safety code and verified it; see
-<a href="pairing.html">pairing and roles</a>.</p>
+devices connect and when. A device can do nothing until its safety code has
+been compared and it has been verified; see <a href="pairing.html">pairing and roles</a>.</p>
 <p>An update is installed only when the release's checksum list carries a
 signature the program already trusts.</p>
-<p>The host removes secrets from its log before writing it.</p>
+<p>The host removes tokens and keys from its log before writing it.</p>
 <p>If you run your own relay, <a href="/self-hosting/security-and-privacy.html">its security page</a>
 says what the relay holds and stores.</p>
 

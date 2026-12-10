@@ -1,9 +1,8 @@
 # Running on a machine with no screen
 
 The host needs no screen: you reach it from another device through a relay.
-The machine needs git and Claude Code 2.1.269 or later (2.1.336 for Allow and
-Deny), and you need a shell on it, over SSH or at the console. Use the
-[latest release](https://github.com/Flockdeck/flockdeck/releases/latest).
+The machine needs git and Claude Code 2.1.269 or later, and you need a shell
+on it, over SSH or at the console. Use the [latest release](https://github.com/Flockdeck/flockdeck/releases/latest).
 
 Built in are the relay at `https://remote.flockdeck.ai` and the browser client
 at `https://app.flockdeck.ai`. Step 4 covers the email address, join code or
@@ -12,8 +11,7 @@ invite a relay may ask for.
 ## 1. Download and check
 
 Releases are on <https://github.com/Flockdeck/flockdeck/releases>, tagged
-`v*`. In the names below, `<version>` is the release's tag, such as `v1.0.3`.
-The download section of <https://flockdeck.ai/#ide> links the same files and
+`v*`. In the names below, `<version>` is the release's tag. The download section of <https://flockdeck.ai/#ide> links the same files and
 lists each one's SHA-256. On the machine, download `checksums.txt`
 and the archive for its processor:
 
@@ -30,9 +28,7 @@ curl -fLO "$base/checksums.txt"
 sha256sum --ignore-missing -c checksums.txt
 ```
 
-`sha256sum` prints the archive's name and `OK`. `checksums.txt.sig` is an
-Ed25519 signature of `checksums.txt`. Flockdeck's updater checks it before it
-installs an update.
+`sha256sum` prints the archive's name and `OK`.
 
 The `.deb` and `.rpm` packages install `/usr/bin/flockdeck` and a systemd user
 unit that runs it, and start nothing; see [first run](first-run.md#linux). The
@@ -47,9 +43,8 @@ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o flockdeck-linux ./id
 scp flockdeck-linux ide/deploy/install.sh ide/build/linux/flockdeck.service you@build-01:
 ```
 
-Use `GOARCH=arm64` for an Arm machine. Without `make web` the program has no
-client in it, and its local page says so. Then run
-`sh install.sh flockdeck-linux` in step 2.
+Use `GOARCH=arm64` for an Arm machine. Then run `sh install.sh flockdeck-linux`
+in step 2.
 
 ## 2. Install
 
@@ -115,27 +110,24 @@ flockdeck remote enable
 flockdeck remote status
 ```
 
-`status` says `connected` once the host has reached the relay. Both commands
-print the account line, with the account's email address partly masked.
+`status` says `connected` once the host has reached the relay.
 
-The first time, the live relay needs a verified email address to create an
+The first time, the relay needs a verified email address to create an
 account, and `enable` prints three steps and then waits:
 
 1. Open the address it prints, on any computer with a browser, and type your
-   email address there. The address goes to the relay and never to the host.
+   email address there.
 2. Open the link the relay emails you.
 3. Enter the confirmation code `enable` printed, on the page that opens.
 
 `enable` finishes by itself once the relay has verified the address. It prints
-how long it will wait, which the relay sets. Ctrl+C cancels it and registers
-nothing. A second machine joins the same account with a join code instead and
+how long it will wait. Ctrl+C cancels it and registers nothing. A second machine joins the same account with a join code instead and
 needs no email (see below). While it waits, Settings, "Remote and account"
 shows the same three steps.
 
 A relay that wants a join code or an invite reads it from the command's
 environment: `FLOCKDECK_REMOTE_JOIN` (a code from a machine already on your
-account) or `FLOCKDECK_REMOTE_INVITE`. It is used to register and not kept.
-Set it for the one command, so that it stays out of the service's environment:
+account) or `FLOCKDECK_REMOTE_INVITE`. Set it for the one command:
 
 ```sh
 FLOCKDECK_REMOTE_JOIN=... flockdeck remote enable
@@ -170,8 +162,8 @@ verified device can watch. To let it type, write and commit:
 flockdeck remote role "Work laptop" owner
 ```
 
-`pair`, `verify`, `role`, `notices --seen` and `enable --client-origin` refuse
-to run inside Claude Code. `flockdeck remote list` shows the devices and
+`pair`, `verify`, `role`, `remove`, `notices --seen` and
+`enable --client-origin` refuse to run inside Claude Code. `flockdeck remote list` shows the devices and
 `flockdeck remote revoke <device>` removes one.
 
 ## 7. Sign in to Claude
@@ -231,14 +223,9 @@ at both:
 flockdeck remote enable --relay https://relay.example --client-origin https://app.relay.example
 ```
 
-The relay address must be https, except on loopback. Passkeys belong to the
-client's origin, so devices paired under another origin have to pair again.
+The relay address must be https, except on loopback. Devices paired under
+another client origin have to pair again.
 [Connecting to your relay](/self-hosting/connecting-desktops.html) has more.
-
-## What the relay can see
-
-Which devices connect, and when. Terminal, file and git traffic is encrypted
-end to end.
 
 ## Update and remove
 

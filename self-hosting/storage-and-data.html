@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Storage and data | Flockdeck docs</title>
-<meta name="description" content="The relay keeps account and device records: accounts, desktops (name and when last seen), devices (name, browser user agent and session expiry), pairing codes and invites not yet used (with the admin&#39;s note on an invite), push subscriptions, and the end-to-end public keys of desktops and devices. Some settings add more: with single sign-on, each person&#39;s identity and email; with -audit, the audit log (emails and names, and addresses with -audit-ip); with verified registration, the verified email. There&#39;s no per-message or per-keystroke history to store: traffic is proxied through, not recorded, and nothing typed or shown is kept.">
+<meta name="description" content="The relay keeps accounts, desktops (name, when last seen, and which join code enrolled each one), join codes and invites not yet used (as hashes, with the admin&#39;s note on an invite), and hashes of every credential. Some settings add more: with -audit, the audit log (with addresses under -audit-ip); with verified registration, each account&#39;s verified email. Nothing that passes through the relay is stored.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Storage and data | Flockdeck docs">
-<meta property="og:description" content="The relay keeps account and device records: accounts, desktops (name and when last seen), devices (name, browser user agent and session expiry), pairing codes and invites not yet used (with the admin&#39;s note on an invite), push subscriptions, and the end-to-end public keys of desktops and devices. Some settings add more: with single sign-on, each person&#39;s identity and email; with -audit, the audit log (emails and names, and addresses with -audit-ip); with verified registration, the verified email. There&#39;s no per-message or per-keystroke history to store: traffic is proxied through, not recorded, and nothing typed or shown is kept.">
+<meta property="og:description" content="The relay keeps accounts, desktops (name, when last seen, and which join code enrolled each one), join codes and invites not yet used (as hashes, with the admin&#39;s note on an invite), and hashes of every credential. Some settings add more: with -audit, the audit log (with addresses under -audit-ip); with verified registration, each account&#39;s verified email. Nothing that passes through the relay is stored.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/self-hosting/storage-and-data.html">
 <meta name="twitter:card" content="summary">
@@ -81,66 +81,52 @@
   <article class="prose">
     <p class="eyebrow">Self-hosting</p>
 <h1 id="storage-and-data">Storage and data</h1>
-<p class="doc-lede">The relay keeps account and device records: accounts, desktops (name and
-when last seen), devices (name, browser user agent and session expiry),
-pairing codes and invites not yet used (with the admin's note on an
-invite), push subscriptions, and the end-to-end public keys of desktops and
-devices. Some settings add more: with single sign-on, each person's
-identity and email; with <code>-audit</code>, the audit log (emails and names, and
-addresses with <code>-audit-ip</code>); with verified registration, the verified email.
-There's no per-message or per-keystroke history to store: traffic is
-proxied through, not recorded, and nothing typed or shown is kept.</p>
+<p class="doc-lede">The relay keeps accounts, desktops (name, when last seen, and which join code
+enrolled each one), join codes and invites not yet used (as hashes, with the
+admin's note on an invite), and hashes of every credential. Some settings add
+more: with <code>-audit</code>, the audit log (with addresses under <code>-audit-ip</code>); with
+verified registration, each account's verified email. Nothing that passes
+through the relay is stored.</p>
 <p>Each account also has one stored time, when anything on it was last used. The
 relay uses it to decide when to delete an account nobody uses.</p>
 <h2 id="how-long-accounts-are-kept">How long accounts are kept</h2>
-<p>An account outlives its computers. Removing the last one leaves the account
-with its devices and verified email, and a computer can join it again by
-enrolling with the same email address, or with a join code. Removing a computer
-never deletes the account.</p>
-<p>The relay deletes an account, with its desktops, devices and codes, in two
-ways:</p>
+<p>An account outlives its desktops. Removing the last one leaves the account,
+and a desktop can join it again with a join code, or by enrolling with the same
+verified email address.</p>
+<p>The relay deletes an account, with its desktops and codes, in two ways:</p>
 <ul>
-<li><strong>Retention.</strong> Once an hour, in the ten-minute sweep, on every relay, the
-relay deletes each account that has not been used for <code>-account-retention</code>.
-The default is 90 days. <code>0</code> keeps accounts for good, and a value above 0 and
-under 24 hours is refused when the relay starts. Use is a desktop connecting,
-a paired device making a request, a registration, a join, or a desktop being
-removed. An account with a subscription is not deleted. The relay logs how
-many accounts, desktops and devices it deleted, never an id or an address.
-With <code>-audit</code> it also records an <code>account.deleted</code> event for each.</li>
-<li><strong>You, by hand.</strong> <code>flockdeck-relay account delete</code>, described in <a href="admin-and-invites.html#deleting-accounts">Admin and
+<li>Retention. Once an hour, the relay deletes each account that has not been
+used for <code>-account-retention</code> (90 days by default) and has no subscription.
+<code>0</code> keeps accounts for good. Use is a desktop connecting, a registration, a
+join, or a desktop being removed. The relay logs how many accounts and
+desktops it deleted, never an id or an address, and with <code>-audit</code> it records
+an <code>account.deleted</code> event for each.</li>
+<li>You, with <code>flockdeck-relay account delete</code>, described in <a href="admin-and-invites.html#deleting-accounts">Admin and
 invites</a>.</li>
 </ul>
 <p>A desktop that registered and never connected is removed after 7 days, and only
-the desktop. There is no sweep of quiet desktops: one that has connected is
-never removed for being quiet.</p>
+the desktop. A desktop that has connected is never removed for being quiet.</p>
 <h2 id="the-embedded-database">The embedded database</h2>
-<p>By default, pointing <code>-data</code> at a directory is all the storage configuration
-the relay needs. It keeps a single database file (<code>relay.db</code>) there, using an
-embedded key-value store, with no separate database server and no migrations
-to run by hand.</p>
-<p>This is the right choice for most self-hosted deployments: one relay
-process, one volume, nothing else to operate.</p>
+<p>By default the relay keeps a single database file, <code>relay.db</code>, in the <code>-data</code>
+directory, with no separate database server and no migrations to run by hand.
+For one relay process with one volume, this is all the storage it needs.</p>
 <h2 id="mysql">MySQL</h2>
-<p>For a deployment that wants the relay's state in a database it already
-runs, set <code>-database</code> (or <code>FLOCKDECK_RELAY_DATABASE_URL</code>) to a MySQL 8 or
-later DSN instead of the embedded database. <code>-data</code> is still used, for the
-admin token and ACME certificates, just not for state. Use <code>-database-ca</code>
-if the connection needs a CA certificate verified. The relay creates and
-updates its own tables on start, so its database user needs to be able to
-create and alter tables.</p>
-<p><code>/readyz</code> doesn't answer until the database connection is live, so a load
-balancer or orchestrator waiting on readiness won't route traffic to a
-relay that can't reach its database yet.</p>
+<p>For a deployment that wants the relay's state in a database it already runs,
+set <code>-database</code> (or <code>FLOCKDECK_RELAY_DATABASE_URL</code>) to a MySQL 8 or later DSN.
+<code>-data</code> is still used, for the admin credentials and ACME certificates. Use
+<code>-database-ca</code> (or <code>FLOCKDECK_RELAY_DATABASE_CA</code>) when the database's
+certificate is signed by a CA of its own. The relay creates and updates its
+own tables on start, so its database user needs to be able to create and
+alter tables.</p>
+<p><code>/readyz</code> answers only while the database does.</p>
 <h2 id="backing-it-up">Backing it up</h2>
-<p>Back it up like any other small stateful service, whichever storage you
-use: a volume snapshot for the embedded database, or your
-existing MySQL backup process. Losing it means every desktop and device has
-to register and pair again. Nobody's agents or conversations are affected,
-since none of that passes through or is kept by the relay.</p>
+<p>Back up the volume, or the MySQL database with your usual process. Losing it
+means every desktop enrols again and every device pairs again. Agents and
+conversations are unaffected: none of that is kept by the relay.</p>
 <h2 id="moving-between-them">Moving between them</h2>
-<p>There's no built-in migration between the embedded database and MySQL.
-Moving from one to the other means every desktop and device pairs again.</p>
+<p>There's no tool to copy the state between the embedded database and MySQL.
+Moving from one to the other starts an empty relay, and every desktop enrols
+again.</p>
 
   </article>
 </main>

@@ -1,35 +1,40 @@
 # Troubleshooting
 
-The ways a first self-hosted deployment usually goes wrong, and where to
-look.
+Common problems on a first self-hosted deployment, and where to look.
+
+## The relay won't start
+
+It prints what is wrong and exits. The usual ones are a missing
+`-ide-client-origin` or `-public-url`, a flag that goes with another one
+given alone (`-acme-email` without `-acme-domain`, `-audit-ip` without
+`-audit`), and `-require-verified-registration` without `-mail-from` or its
+token. See [Configuration](configuration.html).
 
 ## Desktops or devices can't connect at all
 
-Almost always a proxy swallowing WebSocket upgrades. If the relay is behind
-a reverse proxy or load balancer, confirm it's configured to forward
-WebSocket connections through unbuffered; see
+Check that the reverse proxy or load balancer in front of the relay passes
+WebSocket upgrades through without buffering; see
 [Requirements](requirements.html). A proxy that works for ordinary HTTP
-traffic can still break this without any error.
+traffic can still break WebSockets without any error. A computer shows why it
+can't connect in Settings, "Remote and account", and in `flockdeck remote
+status`.
 
 ## `/readyz` never returns healthy
 
-With MySQL storage, this means the relay can't reach the database: check
-`-database` (or `FLOCKDECK_RELAY_DATABASE_URL`), that the database exists,
-and `-database-ca` if the connection needs a CA certificate. With the
-embedded database, check that `-data` points at a directory the relay's
-process can actually write to.
+With MySQL storage, the relay can't reach the database: check `-database` (or
+`FLOCKDECK_RELAY_DATABASE_URL`), that the database exists, and `-database-ca`
+if the database's certificate is signed by a CA of its own. With the embedded
+database, check that `-data` points at a directory the relay's process can
+write to.
 
 ## Certificate errors
 
-- Using `-acme-domain`: the relay needs to be reachable on ports 80 and 443
-  directly from the internet for the ACME challenge to complete. Behind a
-  proxy or load balancer, use `-tls-cert`/`-tls-key` or terminate TLS at the
-  proxy instead; see [Deploying the relay](deploying-the-relay.html).
-- Using `-tls-cert`/`-tls-key`: the relay reloads these when they change, so
-  check the files were actually replaced (not just touched) and that the
-  process can read them.
-- Using `-desk-domain`: this needs a *wildcard* certificate covering
-  `*.relay.example.com`, not just the base domain.
+- With `-acme-domain`, the relay has to be reachable on ports 80 and 443
+  directly from the internet. Behind a proxy or load balancer, use
+  `-tls-cert`/`-tls-key` or terminate TLS at the proxy instead; see
+  [Deploying the relay](deploying-the-relay.html).
+- With `-tls-cert`/`-tls-key`, check that the process can read the files.
+  Renewed files are picked up within a minute.
 
 ## A computer registers with the shared relay instead of yours
 
@@ -40,29 +45,27 @@ computer, as in [Connecting desktops](connecting-desktops.html).
 ## Devices can't pair, or the client can't reach the relay
 
 Check that the relay runs with `-ide-client-origin` set to the origin your
-browser client is served from, and that each computer was enabled with the same
-origin in `--client-origin`. The client has to be built with your relay's
+browser client is served from, that each computer was enabled with the same
+origin in `--client-origin`, and that the client was built with your relay's
 address (`make web-remote RELAY=wss://relay.example.com`).
 
 ## New computers can't register
 
-If `-registration` is `invite`, every new computer needs a code from
+If `-registration` is `invite`, every new account needs a code from
 `flockdeck-relay invite` first; see [Admin and invites](admin-and-invites.html).
 If it's `closed`, no new account can be created, but a computer can still join
-an account with a join code. Check `-max-hosts` too: it is per account, so a
-join fails once that account has that many computers, until one is removed.
+an existing account with a join code. A join fails once the account has
+`-max-hosts` computers, until one is removed.
 
 ## Rate limiting
 
-`-register-per-hour`, `-pair-per-minute` and `-connects-per-minute` (see
-[Configuration](configuration.html)) are all per source address. Behind a
-proxy, if `-trust-proxy` isn't set, the relay sees every request as coming
-from the proxy's own address and rate-limits everyone behind it together.
-Turn it on, and make sure the proxy sets the forwarded headers it
-relies on.
+The rate limits (see [Configuration](configuration.html#limits)) count per
+client address. Behind a proxy without `-trust-proxy`, the relay sees every
+request as coming from the proxy and limits everyone behind it together. Turn
+`-trust-proxy` on, and make sure the proxy sets `X-Forwarded-For`.
+`flockdeck-relay stats` shows how many requests each limit has refused.
 
 ## Still stuck
 
-Check that the relay reports itself healthy (`/healthz` and `/readyz`)
-before chasing anything else. A relay that isn't up yet produces symptoms
-that look like every problem above at once.
+Check `/healthz` and `/readyz` first. A relay that isn't up yet looks like
+every problem above at once.

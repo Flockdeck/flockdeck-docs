@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Running on a machine with no screen | Flockdeck docs</title>
-<meta name="description" content="The host needs no screen: you reach it from another device through a relay. The machine needs git and Claude Code 2.1.269 or later (2.1.336 for Allow and Deny), and you need a shell on it, over SSH or at the console. Use the latest release.">
+<meta name="description" content="The host needs no screen: you reach it from another device through a relay. The machine needs git and Claude Code 2.1.269 or later, and you need a shell on it, over SSH or at the console. Use the latest release.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Running on a machine with no screen | Flockdeck docs">
-<meta property="og:description" content="The host needs no screen: you reach it from another device through a relay. The machine needs git and Claude Code 2.1.269 or later (2.1.336 for Allow and Deny), and you need a shell on it, over SSH or at the console. Use the latest release.">
+<meta property="og:description" content="The host needs no screen: you reach it from another device through a relay. The machine needs git and Claude Code 2.1.269 or later, and you need a shell on it, over SSH or at the console. Use the latest release.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/headless.html">
 <meta name="twitter:card" content="summary">
@@ -82,16 +82,14 @@
     <p class="eyebrow">Using Flockdeck</p>
 <h1 id="running-on-a-machine-with-no-screen">Running on a machine with no screen</h1>
 <p class="doc-lede">The host needs no screen: you reach it from another device through a relay.
-The machine needs git and Claude Code 2.1.269 or later (2.1.336 for Allow and
-Deny), and you need a shell on it, over SSH or at the console. Use the
-<a href="https://github.com/Flockdeck/flockdeck/releases/latest">latest release</a>.</p>
+The machine needs git and Claude Code 2.1.269 or later, and you need a shell
+on it, over SSH or at the console. Use the <a href="https://github.com/Flockdeck/flockdeck/releases/latest">latest release</a>.</p>
 <p>Built in are the relay at <code>https://remote.flockdeck.ai</code> and the browser client
 at <code>https://app.flockdeck.ai</code>. Step 4 covers the email address, join code or
 invite a relay may ask for.</p>
 <h2 id="1-download-and-check">1. Download and check</h2>
 <p>Releases are on <a href="https://github.com/Flockdeck/flockdeck/releases">https://github.com/Flockdeck/flockdeck/releases</a>, tagged
-<code>v*</code>. In the names below, <code>&lt;version&gt;</code> is the release's tag, such as <code>v1.0.3</code>.
-The download section of <a href="https://flockdeck.ai/#ide">https://flockdeck.ai/#ide</a> links the same files and
+<code>v*</code>. In the names below, <code>&lt;version&gt;</code> is the release's tag. The download section of <a href="https://flockdeck.ai/#ide">https://flockdeck.ai/#ide</a> links the same files and
 lists each one's SHA-256. On the machine, download <code>checksums.txt</code>
 and the archive for its processor:</p>
 <table>
@@ -118,9 +116,7 @@ curl -fLO &quot;$base/flockdeck_${v}_linux_amd64.tar.gz&quot;
 curl -fLO &quot;$base/checksums.txt&quot;
 sha256sum --ignore-missing -c checksums.txt
 </code></pre>
-<p><code>sha256sum</code> prints the archive's name and <code>OK</code>. <code>checksums.txt.sig</code> is an
-Ed25519 signature of <code>checksums.txt</code>. Flockdeck's updater checks it before it
-installs an update.</p>
+<p><code>sha256sum</code> prints the archive's name and <code>OK</code>.</p>
 <p>The <code>.deb</code> and <code>.rpm</code> packages install <code>/usr/bin/flockdeck</code> and a systemd user
 unit that runs it, and start nothing; see <a href="first-run.html#linux">first run</a>. The
 steps below use the archive.</p>
@@ -130,9 +126,8 @@ repository:</p>
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o flockdeck-linux ./ide/cmd/flockdeck
 scp flockdeck-linux ide/deploy/install.sh ide/build/linux/flockdeck.service you@build-01:
 </code></pre>
-<p>Use <code>GOARCH=arm64</code> for an Arm machine. Without <code>make web</code> the program has no
-client in it, and its local page says so. Then run
-<code>sh install.sh flockdeck-linux</code> in step 2.</p>
+<p>Use <code>GOARCH=arm64</code> for an Arm machine. Then run <code>sh install.sh flockdeck-linux</code>
+in step 2.</p>
 <h2 id="2-install">2. Install</h2>
 <p>On the machine, as the user who will own the sessions:</p>
 <pre><code class="language-sh">mkdir flockdeck
@@ -176,25 +171,22 @@ goes into the file.</p>
 <pre><code class="language-sh">flockdeck remote enable
 flockdeck remote status
 </code></pre>
-<p><code>status</code> says <code>connected</code> once the host has reached the relay. Both commands
-print the account line, with the account's email address partly masked.</p>
-<p>The first time, the live relay needs a verified email address to create an
+<p><code>status</code> says <code>connected</code> once the host has reached the relay.</p>
+<p>The first time, the relay needs a verified email address to create an
 account, and <code>enable</code> prints three steps and then waits:</p>
 <ol>
 <li>Open the address it prints, on any computer with a browser, and type your
-email address there. The address goes to the relay and never to the host.</li>
+email address there.</li>
 <li>Open the link the relay emails you.</li>
 <li>Enter the confirmation code <code>enable</code> printed, on the page that opens.</li>
 </ol>
 <p><code>enable</code> finishes by itself once the relay has verified the address. It prints
-how long it will wait, which the relay sets. Ctrl+C cancels it and registers
-nothing. A second machine joins the same account with a join code instead and
+how long it will wait. Ctrl+C cancels it and registers nothing. A second machine joins the same account with a join code instead and
 needs no email (see below). While it waits, Settings, &quot;Remote and account&quot;
 shows the same three steps.</p>
 <p>A relay that wants a join code or an invite reads it from the command's
 environment: <code>FLOCKDECK_REMOTE_JOIN</code> (a code from a machine already on your
-account) or <code>FLOCKDECK_REMOTE_INVITE</code>. It is used to register and not kept.
-Set it for the one command, so that it stays out of the service's environment:</p>
+account) or <code>FLOCKDECK_REMOTE_INVITE</code>. Set it for the one command:</p>
 <pre><code class="language-sh">FLOCKDECK_REMOTE_JOIN=... flockdeck remote enable
 </code></pre>
 <p>The <code>flockdeck remote</code> commands find the host through
@@ -214,8 +206,8 @@ if every digit matches; anything else refuses the device and removes it. A
 verified device can watch. To let it type, write and commit:</p>
 <pre><code class="language-sh">flockdeck remote role &quot;Work laptop&quot; owner
 </code></pre>
-<p><code>pair</code>, <code>verify</code>, <code>role</code>, <code>notices --seen</code> and <code>enable --client-origin</code> refuse
-to run inside Claude Code. <code>flockdeck remote list</code> shows the devices and
+<p><code>pair</code>, <code>verify</code>, <code>role</code>, <code>remove</code>, <code>notices --seen</code> and
+<code>enable --client-origin</code> refuse to run inside Claude Code. <code>flockdeck remote list</code> shows the devices and
 <code>flockdeck remote revoke &lt;device&gt;</code> removes one.</p>
 <h2 id="7-sign-in-to-claude">7. Sign in to Claude</h2>
 <p>In the browser on the paired Owner device, use &quot;Open a folder&quot; and give the
@@ -259,12 +251,9 @@ the client with <code>make web-remote RELAY=wss://relay.example</code>, then poi
 at both:</p>
 <pre><code class="language-sh">flockdeck remote enable --relay https://relay.example --client-origin https://app.relay.example
 </code></pre>
-<p>The relay address must be https, except on loopback. Passkeys belong to the
-client's origin, so devices paired under another origin have to pair again.
+<p>The relay address must be https, except on loopback. Devices paired under
+another client origin have to pair again.
 <a href="/self-hosting/connecting-desktops.html">Connecting to your relay</a> has more.</p>
-<h2 id="what-the-relay-can-see">What the relay can see</h2>
-<p>Which devices connect, and when. Terminal, file and git traffic is encrypted
-end to end.</p>
 <h2 id="update-and-remove">Update and remove</h2>
 <p>To update, download and check the new archive, unpack it and run
 <code>sh install.sh flockdeck</code> again, then <code>systemctl --user restart flockdeck</code> when

@@ -92,8 +92,7 @@ not ship or download them.</p>
 <p>TypeScript and JavaScript, with Node:</p>
 <pre><code class="language-sh">npm install -g typescript-language-server typescript@5
 </code></pre>
-<p>Keep <code>typescript@5</code>: TypeScript 7 has no <code>tsserver.js</code>, which the server needs.
-<code>typescript-language-server</code> 6.1 needs Node 22.22.2 or later.</p>
+<p>Install <code>typescript@5</code>, not TypeScript 7, and use Node 22.22.2 or later.</p>
 <p>The host looks for <code>typescript-language-server</code> on <code>PATH</code>. A host run by
 systemd has its own <code>PATH</code>; see <a href="headless.html">headless.md</a> for adding to it.</p>
 <p>Python, with basedpyright:</p>
@@ -109,34 +108,29 @@ configuration is still read for its packages, but its Python is not run.</p>
 already on it is found the next time you open a file.</p>
 <h2 id="what-runs">What runs</h2>
 <p>A server starts when a file of its language is first opened, one for each
-checkout. It stops after 10 minutes with no use, and starts again when needed.
-At most four run at once. A server that uses more than 2 GB is stopped. A
-server that crashes is restarted twice, then left stopped with a &quot;Restart&quot; item
-in the status bar. A missing server is written to the host's log.</p>
-<p>A device that can only watch starts nothing and sends nothing to a server.</p>
-<p>The host never runs a server program found inside a project. It tells the
-TypeScript server to use the TypeScript installed beside it, so install
-<code>typescript@5</code> as above. Without it the server uses the project's own
-<code>node_modules</code>, which runs code from the repository. gopls and tsserver read the
-project's configuration, and gopls runs the <code>go</code> command in it.</p>
+checkout, and stops after 10 minutes with no use. At most four run at once. A
+server that stops working shows &quot;<server> stopped. Restart&quot; in the status bar;
+click it to start the server again.</p>
+<p>A Watch device starts no server.</p>
+<p>The host runs only servers installed outside the project. The TypeScript
+server uses the TypeScript installed beside it, so install <code>typescript@5</code> as
+above.</p>
 <h2 id="claude-codes-own-lsp-plugins">Claude Code's own LSP plugins</h2>
 <p>Claude Code has language server plugins of its own, separate from the servers
 above. When a session starts and a server such as <code>gopls</code> is on <code>PATH</code> but its
 plugin is not installed, Claude Code shows a dialog titled &quot;LSP plugin
 recommendation&quot; in the session's terminal. &quot;Yes, install&quot; installs the plugin
-for your whole Claude account (user scope), not only for that session.
-Flockdeck leaves the dialog as Claude Code shows it.</p>
+for your whole Claude account (user scope), not only for that session.</p>
 <p>Answer &quot;Not now&quot; or &quot;Never for this plugin&quot; to keep a plugin out, or &quot;Disable
 all LSP recommendations&quot; to stop the dialog. To remove a plugin that was
 installed:</p>
 <pre><code class="language-sh">claude plugin uninstall gopls-lsp@claude-plugins-official
 </code></pre>
-<h2 id="limits">Limits</h2>
-<p>Files over 384 KB get no code intelligence. Quick fixes are only those that
-edit existing files in the project, and they leave the files unsaved. A
-definition outside the project, such as one in the standard library, is named
-but not opened. TypeScript finds symbols only while one of its files is open,
-and may answer a hover with <code>any</code> in the first second after starting.</p>
+<h2 id="large-files-quick-fixes-and-definitions">Large files, quick fixes and definitions</h2>
+<p>Files over 384 KB get no code intelligence. Quick fixes edit existing files in
+the project and leave them unsaved. A definition outside the project, such as
+one in the standard library, is named but not opened. To search TypeScript
+symbols, open one of the project's TypeScript files first.</p>
 
   </article>
 </main>

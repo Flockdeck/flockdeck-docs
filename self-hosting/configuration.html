@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Configuration | Flockdeck docs</title>
-<meta name="description" content="Every flag flockdeck-relay serve takes, with the environment variable that does the same thing where one exists. A flag wins over its environment variable if both are set.">
+<meta name="description" content="Every flag flockdeck-relay serve takes, with the environment variable that does the same thing where one exists. A flag wins over its environment variable if both are set. flockdeck-relay serve -h prints the same list.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Configuration | Flockdeck docs">
-<meta property="og:description" content="Every flag flockdeck-relay serve takes, with the environment variable that does the same thing where one exists. A flag wins over its environment variable if both are set.">
+<meta property="og:description" content="Every flag flockdeck-relay serve takes, with the environment variable that does the same thing where one exists. A flag wins over its environment variable if both are set. flockdeck-relay serve -h prints the same list.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/self-hosting/configuration.html">
 <meta name="twitter:card" content="summary">
@@ -83,7 +83,7 @@
 <h1 id="configuration">Configuration</h1>
 <p class="doc-lede">Every flag <code>flockdeck-relay serve</code> takes, with the environment variable that
 does the same thing where one exists. A flag wins over its environment
-variable if both are set.</p>
+variable if both are set. <code>flockdeck-relay serve -h</code> prints the same list.</p>
 <h2 id="network-and-tls">Network and TLS</h2>
 <table>
 <thead>
@@ -96,64 +96,58 @@ variable if both are set.</p>
 </thead>
 <tbody>
 <tr>
+<td><code>-public-url</code></td>
+<td><code>FLOCKDECK_RELAY_PUBLIC_URL</code></td>
+<td></td>
+<td>The address people open, at the root of its host. Required, except with <code>-acme-domain</code>, where it defaults to <code>https://</code> plus the first domain. Must be <code>https://</code> when the relay serves TLS itself.</td>
+</tr>
+<tr>
+<td><code>-ide-client-origin</code></td>
+<td><code>FLOCKDECK_RELAY_IDE_CLIENT_ORIGIN</code></td>
+<td></td>
+<td>The origin of the browser client, hosted apart from the relay. Required. The remote channel takes WebSockets only from this origin, and the relay's root redirects to it. It has to be <code>https://</code> on a relay served over https, and can't be the relay's own origin. See <a href="connecting-desktops.html">Connecting desktops</a>.</td>
+</tr>
+<tr>
 <td><code>-addr</code></td>
 <td></td>
 <td><code>:8080</code> (<code>:443</code> with <code>-acme-domain</code>)</td>
 <td>Address to listen on.</td>
 </tr>
 <tr>
-<td><code>-public-url</code></td>
-<td><code>FLOCKDECK_RELAY_PUBLIC_URL</code></td>
-<td></td>
-<td>The address people open, at the root of its host. Required, except with <code>-acme-domain</code>, where it defaults to <code>https://</code> plus that domain. Must be <code>https://</code> when the relay serves TLS itself.</td>
-</tr>
-<tr>
 <td><code>-trust-proxy</code></td>
 <td></td>
 <td>off</td>
-<td>Take the client address from <code>X-Forwarded-For</code> instead of the TCP connection. Only turn this on when every request comes through a proxy that sets it: any client can write the header, and a relay serving TLS itself (<code>-acme-domain</code> or <code>-tls-cert</code>) logs a warning if it is set.</td>
+<td>Take the client address from <code>X-Forwarded-For</code> instead of the TCP connection. Only turn this on when every request comes through a proxy that sets it. A relay serving TLS itself logs a warning if it is set.</td>
 </tr>
 <tr>
 <td><code>-acme-domain</code></td>
 <td></td>
 <td></td>
-<td>Domain to get a certificate for automatically, and any other names the relay answers to, comma-separated after it. Requires the relay to be reachable on port 80 and 443 directly. One name has to be the host of <code>-public-url</code>. Not with <code>-tls-cert</code>, and not with <code>-desk-domain</code>.</td>
+<td>Get a certificate from Let's Encrypt for this domain, and for any other names the relay answers to, comma-separated after it. One name has to be the host of <code>-public-url</code>. Not with <code>-tls-cert</code>.</td>
 </tr>
 <tr>
 <td><code>-acme-email</code></td>
 <td></td>
 <td></td>
-<td>Contact address for the ACME account. Does nothing without <code>-acme-domain</code>, and is refused if set without it.</td>
+<td>Contact address for Let's Encrypt. Refused without <code>-acme-domain</code>.</td>
 </tr>
 <tr>
 <td><code>-http-addr</code></td>
 <td></td>
 <td><code>:80</code></td>
-<td>With <code>-acme-domain</code>, the address answering ACME challenges and redirecting to https. Does nothing without <code>-acme-domain</code>, and is refused if set without it.</td>
+<td>With <code>-acme-domain</code>, the address answering ACME challenges and redirecting to https. Refused without <code>-acme-domain</code>.</td>
 </tr>
 <tr>
 <td><code>-tls-cert</code> / <code>-tls-key</code></td>
 <td></td>
 <td></td>
-<td>Your own certificate and key, which go together. Reloaded automatically when the files change.</td>
-</tr>
-<tr>
-<td><code>-client-dir</code></td>
-<td></td>
-<td></td>
-<td>Serve the remote client from this directory instead of the one built into the relay.</td>
-</tr>
-<tr>
-<td><code>-desk-domain</code></td>
-<td><code>FLOCKDECK_RELAY_DESK_DOMAIN</code></td>
-<td></td>
-<td>Base domain for giving each paired desktop its own origin, <code>https://&lt;hostId&gt;.&lt;domain&gt;/</code>. Needs a wildcard DNS record and certificate, which <code>-acme-domain</code> cannot get: give the relay one with <code>-tls-cert</code>/<code>-tls-key</code>, or terminate TLS in front of it. Without it, each desktop is reached at <code>/h/&lt;hostId&gt;/</code> on <code>-public-url</code> itself, which puts every desktop of an account on one origin.</td>
+<td>Your own certificate and key, which go together. Renewed files are picked up within a minute.</td>
 </tr>
 <tr>
 <td><code>-admin-addr</code></td>
 <td></td>
 <td><code>127.0.0.1:8081</code></td>
-<td>Loopback address for the admin endpoints <code>flockdeck-relay invite</code>, <code>stats</code>, <code>plan</code>, <code>user revoke</code> and <code>audit export</code> use. See <a href="admin-and-invites.html">Admin and invites</a>. Empty turns them off.</td>
+<td>Loopback address for the admin endpoints that <code>invite</code>, <code>stats</code>, <code>plan</code>, <code>account</code>, <code>desktop</code> and <code>audit export</code> use. Empty turns them off. See <a href="admin-and-invites.html">Admin and invites</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -172,7 +166,7 @@ variable if both are set.</p>
 <td><code>-data</code></td>
 <td></td>
 <td><code>data</code></td>
-<td>Directory for the embedded database and the admin token file.</td>
+<td>Directory for the embedded database, ACME certificates and the admin credentials.</td>
 </tr>
 <tr>
 <td><code>-database</code></td>
@@ -184,15 +178,16 @@ variable if both are set.</p>
 <td><code>-database-ca</code></td>
 <td><code>FLOCKDECK_RELAY_DATABASE_CA</code></td>
 <td></td>
-<td>A file path for the flag, or the PEM text itself in the environment variable. Refused without <code>-database</code>.</td>
+<td>File holding the CA certificate the database's TLS certificate is signed by, or the PEM text itself in the environment variable. Refused without <code>-database</code>.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="registration-and-limits">Registration and limits</h2>
+<h2 id="accounts-and-registration">Accounts and registration</h2>
 <table>
 <thead>
 <tr>
 <th>Flag</th>
+<th>Env</th>
 <th>Default</th>
 <th>What it does</th>
 </tr>
@@ -200,78 +195,157 @@ variable if both are set.</p>
 <tbody>
 <tr>
 <td><code>-registration</code></td>
+<td></td>
 <td><code>open</code></td>
-<td>Who may create a new account: <code>open</code>, <code>invite</code> (needs an invite code from an admin, see <a href="admin-and-invites.html">Admin and invites</a>), or <code>closed</code>. A computer joining an existing account with a join code is always allowed (see <a href="connecting-desktops.html#a-second-computer-on-the-same-account">Connecting desktops</a>).</td>
+<td>Who may create an account: <code>open</code>, <code>invite</code> (needs a code from <code>flockdeck-relay invite</code>, see <a href="admin-and-invites.html">Admin and invites</a>) or <code>closed</code>. Joining an existing account with a join code always works (see <a href="connecting-desktops.html#a-second-computer-on-the-same-account">Connecting desktops</a>).</td>
 </tr>
 <tr>
 <td><code>-max-hosts</code></td>
-<td>10</td>
-<td>Maximum number of desktops per account (0: no limit).</td>
-</tr>
-<tr>
-<td><code>-max-devices</code></td>
-<td>20</td>
-<td>Maximum number of paired phones/browsers per account (0: no limit).</td>
+<td></td>
+<td><code>10</code></td>
+<td>Desktops per account (0: no limit).</td>
 </tr>
 <tr>
 <td><code>-max-pairings</code></td>
-<td>5</td>
-<td>Unused pairing codes an account can hold at once; a new one replaces the oldest (0: no limit).</td>
+<td></td>
+<td><code>5</code></td>
+<td>Unused join codes per account at once; a new one replaces the oldest (0: no limit).</td>
 </tr>
 <tr>
 <td><code>-pairing-ttl</code></td>
-<td>10m</td>
-<td>How long a pairing or join code, in a link or QR code, stays valid. More than 0.</td>
-</tr>
-<tr>
-<td><code>-session-ttl</code></td>
-<td>720h (30 days)</td>
-<td>How long a device stays paired without being used, before it has to pair again. More than 0.</td>
-</tr>
-<tr>
-<td><code>-max-streams</code></td>
-<td>256</td>
-<td>Connections open to one desktop at once. More than 0.</td>
+<td></td>
+<td><code>10m0s</code></td>
+<td>How long a join code lasts. More than 0.</td>
 </tr>
 <tr>
 <td><code>-account-retention</code></td>
-<td>2160h (90 days)</td>
-<td>How long an account may go unused before it is deleted with its desktops and devices, unless it has a subscription. On every relay. At least 24h: a value above 0 and under 24h is refused at start. 0 keeps accounts for good. See <a href="storage-and-data.html#how-long-accounts-are-kept">Storage and data</a>.</td>
+<td></td>
+<td><code>2160h0m0s</code></td>
+<td>How long an account may go unused before it is deleted with its desktops, unless it has a subscription. At least 24h; a shorter value is refused at start. 0 keeps accounts for good. See <a href="storage-and-data.html#how-long-accounts-are-kept">Storage and data</a>.</td>
 </tr>
+</tbody>
+</table>
+<h2 id="limits">Limits</h2>
+<p>Rate limits count per client address. Behind a proxy, they need
+<code>-trust-proxy</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Env</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><code>-register-per-hour</code></td>
-<td>5</td>
+<td></td>
+<td><code>5</code></td>
 <td>Accounts made, and join codes that don't work, per client address per hour (0: no limit).</td>
 </tr>
 <tr>
-<td><code>-pair-per-minute</code></td>
-<td>10</td>
-<td>Pairing attempts per client address per minute (0: no limit).</td>
-</tr>
-<tr>
 <td><code>-connects-per-minute</code></td>
-<td>60</td>
-<td>Desktop tunnels opened with a token that doesn't work, per client address per minute (0: no limit).</td>
+<td></td>
+<td><code>60</code></td>
+<td>Connections opened with a desktop token that doesn't work, per client address per minute (0: no limit).</td>
 </tr>
 <tr>
-<td><code>-tunnels-per-address</code></td>
-<td>20</td>
-<td>Maximum desktops connected from one address at once (0: no limit).</td>
+<td><code>-ide-attempts-per-minute</code></td>
+<td></td>
+<td><code>30</code></td>
+<td>Pairing and connect attempts per client address per minute (below 0: no limit).</td>
 </tr>
 <tr>
-<td><code>-max-tunnels</code></td>
-<td>1000</td>
-<td>Maximum desktops connected to the relay at once (0: no limit).</td>
+<td><code>-ide-host-attempts-per-minute</code></td>
+<td></td>
+<td><code>60</code></td>
+<td>Connects, rendezvous calls, route sets and control connections per desktop per minute (below 0: no limit).</td>
 </tr>
+<tr>
+<td><code>-ide-controls</code></td>
+<td></td>
+<td><code>1000</code></td>
+<td>Desktops connected at once (below 0: no limit).</td>
+</tr>
+<tr>
+<td><code>-ide-controls-per-address</code></td>
+<td></td>
+<td><code>20</code></td>
+<td>Desktops connected from one address at once (below 0: no limit).</td>
+</tr>
+<tr>
+<td><code>-ide-tunnels</code></td>
+<td></td>
+<td><code>512</code></td>
+<td>Tunnels open at once (below 0: no limit).</td>
+</tr>
+<tr>
+<td><code>-ide-tunnels-per-address</code></td>
+<td></td>
+<td><code>32</code></td>
+<td>Tunnels open from one address at once (below 0: no limit).</td>
+</tr>
+<tr>
+<td><code>-ide-tunnels-per-host</code></td>
+<td></td>
+<td><code>32</code></td>
+<td>Tunnels open to one desktop at once (below 0: no limit).</td>
+</tr>
+<tr>
+<td><code>-ide-waiting</code></td>
+<td></td>
+<td><code>128</code></td>
+<td>Device sockets not yet joined to a desktop (below 0: no limit).</td>
+</tr>
+<tr>
+<td><code>-ide-waiting-per-address</code></td>
+<td></td>
+<td><code>8</code></td>
+<td>Such sockets from one address (below 0: no limit).</td>
+</tr>
+<tr>
+<td><code>-ide-waiting-per-host</code></td>
+<td></td>
+<td><code>8</code></td>
+<td>Such sockets for one desktop (below 0: no limit).</td>
+</tr>
+<tr>
+<td><code>-ide-dial-timeout</code></td>
+<td></td>
+<td><code>0</code> (10s)</td>
+<td>How long a desktop has to dial a tunnel.</td>
+</tr>
+<tr>
+<td><code>-ide-first-message-timeout</code></td>
+<td></td>
+<td><code>0</code> (10s)</td>
+<td>How long a new socket has to say what it wants.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="logging-and-memory">Logging and memory</h2>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Env</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><code>-log-level</code></td>
+<td></td>
 <td><code>info</code></td>
 <td><code>debug</code>, <code>info</code>, <code>warn</code> or <code>error</code>.</td>
 </tr>
 <tr>
 <td><code>-memory-limit</code></td>
-<td>none</td>
-<td>A soft limit on the memory the relay uses, taken from the <code>GOMEMLIMIT</code> environment variable when the flag is not given, and written as it is, for example <code>220MiB</code>: nearing it, the garbage collector works harder.</td>
+<td></td>
+<td></td>
+<td>A soft limit on the memory the relay uses, written as <code>GOMEMLIMIT</code> is, for example <code>220MiB</code>. Nearing it, the garbage collector works harder. Without the flag, the <code>GOMEMLIMIT</code> environment variable applies, if set.</td>
 </tr>
 </tbody>
 </table>
@@ -290,39 +364,37 @@ variable if both are set.</p>
 <td><code>-require-verified-registration</code></td>
 <td><code>FLOCKDECK_RELAY_REQUIRE_VERIFIED_REGISTRATION</code></td>
 <td>off</td>
-<td>Require a verified email, confirmed with a magic link, before <code>flockdeck remote enable</code> may create an account and start a trial. Needs a Postmark token and <code>-mail-from</code>.</td>
+<td>Require an email address, confirmed with a link, before <code>flockdeck remote enable</code> may create an account. Needs <code>-mail-from</code> and <code>FLOCKDECK_RELAY_POSTMARK_TOKEN</code>.</td>
 </tr>
 <tr>
 <td><code>-mail-from</code></td>
 <td></td>
 <td></td>
-<td>The relay's own address verification emails are sent from, e.g. <code>verify@flockdeck.ai</code>. Needed with <code>-require-verified-registration</code>, and refused without it.</td>
+<td>The address verification emails are sent from. Needed with <code>-require-verified-registration</code>, and refused without it.</td>
 </tr>
 <tr>
 <td><code>-verify-email-per-hour</code></td>
 <td></td>
-<td>5</td>
+<td><code>5</code></td>
 <td>Verification emails started or resent per client address per hour (0: no limit).</td>
 </tr>
 <tr>
 <td><code>-verification-ttl</code></td>
 <td></td>
-<td>30m</td>
-<td>How long someone has to click a verification email's link before it expires.</td>
+<td><code>30m0s</code></td>
+<td>How long the link in a verification email works.</td>
 </tr>
 </tbody>
 </table>
-<p>The Postmark server token itself is read only from <code>FLOCKDECK_RELAY_POSTMARK_TOKEN</code>.
-There is no flag for it, so it never appears in a process listing.
-<code>-require-verified-registration</code> refuses to start without both it and
-<code>-mail-from</code> set.</p>
-<p>With it on, one email address has one account. A computer that enrols with an
-address that already has an account joins that account, with its plan and its
-other computers, instead of making a second account. <code>flockdeck remote enable</code>,
-or Settings, &quot;Remote and account&quot;, shows a confirmation code, and the page the
-emailed link opens asks for it, so only the person at that computer can finish.
-Five wrong codes cancel the registration. A <code>closed</code> relay joins nothing by
-email.</p>
+<p>The mail service's server token is read only from
+<code>FLOCKDECK_RELAY_POSTMARK_TOKEN</code>, so it never appears in a process listing.
+The relay refuses to start with <code>-require-verified-registration</code> unless the
+token and <code>-mail-from</code> are both set.</p>
+<p>With it on, an email address has one account. A computer that enrols with an
+address that already has an account joins that account instead of making a
+second one; a <code>closed</code> relay doesn't. <a href="connecting-desktops.html#on-a-relay-that-verifies-email">Connecting
+desktops</a> has what
+the person enrolling sees.</p>
 <h2 id="push-notifications">Push notifications</h2>
 <table>
 <thead>
@@ -336,73 +408,29 @@ email.</p>
 <tr>
 <td><code>-vapid-private-key</code></td>
 <td><code>FLOCKDECK_RELAY_VAPID_PRIVATE_KEY</code></td>
-<td>Private key for signing web push messages.</td>
+<td>The private key push notifications are signed with, base64url or PEM. Without it, no pushes are sent.</td>
 </tr>
 <tr>
 <td><code>-vapid-public-key</code></td>
 <td><code>FLOCKDECK_RELAY_VAPID_PUBLIC_KEY</code></td>
-<td>The matching public key, which paired devices are given. Worked out from the private key when left out.</td>
+<td>The matching public key, base64url. Worked out from the private key when left out.</td>
 </tr>
 </tbody>
 </table>
-<p>Generate a pair with:</p>
+<p>Make a pair once with:</p>
 <pre><code>flockdeck-relay vapid-keys
 </code></pre>
-<p>It prints <code>FLOCKDECK_RELAY_VAPID_PUBLIC_KEY=…</code> and
-<code>FLOCKDECK_RELAY_VAPID_PRIVATE_KEY=…</code> lines, and sends nothing anywhere. Keep
-the pair: a browser subscribed under one pair is sent nothing signed with
-another. The private key can also be given as <code>-vapid-private-key</code> (base64url
-or PEM), but the environment variable keeps it out of a process listing; the
-public key is worked out from the private one when left out.</p>
-<p>Without these set, the relay still runs; paired devices just don't get push
-notifications.</p>
-<h2 id="single-sign-on">Single sign-on</h2>
-<table>
-<thead>
-<tr>
-<th>Flag</th>
-<th>Env</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>-oidc-issuer</code></td>
-<td><code>FLOCKDECK_RELAY_OIDC_ISSUER</code></td>
-<td>Have everyone pairing a device sign in with this OpenID Connect issuer first, e.g. <code>https://example.okta.com</code>.</td>
-</tr>
-<tr>
-<td><code>-oidc-client-id</code></td>
-<td><code>FLOCKDECK_RELAY_OIDC_CLIENT_ID</code></td>
-<td>The relay's client id at the identity provider.</td>
-</tr>
-<tr>
-<td><code>-oidc-client-secret-file</code></td>
-<td><code>FLOCKDECK_RELAY_OIDC_CLIENT_SECRET</code></td>
-<td>File holding the relay's client secret at the identity provider, or, in the environment variable, the secret itself. There's no <code>-oidc-client-secret</code> flag, so it never has to appear in a process listing.</td>
-</tr>
-<tr>
-<td><code>-oidc-name</code></td>
-<td><code>FLOCKDECK_RELAY_OIDC_NAME</code></td>
-<td>What the sign-in button calls the identity provider. The provider's own host by default.</td>
-</tr>
-<tr>
-<td><code>-oidc-email-domains</code></td>
-<td><code>FLOCKDECK_RELAY_OIDC_EMAIL_DOMAINS</code></td>
-<td>Comma-separated email domains whose people may sign in. Anyone the provider signs in, by default.</td>
-</tr>
-</tbody>
-</table>
-<p><code>-oidc-issuer</code> needs a client id and a secret to go with it; either given
-without the other, or without <code>-oidc-issuer</code>, is a startup error. This is
-part of the relay itself, which is what Flockdeck Enterprise is: the licensed,
-supported, self-hosted relay, single sign-on included. See
-<a href="overview.html">Overview</a>.</p>
+<p>It prints <code>FLOCKDECK_RELAY_VAPID_PUBLIC_KEY=...</code> and
+<code>FLOCKDECK_RELAY_VAPID_PRIVATE_KEY=...</code> lines. Keep the pair: a device
+subscribed under one pair is sent nothing signed with another. Give the
+private key in the environment variable to keep it out of a process listing.
+The relay also needs outbound HTTPS to the browsers' push services.</p>
 <h2 id="audit-log">Audit log</h2>
 <table>
 <thead>
 <tr>
 <th>Flag</th>
+<th>Env</th>
 <th>Default</th>
 <th>What it does</th>
 </tr>
@@ -410,32 +438,36 @@ supported, self-hosted relay, single sign-on included. See
 <tbody>
 <tr>
 <td><code>-audit</code></td>
+<td></td>
 <td>off</td>
-<td>Keep the audit log: who reached which desktop, from which device, and when. Never what was typed or shown.</td>
+<td>Keep the audit log: desktops enrolled and removed, invites made, accounts deleted and the log exported, with who did it and when.</td>
 </tr>
 <tr>
 <td><code>-audit-ip</code></td>
+<td></td>
 <td>off</td>
 <td>With <code>-audit</code>, also record the address each event came from. Refused without <code>-audit</code>.</td>
 </tr>
 <tr>
 <td><code>-audit-retention</code></td>
-<td>0 (for good)</td>
+<td></td>
+<td><code>0</code> (for good)</td>
 <td>With <code>-audit</code>, how long events are kept. Refused without <code>-audit</code>.</td>
 </tr>
 </tbody>
 </table>
-<p>See <a href="security-and-privacy.html">Security and privacy</a> for what the audit log
-does and doesn't capture.</p>
+<p>See <a href="security-and-privacy.html#the-audit-log">Security and privacy</a> for what
+it records, and <a href="admin-and-invites.html#exporting-the-audit-log">Admin and invites</a>
+for exporting it.</p>
 <h2 id="an-example">An example</h2>
 <p>Behind a reverse proxy, with MySQL, registration by invite only, and push
-notifications on. The database address and the VAPID private key are set in
-the environment, so neither appears in a process listing; the public key is
-worked out from the private one.</p>
+notifications on. The database address and the VAPID private key are in the
+environment, so neither appears in a process listing.</p>
 <pre><code>export FLOCKDECK_RELAY_DATABASE_URL=&quot;flockdeck:$MYSQL_PASSWORD@tcp(db.internal:3306)/flockdeck_relay?tls=true&quot;
 export FLOCKDECK_RELAY_VAPID_PRIVATE_KEY=&quot;$VAPID_PRIVATE_KEY&quot;
 flockdeck-relay serve \
   -public-url https://relay.example.com \
+  -ide-client-origin https://app.relay.example.com \
   -addr 127.0.0.1:8080 \
   -trust-proxy \
   -registration invite

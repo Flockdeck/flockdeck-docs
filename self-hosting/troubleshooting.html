@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Troubleshooting | Flockdeck docs</title>
-<meta name="description" content="The ways a first self-hosted deployment usually goes wrong, and where to look.">
+<meta name="description" content="Common problems on a first self-hosted deployment, and where to look.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Troubleshooting | Flockdeck docs">
-<meta property="og:description" content="The ways a first self-hosted deployment usually goes wrong, and where to look.">
+<meta property="og:description" content="Common problems on a first self-hosted deployment, and where to look.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/self-hosting/troubleshooting.html">
 <meta name="twitter:card" content="summary">
@@ -81,31 +81,33 @@
   <article class="prose">
     <p class="eyebrow">Self-hosting</p>
 <h1 id="troubleshooting">Troubleshooting</h1>
-<p class="doc-lede">The ways a first self-hosted deployment usually goes wrong, and where to
-look.</p>
+<p class="doc-lede">Common problems on a first self-hosted deployment, and where to look.</p>
+<h2 id="the-relay-wont-start">The relay won't start</h2>
+<p>It prints what is wrong and exits. The usual ones are a missing
+<code>-ide-client-origin</code> or <code>-public-url</code>, a flag that goes with another one
+given alone (<code>-acme-email</code> without <code>-acme-domain</code>, <code>-audit-ip</code> without
+<code>-audit</code>), and <code>-require-verified-registration</code> without <code>-mail-from</code> or its
+token. See <a href="configuration.html">Configuration</a>.</p>
 <h2 id="desktops-or-devices-cant-connect-at-all">Desktops or devices can't connect at all</h2>
-<p>Almost always a proxy swallowing WebSocket upgrades. If the relay is behind
-a reverse proxy or load balancer, confirm it's configured to forward
-WebSocket connections through unbuffered; see
+<p>Check that the reverse proxy or load balancer in front of the relay passes
+WebSocket upgrades through without buffering; see
 <a href="requirements.html">Requirements</a>. A proxy that works for ordinary HTTP
-traffic can still break this without any error.</p>
+traffic can still break WebSockets without any error. A computer shows why it
+can't connect in Settings, &quot;Remote and account&quot;, and in <code>flockdeck remote status</code>.</p>
 <h2 id="readyz-never-returns-healthy"><code>/readyz</code> never returns healthy</h2>
-<p>With MySQL storage, this means the relay can't reach the database: check
-<code>-database</code> (or <code>FLOCKDECK_RELAY_DATABASE_URL</code>), that the database exists,
-and <code>-database-ca</code> if the connection needs a CA certificate. With the
-embedded database, check that <code>-data</code> points at a directory the relay's
-process can actually write to.</p>
+<p>With MySQL storage, the relay can't reach the database: check <code>-database</code> (or
+<code>FLOCKDECK_RELAY_DATABASE_URL</code>), that the database exists, and <code>-database-ca</code>
+if the database's certificate is signed by a CA of its own. With the embedded
+database, check that <code>-data</code> points at a directory the relay's process can
+write to.</p>
 <h2 id="certificate-errors">Certificate errors</h2>
 <ul>
-<li>Using <code>-acme-domain</code>: the relay needs to be reachable on ports 80 and 443
-directly from the internet for the ACME challenge to complete. Behind a
-proxy or load balancer, use <code>-tls-cert</code>/<code>-tls-key</code> or terminate TLS at the
-proxy instead; see <a href="deploying-the-relay.html">Deploying the relay</a>.</li>
-<li>Using <code>-tls-cert</code>/<code>-tls-key</code>: the relay reloads these when they change, so
-check the files were actually replaced (not just touched) and that the
-process can read them.</li>
-<li>Using <code>-desk-domain</code>: this needs a <em>wildcard</em> certificate covering
-<code>*.relay.example.com</code>, not just the base domain.</li>
+<li>With <code>-acme-domain</code>, the relay has to be reachable on ports 80 and 443
+directly from the internet. Behind a proxy or load balancer, use
+<code>-tls-cert</code>/<code>-tls-key</code> or terminate TLS at the proxy instead; see
+<a href="deploying-the-relay.html">Deploying the relay</a>.</li>
+<li>With <code>-tls-cert</code>/<code>-tls-key</code>, check that the process can read the files.
+Renewed files are picked up within a minute.</li>
 </ul>
 <h2 id="a-computer-registers-with-the-shared-relay-instead-of-yours">A computer registers with the shared relay instead of yours</h2>
 <p>Run <code>flockdeck remote enable</code> with <code>--relay</code> and <code>--client-origin</code> on that
@@ -113,26 +115,24 @@ computer, as in <a href="connecting-desktops.html">Connecting desktops</a>.
 <code>flockdeck remote status</code> prints the relay it uses.</p>
 <h2 id="devices-cant-pair-or-the-client-cant-reach-the-relay">Devices can't pair, or the client can't reach the relay</h2>
 <p>Check that the relay runs with <code>-ide-client-origin</code> set to the origin your
-browser client is served from, and that each computer was enabled with the same
-origin in <code>--client-origin</code>. The client has to be built with your relay's
+browser client is served from, that each computer was enabled with the same
+origin in <code>--client-origin</code>, and that the client was built with your relay's
 address (<code>make web-remote RELAY=wss://relay.example.com</code>).</p>
 <h2 id="new-computers-cant-register">New computers can't register</h2>
-<p>If <code>-registration</code> is <code>invite</code>, every new computer needs a code from
+<p>If <code>-registration</code> is <code>invite</code>, every new account needs a code from
 <code>flockdeck-relay invite</code> first; see <a href="admin-and-invites.html">Admin and invites</a>.
 If it's <code>closed</code>, no new account can be created, but a computer can still join
-an account with a join code. Check <code>-max-hosts</code> too: it is per account, so a
-join fails once that account has that many computers, until one is removed.</p>
+an existing account with a join code. A join fails once the account has
+<code>-max-hosts</code> computers, until one is removed.</p>
 <h2 id="rate-limiting">Rate limiting</h2>
-<p><code>-register-per-hour</code>, <code>-pair-per-minute</code> and <code>-connects-per-minute</code> (see
-<a href="configuration.html">Configuration</a>) are all per source address. Behind a
-proxy, if <code>-trust-proxy</code> isn't set, the relay sees every request as coming
-from the proxy's own address and rate-limits everyone behind it together.
-Turn it on, and make sure the proxy sets the forwarded headers it
-relies on.</p>
+<p>The rate limits (see <a href="configuration.html#limits">Configuration</a>) count per
+client address. Behind a proxy without <code>-trust-proxy</code>, the relay sees every
+request as coming from the proxy and limits everyone behind it together. Turn
+<code>-trust-proxy</code> on, and make sure the proxy sets <code>X-Forwarded-For</code>.
+<code>flockdeck-relay stats</code> shows how many requests each limit has refused.</p>
 <h2 id="still-stuck">Still stuck</h2>
-<p>Check that the relay reports itself healthy (<code>/healthz</code> and <code>/readyz</code>)
-before chasing anything else. A relay that isn't up yet produces symptoms
-that look like every problem above at once.</p>
+<p>Check <code>/healthz</code> and <code>/readyz</code> first. A relay that isn't up yet looks like
+every problem above at once.</p>
 
   </article>
 </main>

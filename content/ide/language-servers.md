@@ -20,8 +20,7 @@ TypeScript and JavaScript, with Node:
 npm install -g typescript-language-server typescript@5
 ```
 
-Keep `typescript@5`: TypeScript 7 has no `tsserver.js`, which the server needs.
-`typescript-language-server` 6.1 needs Node 22.22.2 or later.
+Install `typescript@5`, not TypeScript 7, and use Node 22.22.2 or later.
 
 The host looks for `typescript-language-server` on `PATH`. A host run by
 systemd has its own `PATH`; see [headless.md](headless.md) for adding to it.
@@ -45,18 +44,15 @@ already on it is found the next time you open a file.
 ## What runs
 
 A server starts when a file of its language is first opened, one for each
-checkout. It stops after 10 minutes with no use, and starts again when needed.
-At most four run at once. A server that uses more than 2 GB is stopped. A
-server that crashes is restarted twice, then left stopped with a "Restart" item
-in the status bar. A missing server is written to the host's log.
+checkout, and stops after 10 minutes with no use. At most four run at once. A
+server that stops working shows "<server> stopped. Restart" in the status bar;
+click it to start the server again.
 
-A device that can only watch starts nothing and sends nothing to a server.
+A Watch device starts no server.
 
-The host never runs a server program found inside a project. It tells the
-TypeScript server to use the TypeScript installed beside it, so install
-`typescript@5` as above. Without it the server uses the project's own
-`node_modules`, which runs code from the repository. gopls and tsserver read the
-project's configuration, and gopls runs the `go` command in it.
+The host runs only servers installed outside the project. The TypeScript
+server uses the TypeScript installed beside it, so install `typescript@5` as
+above.
 
 ## Claude Code's own LSP plugins
 
@@ -65,7 +61,6 @@ above. When a session starts and a server such as `gopls` is on `PATH` but its
 plugin is not installed, Claude Code shows a dialog titled "LSP plugin
 recommendation" in the session's terminal. "Yes, install" installs the plugin
 for your whole Claude account (user scope), not only for that session.
-Flockdeck leaves the dialog as Claude Code shows it.
 
 Answer "Not now" or "Never for this plugin" to keep a plugin out, or "Disable
 all LSP recommendations" to stop the dialog. To remove a plugin that was
@@ -75,10 +70,9 @@ installed:
 claude plugin uninstall gopls-lsp@claude-plugins-official
 ```
 
-## Limits
+## Large files, quick fixes and definitions
 
-Files over 384 KB get no code intelligence. Quick fixes are only those that
-edit existing files in the project, and they leave the files unsaved. A
-definition outside the project, such as one in the standard library, is named
-but not opened. TypeScript finds symbols only while one of its files is open,
-and may answer a hover with `any` in the first second after starting.
+Files over 384 KB get no code intelligence. Quick fixes edit existing files in
+the project and leave them unsaved. A definition outside the project, such as
+one in the standard library, is named but not opened. To search TypeScript
+symbols, open one of the project's TypeScript files first.

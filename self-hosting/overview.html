@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Self-hosting the Flockdeck relay | Flockdeck docs</title>
-<meta name="description" content="Flockdeck&#39;s remote access goes through a relay. By default that is the shared relay at remote.flockdeck.ai, which Flockdeck runs. A company that wants remote access to go only through its own infrastructure can run the relay itself. That is Flockdeck Enterprise: the licensed, supported, self-hosted relay, with single sign-on (see Configuration). It is listed on flockdeck.ai as coming soon.">
+<meta name="description" content="Flockdeck&#39;s remote access goes through a relay. By default that is the shared relay at remote.flockdeck.ai, which Flockdeck runs. A company that wants remote access to go only through its own infrastructure can run the relay itself. That is Flockdeck Enterprise: the licensed, supported, self-hosted relay. To run it in production, get in touch through flockdeck.ai for access and support.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Self-hosting the Flockdeck relay | Flockdeck docs">
-<meta property="og:description" content="Flockdeck&#39;s remote access goes through a relay. By default that is the shared relay at remote.flockdeck.ai, which Flockdeck runs. A company that wants remote access to go only through its own infrastructure can run the relay itself. That is Flockdeck Enterprise: the licensed, supported, self-hosted relay, with single sign-on (see Configuration). It is listed on flockdeck.ai as coming soon.">
+<meta property="og:description" content="Flockdeck&#39;s remote access goes through a relay. By default that is the shared relay at remote.flockdeck.ai, which Flockdeck runs. A company that wants remote access to go only through its own infrastructure can run the relay itself. That is Flockdeck Enterprise: the licensed, supported, self-hosted relay. To run it in production, get in touch through flockdeck.ai for access and support.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/self-hosting/overview.html">
 <meta name="twitter:card" content="summary">
@@ -85,47 +85,37 @@
 relay at <code>remote.flockdeck.ai</code>, which Flockdeck runs. A company that wants
 remote access to go only through its own infrastructure can run the relay
 itself. That is Flockdeck Enterprise: the licensed, supported, self-hosted
-relay, with single sign-on (see <a href="configuration.html#single-sign-on">Configuration</a>).
-It is listed on <a href="https://flockdeck.ai/#enterprise">flockdeck.ai</a> as coming
-soon.</p>
-<p>This section is for a platform or ops team working out what self-hosting
-involves: how the relay is deployed and configured, what it needs, and how
-Flockdeck points at it. To run it in production, get in touch through
+relay. To run it in production, get in touch through
 <a href="https://flockdeck.ai/#enterprise">flockdeck.ai</a> for access and support.</p>
+<p>This section is for the platform or ops team that deploys it.</p>
 <h2 id="what-the-relay-does">What the relay does</h2>
 <p>The relay is a single Go program. The Flockdeck host on each computer connects
-out to it over a WebSocket and keeps that connection open, so nothing has to be
-opened on that computer's network. A paired phone or browser connects to the
-relay too, and the relay joins the two connections and copies bytes between
-them. No port is opened on the computer's router, and no VPN is involved.</p>
+out to it over a WebSocket and keeps that connection open. A phone or browser
+paired with that computer connects to the relay too, and the relay joins the
+two connections and copies bytes between them. No port is opened on the
+computer's router, and no VPN is involved.</p>
 <p>Terminal, file and git traffic is encrypted end to end between the device and
-the host, with keys the relay never holds. The relay sees which devices connect
-to which host, when, and how much they send. <a href="security-and-privacy.html">Security and
-privacy</a> has the details.</p>
-<p>The browser client that phones and browsers run is not served by the relay. It
-is static files on hosting of its own, and a self-hosted relay needs its own
-copy; see <a href="connecting-desktops.html">Connecting desktops</a>.</p>
-<p>Running it takes the skills for a small stateful Go service: a binary or a
-container, a place to keep its data, and a certificate.</p>
+the host, with keys the relay never holds. <a href="security-and-privacy.html">Security and
+privacy</a> has what the relay sees.</p>
+<p>The browser client that phones and browsers run is static files on hosting of
+its own, apart from the relay. A self-hosted relay needs its own copy; see
+<a href="connecting-desktops.html">Connecting desktops</a>.</p>
 <h2 id="whats-on-the-following-pages">What's on the following pages</h2>
 <ul>
-<li><a href="requirements.html">Requirements</a>: ports, TLS, DNS and storage.</li>
-<li><a href="deploying-the-relay.html">Deploying the relay</a>: running it as a binary
-or a container, behind a reverse proxy, with your own certificate or with
-the relay's built-in ACME support.</li>
-<li><a href="configuration.html">Configuration</a>: every flag and environment
-variable, in one table.</li>
-<li><a href="storage-and-data.html">Storage and data</a>: the embedded database and the
-MySQL alternative.</li>
-<li><a href="admin-and-invites.html">Admin and invites</a>: the local admin API,
-invites, and usage stats.</li>
-<li><a href="connecting-desktops.html">Connecting desktops</a>: pointing Flockdeck at
-your relay instead of the shared one.</li>
-<li><a href="security-and-privacy.html">Security and privacy</a>: what the relay can
-see, and what it can't.</li>
+<li><a href="requirements.html">Requirements</a>: DNS, TLS and storage.</li>
+<li><a href="deploying-the-relay.html">Deploying the relay</a>: as a binary, a container or
+a Helm chart, and the three ways to terminate TLS.</li>
+<li><a href="configuration.html">Configuration</a>: every flag and environment variable.</li>
+<li><a href="storage-and-data.html">Storage and data</a>: the embedded database, MySQL,
+and how long accounts are kept.</li>
+<li><a href="admin-and-invites.html">Admin and invites</a>: the local admin API, invites,
+stats and deleting accounts.</li>
+<li><a href="connecting-desktops.html">Connecting desktops</a>: the browser client, and
+pointing Flockdeck at your relay.</li>
+<li><a href="security-and-privacy.html">Security and privacy</a>: what the relay can see
+and what it keeps.</li>
 <li><a href="upgrading.html">Upgrading</a>: keeping a self-hosted relay current.</li>
-<li><a href="troubleshooting.html">Troubleshooting</a>: the usual ways a first deploy
-goes wrong.</li>
+<li><a href="troubleshooting.html">Troubleshooting</a>: common problems on a first deploy.</li>
 </ul>
 
   </article>

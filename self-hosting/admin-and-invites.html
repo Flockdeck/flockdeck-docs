@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin and invites | Flockdeck docs</title>
-<meta name="description" content="The relay has a small admin API, separate from the public one that computers and devices talk to.">
+<meta name="description" content="The relay has a small admin API, separate from the public one that computers and devices use.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Admin and invites | Flockdeck docs">
-<meta property="og:description" content="The relay has a small admin API, separate from the public one that computers and devices talk to.">
+<meta property="og:description" content="The relay has a small admin API, separate from the public one that computers and devices use.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/self-hosting/admin-and-invites.html">
 <meta name="twitter:card" content="summary">
@@ -82,80 +82,75 @@
     <p class="eyebrow">Self-hosting</p>
 <h1 id="admin-and-invites">Admin and invites</h1>
 <p class="doc-lede">The relay has a small admin API, separate from the public one that computers
-and devices talk to.</p>
+and devices use.</p>
 <h2 id="the-admin-api">The admin API</h2>
 <p>The admin API listens on <code>-admin-addr</code>, which defaults to loopback
-(<code>127.0.0.1:8081</code>); keep it there, off the network the relay itself is
-reachable from. Reach it from the same machine, or over SSH port
-forwarding, or from a sidecar in the same pod; don't put it behind a public
-reverse proxy. The relay warns if it is listening beyond loopback.</p>
-<p>It's authenticated with a token the relay writes to <code>admin.json</code> in the
-data directory (<code>-data</code>). The relay writes a fresh token on every start and
-removes the file when it stops, so run the admin commands (<code>invite</code>,
-<code>stats</code>, <code>plan</code>, <code>user revoke</code>, <code>account</code> and <code>audit export</code>) where they can read
-<code>-data</code>, for example <code>docker exec &lt;container&gt; /flockdeck-relay invite -data /data</code>. Keep that file as tightly held as you would a root credential:
-anyone with it has full admin access.</p>
+(<code>127.0.0.1:8081</code>). Keep it there. Reach it from the same machine, over SSH
+port forwarding, or from a sidecar in the same pod; don't put it behind a
+public reverse proxy. The relay logs a warning if it is listening beyond
+loopback.</p>
+<p>It's authenticated with a token the relay writes to <code>admin.json</code> in the data
+directory (<code>-data</code>) when it starts, and removes when it stops. Run the admin
+commands (<code>invite</code>, <code>stats</code>, <code>plan</code>, <code>account</code>, <code>desktop</code> and <code>audit export</code>)
+where they can read <code>-data</code>, for example <code>docker exec &lt;container&gt; /flockdeck-relay invite -data /data</code>. Anyone who can read that file has full
+admin access, so hold it as tightly as a root credential.</p>
 <h2 id="inviting-a-computer">Inviting a computer</h2>
-<p>If <code>-registration</code> is set to <code>invite</code> (see <a href="configuration.html">Configuration</a>),
-a new computer can't register itself. An admin has to issue an invite code
-first:</p>
+<p>If <code>-registration</code> is <code>invite</code> (see <a href="configuration.html">Configuration</a>), a
+new computer can't create an account until an admin issues an invite code:</p>
 <pre><code>flockdeck-relay invite -data /data -note &quot;jane's laptop&quot;
 </code></pre>
-<p>The command prints the code and the command that enrols a computer with it.
-<code>--client-origin</code> is included when the relay runs with <code>-ide-client-origin</code>:</p>
+<p>The command prints the code and the command that enrols a computer with it:</p>
 <pre><code>FLOCKDECK_REMOTE_INVITE=&lt;code&gt; flockdeck remote enable --relay https://relay.example.com --client-origin https://app.relay.example.com
 </code></pre>
 <p>Run that on the computer, or have the person enter the code under &quot;Invite
 (optional)&quot; in Settings, &quot;Remote and account&quot;. The code works once.</p>
-<p>The <code>-note</code> is kept with the invite for your own records. <code>stats</code> doesn't print
-it, and the computer that redeems the code doesn't see it.</p>
+<p>The <code>-note</code> is kept with the invite for your own records. The computer that
+redeems the code doesn't see it.</p>
 <h2 id="usage-stats">Usage stats</h2>
 <pre><code>flockdeck-relay stats -data /data
 </code></pre>
-<p>prints the relay's version and uptime, and a summary of what it holds: how
-many accounts, desktops (and how many are connected), devices (and how many
-are notified by push), pairing codes waiting and invites unused, the plans
-if the relay enforces them, and how many requests each limit has refused.
-The refused counts show a proxy that makes every client look like one
-address. <code>-max-hosts</code> and <code>-max-devices</code> are per account, so <code>stats</code> doesn't
-show headroom against them.</p>
-<h2 id="revoking-access">Revoking access</h2>
-<p>To revoke a person, run <code>flockdeck-relay user revoke -data /data sam@example.com</code>. It revokes every device that person paired, and needs a
-relay run with <code>-oidc-issuer</code>, which is how a device is recorded against an
-email; disable them at the identity provider too, or they could pair a
-device again.</p>
-<p><code>flockdeck remote disable</code> turns remote access off on a computer. It stays
+<p>prints the relay's version and uptime, then what it holds: accounts, desktops
+and how many are connected, join codes waiting and invites unused, and how
+many requests each limit has refused since it started. Refusals piling up on
+every limit at once usually mean a proxy is making every client look like one
+address; see <a href="troubleshooting.html#rate-limiting">Troubleshooting</a>.</p>
+<h2 id="desktops">Desktops</h2>
+<pre><code>flockdeck-relay desktop list -data /data -email sam@example.com
+flockdeck-relay desktop remove -data /data DESKTOP
+</code></pre>
+<p><code>desktop list</code> takes an account id or <code>-email</code>, and prints each desktop's id,
+name, when it was last seen and what enrolled it. <code>desktop remove</code> removes one
+desktop and closes its connection; <code>-cascade</code> also removes the desktops it
+enrolled. That computer loses remote access until it joins again with a join
+code.</p>
+<p>On a computer, <code>flockdeck remote disable</code> turns remote access off. It stays
 enrolled, keeps its paired devices, and shows as offline.</p>
 <h2 id="deleting-accounts">Deleting accounts</h2>
-<p>Nothing deletes an account when its last desktop goes. The relay deletes one
-once nothing on it has been used for <code>-account-retention</code> (see <a href="storage-and-data.html#how-long-accounts-are-kept">Storage and
+<p>The relay deletes an account once nothing on it has been used for
+<code>-account-retention</code> (see <a href="storage-and-data.html#how-long-accounts-are-kept">Storage and
 data</a>). To delete one
 yourself:</p>
 <pre><code>flockdeck-relay account delete -data /data -email sam@example.com
 flockdeck-relay account delete -data /data -email sam@example.com -apply -export sam.json
 </code></pre>
 <p>Without <code>-apply</code> it is a dry run that says what would go. <code>-apply</code> needs
-<code>-export</code>, which writes the account's rows out first; the account is deleted only
-after that. A subscribed account is refused unless you give <code>-force</code>, since
-deleting does not cancel a subscription.</p>
-<p><code>account duplicates</code> lists the emails that have more than one account, and
-<code>account dedupe</code> (a dry run without <code>-apply</code>) deletes the unpaid duplicates, with
-the same <code>-export</code> rule. Both are permanent and the export is the only copy, so
-take a database snapshot first.</p>
-<p>When the command runs inside a container with <code>docker exec</code> or <code>kubectl exec</code>,
-a file named with <code>-export FILE</code> is written inside the container, where you
-cannot easily copy it out and where a restart loses it. Give <code>-export - -confirm-exported</code> instead, which writes the export to standard output, and
-redirect that to a file on your own machine:</p>
-<pre><code>kubectl exec deploy/relay -- /flockdeck-relay account dedupe -data /data -apply -export - -confirm-exported &gt; rows.json
+<code>-export</code>, which writes the account's rows out first; the account is deleted
+only after that. An account with a subscription is refused unless you give
+<code>-force</code>, since deleting does not cancel a subscription.</p>
+<p>Inside a container, a file named with <code>-export FILE</code> is written inside the
+container, and a restart loses it. Give <code>-export - -confirm-exported</code> instead,
+which writes the export to standard output, and redirect that to a file on
+your own machine:</p>
+<pre><code>kubectl exec deploy/relay -- /flockdeck-relay account delete ACCOUNT -apply -export - -confirm-exported &gt; rows.json
 </code></pre>
-<p>Standard output is not synced, so check that <code>rows.json</code> is not empty and parses
-as JSON before you rely on it.</p>
+<p>Check that <code>rows.json</code> is not empty and parses as JSON before you rely on it.</p>
 <h2 id="exporting-the-audit-log">Exporting the audit log</h2>
-<p>To export the audit log, run <code>flockdeck-relay audit export -data /data -format csv -o audit.csv</code>. <code>-format</code> is <code>csv</code> (the default) or <code>json</code>; <code>-since</code>
-and <code>-until</code> bound it by a date (<code>2026-09-01</code>) or a time
-(<code>2026-09-01T09:00:00Z</code>); without <code>-o</code> it writes to the standard output. The
-relay does not have to be running with <code>-audit</code>: without it, the command says
-the relay is not keeping the log now, and writes what was kept before.</p>
+<pre><code>flockdeck-relay audit export -data /data -format csv -o audit.csv
+</code></pre>
+<p><code>-format</code> is <code>csv</code> (the default) or <code>json</code>. <code>-since</code> and <code>-until</code> bound it by
+a date (<code>2026-09-01</code>) or a time (<code>2026-09-01T09:00:00Z</code>). Without <code>-o</code> it
+writes to standard output. It works on a relay running without <code>-audit</code> too,
+and writes what was kept before.</p>
 
   </article>
 </main>

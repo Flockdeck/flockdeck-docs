@@ -1,20 +1,20 @@
 # First run
 
-How to install a release of Flockdeck, start it and try each part once.
-To build it yourself, see [build from source](#build-from-source) at the end.
+How to install a release of Flockdeck, start it and try each part once. To
+build it yourself, see [build from source](#build-from-source) at the end.
 
 ## What you need
 
 - git. Version 2.43 works.
-- Claude Code 2.1.269 or later on your PATH, signed in. Permission cards need
-  2.1.336 or later.
+- Claude Code 2.1.269 or later on your PATH, signed in. Permission cards on
+  the phone need 2.1.336 or later and a host on Windows.
 - A browser.
 
 ## Download
 
 Releases are on GitHub, tagged `v*`:
 <https://github.com/Flockdeck/flockdeck/releases/latest>. In the names below,
-`<version>` is the release's tag, such as `v1.0.3`. The download section of the
+`<version>` is the release's tag. The download section of the
 site, <https://flockdeck.ai/#ide>, links the same files and lists each one's
 SHA-256.
 
@@ -34,8 +34,8 @@ Download `checksums.txt` and one file for your system:
 Each holds two programs, `flockdeck`, the host, and `flockdeck-app`, a desktop
 window onto it, with the licence files. The Linux archive also holds the
 headless install script and systemd unit, and the macOS archive a launch agent
-file. You can use the host alone with any browser. The `_web` files are the
-browser client for remote access, and you don't need them here.
+file. You can use the host alone with any browser. You don't need the `_web`
+files here.
 
 ## Check the download
 
@@ -67,14 +67,9 @@ sha256sum --ignore-missing -c checksums.txt
 
 Both print the file's name and `OK`.
 
-`checksums.txt.sig` is an Ed25519 signature of `checksums.txt`. Flockdeck's
-updater checks it against a key built into the program before it installs an
-update.
-
 ## Install
 
-The programs are not code signed, so Windows and macOS warn the first time
-you open them.
+Windows and macOS warn the first time you open the programs.
 
 ### Windows
 
@@ -97,12 +92,11 @@ window. It does not add that folder to your PATH, so give a command such as
 & "$env:LOCALAPPDATA\Programs\Flockdeck IDE\flockdeck.exe" version
 ```
 
-`install.ps1` (`irm https://flockdeck.ai/install.ps1 | iex`) adds its folder to
-your PATH instead.
+`install.ps1` (`irm https://flockdeck.ai/install.ps1 | iex`) installs in
+`%LOCALAPPDATA%\Programs\flockdeck` instead and adds that folder to your PATH.
 
 To run the installer again over an installed copy, first close the desktop
 window and quit the host (Settings, Updates, "Stop every session and quit").
-The installer cannot replace a program that is running.
 
 If Windows shows "Windows protected your PC" when you open the installer or
 one of the programs, click More info, then Run anyway.
@@ -126,8 +120,7 @@ the message about `flockdeck`, and run it again. Do the same for
 ### Linux
 
 The packages install `/usr/bin/flockdeck`, `/usr/bin/flockdeck-app` and a
-systemd user unit, and start nothing. They conflict with a package named
-`flockdeck`, so remove that first.
+systemd user unit, and start nothing.
 
 ```sh
 v=v1.0.3   # the version you downloaded
@@ -151,8 +144,7 @@ cd flockdeck
 
 `install.sh` copies the host to `~/.local/bin/flockdeck`, and `flockdeck-app`
 beside it when the archive holds one; `--no-app` skips the window. Without
-`--no-service` it also installs and starts the systemd user unit, which keeps
-the address line out of the journal. For that, see
+`--no-service` it also installs and starts the systemd user unit. For that, see
 [a machine with no screen](headless.md). The desktop window needs GTK 4 and
 WebKitGTK 6.0; the host does not.
 
@@ -187,9 +179,6 @@ people can read.
 The host listens on 127.0.0.1 only. `--addr 127.0.0.1:8080` picks a fixed port.
 It refuses an address other machines could reach.
 
-If gopls is missing, the host writes `lsp: gopls is not installed` to the
-window and runs without a language server for Go files.
-
 ## Try it
 
 1. Open a project. The first screen says "Open a project" and "Enter a
@@ -213,12 +202,12 @@ window and runs without a language server for Go files.
 4. Answer a permission request. When Claude asks to run a tool, the tab shows
    "waiting: Bash" (or the tool's name) and the status bar says "1 session
    waiting". In the desktop layout you answer in the session's terminal as
-   usual; it has no Allow and Deny card. In a narrow window (a phone, or the
-   browser at about 400 px wide) the page switches to the phone layout: "Needs
-   you" lists the request, and opening it shows a card with the command and
-   Allow and Deny. Allow sends the answer to Claude straight away. Answer
-   within 10 minutes. After that the host lets the request go, Claude keeps
-   asking in the terminal, and the card says "Timed out".
+   usual. In a window narrower than 700 px, such as a phone, the page switches
+   to the phone layout and "Needs you" lists the session. When the host runs
+   on Windows, opening it shows a card with the command and Allow and Deny.
+   Allow sends the answer to Claude straight away. Answer within 10 minutes.
+   After that Claude keeps asking in the terminal, and the card says "Timed
+   out".
 
 5. Look at changes. Alt+3 opens Changes: each changed file with a tick box
    and a Revert link, a commit message box, and Review, Fetch, Pull and Push
@@ -258,35 +247,34 @@ window and runs without a language server for Go files.
 ## Remote access
 
 `flockdeck remote enable`, or Settings, "Remote and account", turns remote
-access on. The first time, the relay at `remote.flockdeck.ai` asks for your
-email address on its own page and shows a confirmation code. Open the link the
-relay emails you and enter the code on the page that opens. The host then
+access on. The first time, Flockdeck shows a link to the relay's page and a
+confirmation code. Enter your email address on that page, open the link the
+relay emails you, and enter the code on the page that opens. The host then
 finishes by itself. [A machine with no screen](headless.md#4-turn-on-remote-access)
 has the steps, and [pairing and roles](pairing.md) covers adding a phone or
 another browser.
 
 ## Subscribe
 
-Remote access has to be on, or have been on, so that this computer has an
-account at the relay. Then open Settings, "Remote and account", and press
-Billing on the Plan row. The subscribe page opens in your browser, or your
-billing page if you already subscribe. On a paired phone or browser it opens in
-a new tab there. Each link works once, for ten minutes, so press Billing again
-for another visit.
+Turn remote access on once, so that this computer has an account at the
+relay. Then open Settings, "Remote and account", and press Billing on the Plan
+row. The subscribe page opens in your browser, or your billing page if you
+already subscribe. On a paired device it opens in a new tab there. Each link
+works once, for ten minutes, so press Billing again for another visit.
 
 With `FLOCKDECK_NO_OPEN` set for the host, Billing on this computer opens
 nothing and says so.
 
 ## Updates
 
-Once a day Flockdeck asks dl.flockdeck.ai whether there is a newer release, and
-GitHub if that fails. It tells you and installs nothing: use Settings, Updates,
-or `flockdeck update`. A download is checked against the release signature
-wherever it comes from.
+Once a day Flockdeck checks for a newer release. It tells you and installs
+nothing: use Settings, Updates, or `flockdeck update`. A download is checked
+against the release signature before it is installed.
 
 To stop the daily check, turn it off in Settings, Updates, or set
 `FLOCKDECK_UPDATE=off` for the host. The variable also stops the host fetching
-a missing desktop window. Check now, Install and `flockdeck update` still work.
+a missing desktop window. "Check now", "Install and restart" and
+`flockdeck update` still work.
 
 ## Stop
 
@@ -304,8 +292,10 @@ does stopping its service.
 ## Reset
 
 Everything the IDE keeps is in one folder: `%APPDATA%\flockdeck-ide` on
-Windows. It holds open projects, sessions, settings, the audit log, logs,
-device keys and the images attached to sessions. To start again from the first screen, stop the host, then:
+Windows, `~/.config/flockdeck-ide` on Linux and
+`~/Library/Application Support/flockdeck-ide` on macOS. It holds open projects,
+sessions, settings, the audit log, logs, device keys and the images attached to
+sessions. To start again from the first screen on Windows, stop the host, then:
 
 ```powershell
 Remove-Item -Recurse -Force "$env:APPDATA\flockdeck-ide"
@@ -345,16 +335,11 @@ that runs `claude auth login`. Follow Claude's prompts there. Flockdeck never
 asks for your Claude password. An `ANTHROPIC_API_KEY` in the host's
 environment overrides a subscription sign-in.
 
-### A warning about a plugin prompt
-
-Claude Code may print a warning about a plugin prompt when a session starts.
-It comes from Claude Code, not Flockdeck.
-
 ## Build from source
 
 You need Go 1.27 (the version in `go.mod`) and Node 24, as well as what is
 listed in [what you need](#what-you-need). The commands below are for
-PowerShell. They are what `make build` runs, so you don't need `make`.
+PowerShell; `make build` does the same where you have `make`.
 
 From the repository root:
 
@@ -367,8 +352,8 @@ $env:CGO_ENABLED = '0'
 go build -o flockdeck.exe ./ide/cmd/flockdeck
 ```
 
-`npm run build` warns that some chunks are larger than 500 kB; the build is
-fine. If you skip it, the program has no client inside, and its page says so.
+If you skip `npm run build`, the program has no client inside, and its page
+says so.
 
 Check the build:
 

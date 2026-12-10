@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connecting desktops | Flockdeck docs</title>
-<meta name="description" content="To use your relay instead of the shared one at remote.flockdeck.ai, each computer running Flockdeck needs the relay&#39;s address and the address of a browser client built for that relay. This page is for Flockdeck v1.0.3.">
+<meta name="description" content="To use your relay instead of the shared one at remote.flockdeck.ai, each computer running Flockdeck needs the relay&#39;s address and the origin of a browser client built for that relay.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Connecting desktops | Flockdeck docs">
-<meta property="og:description" content="To use your relay instead of the shared one at remote.flockdeck.ai, each computer running Flockdeck needs the relay&#39;s address and the address of a browser client built for that relay. This page is for Flockdeck v1.0.3.">
+<meta property="og:description" content="To use your relay instead of the shared one at remote.flockdeck.ai, each computer running Flockdeck needs the relay&#39;s address and the origin of a browser client built for that relay.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/self-hosting/connecting-desktops.html">
 <meta name="twitter:card" content="summary">
@@ -82,8 +82,8 @@
     <p class="eyebrow">Self-hosting</p>
 <h1 id="connecting-desktops">Connecting desktops</h1>
 <p class="doc-lede">To use your relay instead of the shared one at <code>remote.flockdeck.ai</code>, each
-computer running Flockdeck needs the relay's address and the address of a
-browser client built for that relay. This page is for Flockdeck v1.0.3.</p>
+computer running Flockdeck needs the relay's address and the origin of a
+browser client built for that relay.</p>
 <h2 id="host-the-browser-client">Host the browser client</h2>
 <p>Phones and browsers run a client that the relay does not serve. Build one with
 your relay's address in it, from a checkout of
@@ -91,25 +91,29 @@ your relay's address in it, from a checkout of
 computers run:</p>
 <pre><code class="language-sh">make web-remote RELAY=wss://relay.example.com
 </code></pre>
-<p>The files are written to <code>ide/web/dist-remote</code>. Serve them as static files on
-an origin of their own, such as <code>https://app.relay.example.com</code>, with the
-content security policy and other headers in section 8.7 of <code>ide/docs/channel.md</code>
-in the same repository. To publish hashes others can check the build against,
-see <a href="/ide/headless.html#published-hashes-of-the-browser-client">a machine with no screen</a>.</p>
-<p>Start the relay with <code>-ide-client-origin https://app.relay.example.com</code>. The
-relay serves Flockdeck's remote channel only when that is set, and only to a
-client from that origin.</p>
+<p>The files are written to <code>ide/web/dist-remote</code>. Serve them on an origin of
+their own, such as <code>https://app.relay.example.com</code>, on hosting with
+credentials separate from the relay's. The relay's repository has a server for them,
+<code>flockdeck-ide-client</code>, which sets the headers the client needs; run it behind
+something that terminates TLS:</p>
+<pre><code class="language-sh">flockdeck-ide-client -dir ide/web/dist-remote -relay-host relay.example.com
+</code></pre>
+<p>To serve the files from other static hosting, use the content security policy
+and other headers in section 8.7 of <code>ide/docs/channel.md</code> in the Flockdeck
+repository. To publish hashes others can check the build against, see <a href="/ide/headless.html#published-hashes-of-the-browser-client">a
+machine with no screen</a>.</p>
+<p>Start the relay with <code>-ide-client-origin https://app.relay.example.com</code>.</p>
 <h2 id="turn-on-remote-access-against-your-relay">Turn on remote access against your relay</h2>
 <p>On each computer, from a terminal that is not inside Claude Code:</p>
 <pre><code class="language-sh">flockdeck remote enable --relay https://relay.example.com --client-origin https://app.relay.example.com
 </code></pre>
 <p>This registers the computer with your relay and turns remote access on.
-Pairing links then point at your client. You can also change the relay in
+Pairing links then point at your client. The relay can also be changed in
 Settings, &quot;Remote and account&quot;, at the computer itself; the client origin is
 set only by the command.</p>
-<p>If the relay runs with <code>-registration invite</code>, it needs an invite code from an
-admin (see <a href="admin-and-invites.html">Admin and invites</a>). Give it in the
-command's environment, or under &quot;Invite (optional)&quot; in Settings:</p>
+<p>If the relay runs with <code>-registration invite</code>, a new account needs an invite
+code from an admin (see <a href="admin-and-invites.html">Admin and invites</a>). Give it
+in the command's environment, or under &quot;Invite (optional)&quot; in Settings:</p>
 <pre><code class="language-sh">FLOCKDECK_REMOTE_INVITE=&lt;code&gt; flockdeck remote enable --relay https://relay.example.com --client-origin https://app.relay.example.com
 </code></pre>
 <p>Pairing a phone or browser then works as in
@@ -120,21 +124,21 @@ account. To add it to an existing account, make a join code on the first
 computer: Settings, &quot;Remote and account&quot;, &quot;Join code for another computer&quot;,
 Create code. On the second computer, enter the code under &quot;Join code from
 another computer&quot;, or set <code>FLOCKDECK_REMOTE_JOIN</code> for the <code>enable</code> command.
-Joining never needs an invite and works with <code>-registration closed</code>.
-<code>-max-hosts</code> is per account, so a join fails once the account has that many
-computers.</p>
-<h2 id="joining-by-email">Joining by email</h2>
+Joining needs no invite and works with <code>-registration closed</code>. A join fails
+once the account has <code>-max-hosts</code> computers.</p>
+<p><code>flockdeck remote desktops</code> lists the computers on the account, and
+<code>flockdeck remote remove &lt;desktop&gt;</code> takes one off it.</p>
+<h2 id="on-a-relay-that-verifies-email">On a relay that verifies email</h2>
 <p>On a relay run with <code>-require-verified-registration</code>, <code>flockdeck remote enable</code>
 prints the address of a page on the relay and a confirmation code, then waits.
-Type your email address on that page, open the link the relay emails you, and
+Enter your email address on that page, open the link the relay emails you, and
 enter the code on the page it opens. If the address already has an account,
-the computer joins it, with the same plan.</p>
+the computer joins it.</p>
 <h2 id="moving-a-computer-to-another-relay">Moving a computer to another relay</h2>
 <p>Run <code>flockdeck remote enable</code> with the other relay's <code>--relay</code> and
 <code>--client-origin</code>, or change the relay in Settings, &quot;Remote and account&quot;. The
-computer registers with the new relay. Every device paired with it has to pair
-again, because a pairing belongs to the relay and client it was made on. To go
-back to the shared relay:</p>
+computer registers with the new relay, and every device paired with it pairs
+again. To go back to the shared relay:</p>
 <pre><code class="language-sh">flockdeck remote enable --relay https://remote.flockdeck.ai --client-origin https://app.flockdeck.ai
 </code></pre>
 <h2 id="checking-which-relay-a-computer-uses">Checking which relay a computer uses</h2>

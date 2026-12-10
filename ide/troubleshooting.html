@@ -103,8 +103,8 @@ in the state directory: <code>%APPDATA%\flockdeck-ide</code> on Windows,
 <td>One host runs per user. Use the address the running one printed, or stop it first.</td>
 </tr>
 <tr>
-<td><code>flockdeck remote</code> cannot find the host</td>
-<td>The command and the host use different config directories. Check <code>XDG_CONFIG_HOME</code>.</td>
+<td><code>flockdeck remote status</code> says &quot;Remote access is off, or the host is not running&quot; while it is on</td>
+<td>The command and the host use different config directories. Set <code>XDG_CONFIG_HOME</code> the same for both.</td>
 </tr>
 <tr>
 <td>Remote shows &quot;Not connected to the relay&quot;</td>
@@ -112,7 +112,7 @@ in the state directory: <code>%APPDATA%\flockdeck-ide</code> on Windows,
 </tr>
 <tr>
 <td>&quot;this copy cannot be replaced&quot; on update</td>
-<td>A package manager installed it. Update it with the package manager.</td>
+<td>Flockdeck cannot write to its own folder, as with a copy a package manager installed. Update it the way it was installed.</td>
 </tr>
 <tr>
 <td>&quot;Update failed&quot;</td>
