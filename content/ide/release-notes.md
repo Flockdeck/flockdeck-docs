@@ -1,17 +1,16 @@
-# Release notes for v1.0.1
+# Release notes for v1.0.2
 
-This release fixes what v1.0.0 got wrong or left out. It is a normal update from v1.0.0 and from v0.9.4. The notes for v1.0.0 still apply to a copy coming from v0.9.4: which commands are gone, what moves across and what does not.
+Small fixes, most of them found by running the released v1.0.1 from start to finish. It is a normal update from v1.0.1, v1.0.0 and v0.9.4. The notes for v1.0.0 still apply to a copy coming from v0.9.4.
 
 ## What changed
 
-- `FLOCKDECK_UPDATE=off` now stops the daily check for a new release as well as the download of a missing window. Asking by running `flockdeck update`, or in Settings, still works.
-- The update check asks dl.flockdeck.ai first, as the old app did, and uses GitHub when the site does not answer. Downloads are verified as before.
-- Dialogs keep focus on the page when a button disables itself, and the Restart dialog starts on Cancel rather than Restart.
-- A merge no longer shows "Blocked: There is nothing to merge." above "Merged as".
-- The new-session button names the checkout the session will use.
-- Settings says in plain words when the relay cannot be reached, instead of showing a network error.
-- A new worktree cannot be named `@`, which git reads as the current commit.
-
-## The old app's `flockdeck-chat.exe`
-
-On Windows, a folder that held the old app may still have `flockdeck-chat.exe` beside `flockdeck.exe`. This version neither uses nor removes it. You can delete it once no copy of the old app is running.
+- A failed commit, fetch, pull or push shows git's message once instead of twice.
+- Committing files that git finds no change in now says "Git found nothing to commit in the files you ticked." This can happen when a file has only had its line endings changed.
+- A file opened from a worktree names the worktree in its breadcrumb, so it no longer looks like the project folder's copy.
+- The "Turn remote access off?" and "Change relay?" dialogs start on Cancel.
+- `flockdeck --version` and `flockdeck -version` print the version, as v0.9 did.
+- The usage text says that `-C <dir>` ignores the directory. It is still accepted so that old shortcuts work.
+- Settings > Notifications no longer writes an error to the host log when remote access is off.
+- Settings > Updates lists every version in the same form, without a leading `v`.
+- On Linux, the install script adds the app-menu entry even though the download has no icon. The entry describes Flockdeck as an IDE for Claude Code.
+- On a system with no build, the install script points at the releases page instead of a `go install` command that did not work.
