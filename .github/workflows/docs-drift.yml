@@ -1,15 +1,12 @@
-# Upstream docs drift, daily: is the site behind what flockdeck and the relay
-# have actually released? Each check keeps ONE tracking issue -- opened when
-# the docs are behind, edited when what is behind changes, closed when they
-# catch up, and untouched (no comment) on a run that finds the same thing.
-# Not a PR gate: whether flockdeck cut a release is not something a docs PR
-# caused. docs-guards.yml is the PR-time half.
+# Daily: is the site behind what flockdeck and the relay have released? Each
+# check keeps one tracking issue: opened when the docs are behind, edited when
+# what is behind changes, closed when they catch up, and left alone on a run
+# that finds the same thing. docs-guards.yml is the pull request half.
 #
-# A job that cannot run (a release has no tarball, a tool bug) fails red
-# rather than opening an issue: that is a broken guard, not drifted docs, and
-# it should not be able to look like "all current". The exception is the relay
-# job's credential: it is skipped until RELAY_GHCR_READ_USER is set, and a
-# credential that later stops working opens the relay-credential issue.
+# A job that cannot run (a tool bug, say) fails red rather than opening an
+# issue, so a broken guard never looks like "all current". The relay job is the
+# exception: it is skipped until RELAY_GHCR_READ_USER is set, and a credential
+# that stops working opens the relay-credential issue.
 name: Docs drift
 
 on:
@@ -163,7 +160,7 @@ jobs:
               echo
               cat "$RUNNER_TEMP/findings"
               echo
-              echo "Document the flag, or -- if it is deliberately left out -- add it to \`tools/docdrift/allow-relay-flags.txt\` with a reason."
+              echo "Document the flag, or, if it is left out on purpose, add it to \`tools/docdrift/allow-relay-flags.txt\` with a reason."
               echo
               echo "Tracked by the *Docs drift* workflow; it closes this issue itself once the page agrees."
             } >"$RUNNER_TEMP/body.md"

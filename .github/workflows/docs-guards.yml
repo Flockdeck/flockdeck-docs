@@ -1,18 +1,17 @@
-# Docs drift guards, on pull requests: catch a PR that leaves the docs
-# disagreeing with the code they describe. See tools/docdrift and the README.
+# Docs drift guards on pull requests: a PR that leaves the docs disagreeing
+# with the code they describe fails here. See tools/docdrift and the README.
 #
-# Deliberately separate from ci.yml, whose "Check the site" job is the one
-# branch protection requires by name -- nothing here renames or replaces it.
-# To make a guard gating, add its job name below to the required checks.
+# Separate from ci.yml, whose "Check the site" job is the one branch protection
+# requires by name. To make a guard required, add its job name below.
 #
-# None of these may go red because *flockdeck* moved on while an unrelated PR
-# sat open; that is what docs-drift.yml, on a schedule, is for:
-#   - "Generated files match" compares against the flockdeck version stamped
-#     in .docs-generated-from, not the newest release.
-#   - the relay check compares against the relay's newest release, so it
-#     fails only on findings the PR adds (the same check is run on the base
-#     branch's docs and the two are diffed).
-# No secret is used: this runs for fork PRs too, with a read-only token.
+# Neither guard goes red because flockdeck or the relay moved on while a PR
+# was open; docs-drift.yml checks that on a schedule.
+#   - "Generated files match" compares against the flockdeck stamped in
+#     .docs-generated-from, not the newest release.
+#   - "Relay flags are documented" compares against the checked-in snapshot,
+#     and fails only on findings the PR adds: the same check runs on the base
+#     branch's page and the two are diffed.
+# No secret is used, so fork PRs run it too, with a read-only token.
 name: Docs guards
 
 on:
