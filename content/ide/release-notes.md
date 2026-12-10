@@ -1,16 +1,10 @@
-# Release notes for v1.0.2
+# Release notes for v1.0.3
 
-Small fixes, most of them found by running the released v1.0.1 from start to finish. It is a normal update from v1.0.1, v1.0.0 and v0.9.4. The notes for v1.0.0 still apply to a copy coming from v0.9.4.
+This release lets you subscribe from Flockdeck 1.0. It is a normal update from v1.0.2 and earlier, including v0.9.4. The notes for v1.0.0 still apply to a copy coming from v0.9.4.
 
 ## What changed
 
-- A failed commit, fetch, pull or push shows git's message once instead of twice.
-- Committing files that git finds no change in now says "Git found nothing to commit in the files you ticked." This can happen when a file has only had its line endings changed.
-- A file opened from a worktree names the worktree in its breadcrumb, so it no longer looks like the project folder's copy.
-- The "Turn remote access off?" and "Change relay?" dialogs start on Cancel.
-- `flockdeck --version` and `flockdeck -version` print the version, as v0.9 did.
-- The usage text says that `-C <dir>` ignores the directory. It is still accepted so that old shortcuts work.
-- Settings > Notifications no longer writes an error to the host log when remote access is off.
-- Settings > Updates lists every version in the same form, without a leading `v`.
-- On Linux, the install script adds the app-menu entry even though the download has no icon. The entry describes Flockdeck as an IDE for Claude Code.
-- On a system with no build, the install script points at the releases page instead of a `go install` command that did not work.
+- The Billing button in Settings > Remote and account now opens the subscribe page, or your billing page if you already subscribe. On the computer Flockdeck runs on, it opens in your browser; on a paired phone or browser, in a new tab there. Before, it opened a page on the relay that needs a paired browser, which 1.0 does not set up. The account, sign-in and email invite pages are still the relay's and still need one.
+- Each press asks the relay for a new link, which works once, within ten minutes. The audit log records that one was asked for, without the link.
+
+With a relay that has no billing, such as one your company runs, the button opens the relay's own page as before and says why.

@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.2 | Flockdeck docs</title>
-<meta name="description" content="Small fixes, most of them found by running the released v1.0.1 from start to finish. It is a normal update from v1.0.1, v1.0.0 and v0.9.4. The notes for v1.0.0 still apply to a copy coming from v0.9.4.">
+<title>Release notes for v1.0.3 | Flockdeck docs</title>
+<meta name="description" content="This release lets you subscribe from Flockdeck 1.0. It is a normal update from v1.0.2 and earlier, including v0.9.4. The notes for v1.0.0 still apply to a copy coming from v0.9.4.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.2 | Flockdeck docs">
-<meta property="og:description" content="Small fixes, most of them found by running the released v1.0.1 from start to finish. It is a normal update from v1.0.1, v1.0.0 and v0.9.4. The notes for v1.0.0 still apply to a copy coming from v0.9.4.">
+<meta property="og:title" content="Release notes for v1.0.3 | Flockdeck docs">
+<meta property="og:description" content="This release lets you subscribe from Flockdeck 1.0. It is a normal update from v1.0.2 and earlier, including v0.9.4. The notes for v1.0.0 still apply to a copy coming from v0.9.4.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
@@ -100,7 +100,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.2</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.3</a></li>
       
     </ol>
   </div>
@@ -109,21 +109,14 @@
 
   <article class="prose">
     <p class="eyebrow">Flockdeck IDE</p>
-<h1 id="release-notes-for-v102">Release notes for v1.0.2</h1>
-<p class="doc-lede">Small fixes, most of them found by running the released v1.0.1 from start to finish. It is a normal update from v1.0.1, v1.0.0 and v0.9.4. The notes for v1.0.0 still apply to a copy coming from v0.9.4.</p>
+<h1 id="release-notes-for-v103">Release notes for v1.0.3</h1>
+<p class="doc-lede">This release lets you subscribe from Flockdeck 1.0. It is a normal update from v1.0.2 and earlier, including v0.9.4. The notes for v1.0.0 still apply to a copy coming from v0.9.4.</p>
 <h2 id="what-changed">What changed</h2>
 <ul>
-<li>A failed commit, fetch, pull or push shows git's message once instead of twice.</li>
-<li>Committing files that git finds no change in now says &quot;Git found nothing to commit in the files you ticked.&quot; This can happen when a file has only had its line endings changed.</li>
-<li>A file opened from a worktree names the worktree in its breadcrumb, so it no longer looks like the project folder's copy.</li>
-<li>The &quot;Turn remote access off?&quot; and &quot;Change relay?&quot; dialogs start on Cancel.</li>
-<li><code>flockdeck --version</code> and <code>flockdeck -version</code> print the version, as v0.9 did.</li>
-<li>The usage text says that <code>-C &lt;dir&gt;</code> ignores the directory. It is still accepted so that old shortcuts work.</li>
-<li>Settings &gt; Notifications no longer writes an error to the host log when remote access is off.</li>
-<li>Settings &gt; Updates lists every version in the same form, without a leading <code>v</code>.</li>
-<li>On Linux, the install script adds the app-menu entry even though the download has no icon. The entry describes Flockdeck as an IDE for Claude Code.</li>
-<li>On a system with no build, the install script points at the releases page instead of a <code>go install</code> command that did not work.</li>
+<li>The Billing button in Settings &gt; Remote and account now opens the subscribe page, or your billing page if you already subscribe. On the computer Flockdeck runs on, it opens in your browser; on a paired phone or browser, in a new tab there. Before, it opened a page on the relay that needs a paired browser, which 1.0 does not set up. The account, sign-in and email invite pages are still the relay's and still need one.</li>
+<li>Each press asks the relay for a new link, which works once, within ten minutes. The audit log records that one was asked for, without the link.</li>
 </ul>
+<p>With a relay that has no billing, such as one your company runs, the button opens the relay's own page as before and says why.</p>
 
   </article>
 </main>
