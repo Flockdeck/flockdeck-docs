@@ -7,7 +7,6 @@ describe release `v1.0.3`. `first-run.md`, `headless.md` and
 repository and have been edited here since.
 
 - [Install](install.md)
-- [Updating from the desktop app](updating.md)
 - [First run](first-run.md)
 - [A machine with no screen](headless.md)
 - [Pairing and roles](pairing.md)

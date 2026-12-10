@@ -1,9 +1,7 @@
 # Release notes for v1.0.3
 
-This release lets you subscribe from Flockdeck 1.0. It updates v1.0.2 and
-earlier versions as usual, v0.9.4 included. If you are coming from v0.9.4,
-read [the v1.0.0 notes](https://github.com/Flockdeck/flockdeck/releases/tag/v1.0.0)
-and [updating from the desktop app](updating.md) too.
+This release lets you subscribe from Flockdeck 1.0. It updates earlier
+versions as usual.
 
 ## What changed
 

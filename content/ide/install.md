@@ -19,7 +19,7 @@ can also unpack the zip for your processor (amd64 or arm64) into any folder.
 ## Linux
 
 Install the `.deb` or `.rpm`. The package is `flockdeck-ide`. It conflicts
-with the old app's `flockdeck` package, so remove that first. To keep the host
+with a package named `flockdeck`, so remove that first. To keep the host
 running:
 
 ```sh
@@ -35,9 +35,3 @@ copy installed from a package with the package manager.
 Unpack the `.tar.gz` or `.zip`. The first time you open `flockdeck`, macOS
 blocks it until you allow it in System Settings, under Privacy & Security.
 [First run](first-run.md#macos) has the steps.
-
-## Coming from the old app
-
-[Updating from the desktop app](updating.md) lists what moves across and how to
-go back. Your earlier Claude conversations can be resumed. Both programs are
-called `flockdeck`, so keep them in different folders if you keep both.
