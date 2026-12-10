@@ -90,7 +90,19 @@ It prints the version.
 
 The installer puts both programs in `%LOCALAPPDATA%\Programs\Flockdeck IDE`,
 for you only, and adds Flockdeck to the Start menu, which opens the desktop
-window.
+window. It does not add that folder to your PATH, so give a command such as
+`flockdeck serve` or `flockdeck remote` with its full path:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Flockdeck IDE\flockdeck.exe" version
+```
+
+`install.ps1` (`irm https://flockdeck.ai/install.ps1 | iex`) adds its folder to
+your PATH instead.
+
+To run the installer again over an installed copy, first close the desktop
+window and quit the host (Settings, Updates, "Stop every session and quit").
+The installer cannot replace a program that is running.
 
 If Windows shows "Windows protected your PC" when you open the installer or
 one of the programs, click More info, then Run anyway.
@@ -283,13 +295,17 @@ how many sessions are running. Their current turns are lost, and the
 conversations can be resumed. The host exits and the page shows a "Lost
 connection to <computer>" box. To use Flockdeck again, run `flockdeck serve`
 and open the address it prints. A new host has a new token, so the old tab asks
-for that address.
+for that address. In the desktop window, close the window and open Flockdeck
+again, which starts the host.
+
+Ctrl+C in the window where `flockdeck serve` runs also quits the host, and so
+does stopping its service.
 
 ## Reset
 
 Everything the IDE keeps is in one folder: `%APPDATA%\flockdeck-ide` on
-Windows. It holds open projects, sessions, settings, the audit log, logs and
-device keys. To start again from the first screen, stop the host, then:
+Windows. It holds open projects, sessions, settings, the audit log, logs,
+device keys and the images attached to sessions. To start again from the first screen, stop the host, then:
 
 ```powershell
 Remove-Item -Recurse -Force "$env:APPDATA\flockdeck-ide"

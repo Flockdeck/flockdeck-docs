@@ -115,8 +115,8 @@ flockdeck remote enable
 flockdeck remote status
 ```
 
-`status` should say `connected`, a moment after `enable`. Both commands print
-the account line, with the account's email address partly masked.
+`status` says `connected` once the host has reached the relay. Both commands
+print the account line, with the account's email address partly masked.
 
 The first time, the live relay needs a verified email address to create an
 account, and `enable` prints three steps and then waits:

@@ -40,10 +40,10 @@ in the status bar. A missing server is written to the host's log.
 A device that can only watch starts nothing and sends nothing to a server.
 
 The host never runs a server program found inside a project. It tells the
-TypeScript server to use the TypeScript installed beside it. If there is none
-there, the server uses the project's own `node_modules`, which runs code from
-the repository. gopls and tsserver read the project's configuration, and gopls
-runs the `go` command in it.
+TypeScript server to use the TypeScript installed beside it, so install
+`typescript@5` as above. Without it the server uses the project's own
+`node_modules`, which runs code from the repository. gopls and tsserver read the
+project's configuration, and gopls runs the `go` command in it.
 
 ## Claude Code's own LSP plugins
 
