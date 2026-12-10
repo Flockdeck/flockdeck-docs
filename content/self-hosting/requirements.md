@@ -2,61 +2,54 @@
 
 What a self-hosted relay needs before you deploy it.
 
-## A domain, and DNS you control
+## Two hostnames, and DNS you control
 
 The relay serves everything from the root of one hostname, for example
-`relay.example.com`, not from a subpath of a site you already run. Point
-that hostname's A/AAAA record at wherever the relay will listen: the relay
-itself (with its built-in ACME support) or a load balancer or reverse proxy
-in front of it.
+`relay.example.com`, not from a subpath of a site you already run. Point that
+hostname's A/AAAA record at the relay itself (with its built-in ACME support)
+or at a load balancer or reverse proxy in front of it.
 
-If you want each paired desktop to get its own subdomain (`-desk-domain`,
-see [Configuration](configuration.html)), you'll also need a wildcard record
-(`*.relay.example.com`) and a wildcard certificate to match. This is
-optional; the relay works without it.
+The browser client needs an origin of its own, for example
+`app.relay.example.com`, on separate static hosting. See [Connecting
+desktops](connecting-desktops.html).
 
 ## TLS
 
-The relay needs to be reachable over HTTPS. There are three ways to get
-there, covered in [Deploying the relay](deploying-the-relay.html):
+The relay has to be reachable over HTTPS. There are three ways to get there,
+covered in [Deploying the relay](deploying-the-relay.html):
 
-- the relay's own built-in ACME client, if it's the thing your DNS record
-  points straight at;
-- your own certificate and key, which the relay reloads without a restart
-  when the files change; or
-- a reverse proxy or load balancer in front of it that terminates TLS
-  itself, with the relay behind it on plain HTTP.
+- the relay's own ACME client, if your DNS record points straight at it;
+- your own certificate and key, which the relay picks up again when the files
+  are renewed; or
+- a reverse proxy or load balancer in front of it that terminates TLS, with
+  the relay behind it on plain HTTP.
 
-Whichever you choose, WebSocket upgrades have to reach the relay unbuffered,
-because that's how a desktop's connection and a browser's both stay open. A
-proxy that buffers or times out long-lived connections will break both.
+Whichever you choose, WebSocket upgrades have to reach the relay and responses
+must not be buffered: desktops and devices both hold long-lived WebSocket
+connections.
 
 ## Compute
 
-The relay is a single small Go binary with modest resource needs, closer
-to a sidecar than a service you'd size a cluster around. It keeps no
-per-request state beyond the open tunnels themselves, so it scales with the
-number of connected desktops and devices, not with traffic volume.
+One small Go process. In a container, set `-memory-limit` a little under the
+container's own limit; see [Configuration](configuration.html).
 
 ## Storage
 
-By default the relay keeps its state (paired desktops, devices, sessions)
-in an embedded database file on disk, with no separate database server.
-MySQL 8 or later is supported as well, for a deployment that wants its state
-in a database it already operates. See [Storage and
+By default the relay keeps its state (accounts, desktops, join codes and
+invites) in an embedded database file on disk, with no separate database
+server. MySQL 8 or later works as well. See [Storage and
 data](storage-and-data.html).
 
-Either way, the relay's data directory needs to survive restarts and
-redeploys: losing it forgets every paired desktop and device.
+Either way, the data has to survive restarts and redeploys: losing it means
+every desktop enrols again.
 
 ## Push notifications (optional)
 
-If you want the relay to send push notifications to paired phones when an
-agent is waiting, it needs a VAPID key pair, which the relay can generate
-for you. See [Configuration](configuration.html).
+For push notifications to paired phones and browsers, the relay needs a VAPID
+key pair, which `flockdeck-relay vapid-keys` makes, and outbound HTTPS to the
+browsers' push services. See [Configuration](configuration.html#push-notifications).
 
 ## What you don't need
 
 No database migrations to run by hand, no message queue, no separate cache.
-The relay is one process and one data directory, and always exactly one
-process: no clustering.
+The relay runs as exactly one process.

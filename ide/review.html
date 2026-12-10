@@ -1,0 +1,158 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git and review | Flockdeck docs</title>
+<meta name="description" content="Changes (Alt&#43;3) lists the uncommitted files of the open checkout, with the commit box and Fetch, Pull and Push. Review shows a worktree&#39;s checks, its diff against the branch it merges into, and the merge. This page covers reading history, staging parts of a file, and sending review comments to a session.">
+<link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0F1418">
+<meta property="og:title" content="Git and review | Flockdeck docs">
+<meta property="og:description" content="Changes (Alt&#43;3) lists the uncommitted files of the open checkout, with the commit box and Fetch, Pull and Push. Review shows a worktree&#39;s checks, its diff against the branch it merges into, and the merge. This page covers reading history, staging parts of a file, and sending review comments to a session.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://docs.flockdeck.ai/ide/review.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://docs.flockdeck.ai/ide/review.html">
+<link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.css">
+
+</head>
+<body>
+
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="wordmark" href="/"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><circle fill="#93A1A9" cx="9" cy="5.5" r="3.3"/><circle fill="#93A1A9" cx="16" cy="10.75" r="3.3"/><circle fill="#93A1A9" cx="16" cy="21.25" r="3.3"/><circle fill="#93A1A9" cx="9" cy="26.5" r="3.3"/><circle fill="#4FD1DB" cx="23" cy="16" r="3.3"/></svg>Flockdeck <span class="tag">docs</span></a>
+  <nav aria-label="Site">
+    <a href="/ide/install.html">Using Flockdeck</a>
+    <a href="/self-hosting/overview.html">Self-hosting</a>
+    <a href="https://flockdeck.ai/">flockdeck.ai</a>
+    <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
+  </nav>
+</header>
+
+
+<main class="wrap docs-shell" id="main">
+  
+<nav class="docs-nav" aria-label="Documentation">
+  
+  <div class="docs-nav-group">
+    <p class="eyebrow">Using Flockdeck</p>
+    <ol>
+      <li><a href="/ide/install.html">Install</a></li>
+      <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
+      <li><a href="/ide/pairing.html">Pairing and roles</a></li>
+      <li><a href="/ide/phone.html">Phone</a></li>
+      <li><a href="/ide/editor.html">Editing</a></li>
+      <li><a href="/ide/review.html" aria-current="page">Git and review</a></li>
+      <li><a href="/ide/language-servers.html">Language servers</a></li>
+      <li><a href="/ide/keys.html">Keys</a></li>
+      <li><a href="/ide/settings.html">Settings</a></li>
+      <li><a href="/ide/security.html">Security and encryption</a></li>
+      <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.5</a></li>
+      
+    </ol>
+  </div>
+  
+  <div class="docs-nav-group">
+    <p class="eyebrow">Self-hosting</p>
+    <ol>
+      <li><a href="/self-hosting/overview.html">Self-hosting the Flockdeck relay</a></li>
+      <li><a href="/self-hosting/requirements.html">Requirements</a></li>
+      <li><a href="/self-hosting/deploying-the-relay.html">Deploying the relay</a></li>
+      <li><a href="/self-hosting/configuration.html">Configuration</a></li>
+      <li><a href="/self-hosting/storage-and-data.html">Storage and data</a></li>
+      <li><a href="/self-hosting/admin-and-invites.html">Admin and invites</a></li>
+      <li><a href="/self-hosting/connecting-desktops.html">Connecting desktops</a></li>
+      <li><a href="/self-hosting/security-and-privacy.html">Security and privacy</a></li>
+      <li><a href="/self-hosting/upgrading.html">Upgrading</a></li>
+      <li><a href="/self-hosting/troubleshooting.html">Troubleshooting</a></li>
+      
+    </ol>
+  </div>
+  
+</nav>
+
+  <article class="prose">
+    <p class="eyebrow">Using Flockdeck</p>
+<h1 id="git-and-review">Git and review</h1>
+<p class="doc-lede">Changes (Alt+3) lists the uncommitted files of the open checkout, with the
+commit box and Fetch, Pull and Push. Review shows a worktree's checks, its
+diff against the branch it merges into, and the merge. This page covers
+reading history, staging parts of a file, and sending review comments to a
+session.</p>
+<h2 id="history">History</h2>
+<p>History, next to Review in Changes, lists the commits of the open checkout.
+&quot;Show history&quot; in a worktree's menu lists that worktree's commits. For one
+file, &quot;Show history&quot; is in the editor's menu, the file's tab menu, the file
+tree and the menu of a row in Changes. A file's history follows it through
+renames.</p>
+<p>Each row has the commit's subject, author, date and short id. Load more shows
+the next 100 commits. The menu on a row has Show commit, Copy commit id, and
+for a file's history, Show diff of this file.</p>
+<p>A commit opens in a tab with its author, date, message and the files it
+changed. Click a file for the diff of that commit.</p>
+<h2 id="blame">Blame</h2>
+<p>&quot;Annotate with git blame&quot;, in the editor's menu, shows the date and author of
+the commit that last changed each line, beside the line numbers. Lines you have
+changed and not committed say &quot;Not committed&quot;, also before you save. Click an
+annotation to open its commit, or use &quot;Show commit&quot; in the menu on a line. The
+same menu item, now &quot;Hide annotations&quot;, turns them off.</p>
+<h2 id="stage-unstage-and-revert-part-of-a-file">Stage, unstage and revert part of a file</h2>
+<p>Open a file's diff from Changes. Each hunk of a change that is not staged has
+Stage and &quot;Revert...&quot;. Each hunk of a staged change has Unstage. When a file
+has both, &quot;Not staged&quot; and &quot;Staged&quot; above the diff switch between them.</p>
+<p>Revert asks first: the hunk's unstaged changes are lost. If the file changed
+after the diff was shown, the hunk is refused. Look at the diff again. A file
+with a merge conflict, a file not yet in git, and a staged rename are staged or
+unstaged whole. A Watch device sees the buttons but cannot use them.</p>
+<h2 id="comments-for-a-session">Comments for a session</h2>
+<p>Review the diff the way you would review a colleague's, then hand the comments
+to the Claude session working in that worktree. This works in the branch diff
+under Review, in a file's diff from Changes, and on the phone's Review screen.</p>
+<ol>
+<li>Click a line's number to comment on it. To comment on several lines, click
+the first number, then Shift-click the last. On the phone, tap a line's
+number; a comment there covers one line.</li>
+<li>Type the comment and press Comment, or Ctrl+Enter. Esc cancels. A saved
+comment shows under its lines, with Edit and Delete.</li>
+<li>The bar above the diff counts the draft comments. Press &quot;Send to&quot; with the
+session's name. When more than one session works in the worktree, choose
+one first.</li>
+</ol>
+<p>The session gets every draft of the worktree as one prompt: each file and line,
+the lines quoted, then your comment. The drafts are then deleted. Sending waits
+while the session is starting, or asking you something: answer it first.</p>
+<p>Drafts are kept by the host, so the desk and the phone show the same ones, and
+closing the window loses none. When lines change after you comment on them,
+the comment is listed above the diff as outdated, and the prompt says those
+lines have changed. Removing the worktree deletes its drafts. Comments need an
+Owner device.</p>
+
+  </article>
+</main>
+
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Flockdeck documentation.<br>
+       <span class="foot-note">Flockdeck is free, with its source available for noncommercial use.</span></p>
+    <nav aria-label="Footer">
+      <a href="https://flockdeck.ai/">flockdeck.ai</a>
+      <a href="https://flockdeck.ai/privacy.html">Privacy</a>
+      <a href="https://flockdeck.ai/terms.html">Terms</a>
+      <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
+    </nav>
+    <div class="foot-legal">
+      <p>© 2026 Jim Wright</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

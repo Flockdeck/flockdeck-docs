@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Self-hosting the Flockdeck relay | Flockdeck docs</title>
-<meta name="description" content="Flockdeck Remote normally goes through the shared relay at remote.flockdeck.ai: your desktop dials out to it, and your phone or laptop reaches your desktop through it. Flockdeck operates that relay. Only terminal traffic is end-to-end encrypted through it; everything else, the state of your panes included, passes through decrypted. See Security and privacy.">
+<meta name="description" content="Flockdeck&#39;s remote access goes through a relay. By default that is the shared relay at remote.flockdeck.ai, which Flockdeck runs. A company that wants remote access to go only through its own infrastructure can run the relay itself. That is Flockdeck Enterprise: the licensed, supported, self-hosted relay. To run it in production, get in touch through flockdeck.ai for access and support.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Self-hosting the Flockdeck relay | Flockdeck docs">
-<meta property="og:description" content="Flockdeck Remote normally goes through the shared relay at remote.flockdeck.ai: your desktop dials out to it, and your phone or laptop reaches your desktop through it. Flockdeck operates that relay. Only terminal traffic is end-to-end encrypted through it; everything else, the state of your panes included, passes through decrypted. See Security and privacy.">
+<meta property="og:description" content="Flockdeck&#39;s remote access goes through a relay. By default that is the shared relay at remote.flockdeck.ai, which Flockdeck runs. A company that wants remote access to go only through its own infrastructure can run the relay itself. That is Flockdeck Enterprise: the licensed, supported, self-hosted relay. To run it in production, get in touch through flockdeck.ai for access and support.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/self-hosting/overview.html">
 <meta name="twitter:card" content="summary">
@@ -27,7 +27,7 @@
 <header class="top">
   <a class="wordmark" href="/"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><circle fill="#93A1A9" cx="9" cy="5.5" r="3.3"/><circle fill="#93A1A9" cx="16" cy="10.75" r="3.3"/><circle fill="#93A1A9" cx="16" cy="21.25" r="3.3"/><circle fill="#93A1A9" cx="9" cy="26.5" r="3.3"/><circle fill="#4FD1DB" cx="23" cy="16" r="3.3"/></svg>Flockdeck <span class="tag">docs</span></a>
   <nav aria-label="Site">
-    <a href="/app/getting-started.html">Using Flockdeck</a>
+    <a href="/ide/install.html">Using Flockdeck</a>
     <a href="/self-hosting/overview.html">Self-hosting</a>
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
@@ -42,29 +42,19 @@
   <div class="docs-nav-group">
     <p class="eyebrow">Using Flockdeck</p>
     <ol>
-      <li><a href="/app/getting-started.html">Getting started</a></li>
-      <li><a href="/app/panes.html">Panes and tabs</a></li>
-      <li><a href="/app/agents.html">Agents and models</a></li>
-      <li><a href="/app/status.html">Knowing who needs you</a></li>
-      <li><a href="/app/auto-approve.html">Auto-approve read-only</a></li>
-      <li><a href="/app/spend.html">Spend and limits</a></li>
-      <li><a href="/app/rearranging.html">Rearranging what is already running</a></li>
-      <li><a href="/app/broadcast.html">Broadcast and the prompt bar</a></li>
-      <li><a href="/app/worktrees.html">Git worktrees</a></li>
-      <li><a href="/app/changes.html">Review, commit and push</a></li>
-      <li><a href="/app/views.html">The team views</a></li>
-      <li><a href="/app/github.html">GitHub</a></li>
-      <li><a href="/app/history.html">Resume</a></li>
-      <li><a href="/app/baton.html">Handing work to another agent</a></li>
-      <li><a href="/app/baton-details.html">Baton details</a></li>
-      <li><a href="/app/recording.html">Recording a pane</a></li>
-      <li><a href="/app/projects.html">Projects</a></li>
-      <li><a href="/app/persistence.html">What comes back, and what keeps running</a></li>
-      <li><a href="/app/remote.html">Flockdeck Remote</a></li>
-      <li><a href="/app/settings.html">Settings</a></li>
-      <li><a href="/app/shortcuts.html">Keyboard shortcuts</a></li>
-      <li><a href="/app/cli.html">The command line</a></li>
-      <li><a href="/app/troubleshooting.html">When something is wrong</a></li>
+      <li><a href="/ide/install.html">Install</a></li>
+      <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
+      <li><a href="/ide/pairing.html">Pairing and roles</a></li>
+      <li><a href="/ide/phone.html">Phone</a></li>
+      <li><a href="/ide/editor.html">Editing</a></li>
+      <li><a href="/ide/review.html">Git and review</a></li>
+      <li><a href="/ide/language-servers.html">Language servers</a></li>
+      <li><a href="/ide/keys.html">Keys</a></li>
+      <li><a href="/ide/settings.html">Settings</a></li>
+      <li><a href="/ide/security.html">Security and encryption</a></li>
+      <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.5</a></li>
       
     </ol>
   </div>
@@ -86,87 +76,46 @@
     </ol>
   </div>
   
-  <div class="docs-nav-group">
-    <p class="eyebrow">Flockdeck IDE</p>
-    <ol>
-      <li><a href="/ide/install.html">Install</a></li>
-      <li><a href="/ide/updating.html">Updating from the desktop app</a></li>
-      <li><a href="/ide/first-run.html">First run</a></li>
-      <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
-      <li><a href="/ide/pairing.html">Pairing and roles</a></li>
-      <li><a href="/ide/phone.html">Phone</a></li>
-      <li><a href="/ide/language-servers.html">Language servers</a></li>
-      <li><a href="/ide/keys.html">Keys</a></li>
-      <li><a href="/ide/settings.html">Settings</a></li>
-      <li><a href="/ide/security.html">Security and encryption</a></li>
-      <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.3</a></li>
-      
-    </ol>
-  </div>
-  
 </nav>
 
   <article class="prose">
     <p class="eyebrow">Self-hosting</p>
 <h1 id="self-hosting-the-flockdeck-relay">Self-hosting the Flockdeck relay</h1>
-<p class="doc-lede">Flockdeck Remote normally goes through the shared relay at <code>remote.flockdeck.ai</code>:
-your desktop dials out to it, and your phone or laptop reaches your desktop
-through it. Flockdeck operates that relay. Only terminal traffic is
-end-to-end encrypted through it; everything else, the state of your panes
-included, passes through decrypted. See <a href="security-and-privacy.html">Security and
-privacy</a>.</p>
-<p>Terminal traffic is end-to-end encrypted with keys the relay never holds, so
-even the shared relay can't read it, unless a terminal falls back to plaintext
-because either side has no registered key, or the relay tampers with the client
-it serves or swaps the keys it hands out. Apart from push notification content,
-which neither the relay nor the push service can read, whoever operates the
-relay can read the rest of what passes through: pane state, diffs, photos and
-repository data such as pull requests (see <a href="security-and-privacy.html">Security and
-privacy</a>). A desktop on v0.8.2 or later sends no
-conversation text at all, only the names, status and branch of each pane and
-whether an agent is waiting. For a company whose rules don't allow a
-third party to read those, the relay can instead be run on your own
-infrastructure. That is Flockdeck Enterprise: the licensed, supported, self-hosted relay,
-single sign-on included (see
-<a href="configuration.html#single-sign-on">Configuration</a>). It's announced on
-<a href="https://flockdeck.ai/#enterprise">flockdeck.ai</a> as coming soon and isn't
-generally available yet.</p>
-<p>This section documents the relay as it exists and runs today, for a
-platform or ops team evaluating what self-hosting involves: how it's
-deployed, how it's configured, what it needs, and how a desktop points at it
-instead of the shared one. It covers the relay's current behaviour, single
-sign-on included. When you're ready to run this in production, get in touch
-through <a href="https://flockdeck.ai/#enterprise">flockdeck.ai</a> for access and
-support.</p>
+<p class="doc-lede">Flockdeck's remote access goes through a relay. By default that is the shared
+relay at <code>remote.flockdeck.ai</code>, which Flockdeck runs. A company that wants
+remote access to go only through its own infrastructure can run the relay
+itself. That is Flockdeck Enterprise: the licensed, supported, self-hosted
+relay. To run it in production, get in touch through
+<a href="https://flockdeck.ai/#enterprise">flockdeck.ai</a> for access and support.</p>
+<p>This section is for the platform or ops team that deploys it.</p>
 <h2 id="what-the-relay-does">What the relay does</h2>
-<p>The relay is a single Go program. A desktop running Flockdeck connects
-<em>out</em> to it over a WebSocket and keeps that connection open, so nothing has
-to be opened on the desktop's own network. A browser (your phone, tablet or
-another computer) connects to the relay too, and the relay proxies its
-requests down the desktop's tunnel to the copy of Flockdeck running there.
-No ports are opened on the desktop's router, and no VPN is involved.</p>
-<p>You'll need to be comfortable operating a small stateful Go service: a
-binary or a container, a place to keep its data, and a certificate.</p>
+<p>The relay is a single Go program. The Flockdeck host on each computer connects
+out to it over a WebSocket and keeps that connection open. A phone or browser
+paired with that computer connects to the relay too, and the relay joins the
+two connections and copies bytes between them. No port is opened on the
+computer's router, and no VPN is involved.</p>
+<p>Terminal, file and git traffic is encrypted end to end between the device and
+the host, with keys the relay never holds. <a href="security-and-privacy.html">Security and
+privacy</a> has what the relay sees.</p>
+<p>The browser client that phones and browsers run is static files on hosting of
+its own, apart from the relay. A self-hosted relay needs its own copy; see
+<a href="connecting-desktops.html">Connecting desktops</a>.</p>
 <h2 id="whats-on-the-following-pages">What's on the following pages</h2>
 <ul>
-<li><a href="requirements.html">Requirements</a>: ports, TLS, DNS and storage.</li>
-<li><a href="deploying-the-relay.html">Deploying the relay</a>: running it as a binary
-or a container, behind a reverse proxy, with your own certificate or with
-the relay's built-in ACME support.</li>
-<li><a href="configuration.html">Configuration</a>: every flag and environment
-variable, in one table.</li>
-<li><a href="storage-and-data.html">Storage and data</a>: the embedded database and the
-MySQL alternative.</li>
-<li><a href="admin-and-invites.html">Admin and invites</a>: the local admin API,
-inviting desktops, and usage stats.</li>
-<li><a href="connecting-desktops.html">Connecting desktops</a>: pointing Flockdeck at
-your relay instead of the shared one.</li>
-<li><a href="security-and-privacy.html">Security and privacy</a>: what the relay can
-see, and what it can't.</li>
+<li><a href="requirements.html">Requirements</a>: DNS, TLS and storage.</li>
+<li><a href="deploying-the-relay.html">Deploying the relay</a>: as a binary, a container or
+a Helm chart, and the three ways to terminate TLS.</li>
+<li><a href="configuration.html">Configuration</a>: every flag and environment variable.</li>
+<li><a href="storage-and-data.html">Storage and data</a>: the embedded database, MySQL,
+and how long accounts are kept.</li>
+<li><a href="admin-and-invites.html">Admin and invites</a>: the local admin API, invites,
+stats and deleting accounts.</li>
+<li><a href="connecting-desktops.html">Connecting desktops</a>: the browser client, and
+pointing Flockdeck at your relay.</li>
+<li><a href="security-and-privacy.html">Security and privacy</a>: what the relay can see
+and what it keeps.</li>
 <li><a href="upgrading.html">Upgrading</a>: keeping a self-hosted relay current.</li>
-<li><a href="troubleshooting.html">Troubleshooting</a>: the usual ways a first deploy
-goes wrong.</li>
+<li><a href="troubleshooting.html">Troubleshooting</a>: common problems on a first deploy.</li>
 </ul>
 
   </article>
@@ -176,7 +125,7 @@ goes wrong.</li>
 <footer class="foot">
   <div class="wrap">
     <p>Flockdeck documentation.<br>
-       <span class="foot-note">The desktop app is free, with its source available for noncommercial use.</span></p>
+       <span class="foot-note">Flockdeck is free, with its source available for noncommercial use.</span></p>
     <nav aria-label="Footer">
       <a href="https://flockdeck.ai/">flockdeck.ai</a>
       <a href="https://flockdeck.ai/privacy.html">Privacy</a>

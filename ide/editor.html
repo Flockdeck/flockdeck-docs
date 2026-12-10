@@ -1,0 +1,172 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editing | Flockdeck docs</title>
+<meta name="description" content="Click a file in the tree, or find it with Ctrl&#43;P, to open it in a tab. Errors, hover, go to definition and the other code features come from language servers. Keys lists every key.">
+<link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0F1418">
+<meta property="og:title" content="Editing | Flockdeck docs">
+<meta property="og:description" content="Click a file in the tree, or find it with Ctrl&#43;P, to open it in a tab. Errors, hover, go to definition and the other code features come from language servers. Keys lists every key.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://docs.flockdeck.ai/ide/editor.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://docs.flockdeck.ai/ide/editor.html">
+<link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.css">
+
+</head>
+<body>
+
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="wordmark" href="/"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><circle fill="#93A1A9" cx="9" cy="5.5" r="3.3"/><circle fill="#93A1A9" cx="16" cy="10.75" r="3.3"/><circle fill="#93A1A9" cx="16" cy="21.25" r="3.3"/><circle fill="#93A1A9" cx="9" cy="26.5" r="3.3"/><circle fill="#4FD1DB" cx="23" cy="16" r="3.3"/></svg>Flockdeck <span class="tag">docs</span></a>
+  <nav aria-label="Site">
+    <a href="/ide/install.html">Using Flockdeck</a>
+    <a href="/self-hosting/overview.html">Self-hosting</a>
+    <a href="https://flockdeck.ai/">flockdeck.ai</a>
+    <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
+  </nav>
+</header>
+
+
+<main class="wrap docs-shell" id="main">
+  
+<nav class="docs-nav" aria-label="Documentation">
+  
+  <div class="docs-nav-group">
+    <p class="eyebrow">Using Flockdeck</p>
+    <ol>
+      <li><a href="/ide/install.html">Install</a></li>
+      <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
+      <li><a href="/ide/pairing.html">Pairing and roles</a></li>
+      <li><a href="/ide/phone.html">Phone</a></li>
+      <li><a href="/ide/editor.html" aria-current="page">Editing</a></li>
+      <li><a href="/ide/review.html">Git and review</a></li>
+      <li><a href="/ide/language-servers.html">Language servers</a></li>
+      <li><a href="/ide/keys.html">Keys</a></li>
+      <li><a href="/ide/settings.html">Settings</a></li>
+      <li><a href="/ide/security.html">Security and encryption</a></li>
+      <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.5</a></li>
+      
+    </ol>
+  </div>
+  
+  <div class="docs-nav-group">
+    <p class="eyebrow">Self-hosting</p>
+    <ol>
+      <li><a href="/self-hosting/overview.html">Self-hosting the Flockdeck relay</a></li>
+      <li><a href="/self-hosting/requirements.html">Requirements</a></li>
+      <li><a href="/self-hosting/deploying-the-relay.html">Deploying the relay</a></li>
+      <li><a href="/self-hosting/configuration.html">Configuration</a></li>
+      <li><a href="/self-hosting/storage-and-data.html">Storage and data</a></li>
+      <li><a href="/self-hosting/admin-and-invites.html">Admin and invites</a></li>
+      <li><a href="/self-hosting/connecting-desktops.html">Connecting desktops</a></li>
+      <li><a href="/self-hosting/security-and-privacy.html">Security and privacy</a></li>
+      <li><a href="/self-hosting/upgrading.html">Upgrading</a></li>
+      <li><a href="/self-hosting/troubleshooting.html">Troubleshooting</a></li>
+      
+    </ol>
+  </div>
+  
+</nav>
+
+  <article class="prose">
+    <p class="eyebrow">Using Flockdeck</p>
+<h1 id="editing">Editing</h1>
+<p class="doc-lede">Click a file in the tree, or find it with Ctrl+P, to open it in a tab. Errors,
+hover, go to definition and the other code features come from
+<a href="language-servers.html">language servers</a>. <a href="keys.html">Keys</a> lists every key.</p>
+<h2 id="several-carets">Several carets</h2>
+<ul>
+<li>Alt+click adds a caret.</li>
+<li>Alt+Shift+drag, or a drag with the middle mouse button, selects a column.</li>
+<li>Alt+J selects the word at the caret, then adds each next occurrence of it.
+Alt+Shift+J takes the newest one out again.</li>
+<li>Ctrl+Alt+Shift+J selects every occurrence.</li>
+</ul>
+<p>While the editor has the focus, Alt+J is the editor's. Anywhere else it still
+goes to the next session that needs you.</p>
+<h2 id="folding">Folding</h2>
+<p>Click the marker beside a line number to fold or unfold a block. From the
+keyboard, Ctrl+- folds the block the caret is in and Ctrl+= unfolds it. With
+Shift they fold and unfold every block. Where the language server says which
+lines fold, its blocks are used, and the syntax gives the rest.</p>
+<p>To hide the markers, turn off &quot;Fold markers beside the line numbers&quot; in
+Settings, &quot;Appearance, keys, terminal&quot;, under Editor.</p>
+<h2 id="reformat-code">Reformat code</h2>
+<p>Ctrl+Alt+L, or &quot;Reformat code&quot; in the editor's menu, formats the selection, or
+the whole file when nothing is selected. The language server does the
+formatting, so a file with no server has no &quot;Reformat code&quot;. Some servers
+format only whole files: clear the selection first. The changes are one edit,
+which one undo takes back, and the file is left unsaved.</p>
+<h2 id="replace-in-files">Replace in files</h2>
+<p>Ctrl+Shift+H opens &quot;Replace in files&quot;. It is also in Search (Ctrl+P), as the
+&quot;Replace in files&quot; action, and as &quot;Replace...&quot; beside a &quot;Text in files&quot;
+search, which takes the search with it.</p>
+<ol>
+<li>Type what to find and what to replace it with. Choose Match case, Whole
+word or Regex. With Regex on, <code>$1</code> in the replacement is the first group,
+<code>${name}</code> a named group, and <code>$$</code> a dollar sign.</li>
+<li>Press Preview. It lists every match, file by file, with the line around it
+and what the match becomes. It lists up to 1,000 matches. For more, replace
+those, then preview again.</li>
+<li>Untick the matches, or whole files, to leave as they are.</li>
+<li>Press Replace. It says how many matches it replaced in how many files.</li>
+</ol>
+<p>A file that changed after the preview is left as it is and listed with the
+reason. So is a file open in the editor with unsaved edits: save or close it,
+then preview again. If you change the search or the replacement after a
+preview, preview again before replacing. Replace needs an Owner device.</p>
+<h2 id="local-history">Local history</h2>
+<p>The host keeps earlier versions of the text files in your open projects, on
+the computer it runs on. It keeps a version when a file is opened, saved,
+renamed or deleted, when a Claude session edits it, when git changes it (a
+revert, pull, merge or resolved conflict), and when it changes on disk. Files
+in <code>.git</code>, files git ignores, binary files and files over 1 MB are not kept.</p>
+<p>&quot;Local history&quot; in a file's tab menu, or in the file tree's menu on a file,
+lists the file's versions, newest first. Each says when it was written and by
+whom: You, the session's name, Git, or &quot;Changed on disk&quot; when the host cannot
+tell. The newest version is shown beside the file as it is now. Choose another
+to compare that one.</p>
+<p>&quot;Restore this version&quot; puts the version back. The file as it was is kept
+first, so a restore can be undone the same way. A Watch device can look at the
+history but cannot restore.</p>
+<p>&quot;Show history for this folder&quot;, in the file tree's menu on a folder or on the
+empty space below the files, lists the files under the folder that have
+versions kept, newest change first. A deleted file is marked &quot;(deleted)&quot;.
+Open it and restore a version to bring it back.</p>
+<p>Settings, &quot;Appearance, keys, terminal&quot;, under Local history, sets how long
+versions are kept (7 to 365 days, 30 by default) and how much space they may
+take (64 MB to 4 GB, 256 MB by default). The oldest versions go first when
+either limit is reached.</p>
+
+  </article>
+</main>
+
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Flockdeck documentation.<br>
+       <span class="foot-note">Flockdeck is free, with its source available for noncommercial use.</span></p>
+    <nav aria-label="Footer">
+      <a href="https://flockdeck.ai/">flockdeck.ai</a>
+      <a href="https://flockdeck.ai/privacy.html">Privacy</a>
+      <a href="https://flockdeck.ai/terms.html">Terms</a>
+      <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
+    </nav>
+    <div class="foot-legal">
+      <p>© 2026 Jim Wright</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

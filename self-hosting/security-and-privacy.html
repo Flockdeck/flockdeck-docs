@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Security and privacy | Flockdeck docs</title>
-<meta name="description" content="What a relay (yours or the shared one) can and can&#39;t see, so you can weigh that against what your own rules require.">
+<meta name="description" content="What a relay, yours or the shared one, can and can&#39;t see. The channel is specified in full in ide/docs/channel.md in the Flockdeck repository.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Security and privacy | Flockdeck docs">
-<meta property="og:description" content="What a relay (yours or the shared one) can and can&#39;t see, so you can weigh that against what your own rules require.">
+<meta property="og:description" content="What a relay, yours or the shared one, can and can&#39;t see. The channel is specified in full in ide/docs/channel.md in the Flockdeck repository.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/self-hosting/security-and-privacy.html">
 <meta name="twitter:card" content="summary">
@@ -27,7 +27,7 @@
 <header class="top">
   <a class="wordmark" href="/"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><circle fill="#93A1A9" cx="9" cy="5.5" r="3.3"/><circle fill="#93A1A9" cx="16" cy="10.75" r="3.3"/><circle fill="#93A1A9" cx="16" cy="21.25" r="3.3"/><circle fill="#93A1A9" cx="9" cy="26.5" r="3.3"/><circle fill="#4FD1DB" cx="23" cy="16" r="3.3"/></svg>Flockdeck <span class="tag">docs</span></a>
   <nav aria-label="Site">
-    <a href="/app/getting-started.html">Using Flockdeck</a>
+    <a href="/ide/install.html">Using Flockdeck</a>
     <a href="/self-hosting/overview.html">Self-hosting</a>
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
@@ -42,29 +42,19 @@
   <div class="docs-nav-group">
     <p class="eyebrow">Using Flockdeck</p>
     <ol>
-      <li><a href="/app/getting-started.html">Getting started</a></li>
-      <li><a href="/app/panes.html">Panes and tabs</a></li>
-      <li><a href="/app/agents.html">Agents and models</a></li>
-      <li><a href="/app/status.html">Knowing who needs you</a></li>
-      <li><a href="/app/auto-approve.html">Auto-approve read-only</a></li>
-      <li><a href="/app/spend.html">Spend and limits</a></li>
-      <li><a href="/app/rearranging.html">Rearranging what is already running</a></li>
-      <li><a href="/app/broadcast.html">Broadcast and the prompt bar</a></li>
-      <li><a href="/app/worktrees.html">Git worktrees</a></li>
-      <li><a href="/app/changes.html">Review, commit and push</a></li>
-      <li><a href="/app/views.html">The team views</a></li>
-      <li><a href="/app/github.html">GitHub</a></li>
-      <li><a href="/app/history.html">Resume</a></li>
-      <li><a href="/app/baton.html">Handing work to another agent</a></li>
-      <li><a href="/app/baton-details.html">Baton details</a></li>
-      <li><a href="/app/recording.html">Recording a pane</a></li>
-      <li><a href="/app/projects.html">Projects</a></li>
-      <li><a href="/app/persistence.html">What comes back, and what keeps running</a></li>
-      <li><a href="/app/remote.html">Flockdeck Remote</a></li>
-      <li><a href="/app/settings.html">Settings</a></li>
-      <li><a href="/app/shortcuts.html">Keyboard shortcuts</a></li>
-      <li><a href="/app/cli.html">The command line</a></li>
-      <li><a href="/app/troubleshooting.html">When something is wrong</a></li>
+      <li><a href="/ide/install.html">Install</a></li>
+      <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
+      <li><a href="/ide/pairing.html">Pairing and roles</a></li>
+      <li><a href="/ide/phone.html">Phone</a></li>
+      <li><a href="/ide/editor.html">Editing</a></li>
+      <li><a href="/ide/review.html">Git and review</a></li>
+      <li><a href="/ide/language-servers.html">Language servers</a></li>
+      <li><a href="/ide/keys.html">Keys</a></li>
+      <li><a href="/ide/settings.html">Settings</a></li>
+      <li><a href="/ide/security.html">Security and encryption</a></li>
+      <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.5</a></li>
       
     </ol>
   </div>
@@ -86,136 +76,67 @@
     </ol>
   </div>
   
-  <div class="docs-nav-group">
-    <p class="eyebrow">Flockdeck IDE</p>
-    <ol>
-      <li><a href="/ide/install.html">Install</a></li>
-      <li><a href="/ide/updating.html">Updating from the desktop app</a></li>
-      <li><a href="/ide/first-run.html">First run</a></li>
-      <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
-      <li><a href="/ide/pairing.html">Pairing and roles</a></li>
-      <li><a href="/ide/phone.html">Phone</a></li>
-      <li><a href="/ide/language-servers.html">Language servers</a></li>
-      <li><a href="/ide/keys.html">Keys</a></li>
-      <li><a href="/ide/settings.html">Settings</a></li>
-      <li><a href="/ide/security.html">Security and encryption</a></li>
-      <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.3</a></li>
-      
-    </ol>
-  </div>
-  
 </nav>
 
   <article class="prose">
     <p class="eyebrow">Self-hosting</p>
 <h1 id="security-and-privacy">Security and privacy</h1>
-<p class="doc-lede">What a relay (yours or the shared one) can and can't see, so you can
-weigh that against what your own rules require.</p>
-<h2 id="end-to-end-encrypted-terminal-traffic-with-one-caveat">End-to-end encrypted terminal traffic, with one caveat</h2>
-<p>Traffic between a desktop and a paired device is encrypted with TLS to the
-relay and from the relay onward. On top of that, terminal traffic (what you
-type and what an agent prints back) is end-to-end encrypted by the desktop
-app and the paired device themselves, using keys the relay hands out but
-never holds. The relay has to route it, to know which desktop a browser's
-request is for, but it cannot read it unless it actively tampers with the client
-it serves (below). This is true of the shared relay at
-<code>remote.flockdeck.ai</code> and of a relay you run yourself, in exactly the same
-way.</p>
-<p>Only the terminal is end-to-end encrypted, and only when the desktop and the
-paired device have each registered a key. A terminal opened when either has
-none is served without it, in plaintext, and a relay that holds back a device's
-key can cause that: the manual check below cannot show that a key was withheld.</p>
-<p>Everything else passes through the relay decrypted, so whoever operates the
-relay you use can see it: the state of a pane (its name, directory, branch,
-status and what it is waiting for), photos attached from a phone, and diffs
-and commit, push and pull request data.</p>
-<p>A desktop on v0.8.2 or later sends no conversation text. The words of a
-conversation, tool output, the command or question of a permission prompt, a
-pane's opening prompt and its latest reply stay on the desktop, and a device
-reached through the relay can't ask for them. A desktop older than v0.8.2 does
-send the chat view of a pane, so update the desktop before relying on this.
-The desktop also refuses to set or clear an API key from a device, so a
-key is never typed through the relay.</p>
-<p>End-to-end encryption defeats an honestly-run relay. It doesn't defend
-against a relay that's been actively compromised and tampered with to swap
-the keys it hands out at pairing. The Verify code beside each device in
-the desktop's Flockdeck Remote dialog is the check for that: compare it with
-the code the device shows on its own Devices page, and if they differ,
-unpair the device. Running your own relay narrows who mounting that attack
-would require compromising to your own infrastructure and the people who
-administer it, instead of Flockdeck's.</p>
-<p>The relay also serves the web client's JavaScript itself: the files are built
-into the relay binary (or read from <code>-client-dir</code>) and served from its own
-origin, under a Content Security Policy that allows only its own scripts. With
-<code>-desk-domain</code> it also proxies each desktop's own pages on that desktop's
-origin. A relay that actively tampers, or an attacker who controls it, can
-serve altered client code or altered desktop pages, which can read what the
-browser types and shows, and can report matching codes in Verify. So the
-guarantee is that the relay can read nothing that passes through it unless it
-actively tampers with the client it serves: the web client's JavaScript, and the
-desktop pages it proxies on a desk origin. Neither the pairing handshake nor the
-manual check can detect that. The remedy is to run your own relay and trust its
-operator.</p>
-<p>Whoever controls a relay decides which devices are paired and serves the
-web page browsers run. A compromised or malicious relay can pair a device of
-its own and use any desktop connected to it, and end-to-end encryption does
-not prevent that. Run only a relay you trust with the desktops on it.</p>
-<h2 id="pages-and-what-they-may-run">Pages and what they may run</h2>
-<p>The web client's pages take scripts only from the relay (<code>script-src 'self'</code>,
-no inline script) and open sockets only to it. The two small pages that run a
-verified registration (<code>/auth/verify</code> and <code>/verify</code>) are the exception: their
-script is inline, so their policy allows <code>'unsafe-inline'</code> for scripts, and
-still allows no third-party script, style or connection.</p>
-<h2 id="what-the-relay-routes-and-what-it-stores">What the relay routes, and what it stores</h2>
-<p>The relay proxies a desktop's Flockdeck window (every pane, every agent
-conversation, any photo attached from a phone) to a paired device, and
-back. None of that is written to the relay's storage; <a href="storage-and-data.html">Storage and
-data</a> lists what is kept, which is account and device
-records and never anything that passes between them. A desktop that registered
-and never connected is removed after 7 days, and only the desktop: its account
-stays. A desktop that did connect is never removed for being quiet. An account
-nothing has used for <code>-account-retention</code> (90 days by default) is deleted with
-its desktops and devices; see <a href="storage-and-data.html#how-long-accounts-are-kept">How long accounts are kept</a>.</p>
-<h2 id="push-notifications-are-the-exception">Push notifications are the exception</h2>
-<p>A push notification's content is encrypted on the desktop, for the specific
-device it's going to, before it reaches the relay. The relay delivers it
-without being able to read it, and the desktop pads every message to one
-length, so even its size tells the push service nothing. This is the one thing a self-hosted relay
-handles no differently from the shared one: neither can see what a
-notification says.</p>
-<h2 id="what-reaches-the-relay-from-a-desktop-and-what-doesnt">What reaches the relay from a desktop, and what doesn't</h2>
-<p>Turning on remote access is the only thing that makes a desktop talk to a
-relay at all. With it off, nothing about a desktop's agents, panes or
-projects is sent anywhere related to remote access. With it on, the
-desktop's outbound connection to the relay carries exactly what's described
-above: proxied window content for paired devices, and nothing about
-projects, agents or conversations that aren't being viewed remotely.</p>
-<h2 id="plans-and-billing">Plans and billing</h2>
-<p>A relay you run for yourself has no plans. A relay run with <code>-enforce-plans</code>
-(on by default once <code>-billing-url</code> is set, as the shared relay is) holds an
-account's plan and when its trial or paid time ends, and nothing about who
-pays: the billing service keeps that. When a paired browser asks to subscribe,
-the relay makes a link that names the account, is signed with a key the relay
-and the billing service share, and works for ten minutes, once; the browser
-carries it to the billing service, which opens Paddle. The relay itself calls
-nothing: the billing service calls it, to set the plan.</p>
+<p class="doc-lede">What a relay, yours or the shared one, can and can't see. The channel is
+specified in full in <code>ide/docs/channel.md</code> in the
+<a href="https://github.com/Flockdeck/flockdeck">Flockdeck repository</a>.</p>
+<h2 id="what-the-relay-carries">What the relay carries</h2>
+<p>The Flockdeck host and a paired device each connect out to the relay, which
+joins the two connections and copies bytes between them. Inside that, the
+device and the host run TLS 1.3 end to end, with a key exchange that combines
+ML-KEM-1024 and ECDH P-384. Terminal, file and git traffic is encrypted with
+keys the relay never holds, and records are padded to 1,024 bytes. This works
+the same way on the shared relay and on a relay you run yourself.</p>
+<p>The relay sees source addresses, times, byte counts, message sizes and timing,
+and which host each device connects to.</p>
+<h2 id="who-decides-which-devices-get-in">Who decides which devices get in</h2>
+<p>The host keeps the list of paired devices, not the relay. Both ends pin each
+other's keys. A newly paired device gets nothing from the host until someone
+at the computer compares its 40-digit safety code and accepts it. A relay
+cannot add a device.</p>
+<h2 id="the-browser-client">The browser client</h2>
+<p>Phones and browsers run a client served from static hosting of its own, apart
+from the relay. Host it on infrastructure you control, with credentials
+separate from the relay's. See <a href="connecting-desktops.html">Connecting desktops</a>.</p>
+<p>The relay's root redirects to the browser client, and
+its only pages are the two that run a verified registration (<code>/auth/verify</code>
+and <code>/verify</code>), which load nothing from third parties.</p>
+<h2 id="what-the-relay-stores">What the relay stores</h2>
+<p>None of the traffic between a host and a device is written to the relay's
+storage. <a href="storage-and-data.html">Storage and data</a> lists what is kept: account
+and desktop records, codes waiting to be used, and hashes of credentials. A
+desktop that registered and never connected is removed after 7 days. An
+account nothing has used for <code>-account-retention</code> (90 days by default) is
+deleted with its desktops; see <a href="storage-and-data.html#how-long-accounts-are-kept">How long accounts are
+kept</a>.</p>
+<h2 id="push-notifications">Push notifications</h2>
+<p>A push notification has no content. The host asks the relay to send one, and
+the relay posts an empty push, signed with its VAPID key, to the device's push
+service. The relay stores no subscription. The relay and the push service
+learn only that a device was notified, and when.</p>
+<h2 id="turning-remote-access-off">Turning remote access off</h2>
+<p>Remote access is off until someone at the computer turns it on. With it off,
+the host does not connect to a relay.</p>
 <h2 id="the-audit-log">The audit log</h2>
-<p><code>-audit</code> (see <a href="configuration.html">Configuration</a>) turns on a log of who
-reached which desktop, from which device, and when. It never records what was typed
-or shown, since that's the terminal traffic <a href="#end-to-end-encrypted-terminal-traffic-with-one-caveat">above</a>
-this relay can't read either way. <code>-audit-ip</code> adds the address each event
-came from, and <code>-audit-retention</code> bounds how long events are kept; both are
-refused without <code>-audit</code> itself on, and the relay won't start.</p>
+<p><code>-audit</code> (see <a href="configuration.html">Configuration</a>) turns on the relay's log of
+desktops enrolled and removed, invites made, accounts deleted and audit
+exports, with who did each and when. It never records an email address or
+anything a desktop carries.</p>
+<p>The relay has no record of the phones and browsers paired with a computer.
+Their pairing, and what they do, are in the computer's own audit log, under
+Settings, &quot;Audit log&quot;.</p>
+<p><code>-audit-ip</code> adds the address each event came from, and <code>-audit-retention</code>
+bounds how long events are kept. Both need <code>-audit</code>.</p>
 <h2 id="operating-a-relay-securely">Operating a relay securely</h2>
-<p>Treat it like any other service that terminates or proxies encrypted
-traffic for your organisation: TLS between every hop (see
-<a href="requirements.html">Requirements</a>), the admin API kept off the public
-network (<code>-admin-addr</code> defaults to loopback already; set it to empty to
-turn the admin endpoints off entirely, see
-<a href="admin-and-invites.html">Admin and invites</a>), the data directory or
-database backed up and access-controlled, and the relay itself kept current
-(see <a href="upgrading.html">Upgrading</a>).</p>
+<p>Use TLS on every hop (see <a href="requirements.html">Requirements</a>), keep the admin
+API on loopback (<code>-admin-addr</code>; empty turns it off, see
+<a href="admin-and-invites.html">Admin and invites</a>), back up and restrict access to
+the data directory or database, and keep the relay current (see
+<a href="upgrading.html">Upgrading</a>).</p>
 
   </article>
 </main>
@@ -224,7 +145,7 @@ database backed up and access-controlled, and the relay itself kept current
 <footer class="foot">
   <div class="wrap">
     <p>Flockdeck documentation.<br>
-       <span class="foot-note">The desktop app is free, with its source available for noncommercial use.</span></p>
+       <span class="foot-note">Flockdeck is free, with its source available for noncommercial use.</span></p>
     <nav aria-label="Footer">
       <a href="https://flockdeck.ai/">flockdeck.ai</a>
       <a href="https://flockdeck.ai/privacy.html">Privacy</a>

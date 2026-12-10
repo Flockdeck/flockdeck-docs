@@ -1,11 +1,8 @@
 #!/bin/sh
 # Tags a commit of main with the next patch version, which is what deploys it.
 #
-# Merging to main here deploys nothing. A tag like v0.9.24 is what CI builds
-# into the bare-semver image (0.9.24) that Flux's ImagePolicy in k8s-infra
-# watches for, and Flux rolls out. A merge that nobody tagged is live in the
-# repository and not on the site, which has been the state of this site for
-# days at a time.
+# Merging to main deploys nothing. A tag like v0.1.24 is what CI builds into
+# the bare-semver image (0.1.24) that Flux's ImagePolicy in k8s-infra deploys.
 #
 # It is run by .github/workflows/autotag.yml, in a checkout with every tag and
 # all of main's history, holding a token that can push a tag and is not
@@ -22,10 +19,9 @@
 #   - CI passed on it (ci_green);
 #   - something that ships changed since the latest tag (ships).
 #
-# Tags are chosen as the latest version tag with its patch number one higher,
-# so each repository carries on its own series. A push that finds the tag
-# taken -- two runs, or a person, tagging together -- is tried again from the
-# tags as they now are.
+# The new tag is the latest version tag with its patch number one higher. A
+# push that finds the tag taken, because two runs or a person tagged at the
+# same time, is tried again from the tags as they now are.
 #
 # Environment: REPO (owner/name, for asking about CI), SHA (the commit; default
 # the tip of main), GH_TOKEN (to ask about CI), BASE_BRANCH (default main),
@@ -50,7 +46,7 @@ fail() {
 	exit 1
 }
 
-# next_patch_tag v0.9.23 -> v0.9.24. Numeric, so 9 is followed by 10.
+# next_patch_tag v0.1.23 -> v0.1.24. Numeric, so 9 is followed by 10.
 next_patch_tag() {
 	printf '%s\n' "$1" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$' || return 1
 	base=${1%.*}

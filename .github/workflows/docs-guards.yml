@@ -1,18 +1,17 @@
-# Docs drift guards, on pull requests: catch a PR that leaves the docs
-# disagreeing with the code they describe. See tools/docdrift and the README.
+# Docs drift guards on pull requests: a PR that leaves the docs disagreeing
+# with the code they describe fails here. See tools/docdrift and the README.
 #
-# Deliberately separate from ci.yml, whose "Check the site" job is the one
-# branch protection requires by name -- nothing here renames or replaces it.
-# To make a guard gating, add its job name below to the required checks.
+# Separate from ci.yml, whose "Check the site" job is the one branch protection
+# requires by name. To make a guard required, add its job name below.
 #
-# None of these may go red because *flockdeck* moved on while an unrelated PR
-# sat open; that is what docs-drift.yml, on a schedule, is for:
-#   - "Generated files match" compares against the flockdeck version stamped
-#     in .docs-generated-from, not the newest release.
-#   - the relay and desktop checks compare against the newest release, so
-#     they fail only on findings the PR adds (the same check is run on the
-#     base branch's docs and the two are diffed).
-# No secret is used: this runs for fork PRs too, with a read-only token.
+# Neither guard goes red because flockdeck or the relay moved on while a PR
+# was open; docs-drift.yml checks that on a schedule.
+#   - "Generated files match" compares against the flockdeck stamped in
+#     .docs-generated-from, not the newest release.
+#   - "Relay flags are documented" compares against the checked-in snapshot,
+#     and fails only on findings the PR adds: the same check runs on the base
+#     branch's page and the two are diffed.
+# No secret is used, so fork PRs run it too, with a read-only token.
 name: Docs guards
 
 on:
@@ -92,35 +91,3 @@ jobs:
           "$RUNNER_TEMP/docdrift" relay -help tools/docdrift/snapshot/relay-serve-help.txt \
             -docs content/self-hosting/configuration.md \
             -allow tools/docdrift/allow-relay-flags.txt "${args[@]}"
-
-  desktop-cli:
-    name: Desktop commands are documented
-    runs-on: ubuntu-latest
-    env:
-      GH_TOKEN: ${{ github.token }}
-      # app/ documents the desktop app, whose last release is v0.9.4. The
-      # latest release is the IDE, which has other commands.
-      DESKTOP_TAG: v0.9.4
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 2
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-        with:
-          go-version-file: tools/docdrift/go.mod
-      # The release binary links GTK 4 and WebKitGTK 6, and needs them to load
-      # even to print -h.
-      - name: Libraries the desktop binary loads
-        run: sudo apt-get update -qq && sudo apt-get install -yqq libgtk-4-1 libwebkitgtk-6.0-4
-      - name: Subcommands of the released desktop
-        run: tools/docdrift/fetch-desktop-help.sh "$RUNNER_TEMP/desktop-help.txt"
-      - name: Compare with app/cli.html (findings the PR added)
-        run: |
-          (cd tools/docdrift && go build -o "$RUNNER_TEMP/docdrift" .)
-          args=()
-          if git show HEAD^1:app/cli.html >"$RUNNER_TEMP/base-cli.html" 2>/dev/null; then
-            args=(-baseline-docs "$RUNNER_TEMP/base-cli.html")
-          fi
-          "$RUNNER_TEMP/docdrift" cli -help "$RUNNER_TEMP/desktop-help.txt" \
-            -docs app/cli.html \
-            -allow tools/docdrift/allow-desktop-commands.txt "${args[@]}"

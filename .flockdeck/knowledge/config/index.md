@@ -4,7 +4,6 @@
 * [AUTOTAG_SOURCED](autotag-sourced.md) - When non-empty, autotag.sh only defines its functions so tests can call them one at a time.
 * [BASE_BRANCH](base-branch.md) - Branch autotag.sh tags from and asks about CI for; default main.
 * [CI_WORKFLOW](ci-workflow.md) - File name of the CI workflow whose runs autotag.sh checks; default ci.yml.
-* [DESKTOP_TAG](desktop-tag.md) - Pins the desktop release that fetch-desktop-help.sh downloads, for example v0.3.40.
 * [DOCKER_CONFIG](docker-config.md) - Pointed at a temporary directory so the registry login is not left on the machine.
 * [DRY_RUN](dry-run.md) - When set to any non-empty value, autotag.sh prints the tag it would create and pushes nothing.
 * [GH_TOKEN](gh-token.md) - Token the gh CLI uses in the drift and release scripts.

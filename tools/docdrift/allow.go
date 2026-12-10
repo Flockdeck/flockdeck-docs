@@ -9,8 +9,7 @@ import (
 
 // loadAllow reads an allowlist: one entry per line, the name then a reason,
 // separated by whitespace. Blank lines and #-comments are skipped. An entry
-// with no reason is an error — the file exists to record *why* something is
-// deliberately undocumented, so a bare name defeats it.
+// with no reason is an error: the file records why each one is left out.
 func loadAllow(path string) (map[string]string, error) {
 	f, err := os.Open(path)
 	if err != nil {

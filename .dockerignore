@@ -1,7 +1,6 @@
-# Everything that is repository rather than website. The image copies the
-# whole directory, so this list is what decides the difference between the
-# two. content/ is the Markdown docgen reads to build self-hosting/ — the
-# site is the HTML it wrote, not the source.
+# Everything that is repository rather than website: the image copies the
+# whole directory, less this list. content/ is the Markdown docgen reads; the
+# site is the HTML it wrote.
 .git
 .github
 .gitignore
@@ -11,11 +10,11 @@ Dockerfile
 README.md
 LICENSE
 content
-# The drift guards (tools/) and the stamp saying which flockdeck the generated
-# pages came from are repository, not website.
+# The drift guards, and the stamp naming the flockdeck the pages came from.
 tools
 .docs-generated-from
+# The knowledge bundle is for agents working on this repository.
+.flockdeck
 
-# The module file that only carries the retraction of the MIT-licensed
-# versions; it is not part of the website.
+# The module file that only retracts earlier versions.
 go.mod

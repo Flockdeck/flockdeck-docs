@@ -6,7 +6,7 @@
 #   issue.sh sync KEY TITLE BODY_FILE   drift: open or update the issue
 #   issue.sh clear KEY COMMENT          no drift: close the issue, if any
 #
-# KEY names the check (generated, relay, desktop). The issue is found by the
+# KEY names the check (generated, relay). The issue is found by the
 # `docs-drift` label plus a marker line for KEY in its body, so its title can
 # change (it names a version) without losing it. Needs gh, GH_TOKEN with
 # issues: write, and GH_REPO or a checkout.

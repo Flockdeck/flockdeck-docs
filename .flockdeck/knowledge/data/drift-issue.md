@@ -4,7 +4,7 @@ title: Drift tracking issue
 description: The single GitHub issue per drift check, identified by a label and a body marker.
 resource: tools/docdrift/issue.sh
 tags: [github, drift]
-timestamp: 2026-10-19T00:00:00Z
+timestamp: 2026-12-10T00:00:00Z
 code_paths: [tools/docdrift/issue.sh, .github/workflows/docs-drift.yml]
 ---
 | Field | Value |
@@ -21,6 +21,5 @@ KEYs and the title each sets in [Docs drift](/ci/docs-drift.md):
 | `relay` | `content/self-hosting/configuration.md` disagrees with the released relay |
 | `relay-credential` | The relay registry credential is refused |
 | `relay-snapshot` | The checked-in [snapshot](/data/relay-snapshot.md) is not the latest release |
-| `desktop` | `app/cli.html` disagrees with the released desktop |
 
 Lifecycle is managed by [issue.sh](/cli/issue-sh.md): edited only when title or body changes, closed with a comment when the drift goes away.

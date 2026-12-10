@@ -1,15 +1,12 @@
-# Upstream docs drift, daily: is the site behind what flockdeck and the relay
-# have actually released? Each check keeps ONE tracking issue -- opened when
-# the docs are behind, edited when what is behind changes, closed when they
-# catch up, and untouched (no comment) on a run that finds the same thing.
-# Not a PR gate: whether flockdeck cut a release is not something a docs PR
-# caused. docs-guards.yml is the PR-time half.
+# Daily: is the site behind what flockdeck and the relay have released? Each
+# check keeps one tracking issue: opened when the docs are behind, edited when
+# what is behind changes, closed when they catch up, and left alone on a run
+# that finds the same thing. docs-guards.yml is the pull request half.
 #
-# A job that cannot run (a release has no tarball, a tool bug) fails red
-# rather than opening an issue: that is a broken guard, not drifted docs, and
-# it should not be able to look like "all current". The exception is the relay
-# job's credential: it is skipped until RELAY_GHCR_READ_USER is set, and a
-# credential that later stops working opens the relay-credential issue.
+# A job that cannot run (a tool bug, say) fails red rather than opening an
+# issue, so a broken guard never looks like "all current". The relay job is the
+# exception: it is skipped until RELAY_GHCR_READ_USER is set, and a credential
+# that stops working opens the relay-credential issue.
 name: Docs drift
 
 on:
@@ -163,51 +160,9 @@ jobs:
               echo
               cat "$RUNNER_TEMP/findings"
               echo
-              echo "Document the flag, or -- if it is deliberately left out -- add it to \`tools/docdrift/allow-relay-flags.txt\` with a reason."
+              echo "Document the flag, or, if it is left out on purpose, add it to \`tools/docdrift/allow-relay-flags.txt\` with a reason."
               echo
               echo "Tracked by the *Docs drift* workflow; it closes this issue itself once the page agrees."
             } >"$RUNNER_TEMP/body.md"
             tools/docdrift/issue.sh sync relay "Docs disagree with flockdeck-relay $version" "$RUNNER_TEMP/body.md"
-          fi
-
-  desktop:
-    name: Docs match the released desktop?
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      issues: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      # app/ documents the desktop app, whose last release is v0.9.4. The
-      # latest release is the IDE, which has other commands.
-      DESKTOP_TAG: v0.9.4
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-        with:
-          go-version-file: tools/docdrift/go.mod
-      - name: Libraries the desktop binary loads
-        run: sudo apt-get update -qq && sudo apt-get install -yqq libgtk-4-1 libwebkitgtk-6.0-4
-      - name: Subcommands of the released desktop
-        run: tools/docdrift/fetch-desktop-help.sh "$RUNNER_TEMP/desktop-help.txt"
-      - name: Compare with cli.html; open, update or close the issue
-        run: |
-          (cd tools/docdrift && go build -o "$RUNNER_TEMP/docdrift" .)
-          version=$(cat "$RUNNER_TEMP/desktop-help.txt.version")
-          if "$RUNNER_TEMP/docdrift" cli -help "$RUNNER_TEMP/desktop-help.txt" \
-              -docs app/cli.html \
-              -allow tools/docdrift/allow-desktop-commands.txt >"$RUNNER_TEMP/findings"; then
-            tools/docdrift/issue.sh clear desktop "The command-line page documents every flockdeck $version subcommand again."
-          else
-            [ "$?" -eq 1 ] || exit 1
-            {
-              echo "\`app/cli.html\` disagrees with the released desktop **$version** (\`flockdeck -h\`):"
-              echo
-              cat "$RUNNER_TEMP/findings"
-              echo
-              echo "\`app/cli.html\` is generated from \`internal/help/pages/cli.md\` in Flockdeck/flockdeck: fix the page there, then regenerate here. A subcommand that is deliberately undocumented goes in \`tools/docdrift/allow-desktop-commands.txt\` with a reason."
-              echo
-              echo "Tracked by the *Docs drift* workflow; it closes this issue itself once the page agrees."
-            } >"$RUNNER_TEMP/body.md"
-            tools/docdrift/issue.sh sync desktop "Docs disagree with flockdeck $version's command line" "$RUNNER_TEMP/body.md"
           fi

@@ -1,10 +1,10 @@
 ---
 type: CI Check
 title: Docs drift workflow
-description: Daily check of the site against the latest released flockdeck, relay and desktop, keeping one tracking issue per finding.
+description: Daily check of the site against the latest released flockdeck and relay, keeping one tracking issue per finding.
 resource: .github/workflows/docs-drift.yml
 tags: [ci, drift, schedule]
-timestamp: 2026-10-19T00:00:00Z
+timestamp: 2026-12-10T00:00:00Z
 code_paths: [.github/workflows/docs-drift.yml, tools/docdrift/issue.sh, tools/docdrift/generated.sh]
 ---
 Triggers: cron `17 6 * * *` and `workflow_dispatch`. Concurrency group per workflow, not cancelled. Not a PR gate. Each job opens, edits or closes one issue through [issue.sh](/cli/issue-sh.md) (see [tracking issue](/data/drift-issue.md)). A job that cannot run fails red instead of opening an issue, so a broken guard cannot look like "all current".
@@ -13,7 +13,8 @@ Triggers: cron `17 6 * * *` and `workflow_dispatch`. Concurrency group per workf
 |---|---|---|
 | `generated` | always | `generated.sh upstream`, then sync or clear issue key `generated` with the pages that would change and the regenerate command |
 | `relay` | repository is `Flockdeck/flockdeck-docs` and variable `RELAY_GHCR_READ_USER` is non-empty; environment `relay-release` | See below |
-| `desktop` | always | Installs GTK 4 and WebKitGTK 6, [fetches desktop help](/cli/fetch-desktop-help-sh.md), runs `docdrift cli` against `app/cli.html`; key `desktop` |
+
+The `generated` job only reports. Nothing in this repository or in flockdeck opens a regeneration PR; a maintainer runs `generated.sh regenerate` by hand.
 
 `relay` job steps:
 1. [fetch-relay-help.sh](/cli/fetch-relay-help-sh.md) with the credential given to that step only. Exit 3 sets `ok=false` and syncs issue `relay-credential`; the job stays green. Other non-zero codes fail the job.
