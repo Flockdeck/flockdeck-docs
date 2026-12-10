@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flockdeck docs</title>
-<meta name="description" content="How to use Flockdeck, the desktop app that runs Claude Code, Codex, Gemini and other coding agents side by side, and how its relay runs on your own infrastructure (Flockdeck Enterprise, coming soon).">
+<meta name="description" content="How to install and use Flockdeck, an IDE for Claude Code that gives each session its own git worktree, and how its relay runs on your own infrastructure (Flockdeck Enterprise, coming soon).">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Flockdeck docs">
-<meta property="og:description" content="How to use Flockdeck, the desktop app that runs Claude Code, Codex, Gemini and other coding agents side by side, and how its relay runs on your own infrastructure (Flockdeck Enterprise, coming soon).">
+<meta property="og:description" content="How to install and use Flockdeck, an IDE for Claude Code that gives each session its own git worktree, and how its relay runs on your own infrastructure (Flockdeck Enterprise, coming soon).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/">
 <meta name="twitter:card" content="summary">
@@ -26,7 +26,7 @@
 <header class="top">
   <a class="wordmark" href="/"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><circle fill="#93A1A9" cx="9" cy="5.5" r="3.3"/><circle fill="#93A1A9" cx="16" cy="10.75" r="3.3"/><circle fill="#93A1A9" cx="16" cy="21.25" r="3.3"/><circle fill="#93A1A9" cx="9" cy="26.5" r="3.3"/><circle fill="#4FD1DB" cx="23" cy="16" r="3.3"/></svg>Flockdeck <span class="tag">docs</span></a>
   <nav aria-label="Site">
-    <a href="/app/getting-started.html">Using Flockdeck</a>
+    <a href="/ide/install.html">Using Flockdeck</a>
     <a href="/self-hosting/overview.html">Self-hosting</a>
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
@@ -37,18 +37,19 @@
 <main class="wrap" id="main">
 <section class="hero docs-hero">
   <p class="kicker">Documentation</p>
-  <h1>Everything Flockdeck can do, <em>and how its relay runs</em>.</h1>
-  <p class="lede">Two guides: using the desktop app, generated from the same
-     help that's built into it, and how the relay behind Flockdeck Remote runs on
+  <h1>Using Flockdeck, <em>and running its relay</em>.</h1>
+  <p class="lede">How to install Flockdeck, an IDE for Claude Code that gives
+     each session its own git worktree, and use it in a browser, its desktop
+     window or on your phone. Then how the relay behind remote access runs on
      your own infrastructure (Flockdeck Enterprise, coming soon).</p>
 </section>
 
 <div class="grid docs-home-grid">
-  <a class="card docs-card" href="/app/getting-started.html">
+  <a class="card docs-card" href="/ide/install.html">
     <span class="g">Using Flockdeck</span>
-    <h3>Run every agent side by side</h3>
-    <p>Panes, agents, worktrees, routing, spend, Flockdeck Remote and
-       every keyboard shortcut — the same guide that's behind F1 in the app.</p>
+    <h3>Install it and start a session</h3>
+    <p>Install, first run, a machine with no screen, pairing a phone or laptop,
+       language servers, keys and settings.</p>
   </a>
   <a class="card docs-card" href="/self-hosting/overview.html">
     <span class="g">Self-hosting (Enterprise, coming soon)</span>
@@ -60,31 +61,19 @@
 
 <section class="band">
   <p class="eyebrow">Using Flockdeck</p>
-  <h2>In the app.</h2>
+  <h2>Install and use.</h2>
   <div class="grid">
-    <a class="card docs-card" href="/app/getting-started.html"><h3>Getting started</h3></a>
-    <a class="card docs-card" href="/app/panes.html"><h3>Panes and tabs</h3></a>
-    <a class="card docs-card" href="/app/agents.html"><h3>Agents and models</h3></a>
-    <a class="card docs-card" href="/app/status.html"><h3>Knowing who needs you</h3></a>
-    <a class="card docs-card" href="/app/auto-approve.html"><h3>Auto-approve read-only</h3></a>
-    <a class="card docs-card" href="/app/spend.html"><h3>Spend and limits</h3></a>
-    <a class="card docs-card" href="/app/rearranging.html"><h3>Rearranging what is already running</h3></a>
-    <a class="card docs-card" href="/app/broadcast.html"><h3>Broadcast and the prompt bar</h3></a>
-    <a class="card docs-card" href="/app/worktrees.html"><h3>Git worktrees</h3></a>
-    <a class="card docs-card" href="/app/changes.html"><h3>Review, commit and push</h3></a>
-    <a class="card docs-card" href="/app/views.html"><h3>The team views</h3></a>
-    <a class="card docs-card" href="/app/github.html"><h3>GitHub</h3></a>
-    <a class="card docs-card" href="/app/history.html"><h3>Resume</h3></a>
-    <a class="card docs-card" href="/app/baton.html"><h3>Handing work to another agent</h3></a>
-    <a class="card docs-card" href="/app/baton-details.html"><h3>Baton details</h3></a>
-    <a class="card docs-card" href="/app/recording.html"><h3>Recording a pane</h3></a>
-    <a class="card docs-card" href="/app/projects.html"><h3>Projects</h3></a>
-    <a class="card docs-card" href="/app/persistence.html"><h3>What comes back, and what keeps running</h3></a>
-    <a class="card docs-card" href="/app/remote.html"><h3>Flockdeck Remote</h3></a>
-    <a class="card docs-card" href="/app/settings.html"><h3>Settings</h3></a>
-    <a class="card docs-card" href="/app/shortcuts.html"><h3>Keyboard shortcuts</h3></a>
-    <a class="card docs-card" href="/app/cli.html"><h3>The command line</h3></a>
-    <a class="card docs-card" href="/app/troubleshooting.html"><h3>When something is wrong</h3></a>
+    <a class="card docs-card" href="/ide/install.html"><h3>Install</h3></a>
+    <a class="card docs-card" href="/ide/first-run.html"><h3>First run</h3></a>
+    <a class="card docs-card" href="/ide/headless.html"><h3>Running on a machine with no screen</h3></a>
+    <a class="card docs-card" href="/ide/pairing.html"><h3>Pairing and roles</h3></a>
+    <a class="card docs-card" href="/ide/phone.html"><h3>Phone</h3></a>
+    <a class="card docs-card" href="/ide/language-servers.html"><h3>Language servers</h3></a>
+    <a class="card docs-card" href="/ide/keys.html"><h3>Keys</h3></a>
+    <a class="card docs-card" href="/ide/settings.html"><h3>Settings</h3></a>
+    <a class="card docs-card" href="/ide/security.html"><h3>Security and encryption</h3></a>
+    <a class="card docs-card" href="/ide/troubleshooting.html"><h3>Troubleshooting</h3></a>
+    <a class="card docs-card" href="/ide/release-notes.html"><h3>Release notes for v1.0.3</h3></a>
     
   </div>
 </section>
@@ -106,34 +95,13 @@
     
   </div>
 </section>
-
-<section class="band">
-  <p class="eyebrow">Flockdeck IDE</p>
-  <h2>Version 1.0.</h2>
-  <p>The IDE for Claude Code that replaces the desktop app.</p>
-  <div class="grid">
-    <a class="card docs-card" href="/ide/install.html"><h3>Install</h3></a>
-    <a class="card docs-card" href="/ide/updating.html"><h3>Updating from the desktop app</h3></a>
-    <a class="card docs-card" href="/ide/first-run.html"><h3>First run</h3></a>
-    <a class="card docs-card" href="/ide/headless.html"><h3>Running on a machine with no screen</h3></a>
-    <a class="card docs-card" href="/ide/pairing.html"><h3>Pairing and roles</h3></a>
-    <a class="card docs-card" href="/ide/phone.html"><h3>Phone</h3></a>
-    <a class="card docs-card" href="/ide/language-servers.html"><h3>Language servers</h3></a>
-    <a class="card docs-card" href="/ide/keys.html"><h3>Keys</h3></a>
-    <a class="card docs-card" href="/ide/settings.html"><h3>Settings</h3></a>
-    <a class="card docs-card" href="/ide/security.html"><h3>Security and encryption</h3></a>
-    <a class="card docs-card" href="/ide/troubleshooting.html"><h3>Troubleshooting</h3></a>
-    <a class="card docs-card" href="/ide/release-notes.html"><h3>Release notes for v1.0.3</h3></a>
-    
-  </div>
-</section>
 </main>
 
 
 <footer class="foot">
   <div class="wrap">
     <p>Flockdeck documentation.<br>
-       <span class="foot-note">The desktop app is free, with its source available for noncommercial use.</span></p>
+       <span class="foot-note">Flockdeck is free, with its source available for noncommercial use.</span></p>
     <nav aria-label="Footer">
       <a href="https://flockdeck.ai/">flockdeck.ai</a>
       <a href="https://flockdeck.ai/privacy.html">Privacy</a>

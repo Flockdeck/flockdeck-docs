@@ -27,7 +27,7 @@
 <header class="top">
   <a class="wordmark" href="/"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><circle fill="#93A1A9" cx="9" cy="5.5" r="3.3"/><circle fill="#93A1A9" cx="16" cy="10.75" r="3.3"/><circle fill="#93A1A9" cx="16" cy="21.25" r="3.3"/><circle fill="#93A1A9" cx="9" cy="26.5" r="3.3"/><circle fill="#4FD1DB" cx="23" cy="16" r="3.3"/></svg>Flockdeck <span class="tag">docs</span></a>
   <nav aria-label="Site">
-    <a href="/app/getting-started.html">Using Flockdeck</a>
+    <a href="/ide/install.html">Using Flockdeck</a>
     <a href="/self-hosting/overview.html">Self-hosting</a>
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
@@ -42,29 +42,17 @@
   <div class="docs-nav-group">
     <p class="eyebrow">Using Flockdeck</p>
     <ol>
-      <li><a href="/app/getting-started.html">Getting started</a></li>
-      <li><a href="/app/panes.html">Panes and tabs</a></li>
-      <li><a href="/app/agents.html">Agents and models</a></li>
-      <li><a href="/app/status.html">Knowing who needs you</a></li>
-      <li><a href="/app/auto-approve.html">Auto-approve read-only</a></li>
-      <li><a href="/app/spend.html">Spend and limits</a></li>
-      <li><a href="/app/rearranging.html">Rearranging what is already running</a></li>
-      <li><a href="/app/broadcast.html">Broadcast and the prompt bar</a></li>
-      <li><a href="/app/worktrees.html">Git worktrees</a></li>
-      <li><a href="/app/changes.html">Review, commit and push</a></li>
-      <li><a href="/app/views.html">The team views</a></li>
-      <li><a href="/app/github.html">GitHub</a></li>
-      <li><a href="/app/history.html">Resume</a></li>
-      <li><a href="/app/baton.html">Handing work to another agent</a></li>
-      <li><a href="/app/baton-details.html">Baton details</a></li>
-      <li><a href="/app/recording.html">Recording a pane</a></li>
-      <li><a href="/app/projects.html">Projects</a></li>
-      <li><a href="/app/persistence.html">What comes back, and what keeps running</a></li>
-      <li><a href="/app/remote.html">Flockdeck Remote</a></li>
-      <li><a href="/app/settings.html">Settings</a></li>
-      <li><a href="/app/shortcuts.html">Keyboard shortcuts</a></li>
-      <li><a href="/app/cli.html">The command line</a></li>
-      <li><a href="/app/troubleshooting.html">When something is wrong</a></li>
+      <li><a href="/ide/install.html">Install</a></li>
+      <li><a href="/ide/first-run.html" aria-current="page">First run</a></li>
+      <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
+      <li><a href="/ide/pairing.html">Pairing and roles</a></li>
+      <li><a href="/ide/phone.html">Phone</a></li>
+      <li><a href="/ide/language-servers.html">Language servers</a></li>
+      <li><a href="/ide/keys.html">Keys</a></li>
+      <li><a href="/ide/settings.html">Settings</a></li>
+      <li><a href="/ide/security.html">Security and encryption</a></li>
+      <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.3</a></li>
       
     </ol>
   </div>
@@ -86,29 +74,10 @@
     </ol>
   </div>
   
-  <div class="docs-nav-group">
-    <p class="eyebrow">Flockdeck IDE</p>
-    <ol>
-      <li><a href="/ide/install.html">Install</a></li>
-      <li><a href="/ide/updating.html">Updating from the desktop app</a></li>
-      <li><a href="/ide/first-run.html" aria-current="page">First run</a></li>
-      <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
-      <li><a href="/ide/pairing.html">Pairing and roles</a></li>
-      <li><a href="/ide/phone.html">Phone</a></li>
-      <li><a href="/ide/language-servers.html">Language servers</a></li>
-      <li><a href="/ide/keys.html">Keys</a></li>
-      <li><a href="/ide/settings.html">Settings</a></li>
-      <li><a href="/ide/security.html">Security and encryption</a></li>
-      <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.3</a></li>
-      
-    </ol>
-  </div>
-  
 </nav>
 
   <article class="prose">
-    <p class="eyebrow">Flockdeck IDE</p>
+    <p class="eyebrow">Using Flockdeck</p>
 <h1 id="first-run">First run</h1>
 <p class="doc-lede">How to install a release of Flockdeck, start it and try each part once.
 To build it yourself, see <a href="#build-from-source">build from source</a> at the end.</p>
@@ -205,7 +174,15 @@ cd flockdeck
 <p>It prints the version.</p>
 <p>The installer puts both programs in <code>%LOCALAPPDATA%\Programs\Flockdeck IDE</code>,
 for you only, and adds Flockdeck to the Start menu, which opens the desktop
-window.</p>
+window. It does not add that folder to your PATH, so give a command such as
+<code>flockdeck serve</code> or <code>flockdeck remote</code> with its full path:</p>
+<pre><code class="language-powershell">&amp; &quot;$env:LOCALAPPDATA\Programs\Flockdeck IDE\flockdeck.exe&quot; version
+</code></pre>
+<p><code>install.ps1</code> (<code>irm https://flockdeck.ai/install.ps1 | iex</code>) adds its folder to
+your PATH instead.</p>
+<p>To run the installer again over an installed copy, first close the desktop
+window and quit the host (Settings, Updates, &quot;Stop every session and quit&quot;).
+The installer cannot replace a program that is running.</p>
 <p>If Windows shows &quot;Windows protected your PC&quot; when you open the installer or
 one of the programs, click More info, then Run anyway.</p>
 <h3 id="macos">macOS</h3>
@@ -222,7 +199,7 @@ the message about <code>flockdeck</code>, and run it again. Do the same for
 <code>flockdeck-app</code> if you use the window.</p>
 <h3 id="linux">Linux</h3>
 <p>The packages install <code>/usr/bin/flockdeck</code>, <code>/usr/bin/flockdeck-app</code> and a
-systemd user unit, and start nothing. They conflict with the old app's package,
+systemd user unit, and start nothing. They conflict with a package named
 <code>flockdeck</code>, so remove that first.</p>
 <pre><code class="language-sh">v=v1.0.3   # the version you downloaded
 sudo apt install ./flockdeck_${v}_linux_amd64.deb
@@ -364,26 +341,24 @@ wherever it comes from.</p>
 <p>To stop the daily check, turn it off in Settings, Updates, or set
 <code>FLOCKDECK_UPDATE=off</code> for the host. The variable also stops the host fetching
 a missing desktop window. Check now, Install and <code>flockdeck update</code> still work.</p>
-<p>On Windows, a folder that held the old app (v0.9) may still have
-<code>flockdeck-chat.exe</code> beside <code>flockdeck.exe</code>. Flockdeck does not use or remove
-it. You can delete it once no copy of the old app is running.</p>
 <h2 id="stop">Stop</h2>
 <p>Settings, Updates, &quot;Stop every session and quit&quot;, then Quit. The dialog says
 how many sessions are running. Their current turns are lost, and the
 conversations can be resumed. The host exits and the page shows a &quot;Lost
 connection to <computer>&quot; box. To use Flockdeck again, run <code>flockdeck serve</code>
 and open the address it prints. A new host has a new token, so the old tab asks
-for that address.</p>
+for that address. In the desktop window, close the window and open Flockdeck
+again, which starts the host.</p>
+<p>Ctrl+C in the window where <code>flockdeck serve</code> runs also quits the host, and so
+does stopping its service.</p>
 <h2 id="reset">Reset</h2>
 <p>Everything the IDE keeps is in one folder: <code>%APPDATA%\flockdeck-ide</code> on
-Windows. It holds open projects, sessions, settings, the audit log, logs and
-device keys. To start again from the first screen, stop the host, then:</p>
+Windows. It holds open projects, sessions, settings, the audit log, logs,
+device keys and the images attached to sessions. To start again from the first screen, stop the host, then:</p>
 <pre><code class="language-powershell">Remove-Item -Recurse -Force &quot;$env:APPDATA\flockdeck-ide&quot;
 </code></pre>
 <p>Worktree folders are not in it; remove them in Worktrees or with
-<code>git worktree remove</code>. Claude's own settings and sign-in are not touched. The
-IDE reads the old desktop app's folder once, to import your remote account and
-recent projects, and never writes to it.</p>
+<code>git worktree remove</code>. Claude's own settings and sign-in are not touched.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <h3 id="the-port-is-taken">The port is taken</h3>
 <p>With <code>--addr</code>, a port in use fails with
@@ -435,7 +410,7 @@ fine. If you skip it, the program has no client inside, and its page says so.</p
 <footer class="foot">
   <div class="wrap">
     <p>Flockdeck documentation.<br>
-       <span class="foot-note">The desktop app is free, with its source available for noncommercial use.</span></p>
+       <span class="foot-note">Flockdeck is free, with its source available for noncommercial use.</span></p>
     <nav aria-label="Footer">
       <a href="https://flockdeck.ai/">flockdeck.ai</a>
       <a href="https://flockdeck.ai/privacy.html">Privacy</a>
