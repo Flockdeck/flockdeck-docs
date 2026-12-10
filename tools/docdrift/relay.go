@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -98,14 +99,11 @@ var (
 )
 
 // proseFlags returns the flags text names in a code span of their own.
-// "There's no `-oidc-client-secret` flag" says the flag is absent, which is
-// not a claim that it exists, so a span right after "no " is skipped.
 func proseFlags(text string) []string {
 	var out []string
-	for _, m := range codeSpan.FindAllStringSubmatchIndex(text, -1) {
-		span := text[m[2]:m[3]]
-		if flagToken.MatchString(span) && !strings.HasSuffix(strings.ToLower(text[:m[0]]), "no ") {
-			out = append(out, span)
+	for _, m := range codeSpan.FindAllStringSubmatch(text, -1) {
+		if flagToken.MatchString(m[1]) {
+			out = append(out, m[1])
 		}
 	}
 	return out
@@ -270,7 +268,7 @@ func compareRelay(flags map[string]relayFlag, doc docFlags, allow map[string]str
 				}
 			}
 			for _, e := range f.Envs {
-				if !contains(row.Envs, e) {
+				if !slices.Contains(row.Envs, e) {
 					out = append(out, fmt.Sprintf("relay flag %s: relay reads env var %s, which the docs' Env column omits", name, e))
 				}
 			}
@@ -295,15 +293,6 @@ func displayDefault(s string) string {
 		return "none"
 	}
 	return fmt.Sprintf("%q", s)
-}
-
-func contains(xs []string, x string) bool {
-	for _, y := range xs {
-		if y == x {
-			return true
-		}
-	}
-	return false
 }
 
 func sortedKeys[V any](m map[string]V) []string {

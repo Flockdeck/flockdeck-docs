@@ -17,6 +17,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"slices"
 	"strings"
 )
 
@@ -56,7 +57,7 @@ func main() {
 		}
 		report = newFindings(findings, base)
 		for _, f := range findings {
-			if !contains(report, f) {
+			if !slices.Contains(report, f) {
 				fmt.Printf("note (already so on the base branch, not failing this PR): %s\n", f)
 			}
 		}
@@ -77,7 +78,7 @@ func main() {
 func newFindings(head, base []string) []string {
 	var out []string
 	for _, f := range head {
-		if strings.HasPrefix(f, "allowlist entry ") || !contains(base, f) {
+		if strings.HasPrefix(f, "allowlist entry ") || !slices.Contains(base, f) {
 			out = append(out, f)
 		}
 	}

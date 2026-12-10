@@ -75,7 +75,7 @@ const sampleDoc = "# Configuration\n" +
 	"| `-tls-cert` / `-tls-key` | | | Your own certificate. |\n" +
 	"| `-database` | `FLOCKDECK_RELAY_DATABASE_URL` | | MySQL. |\n" +
 	"| `-session-ttl` | | 720h (30 days) | Idle. |\n" +
-	"| `-oidc-client-secret-file` | `FLOCKDECK_RELAY_OIDC_CLIENT_SECRET` | | There's no `-oidc-client-secret` flag. |\n" +
+	"| `-oidc-client-secret-file` | `FLOCKDECK_RELAY_OIDC_CLIENT_SECRET` | | The secret's file. |\n" +
 	"\n" +
 	"Use `-audit` and `flockdeck-relay invite` with `-note x`.\n" +
 	"\n" +
@@ -96,10 +96,8 @@ func TestParseConfigDoc(t *testing.T) {
 			t.Errorf("%s not seen", want)
 		}
 	}
-	for _, not := range []string{"-oidc-client-secret", "-note", "-acme-domain"} {
-		if d.Mentions[not] && not != "-acme-domain" {
-			t.Errorf("%s counted as a claim that the relay has it", not)
-		}
+	if d.Mentions["-note"] {
+		t.Error("invite's -note counted as a claim about serve")
 	}
 	if r := d.Rows["-addr"]; !r.HasDefault || !strings.Contains(r.Default, ":8080") {
 		t.Errorf("-addr row = %+v", r)
