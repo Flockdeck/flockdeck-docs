@@ -78,12 +78,18 @@ the billing service calls it to set the plan.
 ## The audit log
 
 `-audit` (see [Configuration](configuration.html)) turns on the relay's log of
-what it handles itself: machines enrolled and removed, and the accounts and
-devices it knows, with times. It never records what was typed or shown, which
-the relay cannot read. What paired devices did on a computer is in that
-computer's own audit log, under Settings, "Audit log". `-audit-ip` adds the address each event
-came from, and `-audit-retention` bounds how long events are kept. Both need
-`-audit`; without it the relay refuses to start.
+what it handles itself. For a Flockdeck 1.0 computer that is when it was
+enrolled or removed, changes to its account such as pairing by email, accounts
+deleted, admin actions, and browsers that sign in to the relay's own pages,
+with times. It never records what was typed or shown.
+
+The relay logs nothing about the phones and browsers paired with a computer.
+Their pairing, and what they do, are in the computer's own audit log, under
+Settings, "Audit log".
+
+`-audit-ip` adds the address each event came from, and `-audit-retention`
+bounds how long events are kept. Both need `-audit`; without it the relay
+refuses to start.
 
 ## Operating a relay securely
 
