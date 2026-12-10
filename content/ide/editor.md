@@ -25,6 +25,18 @@ lines fold, its blocks are used, and the syntax gives the rest.
 To hide the markers, turn off "Fold markers beside the line numbers" in
 Settings, "Appearance, keys, terminal", under Editor.
 
+## Structure and Go to symbol
+
+The Structure tool window (Alt+7) lists the open file's classes, functions and
+other symbols as a tree, from the file's [language server](language-servers.md).
+The symbol the caret is in is marked, and the mark moves with the caret. Up and
+Down move between symbols, Right and Left open and close one, and Enter or a
+click goes to it. Type in the box above the tree to list only the symbols whose
+names contain the text.
+
+Go to symbol (Alt+Shift+N) searches every symbol in the checkout by name and
+opens the file at the one you pick. It is the Symbols filter of the search box.
+
 ## Reformat code
 
 Ctrl+Alt+L, or "Reformat code" in the editor's menu, formats the selection, or

@@ -6,11 +6,13 @@ under Settings, "Appearance, keys, terminal".
 | Action | Windows and Linux | macOS |
 | --- | --- | --- |
 | Search files, sessions and actions | Ctrl+P, or Shift twice | Cmd+P, or Shift twice |
+| Go to symbol | Alt+Shift+N | Option+Shift+N |
 | Files | Alt+1 | Option+1 |
 | Sessions | Alt+2 | Option+2 |
 | Changes | Alt+3 | Option+3 |
 | Worktrees | Alt+4 | Option+4 |
 | Team | Alt+5 | Option+5 |
+| Structure | Alt+7 | Option+7 |
 | Show or hide terminal | Alt+0 | Option+0 |
 | Next session that needs you | Alt+J | Option+J |
 | Previous session that needs you | Alt+K | Option+K |
