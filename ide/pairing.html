@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pairing and roles | Flockdeck docs</title>
-<meta name="description" content="Remote access is off until you turn it on at the computer: Settings, &#34;Remote and account&#34;, &#34;Remote access&#34;, or flockdeck remote enable. A relay that wants a join code or an invite takes it there, or from FLOCKDECK_REMOTE_JOIN or FLOCKDECK_REMOTE_INVITE for the command. See a machine with no screen.">
+<meta name="description" content="Remote access is off until you turn it on at the computer: Settings, &#34;Remote and account&#34;, &#34;Remote access&#34;, or flockdeck remote enable. If the relay asks for a join code or an invite, enter it there, or set FLOCKDECK_REMOTE_JOIN or FLOCKDECK_REMOTE_INVITE for the command. See a machine with no screen.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Pairing and roles | Flockdeck docs">
-<meta property="og:description" content="Remote access is off until you turn it on at the computer: Settings, &#34;Remote and account&#34;, &#34;Remote access&#34;, or flockdeck remote enable. A relay that wants a join code or an invite takes it there, or from FLOCKDECK_REMOTE_JOIN or FLOCKDECK_REMOTE_INVITE for the command. See a machine with no screen.">
+<meta property="og:description" content="Remote access is off until you turn it on at the computer: Settings, &#34;Remote and account&#34;, &#34;Remote access&#34;, or flockdeck remote enable. If the relay asks for a join code or an invite, enter it there, or set FLOCKDECK_REMOTE_JOIN or FLOCKDECK_REMOTE_INVITE for the command. See a machine with no screen.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/pairing.html">
 <meta name="twitter:card" content="summary">
@@ -111,8 +111,8 @@
     <p class="eyebrow">Flockdeck IDE</p>
 <h1 id="pairing-and-roles">Pairing and roles</h1>
 <p class="doc-lede">Remote access is off until you turn it on at the computer: Settings, &quot;Remote
-and account&quot;, &quot;Remote access&quot;, or <code>flockdeck remote enable</code>. A relay that wants
-a join code or an invite takes it there, or from <code>FLOCKDECK_REMOTE_JOIN</code> or
+and account&quot;, &quot;Remote access&quot;, or <code>flockdeck remote enable</code>. If the relay asks
+for a join code or an invite, enter it there, or set <code>FLOCKDECK_REMOTE_JOIN</code> or
 <code>FLOCKDECK_REMOTE_INVITE</code> for the command. See
 <a href="headless.html#4-turn-on-remote-access">a machine with no screen</a>.</p>
 <ol>
@@ -124,14 +124,14 @@ code.</li>
 digit matches.</li>
 </ol>
 <p>A verified device has one of two roles. Watch can look. Owner can also type,
-change files and commit. Change it with
+change files and commit. Change the role with
 <code>flockdeck remote role &lt;device&gt; &lt;owner|watch&gt;</code>. <code>flockdeck remote list</code> shows
-the devices and <code>flockdeck remote revoke &lt;device&gt;</code> removes one, with any device
-it added. Settings, &quot;Devices&quot; shows the same list, and Settings, &quot;Audit log&quot;
-what the devices did.</p>
+the devices, and <code>flockdeck remote revoke &lt;device&gt;</code> removes one along with any
+device it added. Settings has the same list under &quot;Devices&quot;, and what the
+devices did under &quot;Audit log&quot;.</p>
 <p>Some things work only at the computer itself, among them turning remote access
-on, changing the relay, and quitting the host.</p>
-<p>Pairing by email, if your account offers it, is set under Settings, &quot;Remote and
+on, changing the relay and quitting the host.</p>
+<p>If your account offers pairing by email, set it under Settings, &quot;Remote and
 account&quot;, &quot;Pair by email&quot;.</p>
 
   </article>

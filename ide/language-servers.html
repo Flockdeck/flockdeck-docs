@@ -126,7 +126,7 @@ not ship or download them.</p>
 <p>The host looks for <code>typescript-language-server</code> on <code>PATH</code>. A host run by
 systemd has its own <code>PATH</code>; see <a href="headless.html">headless.md</a> for adding to it.</p>
 <p>Restart the host after changing its <code>PATH</code>. A server installed into a folder
-already on it is found the next time a file is opened.</p>
+already on it is found the next time you open a file.</p>
 <h2 id="what-runs">What runs</h2>
 <p>A server starts when a file of its language is first opened, one for each
 checkout. It stops after 10 minutes with no use, and starts again when needed.
@@ -135,26 +135,20 @@ server that crashes is restarted twice, then left stopped with a &quot;Restart&q
 in the status bar. A missing server is written to the host's log.</p>
 <p>A device that can only watch starts nothing and sends nothing to a server.</p>
 <p>The host never runs a server program found inside a project. It tells the
-TypeScript server to use the TypeScript installed beside it; when there is none
-there, the server takes the project's own <code>node_modules</code>, which runs code from
-the repository. Like any editor with code intelligence, gopls and tsserver read
-the project's configuration, and gopls runs the <code>go</code> command in it.</p>
+TypeScript server to use the TypeScript installed beside it. If there is none
+there, the server uses the project's own <code>node_modules</code>, which runs code from
+the repository. gopls and tsserver read the project's configuration, and gopls
+runs the <code>go</code> command in it.</p>
 <h2 id="claude-codes-own-lsp-plugins">Claude Code's own LSP plugins</h2>
 <p>Claude Code has language server plugins of its own, separate from the servers
 above. When a session starts and a server such as <code>gopls</code> is on <code>PATH</code> but its
 plugin is not installed, Claude Code shows a dialog titled &quot;LSP plugin
 recommendation&quot; in the session's terminal. &quot;Yes, install&quot; installs the plugin
-for the user's whole Claude account (user scope), not only for that session.
-In the real Claude test of 7 December 2026, <code>gopls-lsp@claude-plugins-official</code>
-was installed this way.</p>
-<p>Flockdeck cannot turn the dialog off for the sessions it starts. Claude Code's
-documentation names no flag or environment variable for it, and the setting
-behind &quot;Disable all LSP recommendations&quot; is kept in <code>~/.claude.json</code>, which
-Flockdeck does not edit. <code>CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL</code>
-stops only the official marketplace being registered, and Claude Code records
-that skip for good, so Flockdeck does not set it either.</p>
-<p>Answer &quot;Not now&quot; or &quot;Never for this plugin&quot; to keep a plugin out. To remove one
-that was installed:</p>
+for your whole Claude account (user scope), not only for that session.
+Flockdeck leaves the dialog as Claude Code shows it.</p>
+<p>Answer &quot;Not now&quot; or &quot;Never for this plugin&quot; to keep a plugin out, or &quot;Disable
+all LSP recommendations&quot; to stop the dialog. To remove a plugin that was
+installed:</p>
 <pre><code class="language-sh">claude plugin uninstall gopls-lsp@claude-plugins-official
 </code></pre>
 <h2 id="limits">Limits</h2>
@@ -163,10 +157,6 @@ edit existing files in the project, and they leave the files unsaved. A
 definition outside the project, such as one in the standard library, is named
 but not opened. TypeScript finds symbols only while one of its files is open,
 and may answer a hover with <code>any</code> in the first second after starting.</p>
-<h2 id="tested">Tested</h2>
-<p>gopls and typescript-language-server 6.1.0 with TypeScript 5.9.3 were tried on
-small sample projects on Windows with Node 24. Linux, macOS, large projects and
-use through a relay have not been tried.</p>
 
   </article>
 </main>

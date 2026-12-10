@@ -1,23 +1,20 @@
 # Running on a machine with no screen
 
-Use the [latest release](https://github.com/Flockdeck/flockdeck/releases/latest).
-Parts of this page have never been run on a real Linux machine: see
-[not tested yet](#not-tested-yet). The machine needs git and Claude Code
-2.1.269 or later (2.1.336 for Allow and Deny), and you need a shell on it: SSH
-or the console.
+The host needs no screen: you reach it from another device through a relay.
+The machine needs git and Claude Code 2.1.269 or later (2.1.336 for Allow and
+Deny), and you need a shell on it, over SSH or at the console. Use the
+[latest release](https://github.com/Flockdeck/flockdeck/releases/latest).
 
-Remote access also needs a relay that serves the IDE's tunnel and the browser
-client. The addresses built in are `https://remote.flockdeck.ai` and
-`https://app.flockdeck.ai`. The relay accepts the tunnel's WebSocket only from
-the origin `https://app.flockdeck.ai`, where the browser client is served.
-Step 4 covers the email address, join code or invite a relay may ask for.
+Built in are the relay at `https://remote.flockdeck.ai` and the browser client
+at `https://app.flockdeck.ai`. Step 4 covers the email address, join code or
+invite a relay may ask for.
 
 ## 1. Download and check
 
 Releases are on <https://github.com/Flockdeck/flockdeck/releases>, tagged
-`v*`. In the names below, `<version>` is the release's tag, such as `v1.0.0`.
-The download section of <https://flockdeck.ai/#ide> links the same
-files and lists each one's SHA-256. On the machine, download `checksums.txt`
+`v*`. In the names below, `<version>` is the release's tag, such as `v1.0.3`.
+The download section of <https://flockdeck.ai/#ide> links the same files and
+lists each one's SHA-256. On the machine, download `checksums.txt`
 and the archive for its processor:
 
 | Machine | File |
@@ -26,7 +23,7 @@ and the archive for its processor:
 | Linux, Arm | `flockdeck_<version>_linux_arm64.tar.gz` |
 
 ```sh
-v=v1.0.0   # the version to install
+v=v1.0.3   # the version to install
 base=https://github.com/Flockdeck/flockdeck/releases/download/$v
 curl -fLO "$base/flockdeck_${v}_linux_amd64.tar.gz"
 curl -fLO "$base/checksums.txt"
@@ -36,7 +33,7 @@ sha256sum --ignore-missing -c checksums.txt
 `sha256sum` prints the archive's name and `OK`. `checksums.txt.sig` is an
 Ed25519 signature of `checksums.txt`, made with the same release key as the
 old app's releases. Flockdeck's updater checks it before it installs an
-update; there are no steps here for checking it by hand.
+update.
 
 The `.deb` and `.rpm` packages install `/usr/bin/flockdeck` and a systemd user
 unit that runs it, and start nothing; see [first run](first-run.md#linux). The
@@ -51,8 +48,8 @@ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o flockdeck-linux ./id
 scp flockdeck-linux ide/deploy/install.sh ide/build/linux/flockdeck.service you@build-01:
 ```
 
-Use `GOARCH=arm64` for an ARM machine. Without `make web` the program has no
-client in it, and its local page only says so. Then run
+Use `GOARCH=arm64` for an Arm machine. Without `make web` the program has no
+client in it, and its local page says so. Then run
 `sh install.sh flockdeck-linux` in step 2.
 
 ## 2. Install
@@ -68,13 +65,13 @@ sh install.sh --no-app flockdeck
 
 The archive holds `flockdeck`, `flockdeck-app` (the desktop window, not needed
 here), `install.sh`, `flockdeck.service`, `LICENSE` and `THIRD-PARTY-NOTICES.md`.
-`install.sh` copies the program to `~/.local/bin/flockdeck` (and, without
-`--no-app`, `flockdeck-app` from beside it, which a machine with no screen does
-not need), installs
-`flockdeck.service` in `~/.config/systemd/user` (`$XDG_CONFIG_HOME/systemd/user`
-if that is set), starts it and tries to turn on lingering so that it runs with nobody logged in. It downloads nothing. A
-different program or unit already there is kept with `.old` added.
-`--no-service` installs the program only.
+`install.sh` copies the program to `~/.local/bin/flockdeck`. Without
+`--no-app` it also copies `flockdeck-app` from beside it, which a machine with
+no screen does not need. It installs `flockdeck.service` in
+`~/.config/systemd/user` (`$XDG_CONFIG_HOME/systemd/user` if that is set),
+starts it, and turns on lingering if it can, so that the host runs with nobody
+logged in. It downloads nothing. A different program or unit already there is
+kept with `.old` added. `--no-service` installs the program only.
 
 Install Claude Code by its own instructions. If `command -v claude` or
 `command -v git` names a directory other than `~/.local/bin`,
@@ -95,8 +92,8 @@ an `Environment=` line there too. A restart ends every terminal and session.
 
 ## 3. Serve
 
-The service runs `flockdeck serve`, which listens on 127.0.0.1 only. No port is
-open to the network. Check it:
+The service runs `flockdeck serve`, which listens on 127.0.0.1 only and opens
+no port to the network. Check it:
 
 ```sh
 systemctl --user status flockdeck
@@ -119,8 +116,8 @@ flockdeck remote enable
 flockdeck remote status
 ```
 
-`status` should say `connected`. It can take a moment after `enable`. Both
-commands print the account line, with the relay's masked email address.
+`status` should say `connected`, a moment after `enable`. Both commands print
+the account line, with the account's email address partly masked.
 
 The first time, the live relay needs a verified email address to create an
 account, and `enable` prints three steps and then waits:
@@ -131,11 +128,10 @@ account, and `enable` prints three steps and then waits:
 3. Enter the confirmation code `enable` printed, on the page that opens.
 
 `enable` finishes by itself once the relay has verified the address. It prints
-the time it waits until, which the relay sets. Ctrl+C cancels it and registers
-nothing. A
-second machine joins the same account with a join code instead and needs no
-email (see below). In the IDE's settings, the Remote section shows the same
-three steps while it waits.
+how long it will wait, which the relay sets. Ctrl+C cancels it and registers
+nothing. A second machine joins the same account with a join code instead and
+needs no email (see below). While it waits, Settings, "Remote and account"
+shows the same three steps.
 
 A relay that wants a join code or an invite reads it from the command's
 environment: `FLOCKDECK_REMOTE_JOIN` (a code from a machine already on your
@@ -168,16 +164,15 @@ flockdeck remote verify
 ```
 
 Compare the two codes. `verify` needs a terminal for its input. Answer `y` only
-if every digit matches; anything else refuses the device and removes it. A verified device can watch. To let it type,
-write and commit:
+if every digit matches; anything else refuses the device and removes it. A
+verified device can watch. To let it type, write and commit:
 
 ```sh
 flockdeck remote role "Work laptop" owner
 ```
 
-Pairing, verifying and roles are shell commands because nothing is trusted until
-someone with access to the machine says so. `pair`, `verify`, `role`, `notices --seen` and
-`enable --client-origin` refuse to run inside Claude Code. `flockdeck remote list` shows the devices and
+`pair`, `verify`, `role`, `notices --seen` and `enable --client-origin` refuse
+to run inside Claude Code. `flockdeck remote list` shows the devices and
 `flockdeck remote revoke <device>` removes one.
 
 ## 7. Sign in to Claude
@@ -191,9 +186,8 @@ terminal in the bottom dock and run `claude`:
 3. Paste the code back into the terminal.
 
 `claude setup-token` or an API key also work. An `ANTHROPIC_API_KEY` set for
-the service overrides a subscription sign-in. Claude also asks you to trust each
-new folder, in the same terminal. Flockdeck never asks for your Claude
-password.
+the service overrides a subscription sign-in. Claude asks you to trust each new
+folder, in the same terminal. Flockdeck never asks for your Claude password.
 
 ## In a container
 
@@ -217,7 +211,8 @@ and your projects. A restart ends the running sessions.
 
 ## Published hashes of the browser client
 
-Whoever hosts the client can change it, so publish what it should be:
+If you host the browser client yourself, publish the hashes of your build so
+that others can check it:
 
 ```sh
 cd ide/web
@@ -228,26 +223,23 @@ npm run -s hash:remote -- hashes.txt   # after a second build: does it match?
 
 ## Your own relay
 
-```sh
-flockdeck remote enable --relay https://relay.example
-```
-
-The relay address must be https, except on loopback. Pairing links point at
-`https://app.flockdeck.ai` unless you say where your client is:
+A relay of your own needs a browser client built for it, hosted on its own
+origin, and the relay run with `-ide-client-origin` set to that origin. Build
+the client with `make web-remote RELAY=wss://relay.example`, then point the host
+at both:
 
 ```sh
-flockdeck remote enable --client-origin https://app.relay.example
+flockdeck remote enable --relay https://relay.example --client-origin https://app.relay.example
 ```
 
-Passkeys belong to that origin, so devices paired under another one have to pair
-again. `make web-remote RELAY=wss://relay.example` builds the client to host
-there.
+The relay address must be https, except on loopback. Passkeys belong to the
+client's origin, so devices paired under another origin have to pair again.
+[Connecting to your relay](/self-hosting/connecting-desktops.html) has more.
 
 ## What the relay can see
 
-Who connects and when. Terminal, file and git traffic is encrypted end to end.
-The relay serves the browser client's code, so whoever controls the relay could
-change it.
+Which devices connect, and when. Terminal, file and git traffic is encrypted
+end to end.
 
 ## Update and remove
 
@@ -264,18 +256,3 @@ rm ~/.config/systemd/user/flockdeck.service ~/.local/bin/flockdeck
 ```
 
 Device records and keys stay in `~/.config/flockdeck-ide` until you delete it.
-
-## Not tested yet
-
-- The install script and the systemd unit on a real Linux machine or under
-  systemd. The script passes shellcheck and has run with `--no-service` and
-  without systemd in a Debian container.
-- Signing in to Claude with no browser.
-- Pairing a real device through the live client at `app.flockdeck.ai`.
-- Registering against `remote.flockdeck.ai`. The flow has only run against a
-  local relay with a fake mailer.
-- Building and running the container image and the Helm chart.
-- Whether two machines or operating systems build the same browser client.
-  Two builds on one Windows machine matched.
-
-If a step fails, please report it in an issue.

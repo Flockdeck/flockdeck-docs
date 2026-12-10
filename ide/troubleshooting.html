@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Troubleshooting | Flockdeck docs</title>
-<meta name="description" content="The log is under Settings, &#34;Help and logs&#34;. The file is logs/host.log in the state directory: %APPDATA%\flockdeck-ide on Windows, ~/.config/flockdeck-ide on Linux and ~/Library/Application Support/flockdeck-ide on macOS. First run has more on starting the host.">
+<meta name="description" content="The host&#39;s log is under Settings, &#34;Help and logs&#34;. The file is logs/host.log in the state directory: %APPDATA%\flockdeck-ide on Windows, ~/.config/flockdeck-ide on Linux and ~/Library/Application Support/flockdeck-ide on macOS. First run has more on starting the host.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Troubleshooting | Flockdeck docs">
-<meta property="og:description" content="The log is under Settings, &#34;Help and logs&#34;. The file is logs/host.log in the state directory: %APPDATA%\flockdeck-ide on Windows, ~/.config/flockdeck-ide on Linux and ~/Library/Application Support/flockdeck-ide on macOS. First run has more on starting the host.">
+<meta property="og:description" content="The host&#39;s log is under Settings, &#34;Help and logs&#34;. The file is logs/host.log in the state directory: %APPDATA%\flockdeck-ide on Windows, ~/.config/flockdeck-ide on Linux and ~/Library/Application Support/flockdeck-ide on macOS. First run has more on starting the host.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/troubleshooting.html">
 <meta name="twitter:card" content="summary">
@@ -110,10 +110,11 @@
   <article class="prose">
     <p class="eyebrow">Flockdeck IDE</p>
 <h1 id="troubleshooting">Troubleshooting</h1>
-<p class="doc-lede">The log is under Settings, &quot;Help and logs&quot;. The file is <code>logs/host.log</code> in the
-state directory: <code>%APPDATA%\flockdeck-ide</code> on Windows, <code>~/.config/flockdeck-ide</code>
-on Linux and <code>~/Library/Application Support/flockdeck-ide</code> on macOS. <a href="first-run.html#troubleshooting">First run</a> has more on starting the
-host.</p>
+<p class="doc-lede">The host's log is under Settings, &quot;Help and logs&quot;. The file is <code>logs/host.log</code>
+in the state directory: <code>%APPDATA%\flockdeck-ide</code> on Windows,
+<code>~/.config/flockdeck-ide</code> on Linux and
+<code>~/Library/Application Support/flockdeck-ide</code> on macOS.
+<a href="first-run.html#troubleshooting">First run</a> has more on starting the host.</p>
 <table>
 <thead>
 <tr>
@@ -136,11 +137,11 @@ host.</p>
 </tr>
 <tr>
 <td>Remote shows &quot;Not connected to the relay&quot;</td>
-<td>Read the reason shown with it. A relay that wants a join code or an invite needs one when you turn remote access on.</td>
+<td>Read the reason shown with it. If the relay wants a join code or an invite, enter it when you turn remote access on.</td>
 </tr>
 <tr>
 <td>&quot;this copy cannot be replaced&quot; on update</td>
-<td>It was installed by a package. Update it with the package manager.</td>
+<td>A package manager installed it. Update it with the package manager.</td>
 </tr>
 <tr>
 <td>&quot;Update failed&quot;</td>
@@ -148,7 +149,7 @@ host.</p>
 </tr>
 <tr>
 <td>&quot;Claude Code was not found on PATH&quot;</td>
-<td>Add its directory to the PATH of whatever starts the host, then restart the host. It reads PATH once, when it starts.</td>
+<td>Add its directory to the PATH of whatever starts the host, then restart the host. The host reads PATH once, when it starts.</td>
 </tr>
 </tbody>
 </table>

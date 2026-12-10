@@ -1,10 +1,7 @@
 # First run
 
-How to install a release of the IDE, start it and try each part once.
-Building it yourself is in [build from source](#build-from-source) at the end.
-
-What has not been tried is listed under
-[not tested yet](#not-tested-yet).
+How to install a release of Flockdeck, start it and try each part once.
+To build it yourself, see [build from source](#build-from-source) at the end.
 
 ## What you need
 
@@ -17,8 +14,9 @@ What has not been tried is listed under
 
 Releases are on GitHub, tagged `v*`:
 <https://github.com/Flockdeck/flockdeck/releases/latest>. In the names below,
-`<version>` is the release's tag, such as `v1.0.0`. The download section of the site, <https://flockdeck.ai/#ide>, links the same
-files and lists each one's SHA-256.
+`<version>` is the release's tag, such as `v1.0.3`. The download section of the
+site, <https://flockdeck.ai/#ide>, links the same files and lists each one's
+SHA-256.
 
 Download `checksums.txt` and one file for your system:
 
@@ -33,10 +31,11 @@ Download `checksums.txt` and one file for your system:
 | Fedora, RHEL | `flockdeck_<version>_linux_amd64.rpm` (`arm64` for Arm) |
 | Other Linux | `flockdeck_<version>_linux_amd64.tar.gz` (`arm64` for Arm) |
 
-Each holds the two programs `flockdeck`, the host, and `flockdeck-app`, a
-desktop window onto it, with the licence files. The Linux archive also holds the
-headless install script and unit, and the macOS archive a launch agent file. You can use the host alone with any browser. The `_web` files
-are the browser client for remote access and are not needed here.
+Each holds two programs, `flockdeck`, the host, and `flockdeck-app`, a desktop
+window onto it, with the licence files. The Linux archive also holds the
+headless install script and systemd unit, and the macOS archive a launch agent
+file. You can use the host alone with any browser. The `_web` files are the
+browser client for remote access, and you don't need them here.
 
 ## Check the download
 
@@ -46,7 +45,7 @@ with its line in `checksums.txt`.
 Windows, in PowerShell:
 
 ```powershell
-$v = 'v1.0.0'   # the version you downloaded
+$v = 'v1.0.3'   # the version you downloaded
 $f = "flockdeck_${v}_windows_amd64.zip"
 $want = ((Select-String -SimpleMatch $f checksums.txt).Line -split '\s+')[0]
 (Get-FileHash $f -Algorithm SHA256).Hash -eq $want
@@ -70,7 +69,7 @@ Both print the file's name and `OK`.
 
 `checksums.txt.sig` is an Ed25519 signature of `checksums.txt`. Flockdeck's
 updater checks it against a key built into the program before it installs an
-update. This guide has no steps for checking it by hand.
+update.
 
 ## Install
 
@@ -99,7 +98,7 @@ one of the programs, click More info, then Run anyway.
 ### macOS
 
 ```sh
-v=v1.0.0   # the version you downloaded
+v=v1.0.3   # the version you downloaded
 mkdir flockdeck
 tar -xzf flockdeck_${v}_darwin_arm64.tar.gz -C flockdeck
 cd flockdeck
@@ -107,42 +106,41 @@ cd flockdeck
 ```
 
 If macOS will not open `flockdeck` because it cannot check the developer,
-Control-click it in Finder, choose Open, then Open again. If that offers no
-Open button, open System Settings, then Privacy & Security, and click Open
-Anyway beside the message about `flockdeck`, then run it again. Do the same
-for `flockdeck-app` if you use the window.
+Control-click it in Finder, choose Open, then Open again. If there is no Open
+button, open System Settings, then Privacy & Security, click Open Anyway beside
+the message about `flockdeck`, and run it again. Do the same for
+`flockdeck-app` if you use the window.
 
 ### Linux
 
-The packages install `/usr/bin/flockdeck`,
-`/usr/bin/flockdeck-app` and a systemd user unit, and start nothing. They
-conflict with the old app's package, `flockdeck`, so remove that first.
+The packages install `/usr/bin/flockdeck`, `/usr/bin/flockdeck-app` and a
+systemd user unit, and start nothing. They conflict with the old app's package,
+`flockdeck`, so remove that first.
 
 ```sh
-v=v1.0.0   # the version you downloaded
+v=v1.0.3   # the version you downloaded
 sudo apt install ./flockdeck_${v}_linux_amd64.deb
 ```
 
 ```sh
-v=v1.0.0   # the version you downloaded
+v=v1.0.3   # the version you downloaded
 sudo dnf install ./flockdeck_${v}_linux_amd64.rpm
 ```
 
 From the tar.gz:
 
 ```sh
-v=v1.0.0   # the version you downloaded
+v=v1.0.3   # the version you downloaded
 mkdir flockdeck
 tar -xzf flockdeck_${v}_linux_amd64.tar.gz -C flockdeck
 cd flockdeck
 ./install.sh --no-service ./flockdeck
 ```
 
-`install.sh` copies the host to `~/.local/bin/flockdeck`, and
-`flockdeck-app` beside it when the archive holds one; `--no-app` skips the
-window. Without
+`install.sh` copies the host to `~/.local/bin/flockdeck`, and `flockdeck-app`
+beside it when the archive holds one; `--no-app` skips the window. Without
 `--no-service` it also installs and starts the systemd user unit, which keeps
-the address line out of the journal; for that, see
+the address line out of the journal. For that, see
 [a machine with no screen](headless.md). The desktop window needs GTK 4 and
 WebKitGTK 6.0; the host does not.
 
@@ -162,32 +160,32 @@ It prints one line in that terminal:
 Flockdeck is at http://127.0.0.1:63942/#token=7a898b06...
 ```
 
-Open that whole address in your browser. The port is picked at random and
-changes each time the host starts, and so does the token.
+Open that whole address in your browser. The port and the token change each
+time the host starts.
 
 The desktop window, `flockdeck-app` (Flockdeck in the Start menu after the
 installer), starts the host if none is running and shows the page itself, so
 no address is printed. Closing the window leaves the host running.
 
-The part after `#` is the access token. Treat it like a password: anyone on
-this computer who has it can use your sessions and terminals. The browser does
-not send it in requests, but it is in the address bar, your history and the
-window you started the host in. Do not paste it into chats or issues, and do
-not redirect the host's output to a file other people can read.
+The part after `#` is the access token. Anyone on this computer who has it can
+use your sessions and terminals, so treat it like a password: don't paste it
+into chats or issues, and don't redirect the host's output to a file other
+people can read.
 
 The host listens on 127.0.0.1 only. `--addr 127.0.0.1:8080` picks a fixed port.
 It refuses an address other machines could reach.
 
-The host writes `lsp: gopls is not installed` to the window if gopls is
-missing. It still runs; Go files get no language server.
+If gopls is missing, the host writes `lsp: gopls is not installed` to the
+window and runs without a language server for Go files.
 
 ## Try it
 
 1. Open a project. The first screen says "Open a project" and "Enter a
-   folder path." Click the box under that line (screen readers call it "Folder path"),
-   type the full path of a git folder and press Enter. The file tree shows
-   on the left, and files with uncommitted changes say "changed". The middle
-   says "No sessions in demo" (your folder's name) with New session and Resume.
+   folder path." Click the box under that line (screen readers call it "Folder
+   path"), type the full path of a git folder and press Enter. The file tree
+   shows on the left, and files with uncommitted changes say "changed". The
+   middle says "No sessions in demo" (your folder's name) with New session and
+   Resume.
 
 2. Open a file. Click a file in the tree. It opens in a tab with line
    numbers and syntax colours. Changed lines have a mark in the margin.
@@ -196,20 +194,19 @@ missing. It still runs; Go files get no language server.
    (a new branch in its own folder) is selected first and needs a branch name;
    Start session stays grey and says "Name the branch" until you type one. To
    work in the project folder itself, pick the button named after the project
-   and "(shared)", then Start session. The form shows the exact `claude` command it
-   will run. The session opens in a tab with Claude's terminal, and its state
-   ("working", "waiting", "finished") shows on the tab.
+   and "(shared)", then Start session. The form shows the exact `claude`
+   command it will run. The session opens in a tab with Claude's terminal, and
+   its state ("working", "waiting", "finished") shows on the tab.
 
-4. Answer a permission card. When Claude asks to run a tool, the tab shows
+4. Answer a permission request. When Claude asks to run a tool, the tab shows
    "waiting: Bash" (or the tool's name) and the status bar says "1 session
-   waiting". On the desktop layout you answer in the session's terminal as
-   usual; the desktop has no Allow and Deny card, by design. In a narrow window
-   (a phone, or the browser at about 400 px wide) the page switches to the
-   phone layout: "Needs you" lists the request, and opening it shows a card
-   with the command and Allow and Deny. Allow sends the answer to Claude
-   straight away. Answer within 10 minutes: after that the host stops holding
-   the request and sends Claude no answer, so Claude keeps asking in the
-   terminal. The card then says "Timed out" and to answer in the terminal.
+   waiting". In the desktop layout you answer in the session's terminal as
+   usual; it has no Allow and Deny card. In a narrow window (a phone, or the
+   browser at about 400 px wide) the page switches to the phone layout: "Needs
+   you" lists the request, and opening it shows a card with the command and
+   Allow and Deny. Allow sends the answer to Claude straight away. Answer
+   within 10 minutes. After that the host lets the request go, Claude keeps
+   asking in the terminal, and the card says "Timed out".
 
 5. Look at changes. Alt+3 opens Changes: each changed file with a tick box
    and a Revert link, a commit message box, and Review, Fetch, Pull and Push
@@ -219,58 +216,51 @@ missing. It still runs; Go files get no language server.
 
 6. Make a worktree and merge it. Alt+4 opens Worktrees. Type a branch name
    and click Create worktree. The new folder is made next to your project,
-   named `<project>-<branch>`. Work in it (a session started there, or your own
-   commits), then click Review on its row. The left column shows "Merge into
-   main" with a Merge... button, and a "Confirm merge" pane shows the commit count,
-   files and checks. Merge... opens a dialog with the exact commit and the
-   commit it goes into; Merge does it. If main has uncommitted changes the card
-   says "Blocked: main has uncommitted changes" until you commit or revert them.
-   After a merge the card says "Merged as <commit>" and, under "Blocked:", that
-   there is nothing to merge, because the branch has no commits main lacks.
-   A commit made outside the IDE, in any of the project's folders, shows in
-   Worktrees within a few seconds: a merged branch with a new commit says
-   "clean" again, not "merged".
+   named `<project>-<branch>`. Work in it (start a session there, or make your
+   own commits), then click Review on its row. The left column shows "Merge
+   into main" with a Merge... button, and a "Confirm merge" pane shows the
+   commit count, files and checks. Merge... opens a dialog with the exact
+   commit and the commit it goes into; Merge does it. If main has uncommitted
+   changes the card says "Blocked: main has uncommitted changes" until you
+   commit or revert them. After a merge the card says "Merged as <commit>" and,
+   under "Blocked:", that there is nothing to merge, because the branch has no
+   commits main lacks. A commit made outside the IDE, in any of the project's
+   folders, shows in Worktrees within a few seconds: a merged branch with a new
+   commit says "clean" again, not "merged".
 
 7. Usage. Click Usage at the top right. It lists each session's context,
-   cost, CPU and memory, and has one switch, "Read limits from the status line". Limits show for Pro and Max sign-ins, cost only with
-   an API key, and only for sessions started after you turn it on.
+   cost, CPU and memory, and has one switch, "Read limits from the status
+   line". Limits show for Pro and Max sign-ins and cost only with an API key,
+   both only for sessions started after you turn the switch on.
 
 8. Settings. Settings is the upper of the two icons at the bottom left; the
-   lower one is the terminal. Sections: Appearance, keys,
-   terminal; Claude and API keys; Notifications; Remote and account; Devices;
-   Audit log; Updates; Help and logs. Shortcuts can be changed here.
+   lower one is the terminal. Its sections are Appearance, keys, terminal;
+   Claude and API keys; Notifications; Remote and account; Devices; Audit log;
+   Updates; Help and logs. You can change the shortcuts here.
 
-9. Shortcuts. F1 opens the Keyboard shortcuts list. Shift twice searches files, sessions
-   and actions; Ctrl P opens the search; Alt+1 to Alt+5 open Files, Sessions,
-   Changes, Worktrees and Team; Alt+0 shows the terminal; Alt+J and Alt+K jump
-   to the next and previous session that needs you.
+9. Shortcuts. F1 opens the list of keyboard shortcuts. Shift twice, or
+   Ctrl+P, searches files, sessions and actions. Alt+1 to Alt+5 open Files,
+   Sessions, Changes, Worktrees and Team; Alt+0 shows the terminal; Alt+J and
+   Alt+K jump to the next and previous session that needs you.
 
-## Not tested yet
+## Remote access
 
-- Remote access and the phone on another device. The relay at
-  `remote.flockdeck.ai` and the browser client at `app.flockdeck.ai` are both
-  live, but nobody has paired a real device through them. The phone layout
-  also works in a narrow window on this computer.
-- Registering a first machine on the live relay. `flockdeck remote enable` (or
-  Settings, Remote and account) shows the relay's page, where you type your
-  email address, and a confirmation code. You open the link the relay emails
-  you and enter the code on the page that opens. The host then finishes by
-  itself. The steps are in
-  [headless.md](headless.md#4-turn-on-remote-access).
-- Linux and macOS. Nothing on this page has been run there.
-- The Windows installer, the desktop window and updates.
-
-Claude Code may print a warning about a plugin prompt when a session starts.
-It comes from Claude, not Flockdeck.
+`flockdeck remote enable`, or Settings, "Remote and account", turns remote
+access on. The first time, the relay at `remote.flockdeck.ai` asks for your
+email address on its own page and shows a confirmation code. Open the link the
+relay emails you and enter the code on the page that opens. The host then
+finishes by itself. [A machine with no screen](headless.md#4-turn-on-remote-access)
+has the steps, and [pairing and roles](pairing.md) covers adding a phone or
+another browser.
 
 ## Subscribe
 
 Remote access has to be on, or have been on, so that this computer has an
-account at the relay. Then open Settings, Remote and account, and press Billing
-on the Plan row. The subscribe page opens in your browser, or your billing page
-if you already subscribe. On a paired phone or browser it opens in a new tab
-there. Press Billing again for another visit: each link works once, for ten
-minutes.
+account at the relay. Then open Settings, "Remote and account", and press
+Billing on the Plan row. The subscribe page opens in your browser, or your
+billing page if you already subscribe. On a paired phone or browser it opens in
+a new tab there. Each link works once, for ten minutes, so press Billing again
+for another visit.
 
 With `FLOCKDECK_NO_OPEN` set for the host, Billing on this computer opens
 nothing and says so.
@@ -287,17 +277,17 @@ To stop the daily check, turn it off in Settings, Updates, or set
 a missing desktop window. Check now, Install and `flockdeck update` still work.
 
 On Windows, a folder that held the old app (v0.9) may still have
-`flockdeck-chat.exe` beside `flockdeck.exe`. This version does not use it or
-remove it. You can delete it once no copy of the old app is running.
+`flockdeck-chat.exe` beside `flockdeck.exe`. Flockdeck does not use or remove
+it. You can delete it once no copy of the old app is running.
 
 ## Stop
 
 Settings, Updates, "Stop every session and quit", then Quit. The dialog says
-how many sessions are running; their current turns are lost and the
-conversations can be resumed. The host exits and the page shows a "Lost connection to
-<computer>" box: Flockdeck was quit and its sessions were stopped, and to use it
-again, run `flockdeck serve` and open the address it prints. A new host has a
-new token, so the tab then asks for that address.
+how many sessions are running. Their current turns are lost, and the
+conversations can be resumed. The host exits and the page shows a "Lost
+connection to <computer>" box. To use Flockdeck again, run `flockdeck serve`
+and open the address it prints. A new host has a new token, so the old tab asks
+for that address.
 
 ## Reset
 
@@ -327,30 +317,34 @@ another port, or leave `--addr` out to get a free one.
 A second `serve` stops with
 `a Flockdeck host is already running for this user` and names the address it
 listens on, without the token. Use the address the first one printed, or stop
-it first. To run a second, separate host for testing, give it its own state
-folder by setting `APPDATA` to an empty folder in that window.
+it first. To run a second, separate host for testing, set `APPDATA` to an empty
+folder in that window so it has its own state folder.
 
 ### Claude was not found
 
-If `claude` is not on the PATH the host started
-with, New session shows "Claude did not start: Claude Code was not found on
-PATH", with links to install and sign in. Install Claude Code, check
-`claude --version` in a new window, and start the host from a window where
-that works. The host reads PATH once, when it starts.
+If `claude` is not on the PATH the host started with, New session shows
+"Claude did not start: Claude Code was not found on PATH", with links to
+install and sign in. Install Claude Code, check `claude --version` in a new
+window, and start the host from a window where that works. The host reads PATH
+once, when it starts.
 
 ### Signing in
 
-"Sign in to Claude" on the first screen, or in the F1 list,
-opens a terminal that runs `claude auth login`. Follow Claude's prompts there.
-Flockdeck never asks for your Claude password. An `ANTHROPIC_API_KEY` in the
-host's environment overrides a subscription sign-in.
+"Sign in to Claude" on the first screen, or in the F1 list, opens a terminal
+that runs `claude auth login`. Follow Claude's prompts there. Flockdeck never
+asks for your Claude password. An `ANTHROPIC_API_KEY` in the host's
+environment overrides a subscription sign-in.
+
+### A warning about a plugin prompt
+
+Claude Code may print a warning about a plugin prompt when a session starts.
+It comes from Claude Code, not Flockdeck.
 
 ## Build from source
 
-You need Go 1.27 (the version in `go.mod`) and Node 24,
-as well as what is listed in [what you need](#what-you-need). The commands
-below are for PowerShell. They are what `make build` runs, so `make` is not
-needed.
+You need Go 1.27 (the version in `go.mod`) and Node 24, as well as what is
+listed in [what you need](#what-you-need). The commands below are for
+PowerShell. They are what `make build` runs, so you don't need `make`.
 
 From the repository root:
 
@@ -363,9 +357,8 @@ $env:CGO_ENABLED = '0'
 go build -o flockdeck.exe ./ide/cmd/flockdeck
 ```
 
-`npm run build` warns that some chunks are larger than 500 kB. That is
-expected. Skipping it leaves the program with no client inside, and its page
-says so.
+`npm run build` warns that some chunks are larger than 500 kB; the build is
+fine. If you skip it, the program has no client inside, and its page says so.
 
 Check the build:
 

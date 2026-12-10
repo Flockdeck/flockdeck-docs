@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Security and encryption | Flockdeck docs</title>
-<meta name="description" content="The host listens on 127.0.0.1 only, and its page address carries an access token. No port is opened to the network.">
+<meta name="description" content="The host listens on 127.0.0.1 only, and its page address carries an access token. It opens no port to the network.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Security and encryption | Flockdeck docs">
-<meta property="og:description" content="The host listens on 127.0.0.1 only, and its page address carries an access token. No port is opened to the network.">
+<meta property="og:description" content="The host listens on 127.0.0.1 only, and its page address carries an access token. It opens no port to the network.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/security.html">
 <meta name="twitter:card" content="summary">
@@ -111,19 +111,17 @@
     <p class="eyebrow">Flockdeck IDE</p>
 <h1 id="security-and-encryption">Security and encryption</h1>
 <p class="doc-lede">The host listens on 127.0.0.1 only, and its page address carries an access
-token. No port is opened to the network.</p>
+token. It opens no port to the network.</p>
 <p>Remote devices connect through a relay. Terminal, file and git traffic is
-encrypted end to end between the device and the host. The relay sees who connects
-and when.</p>
-<p>One limit matters: the relay serves the code the browser runs. A hostile or
-compromised relay could change that code and read what the browser reads. The
-safety code does not protect against this.</p>
-<p>The encryption has had internal review only. It has not been audited by anyone
-outside.</p>
-<p>Updates are installed only when the release's checksum list carries a signature
-the program already trusts. The programs themselves are not code signed.</p>
-<p>The host's log has secrets removed before it is written. Read it before you
-share it all the same.</p>
+encrypted end to end between the device and the host. The relay sees which
+devices connect and when. A device can do nothing until someone at the
+computer has compared its safety code and verified it; see
+<a href="pairing.html">pairing and roles</a>.</p>
+<p>An update is installed only when the release's checksum list carries a
+signature the program already trusts.</p>
+<p>The host removes secrets from its log before writing it.</p>
+<p>If you run your own relay, <a href="/self-hosting/security-and-privacy.html">its security page</a>
+says what the relay holds and stores.</p>
 
   </article>
 </main>

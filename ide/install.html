@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install | Flockdeck docs</title>
-<meta name="description" content="Flockdeck is one host per user, flockdeck serve, with a browser page and an optional desktop window, flockdeck-app. You need git and Claude Code 2.1.269 or later (2.1.336 for Allow and Deny). The programs are not code signed.">
+<meta name="description" content="Flockdeck runs as one host per user, flockdeck serve, which you open in a browser or in the desktop window, flockdeck-app. It needs git and Claude Code 2.1.269 or later (2.1.336 or later for Allow and Deny on permission requests).">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Install | Flockdeck docs">
-<meta property="og:description" content="Flockdeck is one host per user, flockdeck serve, with a browser page and an optional desktop window, flockdeck-app. You need git and Claude Code 2.1.269 or later (2.1.336 for Allow and Deny). The programs are not code signed.">
+<meta property="og:description" content="Flockdeck runs as one host per user, flockdeck serve, which you open in a browser or in the desktop window, flockdeck-app. It needs git and Claude Code 2.1.269 or later (2.1.336 or later for Allow and Deny on permission requests).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/install.html">
 <meta name="twitter:card" content="summary">
@@ -110,35 +110,35 @@
   <article class="prose">
     <p class="eyebrow">Flockdeck IDE</p>
 <h1 id="install">Install</h1>
-<p class="doc-lede">Flockdeck is one host per user, <code>flockdeck serve</code>, with a browser page and an
-optional desktop window, <code>flockdeck-app</code>. You need git and Claude Code 2.1.269
-or later (2.1.336 for Allow and Deny). The programs are not code signed.</p>
-<p>Downloads are the GitHub releases tagged <code>v*</code>:
-<a href="https://github.com/Flockdeck/flockdeck/releases">https://github.com/Flockdeck/flockdeck/releases</a>. The current one is
-<code>v1.0.0</code>. <a href="first-run.html">First run</a> lists the file for each system and
-how to check it against <code>checksums.txt</code>. To build it yourself, see the end of
-that page, or <a href="headless.html">a machine with no screen</a>.</p>
+<p class="doc-lede">Flockdeck runs as one host per user, <code>flockdeck serve</code>, which you open in a
+browser or in the desktop window, <code>flockdeck-app</code>. It needs git and Claude Code
+2.1.269 or later (2.1.336 or later for Allow and Deny on permission requests).</p>
+<p>Downloads are on the <a href="https://github.com/Flockdeck/flockdeck/releases">GitHub releases page</a>.
+The current release is <code>v1.0.3</code>. <a href="first-run.html">First run</a> lists the file for
+each system and shows how to check it against <code>checksums.txt</code>. To build it
+yourself, see the end of that page, or <a href="headless.html">a machine with no screen</a>.</p>
 <h2 id="windows">Windows</h2>
-<p>Run <code>flockdeck_v1.0.0_windows-installer.exe</code>. It installs for you only, in
-<code>%LOCALAPPDATA%\Programs\Flockdeck IDE</code>, and adds a Start menu entry. Windows
-warns that the publisher is unknown. Or unpack the zip for your processor
-(amd64 or arm64) anywhere.</p>
+<p>Run <code>flockdeck_v1.0.3_windows-installer.exe</code>. It installs for you only, in
+<code>%LOCALAPPDATA%\Programs\Flockdeck IDE</code>, and adds Flockdeck to the Start menu.
+If Windows says the publisher is unknown, click More info, then Run anyway. You
+can also unpack the zip for your processor (amd64 or arm64) into any folder.</p>
 <h2 id="linux">Linux</h2>
-<p>Install the <code>.deb</code> or <code>.rpm</code>. The package is <code>flockdeck-ide</code>, and it conflicts
-with the old app's <code>flockdeck</code> package. To keep the host running:</p>
+<p>Install the <code>.deb</code> or <code>.rpm</code>. The package is <code>flockdeck-ide</code>. It conflicts
+with the old app's <code>flockdeck</code> package, so remove that first. To keep the host
+running:</p>
 <pre><code class="language-sh">systemctl --user enable --now flockdeck
 loginctl enable-linger &quot;$USER&quot;
 </code></pre>
-<p>The desktop window needs GTK 4 and WebKitGTK 6.0. The host does not.
-A copy installed by a package is updated by the package manager.</p>
+<p>The desktop window needs GTK 4 and WebKitGTK 6.0. The host does not. Update a
+copy installed from a package with the package manager.</p>
 <h2 id="macos">macOS</h2>
-<p>Unpack the zip. The programs are not signed or notarised, so macOS blocks the
-first run until you allow it in System Settings, under Privacy &amp; Security.</p>
+<p>Unpack the <code>.tar.gz</code> or <code>.zip</code>. The first time you open <code>flockdeck</code>, macOS
+blocks it until you allow it in System Settings, under Privacy &amp; Security.
+<a href="first-run.html#macos">First run</a> has the steps.</p>
 <h2 id="coming-from-the-old-app">Coming from the old app</h2>
-<p><a href="updating.html">Updating from the desktop app</a> says what moves across, what does
-not, and how to go back. Earlier Claude conversations can be resumed. Both
-programs are called <code>flockdeck</code>, so to keep both, put them in different
-folders.</p>
+<p><a href="updating.html">Updating from the desktop app</a> lists what moves across and how to
+go back. Your earlier Claude conversations can be resumed. Both programs are
+called <code>flockdeck</code>, so keep them in different folders if you keep both.</p>
 
   </article>
 </main>

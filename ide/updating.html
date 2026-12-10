@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Updating from the desktop app | Flockdeck docs</title>
-<meta name="description" content="Flockdeck v1.0.0 is a new program in place of the desktop app: an IDE for Claude Code, with one host per user that you open in a desktop window, in a browser, or from another device through the relay. It runs Claude Code only (2.1.269 or later, with git) and does not have most of the old app&#39;s commands.">
+<meta name="description" content="Flockdeck 1.0 replaced the desktop app with a new program: an IDE for Claude Code, with one host per user that you open in a desktop window, in a browser, or from another device through the relay. It runs Claude Code only (2.1.269 or later, with git) and does not have most of the old app&#39;s commands. The current release is v1.0.3.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Updating from the desktop app | Flockdeck docs">
-<meta property="og:description" content="Flockdeck v1.0.0 is a new program in place of the desktop app: an IDE for Claude Code, with one host per user that you open in a desktop window, in a browser, or from another device through the relay. It runs Claude Code only (2.1.269 or later, with git) and does not have most of the old app&#39;s commands.">
+<meta property="og:description" content="Flockdeck 1.0 replaced the desktop app with a new program: an IDE for Claude Code, with one host per user that you open in a desktop window, in a browser, or from another device through the relay. It runs Claude Code only (2.1.269 or later, with git) and does not have most of the old app&#39;s commands. The current release is v1.0.3.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/updating.html">
 <meta name="twitter:card" content="summary">
@@ -110,42 +110,43 @@
   <article class="prose">
     <p class="eyebrow">Flockdeck IDE</p>
 <h1 id="updating-from-the-desktop-app">Updating from the desktop app</h1>
-<p class="doc-lede">Flockdeck v1.0.0 is a new program in place of the desktop app: an IDE for
-Claude Code, with one host per user that you open in a desktop window, in a
-browser, or from another device through the relay. It runs Claude Code only
-(2.1.269 or later, with git) and does not have most of the old app's commands.</p>
+<p class="doc-lede">Flockdeck 1.0 replaced the desktop app with a new program: an IDE for Claude
+Code, with one host per user that you open in a desktop window, in a browser,
+or from another device through the relay. It runs Claude Code only (2.1.269 or
+later, with git) and does not have most of the old app's commands. The current
+release is v1.0.3.</p>
 <p>If your agents coordinate with <code>flockdeck msg</code> or <code>flockdeck task</code>, read
 <a href="#staying-on-v094">Staying on v0.9.4</a> before you update.</p>
 <h2 id="how-v09x-updates">How v0.9.x updates</h2>
-<p>An installed v0.9.x offers v1.0.0 the way it offers any release. Take the
-app's own prompt, which applies the update when the app closes, or run:</p>
+<p>An installed v0.9.x offers the new release the way it offers any release. Take
+the app's own prompt, which applies the update when the app closes, or run:</p>
 <pre><code class="language-sh">flockdeck update
 </code></pre>
 <p>The old updater installs the <code>flockdeck</code> program and no desktop window, so the
 first start after updating opens in your browser. Flockdeck then downloads the
 window of the same release, checks its signature and checksum, and uses it from
-the next start. If the download fails, it tries again on a later day and keeps
-using the browser.</p>
+the next start. If the download fails, it tries again on a later day and you
+keep using the browser.</p>
 <p>On Linux, a copy installed from the old <code>.deb</code> or <code>.rpm</code> cannot update itself.
 Remove the <code>flockdeck</code> package and install <code>flockdeck-ide</code>, as in
 <a href="install.html#linux">Install</a>.</p>
-<p>The update from an installed v0.9.4 to v1.0.0 has not been run from start to
-finish.</p>
 <h2 id="what-moves-across">What moves across</h2>
 <ul>
 <li>Your remote access account, with its plan and subscription. If the account is
-on a relay you run yourself, that relay needs <code>-ide-client-origin</code>.</li>
+on a relay you run yourself, see
+<a href="/self-hosting/connecting-desktops.html">connecting to your relay</a>.</li>
 <li>Up to 10 of your most recently used projects. Archived projects and folders
 that no longer exist are left out.</li>
 </ul>
 <h2 id="what-does-not">What does not</h2>
 <ul>
 <li>Paired phones and browsers. <a href="pairing.html">Pair each one again</a>.</li>
-<li>Panes, tabs, groups, preferences, API keys and messages between agents. Roles
-and API keys are set in the app.</li>
+<li>Panes, tabs, groups, preferences, API keys and messages between agents. Set
+roles and API keys again in the app.</li>
 <li>The commands <code>msg</code>, <code>inbox</code>, <code>task</code>, <code>baton</code>, <code>spawn</code>, <code>team</code>, <code>close</code>,
-<code>pane-name</code>, <code>peer-name</code>, <code>recordings</code>, <code>agents</code>, <code>keys</code>, <code>knowledge</code>, <code>wake</code>
-and <code>helpers</code>. Each one says it is not in this version and exits with code 2.</li>
+<code>pane-name</code>, <code>peer-name</code>, <code>recordings</code>, <code>agents</code>, <code>keys</code>, <code>knowledge</code>,
+<code>wake</code>, <code>helpers</code>, <code>mcp-server</code> and <code>acp-adapter</code>. Each one prints that it
+was removed in Flockdeck 1.0 and exits with code 2.</li>
 </ul>
 <p>A session whose role may start helpers has the <code>spawn</code>, <code>wait</code> and <code>result</code>
 tools, and a helper's answer goes back to the session that started it. There
@@ -159,17 +160,17 @@ before it updates. On Windows:</p>
 <p>On Linux, add <code>export FLOCKDECK_UPDATE=off</code> to your shell profile. On macOS, an
 app opened from the Dock does not read your shell profile;
 <code>launchctl setenv FLOCKDECK_UPDATE off</code> sets it until you log out.</p>
-<p>Quit Flockdeck and start it again from a new terminal, or sign out and back in,
-so that it sees the variable.</p>
+<p>Then quit Flockdeck and start it again from a new terminal, or sign out and
+back in, so that it sees the variable.</p>
 <h2 id="going-back">Going back</h2>
 <ol>
-<li>Quit Flockdeck v1.0.0.</li>
+<li>Quit Flockdeck.</li>
 <li>Set <code>FLOCKDECK_UPDATE=off</code> as above, or v0.9.4 will update again.</li>
 <li>Install v0.9.4 from its
 <a href="https://github.com/Flockdeck/flockdeck/releases/tag/v0.9.4">release page</a>.</li>
 </ol>
-<p>The IDE only reads the old app's folder. Nothing in it is changed or deleted,
-so v0.9.4 starts with the data it had.</p>
+<p>The IDE only reads the old app's folder and never changes it, so v0.9.4 starts
+with the data it had.</p>
 <h2 id="where-each-keeps-its-data">Where each keeps its data</h2>
 <table>
 <thead>
