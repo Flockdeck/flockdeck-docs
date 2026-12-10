@@ -255,7 +255,7 @@ cb=$(commit "$r" index.html)
 out=$(
 	cd "$r"
 	stale=1
-	# shellcheck disable=SC2317 # called by main
+	# shellcheck disable=SC2317,SC2329 # called by main
 	refresh_tags() {
 		if [ "$stale" = 1 ]; then stale=0; else git fetch -q --tags --force origin; fi
 	}
