@@ -153,6 +153,11 @@ jobs:
               *) echo "$f is served as '$type', want an image"; docker logs check; exit 1 ;;
             esac
           done
+          # What is repository rather than website is not served.
+          for f in README.md LICENSE Dockerfile go.mod .docs-generated-from .flockdeck/knowledge/index.md content/; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' "http://127.0.0.1:8080/$f")
+            [ "$code" = 404 ] || { echo "/$f answers $code, want 404"; exit 1; }
+          done
           # Every answer carries the security headers and no-cache, errors and
           # redirects included. None names nginx's version.
           for f in "" index.html ide/ ide/install.html self-hosting/overview.html docs.css favicon.ico favicon.svg app/getting-started.html no-such-page; do

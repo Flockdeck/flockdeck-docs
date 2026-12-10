@@ -13,6 +13,8 @@ content
 # The drift guards, and the stamp naming the flockdeck the pages came from.
 tools
 .docs-generated-from
+# The knowledge bundle is for agents working on this repository.
+.flockdeck
 
 # The module file that only retracts earlier versions.
 go.mod
