@@ -3,43 +3,30 @@
 The documentation site for [Flockdeck](https://github.com/Flockdeck/flockdeck),
 served at [docs.flockdeck.ai](https://docs.flockdeck.ai).
 
-It has two parts, built differently on purpose.
-
-## Using Flockdeck (`app/`)
-
-Generated, not written here. `cmd/docgen` in the Flockdeck repository renders
-`internal/help`'s own Markdown into this section. These are the same pages,
-with the same key-table placeholders, that render behind `F1` in the app, so a
-web copy can't say anything the app itself doesn't. Don't edit anything
-under `app/` by hand; the next generation overwrites it. Edit the pages at
-their source, `internal/help/pages/*.md` in
-[flockdeck](https://github.com/Flockdeck/flockdeck), instead:
+It has two sections, both written here as Markdown and turned into HTML by
+`cmd/docgen` in the Flockdeck repository:
 
 ```sh
 # from a checkout of github.com/Flockdeck/flockdeck, beside this one
 go run ./cmd/docgen -out ../flockdeck-docs
 ```
 
+Edit the Markdown, not the generated HTML: the next run overwrites it.
+
+## Using Flockdeck (`ide/`, from `content/ide/`)
+
+How to install and use Flockdeck. The order of the pages is `ideOrder` in
+`docgen`'s `main.go`. A page has to be listed there to be picked up, and a file
+present but unlisted fails the build rather than going unlinked from the nav.
+`content/ide/README.md` is for readers of this repository and is not a page. A
+link from one page to another is written as `page.md`, so it works on GitHub
+too, and `docgen` points it at `page.html`. These pages are the only copy:
+Flockdeck's own `ide/docs` holds developer documents only.
+
 ## Self-hosting (`self-hosting/`, from `content/self-hosting/`)
 
-There's no source of truth inside the app to render this from: nothing
-about self-hosting a relay lives behind `F1`, since it isn't about the app.
-So it's ordinary Markdown, written by hand and kept here, in
-`content/self-hosting/*.md`. The same `docgen` run above reads it and
-writes `self-hosting/`; edit the Markdown, not the generated HTML.
-
-The order pages appear in is `selfHostOrder` in `docgen`'s `main.go`. A
-page has to be listed there to be picked up, and a file present but
-unlisted fails the build rather than going unlinked from the nav.
-
-## The IDE (`ide/`, from `content/ide/`)
-
-Draft pages for the new Flockdeck IDE, written by hand the same way, in
-`content/ide/*.md`. `docgen` writes them to `ide/` when that directory exists;
-their order is `ideOrder` in its `main.go`, with the same rule about listing
-every page. `content/ide/README.md` is for readers of this repository and is
-not a page. A link from one page to another is written as `page.md`, so it
-works on GitHub too, and `docgen` points it at `page.html`.
+How the relay runs on your own infrastructure, in the order of `selfHostOrder`,
+with the same rules.
 
 ## Everything else
 
@@ -56,24 +43,21 @@ in one step:
 
 ```sh
 tools/docdrift/generated.sh regenerate          # from the latest release
-tools/docdrift/generated.sh regenerate v0.3.41  # or a named one
+tools/docdrift/generated.sh regenerate docs-gen-1.0.3  # or a named tag
 ```
 
-That needs `go` and `gh`; it clones flockdeck itself. Four guards (the
+That needs `go` and `gh`; it clones flockdeck itself. Three guards (the
 comparison logic is `tools/docdrift`, a small stdlib-only Go program with its
-own tests, which a fifth job, *Drift tool tests*, runs on every PR) keep the
+own tests, which a fourth job, *Drift tool tests*, runs on every PR) keep the
 docs honest. Each is its own job, so a failure says which:
 
 | Guard | When | What it catches |
 | --- | --- | --- |
-| **Generated files match** (`docs-guards.yml`) | every PR | A hand edit of `app/*.html` or `self-hosting/*.html`, or `content/` changed without regenerating. Compares against the *stamped* flockdeck, never the newest release, so a flockdeck release cannot turn an unrelated PR red. |
+| **Generated files match** (`docs-guards.yml`) | every PR | A hand edit of `ide/*.html` or `self-hosting/*.html`, or `content/` changed without regenerating. Compares against the *stamped* flockdeck, never the newest release, so a flockdeck release cannot turn an unrelated PR red. |
 | **Relay flags are documented** | every PR | The relay's `serve -h`, as checked in under `tools/docdrift/snapshot` (see below), against `content/self-hosting/configuration.md`: every flag documented or in `tools/docdrift/allow-relay-flags.txt` with a reason; every documented flag still exists; stated defaults and env vars agree. Fails only on findings the PR *adds* (the base branch's page is checked the same way and diffed). Needs no credential. |
-| **Desktop commands are documented** | every PR | The v0.9.4 desktop's `flockdeck -h` subcommands against `app/cli.html`; same base-branch rule, allowlist in `allow-desktop-commands.txt`. |
-| **Docs drift** (`docs-drift.yml`) | daily, and on demand | The site behind the latest flockdeck release, or the config/CLI pages disagreeing with the latest relay/desktop: keeps one tracking issue per check, closes it when clean, and does not comment when nothing changed. |
+| **Docs drift** (`docs-drift.yml`) | daily, and on demand | The site behind the latest flockdeck release, or the configuration page disagreeing with the latest relay: keeps one tracking issue per check, closes it when clean, and does not comment when nothing changed. |
 
-The desktop's commands are read from the linux amd64 tarball of v0.9.4, the
-last release of the desktop app (`DESKTOP_TAG` in the two workflows),
-verified against `checksums.txt`. None of the guards is a required check by
+None of the guards is a required check by
 default: add the job names above to branch protection to make them gating
 (leave `Check the site` as it is).
 
@@ -161,6 +145,6 @@ giving the untrusted half any secret.
 
 ## Licence
 
-PolyForm Noncommercial, see [LICENSE](LICENSE), the same licence as the
-Flockdeck desktop app this documents. The fonts (IBM Plex Sans, JetBrains Mono) keep
+PolyForm Noncommercial, see [LICENSE](LICENSE), the same licence as
+Flockdeck. The fonts (IBM Plex Sans, JetBrains Mono) keep
 their own licence, the SIL Open Font License, beside them in `fonts/`.

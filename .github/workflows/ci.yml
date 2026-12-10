@@ -43,7 +43,7 @@ jobs:
           test -f docs.css || { echo "docs.css is missing"; exit 1; }
           grep -q "<title>" index.html || { echo "index.html has no title"; exit 1; }
           grep -q "Flockdeck" index.html || { echo "index.html does not mention Flockdeck"; exit 1; }
-          test -f app/getting-started.html || { echo "the 'using Flockdeck' pages are missing"; exit 1; }
+          test -f ide/install.html || { echo "the 'Using Flockdeck' pages are missing"; exit 1; }
           test -f self-hosting/overview.html || { echo "the self-hosting pages are missing"; exit 1; }
 
       # Every local href, src and srcset candidate of every page has to
@@ -162,13 +162,13 @@ jobs:
             sleep 1
           done
           grep -q "Flockdeck" /tmp/page || { echo "the served page is not the site"; docker logs check; exit 1; }
-          curl -fsS -o /dev/null http://127.0.0.1:8080/app/getting-started.html
+          curl -fsS -o /dev/null http://127.0.0.1:8080/ide/install.html
           curl -fsS -o /dev/null http://127.0.0.1:8080/self-hosting/overview.html
           curl -fsS -o /dev/null http://127.0.0.1:8080/docs.css
           # Everything here is asked about on every use: no fingerprinted
           # names, so a deploy is always visible without clearing a cache.
           cc() { curl -fsSI "http://127.0.0.1:8080/$1" | tr -d '\r' | grep -i '^cache-control:' | cut -d' ' -f2-; }
-          for f in "" index.html docs.css app/getting-started.html self-hosting/overview.html favicon.ico favicon.svg; do
+          for f in "" index.html docs.css ide/install.html self-hosting/overview.html favicon.ico favicon.svg; do
             case "$(cc "$f")" in
               no-cache) ;;
               *) echo "/$f is served with Cache-Control '$(cc "$f")', want no-cache"; exit 1 ;;
@@ -187,7 +187,7 @@ jobs:
           done
           # Every answer carries the security headers, whichever page gave
           # it and whether or not it is an error. None names nginx's version.
-          for f in "" index.html app/getting-started.html self-hosting/overview.html docs.css favicon.ico no-such-page; do
+          for f in "" index.html ide/install.html self-hosting/overview.html docs.css favicon.ico no-such-page; do
             headers=$(curl -sSI "http://127.0.0.1:8080/$f" | tr -d '\r')
             for h in "Strict-Transport-Security: max-age=31536000" "X-Content-Type-Options: nosniff" \
               "Referrer-Policy: strict-origin-when-cross-origin" "X-Frame-Options: DENY"; do

@@ -4,7 +4,6 @@
 // the artifacts, and the workflows decide when to run them.
 //
 //	docdrift relay -help relay-help.txt -docs content/self-hosting/configuration.md -allow allow-relay-flags.txt
-//	docdrift cli   -help desktop-help.txt -docs app/cli.html -allow allow-desktop-commands.txt
 //
 // With -baseline-docs, the same check also runs against the docs as the pull
 // request's base had them, and only findings the head has and the base did
@@ -23,7 +22,7 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Fprintln(os.Stderr, "usage: docdrift relay|cli -help FILE -docs FILE -allow FILE [-baseline-docs FILE]")
+		fmt.Fprintln(os.Stderr, "usage: docdrift relay -help FILE -docs FILE -allow FILE [-baseline-docs FILE]")
 		os.Exit(2)
 	}
 	mode := os.Args[1]
@@ -38,8 +37,6 @@ func main() {
 	switch mode {
 	case "relay":
 		check = func(docs string) ([]string, error) { return runRelay(*helpFile, docs, *allowFile) }
-	case "cli":
-		check = func(docs string) ([]string, error) { return runCLI(*helpFile, docs, *allowFile) }
 	default:
 		fmt.Fprintf(os.Stderr, "docdrift: unknown check %q\n", mode)
 		os.Exit(2)
@@ -97,18 +94,6 @@ func runRelay(helpFile, docsFile, allowFile string) ([]string, error) {
 		return nil, err
 	}
 	return compareRelay(flags, parseConfigDoc(docs), allow), nil
-}
-
-func runCLI(helpFile, docsFile, allowFile string) ([]string, error) {
-	help, docs, allow, err := load(helpFile, docsFile, allowFile)
-	if err != nil {
-		return nil, err
-	}
-	cmds, err := parseDesktopHelp(help)
-	if err != nil {
-		return nil, err
-	}
-	return compareCLI(cmds, docs, allow), nil
 }
 
 func load(helpFile, docsFile, allowFile string) (help, docs string, allow map[string]string, err error) {
