@@ -21,10 +21,27 @@ file on the branch you pick. A Watch device can pick a branch too.
 
 Each row has the commit's subject, author, date and short id. Load more shows
 the next 100 commits. The menu on a row has Show commit, Copy commit id, and
-for a file's history, Show diff of this file.
+for a file's history, Show diff of this file and Compare with the working copy.
 
 A commit opens in a tab with its author, date, message and the files it
-changed. Click a file for the diff of that commit.
+changed. Click a file for the diff of that commit, or "Compare with working
+copy" beside it for the file at that commit next to the working copy.
+
+## Compare with a branch or commit
+
+"Compare with branch..." is in every menu of a file, beside Local history and
+Show history, and in the search box (Ctrl+P) while the file is open. Pick a
+branch, and the file as that branch has it shows on the left, with the working
+copy on the right. If the file has unsaved changes, the right side shows them
+and says so. Pick another branch above the comparison to compare with that one.
+
+If the branch has no such file, the left side is empty, and a file deleted
+from the working copy has an empty right side; the line above the comparison
+says which. A file renamed since the branch is found under its old name, and
+the line names it. Binary files are not compared.
+
+A Watch device can compare too: it reads the file at the branch and changes
+nothing.
 
 ## Blame
 
