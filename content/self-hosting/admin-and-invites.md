@@ -29,14 +29,15 @@ first:
 flockdeck-relay invite -data /data -note "jane's laptop"
 ```
 
-The command prints the code. It also prints a `flockdeck remote enable -invite`
-command, which Flockdeck 1.0 does not accept. Hand over the code with this
-command instead, or have the person enter it under "Invite (optional)" in
-Settings, "Remote and account":
+The command prints the code and the command that enrols a computer with it.
+`--client-origin` is included when the relay runs with `-ide-client-origin`:
 
 ```
 FLOCKDECK_REMOTE_INVITE=<code> flockdeck remote enable --relay https://relay.example.com --client-origin https://app.relay.example.com
 ```
+
+Run that on the computer, or have the person enter the code under "Invite
+(optional)" in Settings, "Remote and account". The code works once.
 
 The `-note` is kept with the invite for your own records. `stats` doesn't print
 it, and the computer that redeems the code doesn't see it.
