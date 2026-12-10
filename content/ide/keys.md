@@ -18,6 +18,7 @@ under Settings, "Appearance, keys, terminal".
 | Previous session that needs you | Alt+K | Option+K |
 | Save the open file | Ctrl+S | Cmd+S |
 | Replace in files | Ctrl+Shift+H | Cmd+Shift+H |
+| Run the last configuration again | Alt+F10 | Option+F10 |
 | Commit, from the message box | Ctrl+Enter | Cmd+Enter |
 | Start, from New session | Ctrl+Enter | Cmd+Enter |
 

@@ -65,6 +65,29 @@ reason. So is a file open in the editor with unsaved edits: save or close it,
 then preview again. If you change the search or the replacement after a
 preview, preview again before replacing. Replace needs an Owner device.
 
+## Run configurations
+
+A run configuration is a named command for a project, such as the tests or the
+dev server. Open "Run configurations" from Search (Ctrl+P) to list them, and
+press New run configuration to add one: a name, the command, and optionally a
+folder of the checkout to run it in. The command is one line, as you would type
+it in the terminal.
+
+Run starts a new terminal in the dock, in the checkout open now, and types the
+command into it. The terminal stays open when the command ends, so you can read
+the output and type more. Each configuration is also in Search as "Run" and its
+name.
+
+Alt+F10 runs the last configuration again. It closes the terminal of the
+earlier run first, so reruns do not pile up. If the command was changed since
+it last ran, from this window or another, Alt+F10 opens the list instead, so
+you see the new command before you run it.
+
+Run configurations are kept by Flockdeck, not in the repository, so opening a
+project never brings commands with it. Adding, changing and running them needs
+an Owner device. A Watch device sees their names but not their commands, which
+can hold a token.
+
 ## Local history
 
 The host keeps earlier versions of the text files in your open projects, on
