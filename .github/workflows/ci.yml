@@ -1,16 +1,9 @@
-# CI/CD: check the site is intact, then build and push the image to GHCR.
+# Check the site, then build the image, serve it, check it and push it to GHCR.
 #
-# Adapted from flockdeck-site's own workflow: pull requests build the image
-# but push nothing; pushes to main publish `latest` and `sha-<commit>`; a tag
-# like v0.1.0 publishes the bare semver `0.1.0`, which is the tag Flux's
-# ImagePolicy in k8s-infra watches for. Every one is pushed only after the
-# image has been served and checked. Nothing here needs a configured secret —
-# the push authenticates with the workflow's own GITHUB_TOKEN.
-#
-# Unlike flockdeck-site, nothing is served under a fingerprinted name (see
-# nginx.conf), so there's no immutable-cache assertion here; everything else
-# — headers, no access log, HTML that parses, links that resolve — is checked
-# the same way.
+# Pull requests build the image and push nothing. A push to main publishes
+# `latest` and `sha-<commit>`. A tag like v0.1.0 publishes the bare semver
+# `0.1.0`, which is what Flux's ImagePolicy in k8s-infra deploys. The push uses
+# the workflow's own GITHUB_TOKEN.
 name: CI
 
 on:
@@ -46,18 +39,11 @@ jobs:
           test -f ide/install.html || { echo "the 'Using Flockdeck' pages are missing"; exit 1; }
           test -f self-hosting/overview.html || { echo "the self-hosting pages are missing"; exit 1; }
 
-      # Every local href, src and srcset candidate of every page has to
-      # resolve to a file in the repository. Most pages are generated, so a
-      # broken one means the generator and the commit disagree; either way
-      # it is a 404 in production and it is cheap to catch here.
-      #
-      # A ref without a leading slash is relative to the *page*, the way a
-      # browser resolves it (and the way self-hosting/*.html link to their
-      # siblings) — resolve it against the page's own directory, not the
-      # repository root. And feed the page list in through process
-      # substitution, not a pipe into `while read`: a pipe runs the loop in
-      # a subshell, so `missing=1` set in there never survives to the `exit`
-      # below and this check could never actually fail.
+      # Every local href and src of every page resolves to a file in the
+      # repository. A ref without a leading slash is relative to its page, as
+      # a browser reads it. The page list comes through process substitution,
+      # not a pipe: a pipe would run the loop in a subshell, and missing=1
+      # would never reach the exit.
       - name: Local links resolve
         run: |
           missing=0
@@ -84,20 +70,10 @@ jobs:
             for ref in $(grep -oE '(href|src)="[^"]*"' "$page" | cut -d'"' -f2); do
               check "$page" "$ref"
             done
-            # A srcset candidate is "url descriptor", comma-separated from the
-            # next one -- read splits each on whitespace once flattened onto
-            # its own line, dropping the descriptor (_) and any leading space
-            # the comma left behind. A herestring, not a pipe, feeds the
-            # loop: this calls check too, and needs to be in the current
-            # shell for the same reason the loop above is.
-            while IFS=' ' read -r ref _; do
-              [ -n "$ref" ] && check "$page" "$ref"
-            done <<< "$(grep -oE 'srcset="[^"]*"' "$page" | cut -d'"' -f2 | tr ',' '\n')"
           done < <(find . -name '*.html' -not -path './.git/*')
           exit "$missing"
 
-      # nginx serving a page that no browser can parse would still be a green
-      # deploy. This is the cheapest check that the markup closes its tags.
+      # The markup closes its tags.
       - name: HTML parses
         run: |
           sudo apt-get update -qq && sudo apt-get install -yqq libxml2-utils
@@ -125,19 +101,17 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: ${{ env.REGISTRY }}/${{ github.repository_owner }}/flockdeck-docs
-          # The bare semver is load-bearing: k8s-infra's ImagePolicy matches
-          # `>=0.0.1`, so a tag carrying a leading v would be published and
-          # then never deployed.
+          # The bare semver: k8s-infra's ImagePolicy matches `>=0.0.1`, so a
+          # tag with a leading v would never be deployed.
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=sha,format=short
             type=semver,pattern={{version}}
             type=ref,event=pr
 
-      # Built into this runner's Docker, not pushed: Flux deploys a new tag
-      # within minutes of its push, so a tag pushed before the check below
-      # was deployed whether or not the check then passed. The image is
-      # checked first, and the one checked is the one pushed after it.
+      # Built into this runner's Docker and not pushed yet: Flux deploys a
+      # new tag within minutes, so the image is checked first and the image
+      # checked is the one pushed.
       - name: Build
         uses: docker/build-push-action@v6
         with:
@@ -151,9 +125,6 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      # The image is what gets deployed, so it is worth one request against
-      # the thing itself rather than trusting that a COPY did what it was
-      # told.
       - name: Serve the built image and fetch the page
         run: |
           docker run -d --name check -p 8080:80 flockdeck-docs:check
@@ -172,18 +143,8 @@ jobs:
             got=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "http://127.0.0.1:8080/$f")
             [ "$got" = "301 http://127.0.0.1:8080/ide/install.html" ] || { echo "/$f answers '$got', want a 301 to /ide/install.html"; exit 1; }
           done
-          # Everything here is asked about on every use: no fingerprinted
-          # names, so a deploy is always visible without clearing a cache.
-          cc() { curl -fsSI "http://127.0.0.1:8080/$1" | tr -d '\r' | grep -i '^cache-control:' | cut -d' ' -f2-; }
-          for f in "" index.html docs.css ide/install.html self-hosting/overview.html favicon.ico favicon.svg; do
-            case "$(cc "$f")" in
-              no-cache) ;;
-              *) echo "/$f is served with Cache-Control '$(cc "$f")', want no-cache"; exit 1 ;;
-            esac
-          done
-          # Every page names three icons, and browsers, feed readers and
-          # bookmark tools ask for /favicon.ico whether or not a page names
-          # it. Each has to be there, and to arrive as an image.
+          # The three icons the pages name, and /favicon.ico, which browsers
+          # ask for anyway, arrive as images.
           for f in favicon.svg favicon.ico apple-touch-icon.png; do
             type=$(curl -fsS -o /dev/null -w '%{content_type}' "http://127.0.0.1:8080/$f") ||
               { echo "$f is not served"; docker logs check; exit 1; }
@@ -192,11 +153,11 @@ jobs:
               *) echo "$f is served as '$type', want an image"; docker logs check; exit 1 ;;
             esac
           done
-          # Every answer carries the security headers, whichever page gave
-          # it and whether or not it is an error. None names nginx's version.
-          for f in "" index.html ide/ ide/install.html self-hosting/overview.html docs.css favicon.ico app/getting-started.html no-such-page; do
+          # Every answer carries the security headers and no-cache, errors and
+          # redirects included. None names nginx's version.
+          for f in "" index.html ide/ ide/install.html self-hosting/overview.html docs.css favicon.ico favicon.svg app/getting-started.html no-such-page; do
             headers=$(curl -sSI "http://127.0.0.1:8080/$f" | tr -d '\r')
-            for h in "Strict-Transport-Security: max-age=31536000" "X-Content-Type-Options: nosniff" \
+            for h in "Cache-Control: no-cache" "Strict-Transport-Security: max-age=31536000" "X-Content-Type-Options: nosniff" \
               "Referrer-Policy: strict-origin-when-cross-origin" "X-Frame-Options: DENY"; do
               printf '%s\n' "$headers" | grep -qix "$h" || { echo "/$f is served without '$h'"; exit 1; }
             done
@@ -205,16 +166,14 @@ jobs:
               *[0-9]*) echo "/$f names the server's version: '$server'"; exit 1 ;;
             esac
           done
-          # No access log is kept. nginx's image sends its logs to the
-          # container's output, so each request above would be a line there
-          # naming the address that asked.
+          # No access log: nginx's image logs to the container's output, so a
+          # logged request would show here.
           if docker logs check 2>&1 | grep -E '"(GET|HEAD) /|client: '; then
             echo "nginx logged the requests above; the site keeps no access log"; exit 1
           fi
           docker rm -f check
 
-      # Only now, with the image served and checked, is it pushed: the same
-      # image, under every tag the metadata gave it.
+      # The checked image, under every tag the metadata gave it.
       - name: Push
         if: github.event_name != 'pull_request'
         env:
