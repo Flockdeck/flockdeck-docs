@@ -14,6 +14,11 @@ file, "Show history" is in the editor's menu, the file's tab menu, the file
 tree and the menu of a row in Changes. A file's history follows it through
 renames.
 
+Branch, above the commits, picks whose commits to list: "This checkout", or
+one of the project's local branches, most recently used first. A branch's log
+opens as its own tab, named after the branch. A file's history keeps to that
+file on the branch you pick. A Watch device can pick a branch too.
+
 Each row has the commit's subject, author, date and short id. Load more shows
 the next 100 commits. The menu on a row has Show commit, Copy commit id, and
 for a file's history, Show diff of this file.

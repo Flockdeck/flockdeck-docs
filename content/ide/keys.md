@@ -55,9 +55,22 @@ what has the focus. In a terminal Shift+F10 goes to the program, so use the
 Menu key there. The arrow keys move through the menu, Enter chooses, and Esc or
 Tab closes it.
 
-On a touch screen, a long press on a button, tab or row opens its menu. A long
-press on text is left to the browser, so you can still select text.
+On a touch screen, a long press opens the same menus: on a button, tab or row,
+the menu of that item; in a text field, Cut, Copy, Paste and Select all; on a
+link, Open link and Copy link address; on selected text, Copy. A long press on
+text that is not selected is left to the browser, which selects the word and
+shows its handles. Long-press the selection again for Copy.
+
+Safari on iPhone and iPad does not pass a long press on to the page, so there a
+long press opens no Flockdeck menu. In text and fields you get iOS's own edit
+menu, and on buttons, tabs and rows nothing appears. Use the item's own buttons
+instead. On an iPad with a mouse or trackpad, a secondary click opens the menu
+as it does on a computer.
 
 Items that change something are greyed out on a Watch device. When the browser
 does not let Flockdeck read the clipboard, Paste says to press Ctrl+V (Cmd+V)
-instead.
+instead, or on a touch screen to paste from the keyboard.
+
+Paste in a terminal, from the menu or the keys, keeps tabs and line breaks and
+drops every other control character. Copied text cannot end the paste early and
+press keys in the shell or in Claude.

@@ -11,6 +11,15 @@ been compared and it has been verified; see [pairing and roles](pairing.md).
 An update is installed only when the release's checksum list carries a
 signature the program already trusts.
 
+Text pasted into a terminal keeps tabs and line breaks and drops every other
+control character, so copied text cannot end the paste early and send keys to the shell
+or to Claude. The same goes for text Flockdeck types into a session, such as a
+review comment or a prompt from the phone.
+
+Only a computer on the relay account can make a join code, remove another
+desktop or [delete the account](pairing.md#deleting-the-account). A paired
+device cannot.
+
 The host removes tokens and keys from its log before writing it.
 
 If you run your own relay, [its security page](/self-hosting/security-and-privacy.html)
