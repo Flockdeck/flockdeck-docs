@@ -31,9 +31,8 @@ sha256sum --ignore-missing -c checksums.txt
 ```
 
 `sha256sum` prints the archive's name and `OK`. `checksums.txt.sig` is an
-Ed25519 signature of `checksums.txt`, made with the same release key as the
-old app's releases. Flockdeck's updater checks it before it installs an
-update.
+Ed25519 signature of `checksums.txt`. Flockdeck's updater checks it before it
+installs an update.
 
 The `.deb` and `.rpm` packages install `/usr/bin/flockdeck` and a systemd user
 unit that runs it, and start nothing; see [first run](first-run.md#linux). The

@@ -114,7 +114,7 @@ the message about `flockdeck`, and run it again. Do the same for
 ### Linux
 
 The packages install `/usr/bin/flockdeck`, `/usr/bin/flockdeck-app` and a
-systemd user unit, and start nothing. They conflict with the old app's package,
+systemd user unit, and start nothing. They conflict with a package named
 `flockdeck`, so remove that first.
 
 ```sh
@@ -276,10 +276,6 @@ To stop the daily check, turn it off in Settings, Updates, or set
 `FLOCKDECK_UPDATE=off` for the host. The variable also stops the host fetching
 a missing desktop window. Check now, Install and `flockdeck update` still work.
 
-On Windows, a folder that held the old app (v0.9) may still have
-`flockdeck-chat.exe` beside `flockdeck.exe`. Flockdeck does not use or remove
-it. You can delete it once no copy of the old app is running.
-
 ## Stop
 
 Settings, Updates, "Stop every session and quit", then Quit. The dialog says
@@ -300,9 +296,7 @@ Remove-Item -Recurse -Force "$env:APPDATA\flockdeck-ide"
 ```
 
 Worktree folders are not in it; remove them in Worktrees or with
-`git worktree remove`. Claude's own settings and sign-in are not touched. The
-IDE reads the old desktop app's folder once, to import your remote account and
-recent projects, and never writes to it.
+`git worktree remove`. Claude's own settings and sign-in are not touched.
 
 ## Troubleshooting
 
