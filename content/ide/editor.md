@@ -65,6 +65,23 @@ reason. So is a file open in the editor with unsaved edits: save or close it,
 then preview again. If you change the search or the replacement after a
 preview, preview again before replacing. Replace needs an Owner device.
 
+## TODO
+
+The TODO view lists the comments in the checkout that hold TODO, FIXME, HACK or
+XXX, grouped by file, with each line's text. Open it with the TODO button in
+the side bar, the TODO tab beside Problems, or "TODO" in Search (Ctrl+P). Click
+a line to open the file there. While the view is open, it updates when files
+change on disk.
+
+A word counts when it is a whole word in the same letter case, after the start
+of a comment on its line: `//`, `/*`, `#`, `--` or `<!--`, or a line of a block
+comment that starts with `*`. So `// TODO: rename` is listed, while a `todo`
+in lower case and TODO inside a string are not. Files that git ignores are left
+out, as they are in a text search. The view lists up to 500 items.
+
+Change the words under Settings > General > TODO. Type them separated by spaces
+or commas, then press Save words. Each is letters, digits or `_`.
+
 ## Run configurations
 
 A run configuration is a named command for a project, such as the tests or the
