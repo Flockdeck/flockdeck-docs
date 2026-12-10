@@ -1,10 +1,9 @@
-# Docs for the Flockdeck IDE
+# Using Flockdeck
 
-`docgen` builds these pages into the site's "Flockdeck IDE" section, in the
+`docgen` builds these pages into the site's "Using Flockdeck" section, in the
 order of `ideOrder` in its `main.go`. This README is not a page. The pages
-describe release `v1.0.3`. `first-run.md`, `headless.md` and
-`language-servers.md` started as copies of `ide/docs` in the flockdeck
-repository and have been edited here since.
+describe release `v1.0.3`, and this is their only copy: the flockdeck
+repository's `ide/docs` holds developer documents only.
 
 - [Install](install.md)
 - [First run](first-run.md)
