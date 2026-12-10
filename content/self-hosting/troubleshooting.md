@@ -31,23 +31,26 @@ process can actually write to.
 - Using `-desk-domain`: this needs a *wildcard* certificate covering
   `*.relay.example.com`, not just the base domain.
 
-## A desktop registers against the shared relay instead of yours
+## A computer registers with the shared relay instead of yours
 
-`FLOCKDECK_RELAY` has to be set in the environment the copy of Flockdeck
-that's running was launched from. See [Connecting
-desktops](connecting-desktops.html). A variable set in one shell profile
-doesn't reach Flockdeck launched from a desktop shortcut, a different
-shell, or a service manager. Passing `-relay` on `flockdeck remote enable`
-directly sidesteps this.
+Run `flockdeck remote enable` with `--relay` and `--client-origin` on that
+computer, as in [Connecting desktops](connecting-desktops.html).
+`flockdeck remote status` prints the relay it uses.
 
-## New desktops can't register
+## Devices can't pair, or the client can't reach the relay
 
-If `-registration` is `invite`, every new desktop needs a code from
+Check that the relay runs with `-ide-client-origin` set to the origin your
+browser client is served from, and that each computer was enabled with the same
+origin in `--client-origin`. The client has to be built with your relay's
+address (`make web-remote RELAY=wss://relay.example.com`).
+
+## New computers can't register
+
+If `-registration` is `invite`, every new computer needs a code from
 `flockdeck-relay invite` first; see [Admin and invites](admin-and-invites.html).
-If it's `closed`, no new account can be created; `closed` stops new
-accounts, not joins with `-join`. Check `-max-hosts` too: it is per
-account, so a join fails once that account has that many desktops, until
-one is removed.
+If it's `closed`, no new account can be created, but a computer can still join
+an account with a join code. Check `-max-hosts` too: it is per account, so a
+join fails once that account has that many computers, until one is removed.
 
 ## Rate limiting
 

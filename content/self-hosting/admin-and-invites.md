@@ -1,6 +1,6 @@
 # Admin and invites
 
-The relay has a small admin surface, separate from the public one desktops
+The relay has a small admin API, separate from the public one that computers
 and devices talk to.
 
 ## The admin API
@@ -19,20 +19,27 @@ removes the file when it stops, so run the admin commands (`invite`,
 /data`. Keep that file as tightly held as you would a root credential:
 anyone with it has full admin access.
 
-## Inviting a desktop
+## Inviting a computer
 
 If `-registration` is set to `invite` (see [Configuration](configuration.html)),
-a new desktop can't register itself. An admin has to issue an invite code
+a new computer can't register itself. An admin has to issue an invite code
 first:
 
 ```
 flockdeck-relay invite -data /data -note "jane's laptop"
 ```
 
-The command prints the code, and the exact `flockdeck remote enable -relay
-… -invite <code>` command to hand over. The `-note` is kept with the invite
-for your own records; `stats` doesn't print it, and it isn't shown to the
-desktop that redeems the code.
+The command prints the code. It also prints a command in the old desktop
+app's form, which Flockdeck 1.0 does not accept. Hand over the code with this
+command instead, or have the person enter it under "Invite (optional)" in
+Settings, "Remote and account":
+
+```
+FLOCKDECK_REMOTE_INVITE=<code> flockdeck remote enable --relay https://relay.example.com --client-origin https://app.relay.example.com
+```
+
+The `-note` is kept with the invite for your own records. `stats` doesn't print
+it, and the computer that redeems the code doesn't see it.
 
 ## Usage stats
 
@@ -56,11 +63,8 @@ relay run with `-oidc-issuer`, which is how a device is recorded against an
 email; disable them at the identity provider too, or they could pair a
 device again.
 
-To take a desktop off its account, run `flockdeck remote remove` on it, or
-remove it from a paired browser. That removes only the desktop, the last one
-included: the account keeps its devices and verified email, and can have no
-desktops. `flockdeck remote disable` only turns Flockdeck Remote off on that
-desktop, which stays enrolled and shows as offline.
+`flockdeck remote disable` turns remote access off on a computer. It stays
+enrolled, keeps its paired devices, and shows as offline.
 
 ## Deleting accounts
 

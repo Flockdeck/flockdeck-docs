@@ -31,7 +31,7 @@ variable if both are set.
 
 | Flag | Default | What it does |
 | --- | --- | --- |
-| `-registration` | `open` | Who may create a new account: `open`, `invite` (needs an invite code from an admin, see [Admin and invites](admin-and-invites.html)), or `closed`. A desktop joining an existing account with a join code from `flockdeck remote pair -desktop` is always allowed. |
+| `-registration` | `open` | Who may create a new account: `open`, `invite` (needs an invite code from an admin, see [Admin and invites](admin-and-invites.html)), or `closed`. A computer joining an existing account with a join code is always allowed (see [Connecting desktops](connecting-desktops.html#a-second-computer-on-the-same-account)). |
 | `-max-hosts` | 10 | Maximum number of desktops per account (0: no limit). |
 | `-max-devices` | 20 | Maximum number of paired phones/browsers per account (0: no limit). |
 | `-max-pairings` | 5 | Unused pairing codes an account can hold at once; a new one replaces the oldest (0: no limit). |
@@ -61,20 +61,13 @@ There is no flag for it, so it never appears in a process listing.
 `-require-verified-registration` refuses to start without both it and
 `-mail-from` set.
 
-With it on, one email address has one account. A desktop that enrols with an
+With it on, one email address has one account. A computer that enrols with an
 address that already has an account joins that account, with its plan and its
-other desktops, instead of making a second account. The desktop prints an
-8-character match code when it starts, and the page the emailed link opens asks
-for it, so only the person at that terminal can finish. Five wrong codes cancel
-the registration. A desktop from before match codes is refused at registration
-and has to be updated, or enrol with a join code instead. A `closed` relay joins nothing by
-email. The account's paired devices get a push notice when a desktop joins, and
-the address is emailed one.
-
-The desktop app's command-palette dialog can't yet wait on a verification
-link, so it fails immediately on a relay set up this way; `flockdeck remote
-enable` and `flockdeck remote move` from a terminal open the link and wait
-for it instead. See [Flockdeck Remote](/app/remote.html).
+other computers, instead of making a second account. `flockdeck remote enable`,
+or Settings, "Remote and account", shows a confirmation code, and the page the
+emailed link opens asks for it, so only the person at that computer can finish.
+Five wrong codes cancel the registration. A `closed` relay joins nothing by
+email.
 
 ## Push notifications
 

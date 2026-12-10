@@ -1,91 +1,93 @@
 # Connecting desktops
 
-Once your relay is running, point Flockdeck at it instead of the shared one
-at `remote.flockdeck.ai`.
+To use your relay instead of the shared one at `remote.flockdeck.ai`, each
+computer running Flockdeck needs the relay's address and the address of a
+browser client built for that relay. This page is for Flockdeck v1.0.3.
 
-## Enabling remote access against your relay
+## Host the browser client
 
-From any terminal on the desktop:
+Phones and browsers run a client that the relay does not serve. Build one with
+your relay's address in it, from a checkout of
+[Flockdeck](https://github.com/Flockdeck/flockdeck) at the release your
+computers run:
 
-```
-flockdeck remote enable -relay https://relay.example.com
-```
-
-or set the `FLOCKDECK_RELAY` environment variable to the same address
-before Flockdeck starts, which is easier across a fleet of machines than
-running the command on each one. The flag wins if both are set. `-invite`, `-join` and `-name` have environment variables
-too (`FLOCKDECK_REMOTE_INVITE`, `FLOCKDECK_REMOTE_JOIN` and
-`FLOCKDECK_REMOTE_NAME`), for enrolling with no one at the keyboard.
-
-This registers the desktop with your relay and turns remote access on. With
-`-registration invite`, the relay needs an invite code an admin issued.
-See [Admin and invites](admin-and-invites.html), where `flockdeck-relay
-invite` prints the exact command to hand over:
-
-```
-flockdeck remote enable -relay https://relay.example.com -invite <code>
+```sh
+make web-remote RELAY=wss://relay.example.com
 ```
 
-Everything else works as
-[Flockdeck Remote](/app/remote.html) describes for the shared relay, including
-pairing a phone with a QR code and notifications, but against your own
-infrastructure.
+The files are written to `ide/web/dist-remote`. Serve them as static files on
+an origin of their own, such as `https://app.relay.example.com`, with the
+content security policy and other headers in section 8.7 of `ide/docs/channel.md`
+in the same repository. To publish hashes others can check the build against,
+see [a machine with no screen](/ide/headless.html#published-hashes-of-the-browser-client).
 
-## A second desktop on the same relay
+Start the relay with `-ide-client-origin https://app.relay.example.com`. The
+relay serves Flockdeck's remote channel only when that is set, and only to a
+client from that origin.
 
-A plain `flockdeck remote enable` creates a separate account. To put a second
-desktop on the same account, run `flockdeck remote pair -desktop` on a
-desktop already on the relay, and on the new one run `flockdeck remote enable
--relay https://relay.example.com -join <code>`. Joining never needs an
-invite and works even with `-registration closed`; `-max-hosts` is per
-account, so a join fails once the account has that many desktops.
+## Turn on remote access against your relay
+
+On each computer, from a terminal that is not inside Claude Code:
+
+```sh
+flockdeck remote enable --relay https://relay.example.com --client-origin https://app.relay.example.com
+```
+
+This registers the computer with your relay and turns remote access on.
+Pairing links then point at your client. You can also change the relay in
+Settings, "Remote and account", at the computer itself; the client origin is
+set only by the command.
+
+If the relay runs with `-registration invite`, it needs an invite code from an
+admin (see [Admin and invites](admin-and-invites.html)). Give it in the
+command's environment, or under "Invite (optional)" in Settings:
+
+```sh
+FLOCKDECK_REMOTE_INVITE=<code> flockdeck remote enable --relay https://relay.example.com --client-origin https://app.relay.example.com
+```
+
+Pairing a phone or browser then works as in
+[pairing and roles](/ide/pairing.html).
+
+## A second computer on the same account
+
+A plain `flockdeck remote enable` on a second computer creates a separate
+account. To add it to an existing account, make a join code on the first
+computer: Settings, "Remote and account", "Join code for another computer",
+Create code. On the second computer, enter the code under "Join code from
+another computer", or set `FLOCKDECK_REMOTE_JOIN` for the `enable` command.
+Joining never needs an invite and works with `-registration closed`.
+`-max-hosts` is per account, so a join fails once the account has that many
+computers.
 
 ## Joining by email
 
 On a relay run with `-require-verified-registration`, `flockdeck remote enable`
-asks for an email address and sends a link to it. The desktop prints a match
-code, and the page the link opens asks you to type it. If the address already
-has an account, the desktop joins it: same plan, same paired devices, no second
-account. The page says how many desktops the account has before you go back to
-the terminal. The account's paired phones and browsers are told a desktop joined,
-and the address is emailed the same, so a desktop that someone else enrolled
-does not go unnoticed. If you did not enrol anything, remove the desktop with
-`flockdeck remote remove` from another machine.
+prints the address of a page on the relay and a confirmation code, then waits.
+Type your email address on that page, open the link the relay emails you, and
+enter the code on the page it opens. If the address already has an account,
+the computer joins it, with the same plan.
 
-## A desktop that is already on another relay
+## Coming from v0.9.4
 
-```
-flockdeck remote move https://relay.example.com
-```
+A computer updated from the old desktop app keeps its account and its relay,
+but its client origin is `https://app.flockdeck.ai` until you set yours. Run
+`flockdeck remote enable --client-origin https://app.relay.example.com` on it,
+then pair its devices again.
 
-enrols the desktop with your relay first, and leaves the one it was on only
-once yours answers. Add `-invite <code>` or `-join <code>` as for `enable`,
-and `-yes` to skip the question it asks. Every device paired with the desktop
-has to pair again afterwards, because a device's pairing belongs to the relay
-it was made on.
+## Moving a computer to another relay
 
-## Switching a desktop back to the shared relay
+Run `flockdeck remote enable` with the other relay's `--relay` and
+`--client-origin`, or change the relay in Settings, "Remote and account". The
+computer registers with the new relay. Every device paired with it has to pair
+again, because a pairing belongs to the relay and client it was made on. To go
+back to the shared relay:
 
-```
-flockdeck remote move https://remote.flockdeck.ai
+```sh
+flockdeck remote enable --relay https://remote.flockdeck.ai --client-origin https://app.flockdeck.ai
 ```
 
-or, step by step:
+## Checking which relay a computer uses
 
-```
-flockdeck remote remove
-flockdeck remote enable
-```
-
-`remove` takes the desktop off whichever relay it was registered with;
-running `enable` again with no `-relay` flag and no `FLOCKDECK_RELAY` set
-registers it with the shared one. Either way the devices pair again.
-
-## Confirming it's talking to the right relay
-
-Settings → Flockdeck Remote shows which relay a desktop is currently registered
-with. If a desktop that should be on your relay is showing up against the
-shared one instead, check that `FLOCKDECK_RELAY` is set in the
-environment Flockdeck is launched from. A value set in one shell profile
-won't reach a copy of Flockdeck started from a desktop shortcut, a different
-shell, or a service manager.
+Settings, "Remote and account" shows the relay, and `flockdeck remote status`
+prints it.

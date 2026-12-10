@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin and invites | Flockdeck docs</title>
-<meta name="description" content="The relay has a small admin surface, separate from the public one desktops and devices talk to.">
+<meta name="description" content="The relay has a small admin API, separate from the public one that computers and devices talk to.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Admin and invites | Flockdeck docs">
-<meta property="og:description" content="The relay has a small admin surface, separate from the public one desktops and devices talk to.">
+<meta property="og:description" content="The relay has a small admin API, separate from the public one that computers and devices talk to.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/self-hosting/admin-and-invites.html">
 <meta name="twitter:card" content="summary">
@@ -110,7 +110,7 @@
   <article class="prose">
     <p class="eyebrow">Self-hosting</p>
 <h1 id="admin-and-invites">Admin and invites</h1>
-<p class="doc-lede">The relay has a small admin surface, separate from the public one desktops
+<p class="doc-lede">The relay has a small admin API, separate from the public one that computers
 and devices talk to.</p>
 <h2 id="the-admin-api">The admin API</h2>
 <p>The admin API listens on <code>-admin-addr</code>, which defaults to loopback
@@ -124,15 +124,20 @@ removes the file when it stops, so run the admin commands (<code>invite</code>,
 <code>stats</code>, <code>plan</code>, <code>user revoke</code>, <code>account</code> and <code>audit export</code>) where they can read
 <code>-data</code>, for example <code>docker exec &lt;container&gt; /flockdeck-relay invite -data /data</code>. Keep that file as tightly held as you would a root credential:
 anyone with it has full admin access.</p>
-<h2 id="inviting-a-desktop">Inviting a desktop</h2>
+<h2 id="inviting-a-computer">Inviting a computer</h2>
 <p>If <code>-registration</code> is set to <code>invite</code> (see <a href="configuration.html">Configuration</a>),
-a new desktop can't register itself. An admin has to issue an invite code
+a new computer can't register itself. An admin has to issue an invite code
 first:</p>
 <pre><code>flockdeck-relay invite -data /data -note &quot;jane's laptop&quot;
 </code></pre>
-<p>The command prints the code, and the exact <code>flockdeck remote enable -relay … -invite &lt;code&gt;</code> command to hand over. The <code>-note</code> is kept with the invite
-for your own records; <code>stats</code> doesn't print it, and it isn't shown to the
-desktop that redeems the code.</p>
+<p>The command prints the code. It also prints a command in the old desktop
+app's form, which Flockdeck 1.0 does not accept. Hand over the code with this
+command instead, or have the person enter it under &quot;Invite (optional)&quot; in
+Settings, &quot;Remote and account&quot;:</p>
+<pre><code>FLOCKDECK_REMOTE_INVITE=&lt;code&gt; flockdeck remote enable --relay https://relay.example.com --client-origin https://app.relay.example.com
+</code></pre>
+<p>The <code>-note</code> is kept with the invite for your own records. <code>stats</code> doesn't print
+it, and the computer that redeems the code doesn't see it.</p>
 <h2 id="usage-stats">Usage stats</h2>
 <pre><code>flockdeck-relay stats -data /data
 </code></pre>
@@ -148,11 +153,8 @@ show headroom against them.</p>
 relay run with <code>-oidc-issuer</code>, which is how a device is recorded against an
 email; disable them at the identity provider too, or they could pair a
 device again.</p>
-<p>To take a desktop off its account, run <code>flockdeck remote remove</code> on it, or
-remove it from a paired browser. That removes only the desktop, the last one
-included: the account keeps its devices and verified email, and can have no
-desktops. <code>flockdeck remote disable</code> only turns Flockdeck Remote off on that
-desktop, which stays enrolled and shows as offline.</p>
+<p><code>flockdeck remote disable</code> turns remote access off on a computer. It stays
+enrolled, keeps its paired devices, and shows as offline.</p>
 <h2 id="deleting-accounts">Deleting accounts</h2>
 <p>Nothing deletes an account when its last desktop goes. The relay deletes one
 once nothing on it has been used for <code>-account-retention</code> (see <a href="storage-and-data.html#how-long-accounts-are-kept">Storage and
