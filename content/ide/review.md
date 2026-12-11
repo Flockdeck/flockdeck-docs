@@ -57,10 +57,34 @@ Open a file's diff from Changes. Each hunk of a change that is not staged has
 Stage and "Revert...". Each hunk of a staged change has Unstage. When a file
 has both, "Not staged" and "Staged" above the diff switch between them.
 
-Revert asks first: the hunk's unstaged changes are lost. If the file changed
-after the diff was shown, the hunk is refused. Look at the diff again. A file
-with a merge conflict, a file not yet in git, and a staged rename are staged or
-unstaged whole. A Watch device sees the buttons but cannot use them.
+Revert asks first, then throws away the hunk's unstaged changes. If the file
+changed after the diff was shown, the hunk is refused. Look at the diff again.
+A file with a merge conflict, a file not yet in git, and a staged rename are
+staged or unstaged whole. A Watch device sees the buttons but cannot use them.
+
+## Revert files
+
+Revert, on a row in Changes, puts the file back as the last commit has it. A
+file new since the last commit leaves the index and stays on disk, and a file
+not in git is deleted. When several files are ticked, the menu on a ticked row
+has "Revert N checked files...", which reverts them all after one question.
+
+Before git changes a file, [Local history](editor.md#local-history) keeps it
+as it was, if it is a text file under 1 MB. Open the file's Local history to
+get a reverted change back. The same goes for a reverted hunk.
+
+## Amend and recent messages
+
+Tick "Amend last commit" under the commit box to replace the last commit
+instead of adding one. An empty box fills with the last commit's message.
+The ticked files are added to the commit; with none ticked, only the message
+changes. If the last commit is already on a remote branch, the box says which:
+the amended commit is a new one, so pushing it there needs a force push. If
+another commit lands first, the amend is refused, so the wrong commit is never
+replaced.
+
+"Recent messages" lists the last 20 messages committed in the project, by
+their first line. Pick one to put it back in the box.
 
 ## Comments for a session
 
