@@ -373,9 +373,19 @@ their first line. Pick one to put it back in the box.
 Review shows the diff of a worktree's branch against the branch it merges
 into, file by file.
 
-<!-- feat/review-diff: describe "Not committed yet" (the worktree's uncommitted
-changes beside the branch's commits) and the per-file cut (a file's diff cut
-at its limit, with how to see the rest) once it lands. -->
+Each file shows its name, with the old one for a rename, and the lines added
+and removed. Every file is listed, up to 1000. When the whole diff is larger
+than the window reads at once, about 256 KB, the files past that point show
+"Too large to show here." with Open it in Compare, which opens the file as the
+branch it merges into has it beside the worktree's copy. Compare opens on the
+computer only.
+
+Under the branch's commits, "Not committed yet" shows the agent's changes to
+tracked files that it has not committed, against the branch's last commit.
+They show for reading only: they may change at any moment, so they cannot be
+marked viewed, commented on or undone. If the worktree's git settings would
+run a program to read its files, such as a filter's clean command, the group
+names the setting instead of showing the changes.
 
 ### Viewed files
 

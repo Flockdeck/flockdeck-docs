@@ -47,8 +47,9 @@ Update from v1.0.10 as usual.
   in a session's menu, shows the session's commits, each file it changed with
   the lines added and removed, and how the checks went, with the branch diff
   and the merge a step away. A Watch device can see it too.
-<!-- feat/review-diff: add "Not committed yet" and the per-file cut here once
-it lands. -->
+- The branch diff shows the agent's work not committed yet in its own group,
+  for reading. A large diff lists every file with its counts, and a file too
+  large to show opens in Compare.
 
 ## Search
 
