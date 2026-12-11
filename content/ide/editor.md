@@ -13,7 +13,9 @@ on a Mac), F2 renames and Delete deletes. A copy whose name is taken is
 named like "a copy.txt". Copying leaves out git's own folders, and is
 refused for a link, or a folder that holds one.
 
-Drag a row onto a folder, or onto a file in it, to move it there. Renaming
+Drag a row onto a folder, or onto a file in it, to move it there. On a touch
+screen, where rows are not dragged, use Move to... in the row's menu and type
+the folder as a path from the top of the project, "/" being the top. Renaming
 or moving a file or folder asks the language servers what else has to
 change, such as imports. When there is something, a preview lists each
 file and line, as for a rename, and nothing changes until you choose Move.
