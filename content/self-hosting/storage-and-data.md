@@ -1,7 +1,7 @@
 # Storage and data
 
-The relay keeps accounts, desktops (name, when last seen, and which join code
-enrolled each one), join codes and invites not yet used (as hashes, with the
+The relay keeps accounts, desktops (name, when last seen, and whose join code
+or which verified email enrolled each one), join codes and invites not yet used (as hashes, with the
 admin's note on an invite), and hashes of every credential. Some settings add
 more: with `-audit`, the audit log (with addresses under `-audit-ip`); with
 verified registration, each account's verified email. Nothing that passes
@@ -16,7 +16,7 @@ An account outlives its desktops. Removing the last one leaves the account,
 and a desktop can join it again with a join code, or by enrolling with the same
 verified email address.
 
-The relay deletes an account, with its desktops and codes, in two ways:
+An account is deleted, with its desktops and codes, in three ways:
 
 - Retention. Once an hour, the relay deletes each account that has not been
   used for `-account-retention` (90 days by default) and has no subscription.
@@ -24,6 +24,8 @@ The relay deletes an account, with its desktops and codes, in two ways:
   join, or a desktop being removed. The relay logs how many accounts and
   desktops it deleted, never an id or an address, and with `-audit` it records
   an `account.deleted` event for each.
+- Its owner, from one of its desktops: Settings, "Remote and account",
+  "Delete account", or `flockdeck remote delete-account`.
 - You, with `flockdeck-relay account delete`, described in [Admin and
   invites](admin-and-invites.html#deleting-accounts).
 
@@ -43,8 +45,8 @@ set `-database` (or `FLOCKDECK_RELAY_DATABASE_URL`) to a MySQL 8 or later DSN.
 `-data` is still used, for the admin credentials and ACME certificates. Use
 `-database-ca` (or `FLOCKDECK_RELAY_DATABASE_CA`) when the database's
 certificate is signed by a CA of its own. The relay creates and updates its
-own tables on start, so its database user needs to be able to create and
-alter tables.
+own tables on start, so its database user needs to be able to create, alter
+and drop tables.
 
 `/readyz` answers only while the database does.
 

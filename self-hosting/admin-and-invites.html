@@ -142,7 +142,7 @@ only after that. An account with a subscription is refused unless you give
 container, and a restart loses it. Give <code>-export - -confirm-exported</code> instead,
 which writes the export to standard output, and redirect that to a file on
 your own machine:</p>
-<pre><code>kubectl exec deploy/relay -- /flockdeck-relay account delete ACCOUNT -apply -export - -confirm-exported &gt; rows.json
+<pre><code>kubectl exec deploy/relay-flockdeck-relay -- /flockdeck-relay account delete -data /data ACCOUNT -apply -export - -confirm-exported &gt; rows.json
 </code></pre>
 <p>Check that <code>rows.json</code> is not empty and parses as JSON before you rely on it.</p>
 <h2 id="exporting-the-audit-log">Exporting the audit log</h2>

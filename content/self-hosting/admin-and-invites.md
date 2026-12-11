@@ -90,7 +90,7 @@ which writes the export to standard output, and redirect that to a file on
 your own machine:
 
 ```
-kubectl exec deploy/relay -- /flockdeck-relay account delete ACCOUNT -apply -export - -confirm-exported > rows.json
+kubectl exec deploy/relay-flockdeck-relay -- /flockdeck-relay account delete -data /data ACCOUNT -apply -export - -confirm-exported > rows.json
 ```
 
 Check that `rows.json` is not empty and parses as JSON before you rely on it.

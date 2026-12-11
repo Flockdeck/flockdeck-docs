@@ -137,14 +137,15 @@ enter the code on the page it opens. If the address already has an account,
 the computer joins it.</p>
 <h2 id="moving-a-computer-to-another-relay">Moving a computer to another relay</h2>
 <p>Run <code>flockdeck remote enable</code> with the other relay's <code>--relay</code> and
-<code>--client-origin</code>, or change the relay in Settings, &quot;Remote and account&quot;. The
-computer registers with the new relay, and every device paired with it pairs
-again. To go back to the shared relay:</p>
+<code>--client-origin</code>. Changing the relay in Settings, &quot;Remote and account&quot; keeps
+the client origin, so use it only when the client stays the same. The computer
+registers with the new relay, and every device paired with it pairs again. To
+go back to the shared relay:</p>
 <pre><code class="language-sh">flockdeck remote enable --relay https://remote.flockdeck.ai --client-origin https://app.flockdeck.ai
 </code></pre>
 <h2 id="checking-which-relay-a-computer-uses">Checking which relay a computer uses</h2>
 <p>Settings, &quot;Remote and account&quot; shows the relay, and <code>flockdeck remote status</code>
-prints it.</p>
+prints it while remote access is on.</p>
 
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/self-hosting/admin-and-invites.html"><span class="eyebrow">Previous</span> Admin and invites</a>

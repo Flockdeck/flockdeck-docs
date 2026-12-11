@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Storage and data | Flockdeck docs</title>
-<meta name="description" content="The relay keeps accounts, desktops (name, when last seen, and which join code enrolled each one), join codes and invites not yet used (as hashes, with the admin&#39;s note on an invite), and hashes of every credential. Some settings add more: with -audit, the audit log (with addresses under -audit-ip); with verified registration, each account&#39;s verified email. Nothing that passes through the relay is stored.">
+<meta name="description" content="The relay keeps accounts, desktops (name, when last seen, and whose join code or which verified email enrolled each one), join codes and invites not yet used (as hashes, with the admin&#39;s note on an invite), and hashes of every credential. Some settings add more: with -audit, the audit log (with addresses under -audit-ip); with verified registration, each account&#39;s verified email. Nothing that passes through the relay is stored.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Storage and data | Flockdeck docs">
-<meta property="og:description" content="The relay keeps accounts, desktops (name, when last seen, and which join code enrolled each one), join codes and invites not yet used (as hashes, with the admin&#39;s note on an invite), and hashes of every credential. Some settings add more: with -audit, the audit log (with addresses under -audit-ip); with verified registration, each account&#39;s verified email. Nothing that passes through the relay is stored.">
+<meta property="og:description" content="The relay keeps accounts, desktops (name, when last seen, and whose join code or which verified email enrolled each one), join codes and invites not yet used (as hashes, with the admin&#39;s note on an invite), and hashes of every credential. Some settings add more: with -audit, the audit log (with addresses under -audit-ip); with verified registration, each account&#39;s verified email. Nothing that passes through the relay is stored.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/self-hosting/storage-and-data.html">
 <meta name="twitter:card" content="summary">
@@ -82,8 +82,8 @@
   <article class="prose">
     <p class="eyebrow">Self-hosting</p>
 <h1 id="storage-and-data">Storage and data</h1>
-<p class="doc-lede">The relay keeps accounts, desktops (name, when last seen, and which join code
-enrolled each one), join codes and invites not yet used (as hashes, with the
+<p class="doc-lede">The relay keeps accounts, desktops (name, when last seen, and whose join code
+or which verified email enrolled each one), join codes and invites not yet used (as hashes, with the
 admin's note on an invite), and hashes of every credential. Some settings add
 more: with <code>-audit</code>, the audit log (with addresses under <code>-audit-ip</code>); with
 verified registration, each account's verified email. Nothing that passes
@@ -94,7 +94,7 @@ relay uses it to decide when to delete an account nobody uses.</p>
 <p>An account outlives its desktops. Removing the last one leaves the account,
 and a desktop can join it again with a join code, or by enrolling with the same
 verified email address.</p>
-<p>The relay deletes an account, with its desktops and codes, in two ways:</p>
+<p>An account is deleted, with its desktops and codes, in three ways:</p>
 <ul>
 <li>Retention. Once an hour, the relay deletes each account that has not been
 used for <code>-account-retention</code> (90 days by default) and has no subscription.
@@ -102,6 +102,8 @@ used for <code>-account-retention</code> (90 days by default) and has no subscri
 join, or a desktop being removed. The relay logs how many accounts and
 desktops it deleted, never an id or an address, and with <code>-audit</code> it records
 an <code>account.deleted</code> event for each.</li>
+<li>Its owner, from one of its desktops: Settings, &quot;Remote and account&quot;,
+&quot;Delete account&quot;, or <code>flockdeck remote delete-account</code>.</li>
 <li>You, with <code>flockdeck-relay account delete</code>, described in <a href="admin-and-invites.html#deleting-accounts">Admin and
 invites</a>.</li>
 </ul>
@@ -117,8 +119,8 @@ set <code>-database</code> (or <code>FLOCKDECK_RELAY_DATABASE_URL</code>) to a M
 <code>-data</code> is still used, for the admin credentials and ACME certificates. Use
 <code>-database-ca</code> (or <code>FLOCKDECK_RELAY_DATABASE_CA</code>) when the database's
 certificate is signed by a CA of its own. The relay creates and updates its
-own tables on start, so its database user needs to be able to create and
-alter tables.</p>
+own tables on start, so its database user needs to be able to create, alter
+and drop tables.</p>
 <p><code>/readyz</code> answers only while the database does.</p>
 <h2 id="backing-it-up">Backing it up</h2>
 <p>Back up the volume, or the MySQL database with your usual process. Losing it

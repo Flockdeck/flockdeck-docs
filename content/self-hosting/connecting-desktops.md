@@ -80,9 +80,10 @@ the computer joins it.
 ## Moving a computer to another relay
 
 Run `flockdeck remote enable` with the other relay's `--relay` and
-`--client-origin`, or change the relay in Settings, "Remote and account". The
-computer registers with the new relay, and every device paired with it pairs
-again. To go back to the shared relay:
+`--client-origin`. Changing the relay in Settings, "Remote and account" keeps
+the client origin, so use it only when the client stays the same. The computer
+registers with the new relay, and every device paired with it pairs again. To
+go back to the shared relay:
 
 ```sh
 flockdeck remote enable --relay https://remote.flockdeck.ai --client-origin https://app.flockdeck.ai
@@ -91,4 +92,4 @@ flockdeck remote enable --relay https://remote.flockdeck.ai --client-origin http
 ## Checking which relay a computer uses
 
 Settings, "Remote and account" shows the relay, and `flockdeck remote status`
-prints it.
+prints it while remote access is on.
