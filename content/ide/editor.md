@@ -28,9 +28,9 @@ Settings, "Appearance, keys, terminal", under Editor.
 ## Back, Forward and recent places
 
 Going to a definition, a search result, a symbol, a TODO item or any other
-place in a file is a jump. Back (Alt+-) returns the caret to where it was
-before the jump, in the file and on the line it was on, and Forward (Alt+=)
-goes the other way. Moving the caret within a line is not a jump.
+place in a file is a jump. Back (Alt+-, or Cmd+[ on a Mac) returns the caret to where it was
+before the jump, in the file and on the line it was on, and Forward (Alt+=,
+or Cmd+] on a Mac) goes the other way. Moving the caret within a line is not a jump.
 
 Recent files (Ctrl+E) lists the files you opened last, newest first, without
 the one on screen, so Enter goes back to the file before it. Recent locations
@@ -43,12 +43,13 @@ Ctrl+F2 bookmarks the line the caret is on, and pressed again on that line,
 takes the bookmark off. Bookmarks (Ctrl+Shift+F2) lists them, with a filter;
 pick one to go to its line. "Remove all bookmarks" is in Search (Ctrl+P).
 
-Bookmarks and the recent lists are kept by project, in this browser. A bookmark
-stays on its line number when lines are added above it.
+A bookmarked line has a mark beside its number. As you edit the file, the
+bookmark moves with its line. Bookmarks and the recent lists are kept by
+project, in this browser.
 
 ## Structure and Go to symbol
 
-The Structure tool window (Alt+7) lists the open file's classes, functions and
+The Structure tool window (Alt+7, or Cmd+Shift+7 on a Mac) lists the open file's classes, functions and
 other symbols as a tree, from the file's [language server](language-servers.md).
 The symbol the caret is in is marked, and the mark moves with the caret. Up and
 Down move between symbols, Right and Left open and close one, and Enter or a

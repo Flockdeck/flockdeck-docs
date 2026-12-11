@@ -12,15 +12,15 @@ under Settings, "Appearance, keys, terminal".
 | Changes | Alt+3 | Option+3 |
 | Worktrees | Alt+4 | Option+4 |
 | Team | Alt+5 | Option+5 |
-| Structure | Alt+7 | Option+7 |
+| Structure | Alt+7 | Cmd+Shift+7 |
 | Show or hide terminal | Alt+0 | Option+0 |
 | Next session that needs you | Alt+J | Option+J |
 | Previous session that needs you | Alt+K | Option+K |
 | Save the open file | Ctrl+S | Cmd+S |
 | Replace in files | Ctrl+Shift+H | Cmd+Shift+H |
 | Run the last configuration again | Alt+F10 | Option+F10 |
-| Back | Alt+- | Option+- |
-| Forward | Alt+= | Option+= |
+| Back | Alt+- | Cmd+[ |
+| Forward | Alt+= | Cmd+] |
 | Recent files | Ctrl+E | Cmd+E |
 | Recent locations | Ctrl+Shift+E | Cmd+Shift+E |
 | Bookmark the line | Ctrl+F2 | Cmd+F2 |
