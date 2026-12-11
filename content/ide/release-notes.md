@@ -69,6 +69,36 @@ settings saved by a newer version. Update from v1.0.10 as usual.
 - Show the diff, under a merge card on Review, opens the branch's diff as the
   computer has it, with viewed marks, comments and undo. Its Viewed and Undo
   buttons are a finger's size, and long names wrap.
+- A conflicted file on Review has Resolve conflict, to keep yours, theirs or
+  both for each block. A merge, cherry-pick, revert or rebase under way shows
+  with Abort and, for a rebase, Continue.
+- A file in Files has Compare with branch..., beside its local and git
+  history.
+- With no project open, the phone's Start opens a folder.
+
+## Sessions and helpers
+
+- Sessions and helpers that were running when Flockdeck updated or restarted
+  start again once it is back, one at a time and in the permission mode they
+  were last in. This works from the next restart after installing v1.0.11.
+- Helpers no longer stop at Claude Code's question about trusting a folder.
+  Attached images are kept in the project's own checkout, under
+  `.flockdeck/attachments`, which git ignores.
+- A session held at a question from Claude before it starts says it is
+  waiting on a startup prompt, not starting.
+
+## Keys
+
+- [Shortcut changes](keys.md) are kept separately for a Mac and for Windows
+  and Linux. Reformat code on a Mac is Ctrl+Shift+L.
+
+## Faster
+
+- The phone downloads a third less when it starts.
+- A burst of file changes, a session's state change or a keystroke redraws
+  only what changed, and typing a commit message stays quick with thousands
+  of changed files.
+- A minimised window stops polling.
 
 ## Fixes
 

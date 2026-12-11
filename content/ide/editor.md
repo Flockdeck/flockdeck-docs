@@ -153,7 +153,7 @@ opens the file at the one you pick. It is the Symbols filter of the search box.
 
 ## Reformat code
 
-Ctrl+Alt+L, or "Reformat code" in the editor's menu, formats the selection, or
+Ctrl+Alt+L (Ctrl+Shift+L on a Mac), or "Reformat code" in the editor's menu, formats the selection, or
 the whole file when nothing is selected. The language server does the
 formatting, so a file with no server has no "Reformat code". Some servers
 format only whole files: clear the selection first. The changes are one edit,
