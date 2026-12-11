@@ -109,7 +109,9 @@ types the caret is in. Click one to go to its name.
   comments. Ctrl+Shift+/ (Cmd+Option+/ on a Mac) puts a block comment, such
   as `/* */`, round the selection, or takes it away.
 - Ctrl+Shift+J (Ctrl+Shift+J on a Mac too) joins the next line onto the
-  caret's line, or makes the selected lines one. The spaces at the join become
+  caret's line, or makes the selected lines one. In a browser tab on Windows
+  or Linux, the browser keeps Ctrl+Shift+J for its console, so use Join lines
+  in the editor's right-click menu there. The installed app gets the key. The spaces at the join become
   one space, or none after an opening bracket and before a closing bracket, a
   dot, a comma or a semicolon. When both lines are line comments, the second
   one's `//` or `#` goes.
@@ -117,6 +119,12 @@ types the caret is in. Click one to go to its name.
   lower case when it is all upper case already. With nothing selected, it
   takes the word at the caret and leaves it selected, so a second press turns
   it back.
+- Comment or uncomment, Join lines and Toggle case are also in the editor's
+  right-click menu.
+- Ctrl+Shift+V (Cmd+Shift+V on a Mac) is Paste from history. It lists the
+  last 20 texts you copied or cut in the editor, newest first, and pastes the
+  one you choose. Flockdeck keeps them in the window's memory only, never on
+  disk, so they are gone when the window closes or reloads.
 
 ## Back, Forward and recent places
 
@@ -187,7 +195,10 @@ language server does it. The file is left unsaved, as with a quick fix.
 ## Find in files
 
 Ctrl+Shift+F (Cmd+Shift+F on a Mac) opens Search on "Text in files". When the
-editor has text selected on one line, the search starts with it.
+editor has text selected on one line, the search starts with it. To search
+one folder, right-click it in the file tree and choose "Find in folder...",
+which starts the search with that folder as the file mask. The project's
+usual mask comes back the next time, unless you change the field.
 
 Choose Match case, Whole word or Regex beside the field. The file mask chooses
 which files are read: globs split by commas, such as `*.go, !vendor/`. A glob
@@ -341,6 +352,21 @@ subtest on its own. Stop ends a run.
 In a `_test.go` file, each test function has a green mark left of its line.
 Click it to run or debug that test. Ctrl+Shift+F10 runs the test the caret is
 in, and Ctrl+Shift+F9 debugs it (Ctrl+Shift+R and Ctrl+Shift+D on a Mac).
+
+A JavaScript or TypeScript test file, such as `parse.test.ts` or a file under
+`test/`, has the same mark beside each `test(...)` and `it(...)` whose name is
+a plain string. Click it, or press Ctrl+Shift+F10, to run that test alone in
+the Tests view, with the project's `node --test` or `vitest` configuration.
+When there are several, it uses the one whose folder is nearest the file. If
+the project has none, add one first. A test inside a `describe` is named by
+the `describe` and the test, as the Tests view lists it. A name built with
+`${}` cannot be read from the file, so that test, and every test in a
+`describe` with such a name, has no mark.
+
+In a Go program, `func main` has a mark too. Click it to run or debug the
+folder's `go run .` configuration. If the folder has none, Run or Debug makes
+one first, named after the folder, which you can change in Run
+configurations.
 
 A `go test` or `vitest` configuration also has Coverage, which runs its tests
 and records which lines they ran. The editor then shows a bar beside each line
