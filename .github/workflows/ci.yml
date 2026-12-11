@@ -74,14 +74,18 @@ jobs:
           exit "$missing"
 
       # The pages need nothing the Content-Security-Policy in nginx.conf
-      # refuses: no script, no inline style or event handler, and nothing
-      # loaded from another host.
+      # refuses: no inline script, style or event handler, and nothing loaded
+      # from another host. The one script is the search, a file on this host.
       - name: Pages keep to the content policy
         run: |
           found=0
           while IFS= read -r page; do
-            if grep -nEi '<script|<style|[[:space:]]style=|[[:space:]]on[a-z]+=|(src|srcset)="(https?:)?//|<link[^>]*rel="(stylesheet|preload|icon|apple-touch-icon)"[^>]*href="(https?:)?//' "$page"; then
+            if grep -nEi '<style|[[:space:]]style=|[[:space:]]on[a-z]+=|(src|srcset)="(https?:)?//|<link[^>]*rel="(stylesheet|preload|icon|apple-touch-icon)"[^>]*href="(https?:)?//' "$page"; then
               echo "$page has what the content policy refuses (above)"
+              found=1
+            fi
+            if grep -nEi '<script' "$page" | grep -vE '<script src="/search\.[0-9a-f]{10}\.js" defer></script>'; then
+              echo "$page has a script other than the search's own file (above)"
               found=1
             fi
           done < <(find . -name '*.html' -not -path './.git/*')
@@ -159,6 +163,15 @@ jobs:
           [ -n "$css" ] && [ -n "$font" ] || { echo "the page links no fingerprinted stylesheet or font"; exit 1; }
           curl -fsS -o /dev/null "http://127.0.0.1:8080$css"
           curl -fsS -o /dev/null "http://127.0.0.1:8080$font"
+          # The search script and the index it fetches, where the pages have them.
+          js=$(grep -o 'src="/search\.[0-9a-f]\{10\}\.js"' /tmp/page | head -1 | cut -d'"' -f2)
+          index=$(grep -o 'data-index="/search\.[0-9a-f]\{10\}\.json"' /tmp/page | head -1 | cut -d'"' -f2)
+          if [ -n "$js$index" ]; then
+            [ -n "$js" ] && [ -n "$index" ] || { echo "the page has half of the search: script '$js', index '$index'"; exit 1; }
+            curl -fsS -o /dev/null "http://127.0.0.1:8080$js"
+            curl -fsS -o /tmp/index "http://127.0.0.1:8080$index"
+            head -c 1 /tmp/index | grep -q '\[' || { echo "$index is not the search index"; exit 1; }
+          fi
           # /ide/ is the install page, /self-hosting/ the overview, and the old
           # desktop app's pages under /app/ send their readers there.
           curl -fsS http://127.0.0.1:8080/ide/ | grep -q ">Install</h1>" || { echo "/ide/ is not the install page"; exit 1; }
@@ -194,15 +207,15 @@ jobs:
           # Every answer carries the security headers, errors and redirects
           # included, and none names nginx's version. The fingerprinted files
           # are kept for a year, and everything else is revalidated on every use.
-          for f in "" index.html ide/ ide/install.html self-hosting/ self-hosting/overview.html "${css#/}" "${font#/}" favicon.ico favicon.svg app/getting-started.html no-such-page; do
+          for f in "" index.html ide/ ide/install.html self-hosting/ self-hosting/overview.html "${css#/}" "${font#/}" ${js:+"${js#/}"} ${index:+"${index#/}"} favicon.ico favicon.svg app/getting-started.html no-such-page; do
             headers=$(curl -sSI "http://127.0.0.1:8080/$f" | tr -d '\r')
             case "$f" in
-              docs.*.css | fonts/*.woff2) cache="Cache-Control: public, max-age=31536000, immutable" ;;
+              docs.*.css | fonts/*.woff2 | search.*.js | search.*.json) cache="Cache-Control: public, max-age=31536000, immutable" ;;
               *) cache="Cache-Control: no-cache" ;;
             esac
             for h in "$cache" "Strict-Transport-Security: max-age=31536000" "X-Content-Type-Options: nosniff" \
               "Referrer-Policy: strict-origin-when-cross-origin" "X-Frame-Options: DENY" \
-              "Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"; do
+              "Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"; do
               printf '%s\n' "$headers" | grep -qix "$h" || { echo "/$f is served without '$h'"; exit 1; }
             done
             server=$(printf '%s\n' "$headers" | grep -i '^server:' || true)
