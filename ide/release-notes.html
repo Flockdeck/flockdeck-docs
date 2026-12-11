@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.9 | Flockdeck docs</title>
-<meta name="description" content="This release fixes one bug. A file of 64 KiB to 256 KiB could open with only its first 64 KiB when the machine&#39;s answer arrived all at once, and saving it then would have cut the file short. Reading a file, a side of a comparison, a download or a local history version now waits for all of it. Please update from v1.0.8.">
+<title>Release notes for v1.0.10 | Flockdeck docs</title>
+<meta name="description" content="This release adds comparisons of files and folders, the history of selected lines, tags, bisect, patches, more git tools, coverage, tests and scripts for JavaScript, and file tree moves that update imports. It also closes a security gap in pulling, fixes several ways a file could lose content, and makes the full IDE work by touch on tablets. Update from v1.0.9 as usual.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.9 | Flockdeck docs">
-<meta property="og:description" content="This release fixes one bug. A file of 64 KiB to 256 KiB could open with only its first 64 KiB when the machine&#39;s answer arrived all at once, and saving it then would have cut the file short. Reading a file, a side of a comparison, a download or a local history version now waits for all of it. Please update from v1.0.8.">
+<meta property="og:title" content="Release notes for v1.0.10 | Flockdeck docs">
+<meta property="og:description" content="This release adds comparisons of files and folders, the history of selected lines, tags, bisect, patches, more git tools, coverage, tests and scripts for JavaScript, and file tree moves that update imports. It also closes a security gap in pulling, fixes several ways a file could lose content, and makes the full IDE work by touch on tablets. Update from v1.0.9 as usual.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
@@ -54,7 +54,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.9</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.10</a></li>
       
     </ol>
   </div>
@@ -80,77 +80,125 @@
 
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
-<h1 id="release-notes-for-v109">Release notes for v1.0.9</h1>
-<p class="doc-lede">This release fixes one bug. A file of 64 KiB to 256 KiB could open with
-only its first 64 KiB when the machine's answer arrived all at once, and
-saving it then would have cut the file short. Reading a file, a side of a
-comparison, a download or a local history version now waits for all of it.
-Please update from v1.0.8.</p>
-<p>If a file of that size looks cut short after an earlier save, its
-<a href="editor.html#local-history">local history</a> has the version from before the
-save.</p>
-<p>The rest of this page is what v1.0.8 added: a debugger and a test runner
-for Go, a three-pane merge editor, interactive rebase, a Push dialog, a
-Problems window, live templates and more ways round the code.</p>
+<h1 id="release-notes-for-v1010">Release notes for v1.0.10</h1>
+<p class="doc-lede">This release adds comparisons of files and folders, the history of
+selected lines, tags, bisect, patches, more git tools, coverage, tests and
+scripts for JavaScript, and file tree moves that update imports. It also
+closes a security gap in pulling, fixes several ways a file could lose
+content, and makes the full IDE work by touch on tablets. Update from
+v1.0.9 as usual.</p>
 <h2 id="security">Security</h2>
 <ul>
-<li>Continuing a rebase, cherry-pick or revert no longer runs a command or
-merge strategy that something in the repository wrote into git's own
-files. It is refused, naming what was found, and Abort still works.
-Continue on a rebase came in v1.0.7.</li>
-<li>Reverting a hunk, picked lines or a whole file, and taking yours or
-theirs in a conflict, no longer run a checkout filter that the
-repository's own git configuration names.</li>
-<li>Every language server answer, completion and hover included, is
-size-checked before it is read.</li>
+<li>A pull that only fast-forwards no longer runs a checkout filter that the
+repository's own git configuration names. It is refused, as a merge or
+rebase pull is.</li>
 </ul>
 <p><a href="security.html">Security and encryption</a> has more.</p>
-<h2 id="debugging-and-tests">Debugging and tests</h2>
+<h2 id="comparing-and-history">Comparing and history</h2>
 <ul>
-<li><a href="editor.html#debugging-go">A debugger for Go</a>. A run configuration whose
-command is <code>go run</code> or <code>go test</code> has Debug beside Run, which runs it under
-Delve (<code>dlv</code>, installed separately). Set breakpoints in the gutter or with
-Ctrl+F8, then step, continue, pause, and read the call stack, variables
-and watches.</li>
-<li>Breakpoints can have a condition, a hit count, or a log message that
-writes to the debug terminal instead of stopping. Run to cursor and
-Evaluate work while the program is stopped.</li>
-<li><a href="editor.html#running-go-tests">A test runner for Go</a> shows each package,
-test and subtest with its result, time and output. Rerun everything, the
-test chosen or the failed ones, and run or debug one test from the mark
-beside <code>func TestX</code>.</li>
+<li><a href="editor.html#comparing-files-and-folders">Compare two files</a> side by side:
+Select for compare in the file tree's menu, then Compare with it on
+another file. The left file can be changed and saved there. Compare with
+clipboard puts a file beside the text on the clipboard, and two folders
+compare as a list of the files added, removed and changed.</li>
+<li><a href="review.html#history-of-selected-lines">Show history for the selected lines</a>,
+in the editor's menu, lists each commit that changed them, newest first,
+with what it did to those lines.</li>
 </ul>
 <h2 id="git">Git</h2>
 <ul>
-<li><a href="review.html#when-git-stops-for-conflicts">Conflicts</a> open in a merge
-editor: yours, the result and theirs side by side, with buttons in the
-gutter to take a side or both.</li>
-<li><a href="review.html#interactive-rebase">Interactive rebase</a> from the git log
-reorders, rewords, squashes, fixes up or drops your commits. Commits
-already pushed are rewritten only after a second question.</li>
-<li><a href="review.html#push">Push...</a> shows what a push sends and where. After an
-amend or a rebase of pushed commits, it offers only a force push with
-lease, which is refused if the remote moved.</li>
-<li>Revert a commit, reset the branch to a commit, show a file as a commit
-had it, and <a href="review.html#stage-unstage-and-revert-part-of-a-file">stage or revert single lines</a>.</li>
+<li><a href="review.html#tags">Tags</a> show beside their commits in the git log. Make a
+lightweight or annotated tag from a commit's menu, and push or delete
+tags from Branches.</li>
+<li><a href="review.html#pull">Pull</a> asks whether to merge or rebase when your branch
+and the remote have both moved on. The answer is kept for the project on
+the computer, so every device pulls the same way, and Ask again forgets
+it.</li>
+<li><a href="review.html#git-log">Filter the git log</a> by author, message and path, and
+show the git history of a folder from the file tree.</li>
+<li><a href="review.html#git-log">Undo last commit</a> takes it off the branch and leaves
+its changes staged, with its message back in the commit box.</li>
+<li><a href="review.html#git-log">Compare the working tree</a> with a branch or commit, as
+a list of the files that differ.</li>
+<li><a href="review.html#stash">Stash</a> only some files, and apply a stash to a new
+branch made where it was stashed.</li>
+<li><a href="review.html#ignore-files">Add to .gitignore</a> from the file tree or Changes.</li>
+<li><a href="review.html#patches">Copy changes as a patch</a>, and apply a patch from the
+clipboard or a .patch file after seeing which files it changes.</li>
+<li><a href="review.html#bisect">Bisect</a> finds the commit that brought in a fault, with
+each commit marked by hand.</li>
+</ul>
+<h2 id="files">Files</h2>
+<ul>
+<li><a href="editor.html#the-file-tree">Moving or renaming</a> a file or folder shows the
+language servers' edits, such as imports, first, then saves them and
+makes the move. Drag a row onto a folder, use Move to..., or use Rename
+file... on an editor tab.</li>
+<li>The file tree has Copy, Paste and Duplicate (Ctrl+C, Ctrl+V and Ctrl+D,
+Cmd on a Mac), and New file from a template.</li>
+</ul>
+<h2 id="tests-and-running">Tests and running</h2>
+<ul>
+<li><a href="editor.html#run-configurations">Run configurations</a> lists the checkout's
+package.json scripts, each added with one click.</li>
+<li>The <a href="editor.html#running-tests">test runner</a> runs node --test and vitest as
+well as go test.</li>
+<li>Coverage, for go test and vitest, marks each line the tests ran, partly
+ran or missed, and lists each package's and file's share of statements
+covered.</li>
 </ul>
 <h2 id="editor">Editor</h2>
 <ul>
-<li><a href="language-servers.html#going-round-the-code">Go to implementations, type definition, call and type
-hierarchies</a>, and quick
-documentation.</li>
-<li>The <a href="language-servers.html#problems">Problems window</a> (Alt+6) lists every
-problem the language servers report, and F2 and Shift+F2 move between
-them in the editor.</li>
-<li><a href="editor.html#live-templates">Live templates</a>: type an abbreviation and press
-Tab. Go and TypeScript have built-in ones, and you can add your own in
-Settings.</li>
-<li>Shift twice also finds settings and symbols.</li>
+<li><a href="editor.html#optimize-imports">Optimize imports</a> (Ctrl+Alt+O, or
+Ctrl+Shift+O on a Mac) sorts the file's imports and removes unused ones.</li>
+<li><a href="editor.html#reformat-code">Format on save</a>, set for each project.</li>
+<li><a href="editor.html#lines-and-selections">Extend selection</a> (Alt+Shift+Right, or
+Option+Up on a Mac) steps through the pieces of code the language server
+names.</li>
+<li><a href="editor.html#bookmarks">Bookmarks</a> take a mnemonic, a digit or letter
+(Alt+Shift+F2, or Cmd+Option+F2 on a Mac), and a Bookmarks view in the
+dock lists them.</li>
+</ul>
+<h2 id="phone-and-touch-screens">Phone and touch screens</h2>
+<ul>
+<li>The <a href="phone.html">phone's</a> Review has Push... and Branches..., and says how
+Pull goes in the project.</li>
+<li>On a tablet or other touch screen, everything you tap in the full IDE is
+44 pixels, and a <a href="keys.html#menus">long press</a> opens the menus on an iPhone
+or iPad too.</li>
+</ul>
+<h2 id="fixes">Fixes</h2>
+<ul>
+<li>Pasting more than about 1 MB into a terminal no longer drops the
+connection. The terminal says the paste is too large.</li>
+<li>A terminal no longer shows some of its output twice after the connection
+is replaced, and two windows resizing one terminal at once both end with
+its real size.</li>
+<li>Typing in the merge editor's result keeps the file's line endings.</li>
+<li>Merging a session's branch is held back when the project folder has an
+untracked file the branch adds, so an ignored file such as a .env is not
+replaced.</li>
+<li>Replace in files keeps each file it changes in local history.</li>
+<li>A file whose read ends short is not opened for editing, so it cannot be
+saved over the whole file.</li>
+<li>When local history is full, a file saved again and again no longer
+pushes out the two newest versions of other files.</li>
+<li>Removing a worktree names the ignored files it deletes, and deleting a
+branch says how to restore it.</li>
+<li>A full disk is reported as such, and a local history version or audit
+entry written while it was full no longer hides the next one.</li>
+<li>The notice that a session is waiting goes when the session ends, and on
+the phone, what you type while a prompt is being sent stays in the field.</li>
+<li>A window watching a folder of more than 20,000 files, such as
+node_modules, no longer rereads it every second.</li>
 </ul>
 <h2 id="also">Also</h2>
 <ul>
-<li>Every new view works from the keyboard, and screen readers hear where the
-debugger stopped, test results and each conflict taken.</li>
+<li>The Bookmarks view and a folder comparison's file list are each one Tab
+stop, with the arrow keys inside. A line the tests missed has a dashed
+coverage bar, so it isn't told apart by colour alone. Screen readers
+hear each bisect step, the coverage when a run ends, and how many
+commits a git log filter matches.</li>
 </ul>
 <p>The full list is in
 <a href="https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md">the changes file</a>.</p>
