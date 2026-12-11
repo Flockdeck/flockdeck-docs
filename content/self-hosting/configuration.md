@@ -65,6 +65,7 @@ Rate limits count per client address. Behind a proxy, they need
 | Flag | Env | Default | What it does |
 | --- | --- | --- | --- |
 | `-log-level` | | `info` | `debug`, `info`, `warn` or `error`. |
+| `-log-format` | | `text` | `text`, as `key=value` pairs, or `json`, one object a line, for a log collector. |
 | `-memory-limit` | | | A soft limit on the memory the relay uses, written as `GOMEMLIMIT` is, for example `220MiB`. Nearing it, the garbage collector works harder. Without the flag, the `GOMEMLIMIT` environment variable applies, if set. |
 
 ## Verified registration

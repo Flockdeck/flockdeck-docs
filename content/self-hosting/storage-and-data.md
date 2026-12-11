@@ -50,9 +50,41 @@ alter tables.
 
 ## Backing it up
 
-Back up the volume, or the MySQL database with your usual process. Losing it
-means every desktop enrols again and every device pairs again. Agents and
-conversations are unaffected: none of that is kept by the relay.
+With the embedded database, `backup` copies it while the relay runs, as one
+moment saw it, and says what the copy holds:
+
+```
+flockdeck-relay backup -data /data -o /backups/relay-2026-12-11.db
+```
+
+```
+wrote /backups/relay-2026-12-11.db: 1.2 MB, 40 accounts, 52 desktops, 1180 audit events
+```
+
+`-o -` writes the copy to standard output, for `docker exec` or
+`kubectl exec`. Each backup is recorded in the audit log. Keep the copies as
+safe as the data directory: they hold the hashes of every desktop's token.
+Run it on a schedule, for example from cron or a Kubernetes CronJob that can
+reach `-data`.
+
+With MySQL, back the database up with its own tools, such as `mysqldump`.
+
+Losing the database means every desktop enrols again and every device pairs
+again. Agents and conversations are unaffected: none of that is kept by the
+relay.
+
+## Restoring a backup
+
+Stop the relay, then:
+
+```
+flockdeck-relay restore -data /data /backups/relay-2026-12-11.db
+```
+
+`restore` checks that the file is a relay database, refuses while a relay
+has the directory's database open, and keeps the database it replaces as
+`relay.db.before-restore-<time>`. Start the relay again afterwards. A desktop
+that enrolled after the backup was taken enrols again.
 
 ## Moving between them
 

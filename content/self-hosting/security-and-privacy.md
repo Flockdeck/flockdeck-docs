@@ -65,8 +65,8 @@ the host does not connect to a relay.
 ## The audit log
 
 `-audit` (see [Configuration](configuration.html)) turns on the relay's log of
-desktops enrolled and removed, invites made, accounts deleted and audit
-exports, with who did each and when. It never records an email address or
+desktops enrolled and removed, invites made, accounts deleted, audit exports
+and backups, with who did each and when. It never records an email address or
 anything a desktop carries.
 
 The relay has no record of the phones and browsers paired with a computer.
