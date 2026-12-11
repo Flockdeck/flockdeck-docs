@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.7 | Flockdeck docs</title>
-<meta name="description" content="This release adds branch and stash actions, rename with a preview, refactorings and signature help, more of the editor&#39;s JetBrains keys and a better phone. It also closes security gaps in merging, committing and phone notifications. Update from v1.0.6 as usual.">
+<title>Release notes for v1.0.8 | Flockdeck docs</title>
+<meta name="description" content="This release adds a debugger and a test runner for Go, a three-pane merge editor, interactive rebase, a Push dialog, a Problems window, live templates and more ways round the code. It also closes security gaps in continuing a rebase and in reverting changes. Update from v1.0.7 as usual.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.7 | Flockdeck docs">
-<meta property="og:description" content="This release adds branch and stash actions, rename with a preview, refactorings and signature help, more of the editor&#39;s JetBrains keys and a better phone. It also closes security gaps in merging, committing and phone notifications. Update from v1.0.6 as usual.">
+<meta property="og:title" content="Release notes for v1.0.8 | Flockdeck docs">
+<meta property="og:description" content="This release adds a debugger and a test runner for Go, a three-pane merge editor, interactive rebase, a Push dialog, a Problems window, live templates and more ways round the code. It also closes security gaps in continuing a rebase and in reverting changes. Update from v1.0.7 as usual.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
@@ -54,7 +54,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.7</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.8</a></li>
       
     </ol>
   </div>
@@ -80,76 +80,70 @@
 
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
-<h1 id="release-notes-for-v107">Release notes for v1.0.7</h1>
-<p class="doc-lede">This release adds branch and stash actions, rename with a preview,
-refactorings and signature help, more of the editor's JetBrains keys and a
-better phone. It also closes security gaps in merging, committing and phone
-notifications. Update from v1.0.6 as usual.</p>
+<h1 id="release-notes-for-v108">Release notes for v1.0.8</h1>
+<p class="doc-lede">This release adds a debugger and a test runner for Go, a three-pane merge
+editor, interactive rebase, a Push dialog, a Problems window, live templates
+and more ways round the code. It also closes security gaps in continuing a
+rebase and in reverting changes. Update from v1.0.7 as usual.</p>
 <h2 id="security">Security</h2>
 <ul>
-<li>Merging, and the new branch, stash, cherry-pick and rebase actions, no
-longer run a checkout filter, merge driver or signing program that the
-repository's own git configuration names. Commit and Amend no longer run a
-signing program named there. Each is refused with the setting named, and
-the same programs in your own global configuration are still used.</li>
-<li>A watching device can no longer stop the notifications your other devices
-get, by saying it has a session on screen.</li>
-<li>A language server's answer to rename, a quick fix, signature help or inlay
-hints is size-checked before it is read.</li>
+<li>Continuing a rebase, cherry-pick or revert no longer runs a command or
+merge strategy that something in the repository wrote into git's own
+files. It is refused, naming what was found, and Abort still works.
+Continue on a rebase came in v1.0.7.</li>
+<li>Reverting a hunk, picked lines or a whole file, and taking yours or
+theirs in a conflict, no longer run a checkout filter that the
+repository's own git configuration names.</li>
+<li>Every language server answer, completion and hover included, is
+size-checked before it is read.</li>
 </ul>
 <p><a href="security.html">Security and encryption</a> has more.</p>
-<h2 id="branches-and-stash">Branches and stash</h2>
+<h2 id="debugging-and-tests">Debugging and tests</h2>
 <ul>
-<li>The branch name at the foot of Changes opens <a href="review.html#branches">Branches</a>:
-check out a local or remote branch, start a new branch, merge a branch in,
-rebase onto it, rename it or delete it. An unmerged branch is deleted only
-after a second question.</li>
-<li>The git log's commit menu can start a branch at a commit or cherry-pick it.</li>
-<li><a href="review.html#stash">Stash</a>... in Changes puts your changes aside with a
-message, and the Stashes tab pops, applies or drops them.</li>
-<li>A merge, rebase or cherry-pick that
-<a href="review.html#when-git-stops-for-conflicts">stops for conflicts</a> opens the
-conflict tabs, and the card in Changes continues or aborts it.</li>
-<li>Local history keeps a copy of every file these actions may write over.</li>
+<li><a href="editor.html#debugging-go">A debugger for Go</a>. A run configuration whose
+command is <code>go run</code> or <code>go test</code> has Debug beside Run, which runs it under
+Delve (<code>dlv</code>, installed separately). Set breakpoints in the gutter or with
+Ctrl+F8, then step, continue, pause, and read the call stack, variables
+and watches.</li>
+<li>Breakpoints can have a condition, a hit count, or a log message that
+writes to the debug terminal instead of stopping. Run to cursor and
+Evaluate work while the program is stopped.</li>
+<li><a href="editor.html#running-go-tests">A test runner for Go</a> shows each package,
+test and subtest with its result, time and output. Rerun everything, the
+test chosen or the failed ones, and run or debug one test from the mark
+beside <code>func TestX</code>.</li>
+</ul>
+<h2 id="git">Git</h2>
+<ul>
+<li><a href="review.html#when-git-stops-for-conflicts">Conflicts</a> open in a merge
+editor: yours, the result and theirs side by side, with buttons in the
+gutter to take a side or both.</li>
+<li><a href="review.html#interactive-rebase">Interactive rebase</a> from the git log
+reorders, rewords, squashes, fixes up or drops your commits. Commits
+already pushed are rewritten only after a second question.</li>
+<li><a href="review.html#push">Push...</a> shows what a push sends and where. After an
+amend or a rebase of pushed commits, it offers only a force push with
+lease, which is refused if the remote moved.</li>
+<li>Revert a commit, reset the branch to a commit, show a file as a commit
+had it, and <a href="review.html#stage-unstage-and-revert-part-of-a-file">stage or revert single lines</a>.</li>
 </ul>
 <h2 id="editor">Editor</h2>
 <ul>
-<li><a href="language-servers.html#rename">Rename</a> (Shift+F6) shows every file and line
-it will change first, then saves them, so local history keeps each earlier
-version.</li>
-<li>Alt+Enter (Ctrl+Enter or Option+Enter on a Mac) offers the language
-server's refactorings and Organize imports as well as
-<a href="language-servers.html#quick-fixes-signatures-and-inlay-hints">quick fixes</a>.
-Signature help shows a call's parameters as you type, and inlay hints can
-be turned on under Settings, Editor.</li>
-<li><a href="editor.html#lines-and-selections">Ctrl+D duplicates</a> the line or selection,
-Alt+Shift+Up and Down move the line, and Alt+Shift+Right and Left extend
-and shrink the selection.</li>
-<li><a href="editor.html#sticky-lines-and-the-breadcrumb">Sticky lines</a> keep the start
-of the blocks you are in at the top, and each name in the breadcrumb goes
-to its declaration.</li>
-<li>Moving the caret in a large file is several times quicker.</li>
-</ul>
-<h2 id="phone-and-remote">Phone and remote</h2>
-<ul>
-<li>The window that typed into a terminal last
-<a href="phone.html#one-terminal-in-two-windows">sets its size</a>. Opening a session
-on the phone no longer resizes it on the desktop.</li>
-<li>Each paired machine has its own
-<a href="phone.html#notifications">notifications</a>. A tap opens the machine that sent
-it, and they clear once nothing there waits. None is sent for a session
-you have on screen.</li>
-<li>The <a href="phone.html#the-terminal">phone's terminal</a> can select and copy text,
-find, rename and end a session, and has Ctrl, Backspace and New line keys.</li>
-<li>A phone that cannot reach its machine can choose another machine or
-forget it, and reconnects at once after waking or changing network.</li>
+<li><a href="language-servers.html#going-round-the-code">Go to implementations, type definition, call and type
+hierarchies</a>, and quick
+documentation.</li>
+<li>The <a href="language-servers.html#problems">Problems window</a> (Alt+6) lists every
+problem the language servers report, and F2 and Shift+F2 move between
+them in the editor.</li>
+<li><a href="editor.html#live-templates">Live templates</a>: type an abbreviation and press
+Tab. Go and TypeScript have built-in ones, and you can add your own in
+Settings.</li>
+<li>Shift twice also finds settings and symbols.</li>
 </ul>
 <h2 id="also">Also</h2>
 <ul>
-<li>The file tree, Structure and the session list are each one Tab stop, with
-the arrow keys inside, and screen readers hear the trees as trees.</li>
-<li>A tool window's shortcut moves the focus into it, and pressed again puts
-the focus back.</li>
+<li>Every new view works from the keyboard, and screen readers hear where the
+debugger stopped, test results and each conflict taken.</li>
 </ul>
 <p>The full list is in
 <a href="https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md">the changes file</a>.</p>

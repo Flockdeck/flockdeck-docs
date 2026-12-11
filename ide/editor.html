@@ -54,7 +54,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.7</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.8</a></li>
       
     </ol>
   </div>
@@ -202,6 +202,119 @@ you see the new command before you run it.</p>
 project never brings commands with it. Adding, changing and running them needs
 an Owner device. A Watch device sees their names but not their commands, which
 can hold a token.</p>
+<h2 id="debugging-go">Debugging Go</h2>
+<p>A run configuration whose command is <code>go run</code> or <code>go test</code> has Debug beside
+Run. Debug runs the program under Delve, the Go debugger, in a terminal of the
+dock, where its output goes as with Run. Delve (<code>dlv</code>) has to be installed on
+the host's machine.</p>
+<p>Click left of a line number, or press Ctrl+F8 on the line, to set a
+breakpoint; do it again to clear it. Breakpoints are kept for the project and
+move with their lines as you edit.</p>
+<p>Right-click a breakpoint's dot or the gutter beside any line, or press
+Ctrl+Shift+F8 (Cmd+Shift+F8 on a Mac) on the line, to give it:</p>
+<ul>
+<li>a condition, such as <code>i &gt; 10</code>. The program stops there only when it is
+true.</li>
+<li>a hit count: <code>5</code> stops on the fifth time the line runs, <code>&gt;= 5</code> on the fifth
+and after, and <code>% 5</code> on every fifth.</li>
+<li>a log message, such as <code>i is {i}</code>. A logpoint does not stop the program. Each
+time the line runs, it writes the message to the debug terminal, with each
+part in braces replaced by its value.</li>
+</ul>
+<p>A dot with a condition or hit count has a small question mark, and a logpoint
+is a diamond. A breakpoint shows hollow when Delve could not set it, such as on
+a blank line or with a condition it cannot read. Point at the dot to see why.</p>
+<p>When the program stops, the editor opens the file with the line marked, and
+the Debug view in the dock shows:</p>
+<ul>
+<li>the step bar: Continue (F9), Step over (F8), Step into (F7), Step out
+(Shift+F8), Run to cursor, Pause and Stop. The step keys work anywhere in
+the window while the program is stopped. Run to cursor (Alt+F9) runs to the
+caret's line, stopping sooner at a breakpoint on the way.</li>
+<li>the call stack. Click a frame to see its line and its variables. When the
+program has more than one goroutine, pick one from the Thread list to see its
+frames; the steps then step that goroutine. Pause stops every goroutine.</li>
+<li>Evaluate: type an expression and press Enter to read it in the frame shown.
+It is read again at each stop. Alt+F8 puts the selected text in it. Watch adds
+the expression to the watches.</li>
+<li>Watches: type an expression and press Enter. Each one is read in the frame
+shown, at each stop. Up to 20 are kept for the project in this browser.</li>
+<li>the frame's variables. A struct, slice or map opens when you click it, and a
+long slice shows its elements a hundred at a time.</li>
+</ul>
+<p>The frames, the watches and the variables are each one Tab stop. Up and Down
+move through them, Right opens a variable and Left closes it or goes to the one
+it is in. Delete on a watch removes it.</p>
+<p>Watches, Evaluate, conditions and log messages read values. They cannot call
+a function in the program.</p>
+<p>Debugging needs an Owner device. A Watch device shows no breakpoints and
+offers no Debug.</p>
+<h2 id="running-go-tests">Running Go tests</h2>
+<p>A run configuration whose command is <code>go test</code> has Test beside Run and Debug.
+Test runs it in the Tests view of the dock, which lists each package, test
+and subtest with a tick, a cross or a dash for passed, failed or skipped, and
+how long it took. Untick &quot;Show passed&quot; to hide the tests that passed.</p>
+<p>Click a test to see its output. A file and line in it, such as
+<code>parse_test.go:42</code>, opens the file at that line. Rerun runs everything again,
+or the test you clicked. Rerun failed runs again each test that had a
+failure, with all its subtests. When only one subtest failed, it runs that
+subtest on its own. Stop ends a run.</p>
+<p>In a <code>_test.go</code> file, each test function has a green mark left of its line.
+Click it to run or debug that test. Ctrl+Shift+F10 runs the test the caret is
+in, and Ctrl+Shift+F9 debugs it (Ctrl+Shift+R and Ctrl+Shift+D on a Mac).</p>
+<p>Running tests needs an Owner device. A Watch device has no Tests view.</p>
+<h2 id="live-templates">Live templates</h2>
+<p>Type a template's abbreviation and press Tab to write the template. Its fields
+are selected one at a time: type over one and press Tab for the next, or
+Shift+Tab for the one before. Where no template fits, Tab indents as usual. A
+template is written only after a whole word, so <code>x.iferr</code> stays as it is.</p>
+<table>
+<thead>
+<tr>
+<th>Abbreviation</th>
+<th>Language</th>
+<th>Writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iferr</code></td>
+<td>Go</td>
+<td><code>if err != nil { return err }</code></td>
+</tr>
+<tr>
+<td><code>forr</code></td>
+<td>Go</td>
+<td>A <code>for ... := range</code> loop</td>
+</tr>
+<tr>
+<td><code>test</code></td>
+<td>Go</td>
+<td>A test function</td>
+</tr>
+<tr>
+<td><code>main</code></td>
+<td>Go</td>
+<td><code>func main()</code></td>
+</tr>
+<tr>
+<td><code>fn</code></td>
+<td>TypeScript and JavaScript</td>
+<td>A function</td>
+</tr>
+<tr>
+<td><code>test</code></td>
+<td>TypeScript and JavaScript</td>
+<td>A <code>test(&quot;...&quot;, () =&gt; {})</code> call</td>
+</tr>
+</tbody>
+</table>
+<p>Add your own in Settings, Live templates, with New template. Give an
+abbreviation of letters, digits or <code>_</code>, the language it is for, or every
+language, and the text. In the text, <code>${1:name}</code> is a field that starts as
+&quot;name&quot;, and <code>${}</code> is where the caret ends. One of yours comes before the
+editor's own with the same abbreviation. The host keeps them for you; a
+project's files never add one.</p>
 <h2 id="local-history">Local history</h2>
 <p>The host keeps earlier versions of the text files in your open projects, on
 the computer it runs on. It keeps a version when a file is opened, saved,
