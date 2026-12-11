@@ -30,18 +30,22 @@ are gone.
 Each worktree with commits to merge has a merge card on Review. Show the diff,
 under it, opens the branch's diff as the computer has it: mark files viewed,
 comment on lines, and undo a change, as described in
-[reviewing an agent's branch](review.md#review-an-agents-branch).
+[reviewing an agent's branch](review.md#review-an-agents-branch). A file too
+large to show there has Open it in Compare, and Back to the diff returns to it.
 
 The search at the top of Files finds file names and text. The File mask field
 under it keeps the search to some files, with the same globs as the
 computer's [search](editor.md#replace-in-files), such as `*.go, !vendor/`.
 
-A file opened from Files has two buttons at the top. Local history lists the
+A file opened from Files has three buttons at the top. Local history lists the
 versions the host kept of it, as [local history](editor.md#local-history) does
 on the computer. Git history lists the commits that changed it, with the same
-branch picker as the [git log](review.md#git-log). What they open, such as a
-commit or a diff, opens on top, and Back returns to the one before. A Watch
-device can read both but cannot restore a version.
+branch picker as the [git log](review.md#git-log). Compare with branch... shows
+the file as a branch you pick has it against the working copy, in one column:
+the working copy's lines, with the branch's lines struck through where they
+differ. What they open, such as a commit or a diff, opens on top, and Back
+returns to the one before. A Watch device can read all three but cannot
+restore a version.
 
 When the host runs on Windows with Claude Code 2.1.336 or later, you can answer
 Claude's permission requests and questions from the phone. Answer within 10

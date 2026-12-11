@@ -377,8 +377,8 @@ Each file shows its name, with the old one for a rename, and the lines added
 and removed. Every file is listed, up to 1000. When the whole diff is larger
 than the window reads at once, about 256 KB, the files past that point show
 "Too large to show here." with Open it in Compare, which opens the file as the
-branch it merges into has it beside the worktree's copy. Compare opens on the
-computer only.
+branch it merges into has it beside the worktree's copy. On the phone it opens
+in one column, as Compare with branch... does there.
 
 Under the branch's commits, "Not committed yet" shows the agent's changes to
 tracked files that it has not committed, against the branch's last commit.
