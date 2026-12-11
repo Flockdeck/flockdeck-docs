@@ -210,7 +210,7 @@ offers no Debug.
 A run configuration whose command is `go test` has Test beside Run and Debug.
 Test runs it in the Tests view of the dock, which lists each package, test
 and subtest with a tick, a cross or a dash for passed, failed or skipped, and
-how long it took. "Show passed" hides the tests that passed.
+how long it took. Untick "Show passed" to hide the tests that passed.
 
 Click a test to see its output. A file and line in it, such as
 `parse_test.go:42`, opens the file at that line. Rerun runs everything again,
