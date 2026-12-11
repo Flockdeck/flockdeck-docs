@@ -22,8 +22,8 @@ a QR code, "Scan to open on your phone", and `flockdeck remote status` prints
 it. A phone that opens the remote page with no machine paired says where to
 find the pairing code.
 
-A join code for another desktop, made in Settings, comes with a QR code of
-the code. A desktop cannot scan it: it is there to carry the code to the
+A join code for another desktop, made in Settings or with
+`flockdeck remote join-code`, comes with a QR code of the code. A desktop cannot scan it: it is there to carry the code to the
 other desktop with your phone.
 
 A verified device has one of two roles. Watch can look. Owner can also type,
@@ -60,6 +60,18 @@ and the command to run on the other desktop:
 ```sh
 FLOCKDECK_REMOTE_JOIN=<code> flockdeck remote enable
 ```
+
+From the command line,
+
+```sh
+flockdeck remote join-code
+```
+
+prints the same: the code, when it expires, the command for the other
+desktop, and the code as a QR code. On the other desktop you can also enter
+the code in Settings, under "Join code from another desktop", before turning
+remote access on. Like a pairing link, a join code is not shown in a terminal
+inside Flockdeck: run the command over SSH or in a console outside it.
 
 To take a desktop off the account, press Remove beside it, or run
 `flockdeck remote remove <desktop>` with its name or id. Both ask first. Only

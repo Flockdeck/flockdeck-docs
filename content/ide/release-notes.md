@@ -112,6 +112,17 @@ undone, and closed projects reopened. Update from v1.0.11 as usual.
   account. It connects by itself once you have.
 - Settings and `flockdeck remote` call each machine on the Remote account a
   [desktop](pairing.md#desktops-on-your-account).
+- `flockdeck remote join-code` makes a
+  [join code](pairing.md#desktops-on-your-account) for another desktop, with
+  its QR code, from the command line.
+- The [phone](phone.md) keeps its layout and the open screen when turned on
+  its side, and its Sessions tab counts the sessions waiting for an answer.
+- On an iPhone, the field you type in stays above the screen keyboard, and
+  the tab bar and terminal tools make room while you type.
+- Notices on the phone are as wide as the screen, just above the tab bar.
+- Open the full IDE on the phone has a way back: Phone layout, in the
+  status bar.
+- The phone's Review shows the folder of changed files that share a name.
 
 ## Faster on the computer
 

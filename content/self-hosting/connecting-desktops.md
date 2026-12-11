@@ -60,9 +60,10 @@ Pairing a phone or browser then works as in
 
 A plain `flockdeck remote enable` on a second computer creates a separate
 account. To add it to an existing account, make a join code on the first
-computer: Settings, "Remote and account", "Join code for another computer",
-Create code. On the second computer, enter the code under "Join code from
-another computer", or set `FLOCKDECK_REMOTE_JOIN` for the `enable` command.
+computer: Settings, "Remote and account", "Join code for another desktop",
+Create code, or run `flockdeck remote join-code`. On the second computer,
+enter the code under "Join code from another desktop", or set
+`FLOCKDECK_REMOTE_JOIN` for the `enable` command.
 Joining needs no invite and works with `-registration closed`. A join fails
 once the account has `-max-hosts` computers.
 

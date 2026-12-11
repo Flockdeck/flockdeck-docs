@@ -4,15 +4,19 @@ Scan the pairing code shown in Flockdeck on your desktop, under Settings >
 Remote and account > Pair a device, or open the pairing link on the phone, and
 follow [pairing and roles](pairing.md). The remote page opened with no machine
 paired says the same.
-On a narrow screen Flockdeck has its own layout, with tabs for Sessions, Start,
-Review, Files and More. The line at the very top says "encrypted" through the
+On a phone, either way up, and in a narrow window, Flockdeck has its own
+layout, with tabs for Sessions, Start, Review, Files and More. Sessions shows
+how many sessions are waiting for an answer, whichever tab is open. Notices
+appear just above the tabs. More has Open the full IDE, the computer's layout;
+Phone layout, in its status bar, comes back. The line at the very top says "encrypted" through the
 relay, "this computer" for a page opened on the host's own computer, and
 "offline" while the connection is down. Sessions lists what needs you and opens
 each session's terminal. A session whose worktree git predicts will conflict with another's, or
 with the project folder's branch, says so under its name. Branch, beside a
 session, shows what it did on its branch, as described in [git and
 review](review.md#what-a-session-did-on-its-branch), and Review there opens that
-worktree's review. On Review, tap a line's number in a diff to leave a comment
+worktree's review. Review lists the changed files by name, adding the folder when two share
+a name. On Review, tap a line's number in a diff to leave a comment
 for the session, as described in [git and
 review](review.md#comments-for-a-session). Review also has Commit, Push..., Pull
 and Branches..., where you switch branches and push or delete tags. Once a pull
@@ -88,6 +92,9 @@ Below the terminal:
 - Text size steps through the sizes, and the phone keeps your choice.
 - Attach photo sends a picture to Claude.
 - Rename and End session act on the session, as they do on the computer.
+
+While you type, the tab bar and these tools make room for the screen
+keyboard, and the field stays in sight above it.
 
 A Watch device can scroll, find and copy, but has no field, keys or session
 buttons.
