@@ -177,7 +177,10 @@ It refuses an address other machines could reach.
    path"), type the full path of a git folder and press Enter. The file tree
    shows on the left, and files with uncommitted changes say "changed". The
    middle says "No sessions in demo" (your folder's name) with New session and
-   Resume.
+   Resume. The project's name at the top left opens a menu, and its "Open
+   folder..." lists your projects with Rename and Close, and the ten closed
+   most recently with Reopen. The notice after Close has Undo. Opening a
+   closed project's folder again brings back its sessions.
 
 2. Open a file. Click a file in the tree. It opens in a tab with line
    numbers and syntax colours. Changed lines have a mark in the margin.
@@ -207,7 +210,7 @@ It refuses an address other machines could reach.
    there is a message.
 
 6. Make a worktree and merge it. Alt+4 opens Worktrees. Type a branch name
-   and click Create worktree. The new folder is made next to your project,
+   and press Enter, or click Create worktree. The new folder is made next to your project,
    named `<project>-<branch>`. Work in it (start a session there, or make your
    own commits), then click Review on its row. The left column shows "Merge
    into main" with a Merge... button, and a "Confirm merge" pane shows the

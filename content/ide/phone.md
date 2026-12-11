@@ -38,12 +38,13 @@ conflict with Keep for yours and theirs, and Keep both, then Apply, as
 described in [when git stops for
 conflicts](review.md#when-git-stops-for-conflicts). Back to Review returns.
 While a merge, cherry-pick, revert or rebase is under way, Review shows it
-with Abort and, for a rebase, Continue, as Changes does on the computer. A
-merge whose conflicts all went your way can be committed from Review.
+with Abort, and for a rebase Continue rebase, as Changes does on the
+computer. A merge whose conflicts you resolved to your side lists no file and
+is still committed: write the message and press Commit.
 
-With no project open on the computer, Start has a field to open a folder,
-and Review and Files point you there. A Watch device can't open one, and its
-Start says how to become an owner.
+With no project open on the computer, Start has a field for a folder: type
+its full path and press Open. Until then, Review and Files point you there. A
+Watch device can't open one, and its Start says how to become an owner.
 
 The search at the top of Files finds file names and text. The File mask field
 under it keeps the search to some files, with the same globs as the

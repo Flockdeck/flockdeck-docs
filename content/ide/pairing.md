@@ -14,7 +14,10 @@ for a join code or an invite, enter it there, or set `FLOCKDECK_REMOTE_JOIN` or
    digit matches.
 
 A verified device has one of two roles. Watch can look. Owner can also type,
-change files and commit. Change the role with
+change files and commit. A Watch device has no buttons or menu items that
+change something. Checkboxes and switches still show their setting, greyed
+out, and a screen only an Owner can use says "Only an owner device can do
+this". Change the role with
 `flockdeck remote role <device> <owner|watch>`. `flockdeck remote list` shows
 the devices, and `flockdeck remote revoke <device>` removes one along with any
 device it added. Settings has the same list under "Devices", and what the
