@@ -186,6 +186,15 @@ search, which takes the search with it.
 3. Untick the matches, or whole files, to leave as they are.
 4. Press Replace. It says how many matches it replaced in how many files.
 
+File mask limits which files are searched, here and in a "Text in files"
+search. List globs separated by commas, and start one with `!` to leave those
+files out: `*.go, !*_test.go, !vendor/`. A glob without a `/` matches file
+names in any folder. One with a `/` matches the path from the checkout's root,
+and one that ends in `/` takes everything in that folder. `*` and `?` stay
+within one folder, and `**` crosses folders, as in `cmd/**/*.go`. Letter case
+does not matter. With only `!` globs, every other file is searched. Each
+project keeps its mask in the window.
+
 A file that changed after the preview is left as it is and listed with the
 reason. So is a file open in the editor with unsaved edits: save or close it,
 then preview again. If you change the search or the replacement after a
