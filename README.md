@@ -127,5 +127,5 @@ any secret.
 ## Licence
 
 PolyForm Noncommercial, the same as Flockdeck; see [LICENSE](LICENSE). The
-fonts (Archivo, IBM Plex Sans, JetBrains Mono) keep their own licence, the SIL
+fonts (IBM Plex Sans, JetBrains Mono) keep their own licence, the SIL
 Open Font License, beside them in `fonts/`.
