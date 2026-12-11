@@ -67,6 +67,7 @@ These keys work while the editor has the focus, and cannot be changed.
 | Extend the selection | Alt+Shift+Right | Option+Up |
 | Shrink the selection | Alt+Shift+Left | Option+Down |
 | Set or clear a breakpoint | Ctrl+F8 | Cmd+F8 |
+| Next or previous conflict, in the merge editor | Ctrl+F7 or Ctrl+Shift+F7 | Cmd+F7 or Cmd+Shift+F7 |
 
 On Windows and Linux, Alt+J is the editor's while the editor has the focus.
 Anywhere else it goes to the next session that needs you. If you move that

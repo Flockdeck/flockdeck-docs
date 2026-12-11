@@ -71,14 +71,29 @@ A merge, rebase, cherry-pick or revert that conflicts opens the first
 conflicting file in a conflict tab, and Changes shows a card for what is
 under way.
 
-The conflict tab shows one conflicting block at a time, with Previous and
-Next, in three columns: your lines, the lines as they were before both
-changes, and their lines. Keep on a column puts those lines in the result,
-and Keep both puts yours then theirs. The result below is the whole file
-and can be edited. When no markers are left, Mark resolved saves it and
-stages it. "Take yours whole..." and "Take theirs whole..." resolve the file
-with one side as it was before; the other side's changes to the file are
-dropped, including those git merged without a conflict.
+The conflict tab is a merge editor with three panes: yours, the result and
+theirs. The result is the file with git's conflict markers, and you can edit
+it. Yours and theirs are the result with each block still in conflict taken
+as that side, so outside those blocks all three read the same. As one pane
+scrolls, the others keep the same block beside it.
+
+Each block in conflict is marked in all three panes, and the gutter beside
+its first line has buttons: » in yours takes your lines into the result, «
+in theirs takes their lines, and + in the result keeps both, yours first.
+Ctrl+F7 and Ctrl+Shift+F7 (Cmd+F7 and Cmd+Shift+F7 on a Mac), or Next and
+Previous above the panes, go to the next and previous block. F7 alone is
+the debugger's.
+
+When git wrote what both sides started from, the block the caret is in also
+shows above the panes in three columns: yours, "Before both changes" and
+theirs, each with Keep. Flockdeck asks git for it in every merge, rebase,
+cherry-pick, revert and stash it runs.
+
+Apply saves the result and marks the file resolved. It cannot be pressed
+while a conflict marker is left. "Take yours whole..." and "Take theirs
+whole..." resolve the file with one side as it was before; the other side's
+changes to the file are dropped, including those git merged without a
+conflict.
 
 Resolve each file, then:
 
