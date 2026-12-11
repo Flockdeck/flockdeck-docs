@@ -146,8 +146,16 @@ earlier run first, so reruns do not pile up. If the command was changed since
 it last ran, from this window or another, Alt+F10 opens the list instead, so
 you see the new command before you run it.
 
+When the checkout has a package.json, the list also shows its scripts under
+"From package.json", each with what it runs. Add makes one a run
+configuration. A script that is just `node --test` or `vitest` is added as
+that command, `vitest` as `npx vitest`, so it can run in the test runner.
+Any other is added as `npm run <name>`, or `pnpm`, `yarn` or `bun` when the
+checkout has that tool's lock file.
+
 Run configurations are kept by Flockdeck, not in the repository, so opening a
-project never brings commands with it. Adding, changing and running them needs
+project never brings commands with it. A script becomes one only when you
+add it, and the configuration keeps the command as you saw it. Adding, changing and running them needs
 an Owner device. A Watch device sees their names but not their commands, which
 can hold a token.
 
@@ -205,15 +213,18 @@ a function in the program.
 Debugging needs an Owner device. A Watch device shows no breakpoints and
 offers no Debug.
 
-## Running Go tests
+## Running tests
 
-A run configuration whose command is `go test` has Test beside Run and Debug.
-Test runs it in the Tests view of the dock, which lists each package, test
-and subtest with a tick, a cross or a dash for passed, failed or skipped, and
-how long it took. Untick "Show passed" to hide the tests that passed.
+A run configuration whose command is `go test`, `node --test` or `vitest` has
+Test beside Run. `vitest` can also be run through `npx`, `pnpm`, `yarn`,
+`bunx` or `npm exec`. Test runs it in the Tests view of the dock, which lists
+each Go package or test file, its tests and subtests, with a tick, a cross or
+a dash for passed, failed or skipped, and how long each took. Go tests show
+as they finish. JavaScript tests show when the run ends, and vitest needs the
+project's packages installed. Untick "Show passed" to hide the tests that passed.
 
-Click a test to see its output. A file and line in it, such as
-`parse_test.go:42`, opens the file at that line. Rerun runs everything again,
+Click a test to see its output. In Go output, a file and line such as
+`parse_test.go:42` opens the file at that line. Rerun runs everything again,
 or the test you clicked. Rerun failed runs again each test that had a
 failure, with all its subtests. When only one subtest failed, it runs that
 subtest on its own. Stop ends a run.
