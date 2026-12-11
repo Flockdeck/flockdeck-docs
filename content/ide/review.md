@@ -3,23 +3,47 @@
 Changes (Alt+3) lists the uncommitted files of the open checkout, with the
 commit box and Fetch, Pull and Push. Review shows a worktree's checks, its
 diff against the branch it merges into, and the merge. This page covers
-reading history, staging parts of a file, and sending review comments to a
-session.
+reading history, comparing, committing, reverting, and sending review comments
+to a session.
 
-## History
+## Git log
 
-History, next to Review in Changes, lists the commits of the open checkout.
-"Show history" in a worktree's menu lists that worktree's commits. For one
-file, "Show history" is in the editor's menu, the file's tab menu, the file
-tree and the menu of a row in Changes. A file's history follows it through
-renames.
+Git log, next to Review under the commit box in Changes, lists the commits of
+the open checkout. "Show git history" in a worktree's menu lists that
+worktree's commits. For one file, "Show git history" is in the editor's menu,
+the file's tab menu, the file tree and the menu of a row in Changes. A file's
+log follows it through renames.
 
-Each row has the commit's subject, author, date and short id. Load more shows
-the next 100 commits. The menu on a row has Show commit, Copy commit id, and
-for a file's history, Show diff of this file.
+Branch, above the commits, picks whose commits to list: "This checkout", or
+one of the project's local branches, the one with the newest commit first. A branch's log
+opens as its own tab, named after the branch. A file's log keeps to that
+file on the branch you pick. A Watch device can pick a branch too.
+
+Each row has the commit's subject, author, date and short id. When the host saw
+a session make the commit, "by" and the session's name follow the author. Load
+more shows the next 100 commits. The menu on a row has Show commit, Copy
+commit id, and for a file's log, Show diff of this file and Compare with the
+working copy.
 
 A commit opens in a tab with its author, date, message and the files it
-changed. Click a file for the diff of that commit.
+changed. Click a file for the diff of that commit, or "Compare with working
+copy" beside it for the file at that commit next to the working copy.
+
+## Compare with a branch or commit
+
+"Compare with branch..." is in every menu of a file, beside Local history and
+Show git history, and in the search box (Ctrl+P) while the file is open. Pick a
+branch, and the file as that branch has it shows on the left, with the working
+copy on the right. If the file has unsaved changes, the right side shows them
+and says so. Pick another branch above the comparison to compare with that one.
+
+If the branch has no such file, the left side is empty, and a file deleted
+from the working copy has an empty right side; the line above the comparison
+says which. A file renamed since the branch is found under its old name, and
+the line names it. Binary files are not compared.
+
+A Watch device can compare too: it reads the file at the branch and changes
+nothing.
 
 ## Blame
 
@@ -35,10 +59,35 @@ Open a file's diff from Changes. Each hunk of a change that is not staged has
 Stage and "Revert...". Each hunk of a staged change has Unstage. When a file
 has both, "Not staged" and "Staged" above the diff switch between them.
 
-Revert asks first: the hunk's unstaged changes are lost. If the file changed
-after the diff was shown, the hunk is refused. Look at the diff again. A file
-with a merge conflict, a file not yet in git, and a staged rename are staged or
-unstaged whole. A Watch device sees the buttons but cannot use them.
+Revert asks first, then throws away the hunk's unstaged changes. If the file
+changed after the diff was shown, the hunk is refused. Look at the diff again.
+A file with a merge conflict, a file not yet in git, and a staged rename are
+staged or unstaged whole. A Watch device sees the buttons but cannot use them.
+
+## Revert files
+
+Revert, on a row in Changes, puts the file back as the last commit has it. A
+file new since the last commit leaves the index and stays on disk, and a file
+not in git is deleted. When several files are ticked, the menu on a ticked row
+has "Revert N checked files...", which reverts them all after one question.
+
+Before git changes a file, [Local history](editor.md#local-history) keeps it
+as it was, if it is a text file under 1 MB. Open the file's Local history to
+get a reverted change back. The same goes for a reverted hunk.
+
+## Amend and recent messages
+
+Tick "Amend last commit" under the commit box to replace the last commit
+instead of adding one. An empty box fills with the last commit's message.
+The ticked files are added to the commit; with none ticked, only the message
+changes. If the last commit is already on a remote branch, the box says which:
+the amended commit is a new one, so Push refuses it there, and only a force
+push from a terminal replaces it. If
+another commit lands first, the amend is refused, so the wrong commit is never
+replaced.
+
+"Recent messages" lists the last 20 messages committed in the project, by
+their first line. Pick one to put it back in the box.
 
 ## Comments for a session
 

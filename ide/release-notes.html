@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.5 | Flockdeck docs</title>
-<meta name="description" content="This release adds editor, review and git features, local history, and the desktops on your account in Settings. It updates v1.0.3 as usual. v1.0.4 was tagged but never released.">
+<title>Release notes for v1.0.6 | Flockdeck docs</title>
+<meta name="description" content="This release adds run configurations, navigation, a TODO view, file structure and comparing with a branch, and polishes committing. It also fixes security problems, three of them present in every earlier 1.0 release. Update from v1.0.5 as usual.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.5 | Flockdeck docs">
-<meta property="og:description" content="This release adds editor, review and git features, local history, and the desktops on your account in Settings. It updates v1.0.3 as usual. v1.0.4 was tagged but never released.">
+<meta property="og:title" content="Release notes for v1.0.6 | Flockdeck docs">
+<meta property="og:description" content="This release adds run configurations, navigation, a TODO view, file structure and comparing with a branch, and polishes committing. It also fixes security problems, three of them present in every earlier 1.0 release. Update from v1.0.5 as usual.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
@@ -54,7 +54,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.5</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.6</a></li>
       
     </ol>
   </div>
@@ -80,63 +80,77 @@
 
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
-<h1 id="release-notes-for-v105">Release notes for v1.0.5</h1>
-<p class="doc-lede">This release adds editor, review and git features, local history, and the
-desktops on your account in Settings. It updates v1.0.3 as usual. v1.0.4 was
-tagged but never released.</p>
-<p>If a v1.0.3 host is still running when you update, quit it and open Flockdeck
-again. The window now opens only a host that proves it holds the token.</p>
-<h2 id="editing">Editing</h2>
-<ul>
-<li>More than one caret: Alt+click adds one, and Alt+J selects the word, then
-each next occurrence. See <a href="editor.html#several-carets">several carets</a>.</li>
-<li><a href="editor.html#folding">Folding</a>, with markers beside the line numbers, Ctrl+-
-and Ctrl+=.</li>
-<li><a href="editor.html#reformat-code">Reformat code</a> (Ctrl+Alt+L) through the language
-server.</li>
-<li>Python, through basedpyright (<code>pip install basedpyright</code>). It uses the Python
-on your PATH, never one inside the project.</li>
-<li><a href="editor.html#replace-in-files">Replace in files</a> (Ctrl+Shift+H), with a preview
-of every change.</li>
-<li><a href="keys.html#menus">Right-click menus</a> everywhere in the app, also from the Menu
-key or Shift+F10.</li>
-</ul>
-<h2 id="review-and-git">Review and git</h2>
-<ul>
-<li><a href="review.html#comments-for-a-session">Comment on lines of a diff</a>, and send the
-comments to the session working in that worktree.</li>
-<li><a href="review.html#history">Git log</a> for a checkout, a branch or a file, with each
-commit's files and diffs.</li>
-<li><a href="review.html#blame">Annotate with git blame</a> in the editor.</li>
-<li><a href="review.html#stage-unstage-and-revert-part-of-a-file">Stage, unstage and revert</a>
-single hunks of a diff.</li>
-</ul>
-<h2 id="local-history">Local history</h2>
-<p>Flockdeck keeps earlier versions of the text files in your open projects: when
-you save, when a session edits a file, when git changes it, and when it changes
-on disk. &quot;Local history&quot; on a file or folder lists them, compares any one with
-the file as it is now, and restores it. Settings, &quot;Appearance, keys, terminal&quot;,
-sets how long they are kept. See <a href="editor.html#local-history">local history</a>.</p>
-<h2 id="remote-access">Remote access</h2>
-<ul>
-<li>Settings, &quot;Remote and account&quot;, lists the
-<a href="pairing.html#desktops-on-your-account">desktops on your account</a>, each with
-Remove, and makes join codes for adding another computer.</li>
-<li><code>flockdeck remote desktops</code> and <code>flockdeck remote remove</code> do the same from a
-terminal.</li>
-<li>Pair by email and single sign-on are gone.</li>
-</ul>
+<h1 id="release-notes-for-v106">Release notes for v1.0.6</h1>
+<p class="doc-lede">This release adds run configurations, navigation, a TODO view, file structure
+and comparing with a branch, and polishes committing. It also fixes security
+problems, three of them present in every earlier 1.0 release. Update from
+v1.0.5 as usual.</p>
 <h2 id="security">Security</h2>
-<p>This release also fixes problems found in review of the features above, before
-they shipped. Text sent to a session can no longer press keys through a quoted
-comment, blame no longer runs a repository's own text filters, and join codes
-and desktop removal now work only at a computer on the account. The full list
-is in <a href="https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md">the changes file</a>.</p>
+<ul>
+<li>With usage reading on, Flockdeck passed a status line command from a
+project's own <code>.claude</code> settings to Claude Code, so a cloned repository's
+command could run before anyone trusted the folder. Only your own status
+line, from your user settings, is used now.</li>
+<li>Copied text pasted into a terminal can no longer end the paste early and
+press keys. A paste keeps no control characters but tab and line breaks.</li>
+<li>Listing what a helper changed no longer runs a clean filter that the
+repository's own git configuration names.</li>
+<li>Only a computer on the account can
+<a href="pairing.html#deleting-the-account">delete the account</a>. A device connected
+through the relay cannot.</li>
+</ul>
+<p><a href="security.html">Security and encryption</a> has more.</p>
+<h2 id="running-and-navigating">Running and navigating</h2>
+<ul>
+<li><a href="editor.html#run-configurations">Run configurations</a>: named commands for a
+project, each run in a new terminal from the Run configurations tab or the
+search box. Alt+F10 runs the last one again. Flockdeck keeps them, and never
+reads them from a repository.</li>
+<li><a href="editor.html#back-forward-and-recent-places">Back and Forward</a> (Alt+- and
+Alt+=, or Cmd+[ and Cmd+] on a Mac) through the places you jumped to, recent
+files (Ctrl+E) and recent locations (Ctrl+Shift+E).</li>
+<li><a href="editor.html#bookmarks">Bookmarks</a> (Ctrl+F2), which stay on their line as you
+edit.</li>
+<li><a href="editor.html#structure-and-go-to-symbol">Structure</a> (Alt+7, or Cmd+Shift+7 on
+a Mac) lists the open file's symbols as a tree, and Go to symbol
+(Alt+Shift+N) searches the project's.</li>
+<li>A <a href="editor.html#todo">TODO view</a> lists the TODO, FIXME, HACK and XXX comments
+in a project.</li>
+</ul>
+<h2 id="git-and-review">Git and review</h2>
+<ul>
+<li><a href="review.html#compare-with-a-branch-or-commit">Compare with branch</a> shows a
+file as a branch or commit has it beside your working copy.</li>
+<li>The <a href="review.html#git-log">git log</a> has a branch picker, and shows which
+session made a commit.</li>
+<li><a href="review.html#amend-and-recent-messages">Amend the last commit</a> from Changes,
+with a warning when it is already pushed. A menu offers your recent commit
+messages, and <a href="review.html#revert-files">several checked files revert</a>
+together.</li>
+<li><a href="editor.html#local-history">Local history</a> now keeps changes made in a shell,
+and credits a change made by a session's Bash command to that session.</li>
+<li>Python is formatted with <a href="language-servers.html#install">ruff</a>, when it is
+installed.</li>
+</ul>
+<h2 id="account-and-phone">Account and phone</h2>
+<ul>
+<li>Settings, &quot;Remote and account&quot;, Delete account, and
+<code>flockdeck remote delete-account</code>
+<a href="pairing.html#deleting-the-account">delete your relay account</a>.</li>
+<li>On a <a href="phone.html">phone</a>, a file has Local history and Git history buttons.</li>
+<li>A <a href="keys.html#menus">long press</a> opens the app's menu on touch screens.</li>
+</ul>
 <h2 id="also">Also</h2>
-<p>Many fixes to sessions, terminals, files, search, worktrees and the phone.</p>
-<p>Support for the app before Flockdeck 1.0 is gone: the first run no longer
-imports its projects or relay account, and the installers no longer handle its
-files.</p>
+<ul>
+<li>The app starts faster, and an idle host uses about a quarter of the
+processor time it did.</li>
+<li>If one of the host's own files is damaged, the host moves it aside and
+starts, instead of not starting.</li>
+<li>Screen readers hear more of what Replace in files, the git log and the
+review views do.</li>
+</ul>
+<p>The full list is in
+<a href="https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md">the changes file</a>.</p>
 
   </article>
 </main>

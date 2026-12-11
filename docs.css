@@ -22,10 +22,10 @@
   font-display: swap;
 }
 
-/* This block is shared with flockdeck.ai, character for character: site.css
-   in cmd/sitegen holds the same one, and a test here fails when they differ.
-   Change both together. --exited is the failure red, the name it has on
-   every surface; an agent that has merely exited is --ended. */
+/* The design's tokens (design/tokens.css), which flockdeck.ai and the docs
+   share: internal/brand puts this block into both style sheets. --exited is
+   the failure red, the name it has on every surface; an agent that has
+   merely exited is --ended. */
 :root {
   color-scheme: dark;
 
@@ -354,8 +354,7 @@ kbd {
 }
 
 /* Increase Contrast: quiet text takes the full text colour and hairlines the
-   strong one. html:root, not a second :root rule, because the test keeps the
-   tokens in the one shared block. */
+   strong one. html:root outranks the tokens' :root wherever they are. */
 @media (prefers-contrast: more) {
   html:root { --muted: var(--text); --edge-soft: var(--edge-hard); --edge: var(--edge-hard); }
 }

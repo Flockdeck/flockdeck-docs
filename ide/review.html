@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Git and review | Flockdeck docs</title>
-<meta name="description" content="Changes (Alt&#43;3) lists the uncommitted files of the open checkout, with the commit box and Fetch, Pull and Push. Review shows a worktree&#39;s checks, its diff against the branch it merges into, and the merge. This page covers reading history, staging parts of a file, and sending review comments to a session.">
+<meta name="description" content="Changes (Alt&#43;3) lists the uncommitted files of the open checkout, with the commit box and Fetch, Pull and Push. Review shows a worktree&#39;s checks, its diff against the branch it merges into, and the merge. This page covers reading history, comparing, committing, reverting, and sending review comments to a session.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Git and review | Flockdeck docs">
-<meta property="og:description" content="Changes (Alt&#43;3) lists the uncommitted files of the open checkout, with the commit box and Fetch, Pull and Push. Review shows a worktree&#39;s checks, its diff against the branch it merges into, and the merge. This page covers reading history, staging parts of a file, and sending review comments to a session.">
+<meta property="og:description" content="Changes (Alt&#43;3) lists the uncommitted files of the open checkout, with the commit box and Fetch, Pull and Push. Review shows a worktree&#39;s checks, its diff against the branch it merges into, and the merge. This page covers reading history, comparing, committing, reverting, and sending review comments to a session.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/review.html">
 <meta name="twitter:card" content="summary">
@@ -54,7 +54,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.5</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.6</a></li>
       
     </ol>
   </div>
@@ -84,19 +84,38 @@
 <p class="doc-lede">Changes (Alt+3) lists the uncommitted files of the open checkout, with the
 commit box and Fetch, Pull and Push. Review shows a worktree's checks, its
 diff against the branch it merges into, and the merge. This page covers
-reading history, staging parts of a file, and sending review comments to a
-session.</p>
-<h2 id="history">History</h2>
-<p>History, next to Review in Changes, lists the commits of the open checkout.
-&quot;Show history&quot; in a worktree's menu lists that worktree's commits. For one
-file, &quot;Show history&quot; is in the editor's menu, the file's tab menu, the file
-tree and the menu of a row in Changes. A file's history follows it through
-renames.</p>
-<p>Each row has the commit's subject, author, date and short id. Load more shows
-the next 100 commits. The menu on a row has Show commit, Copy commit id, and
-for a file's history, Show diff of this file.</p>
+reading history, comparing, committing, reverting, and sending review comments
+to a session.</p>
+<h2 id="git-log">Git log</h2>
+<p>Git log, next to Review under the commit box in Changes, lists the commits of
+the open checkout. &quot;Show git history&quot; in a worktree's menu lists that
+worktree's commits. For one file, &quot;Show git history&quot; is in the editor's menu,
+the file's tab menu, the file tree and the menu of a row in Changes. A file's
+log follows it through renames.</p>
+<p>Branch, above the commits, picks whose commits to list: &quot;This checkout&quot;, or
+one of the project's local branches, the one with the newest commit first. A branch's log
+opens as its own tab, named after the branch. A file's log keeps to that
+file on the branch you pick. A Watch device can pick a branch too.</p>
+<p>Each row has the commit's subject, author, date and short id. When the host saw
+a session make the commit, &quot;by&quot; and the session's name follow the author. Load
+more shows the next 100 commits. The menu on a row has Show commit, Copy
+commit id, and for a file's log, Show diff of this file and Compare with the
+working copy.</p>
 <p>A commit opens in a tab with its author, date, message and the files it
-changed. Click a file for the diff of that commit.</p>
+changed. Click a file for the diff of that commit, or &quot;Compare with working
+copy&quot; beside it for the file at that commit next to the working copy.</p>
+<h2 id="compare-with-a-branch-or-commit">Compare with a branch or commit</h2>
+<p>&quot;Compare with branch...&quot; is in every menu of a file, beside Local history and
+Show git history, and in the search box (Ctrl+P) while the file is open. Pick a
+branch, and the file as that branch has it shows on the left, with the working
+copy on the right. If the file has unsaved changes, the right side shows them
+and says so. Pick another branch above the comparison to compare with that one.</p>
+<p>If the branch has no such file, the left side is empty, and a file deleted
+from the working copy has an empty right side; the line above the comparison
+says which. A file renamed since the branch is found under its old name, and
+the line names it. Binary files are not compared.</p>
+<p>A Watch device can compare too: it reads the file at the branch and changes
+nothing.</p>
 <h2 id="blame">Blame</h2>
 <p>&quot;Annotate with git blame&quot;, in the editor's menu, shows the date and author of
 the commit that last changed each line, beside the line numbers. Lines you have
@@ -107,10 +126,29 @@ same menu item, now &quot;Hide annotations&quot;, turns them off.</p>
 <p>Open a file's diff from Changes. Each hunk of a change that is not staged has
 Stage and &quot;Revert...&quot;. Each hunk of a staged change has Unstage. When a file
 has both, &quot;Not staged&quot; and &quot;Staged&quot; above the diff switch between them.</p>
-<p>Revert asks first: the hunk's unstaged changes are lost. If the file changed
-after the diff was shown, the hunk is refused. Look at the diff again. A file
-with a merge conflict, a file not yet in git, and a staged rename are staged or
-unstaged whole. A Watch device sees the buttons but cannot use them.</p>
+<p>Revert asks first, then throws away the hunk's unstaged changes. If the file
+changed after the diff was shown, the hunk is refused. Look at the diff again.
+A file with a merge conflict, a file not yet in git, and a staged rename are
+staged or unstaged whole. A Watch device sees the buttons but cannot use them.</p>
+<h2 id="revert-files">Revert files</h2>
+<p>Revert, on a row in Changes, puts the file back as the last commit has it. A
+file new since the last commit leaves the index and stays on disk, and a file
+not in git is deleted. When several files are ticked, the menu on a ticked row
+has &quot;Revert N checked files...&quot;, which reverts them all after one question.</p>
+<p>Before git changes a file, <a href="editor.html#local-history">Local history</a> keeps it
+as it was, if it is a text file under 1 MB. Open the file's Local history to
+get a reverted change back. The same goes for a reverted hunk.</p>
+<h2 id="amend-and-recent-messages">Amend and recent messages</h2>
+<p>Tick &quot;Amend last commit&quot; under the commit box to replace the last commit
+instead of adding one. An empty box fills with the last commit's message.
+The ticked files are added to the commit; with none ticked, only the message
+changes. If the last commit is already on a remote branch, the box says which:
+the amended commit is a new one, so Push refuses it there, and only a force
+push from a terminal replaces it. If
+another commit lands first, the amend is refused, so the wrong commit is never
+replaced.</p>
+<p>&quot;Recent messages&quot; lists the last 20 messages committed in the project, by
+their first line. Pick one to put it back in the box.</p>
 <h2 id="comments-for-a-session">Comments for a session</h2>
 <p>Review the diff the way you would review a colleague's, then hand the comments
 to the Claude session working in that worktree. This works in the branch diff

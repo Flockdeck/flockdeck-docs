@@ -104,7 +104,7 @@ one of the programs, click More info, then Run anyway.
 ### macOS
 
 ```sh
-v=v1.0.3   # the version you downloaded
+v=v1.0.6   # the version you downloaded
 mkdir flockdeck
 tar -xzf flockdeck_${v}_darwin_arm64.tar.gz -C flockdeck
 cd flockdeck
@@ -123,19 +123,19 @@ The packages install `/usr/bin/flockdeck`, `/usr/bin/flockdeck-app` and a
 systemd user unit, and start nothing.
 
 ```sh
-v=v1.0.3   # the version you downloaded
+v=v1.0.6   # the version you downloaded
 sudo apt install ./flockdeck_${v}_linux_amd64.deb
 ```
 
 ```sh
-v=v1.0.3   # the version you downloaded
+v=v1.0.6   # the version you downloaded
 sudo dnf install ./flockdeck_${v}_linux_amd64.rpm
 ```
 
 From the tar.gz:
 
 ```sh
-v=v1.0.3   # the version you downloaded
+v=v1.0.6   # the version you downloaded
 mkdir flockdeck
 tar -xzf flockdeck_${v}_linux_amd64.tar.gz -C flockdeck
 cd flockdeck
@@ -210,8 +210,8 @@ It refuses an address other machines could reach.
    out".
 
 5. Look at changes. Alt+3 opens Changes: each changed file with a tick box
-   and a Revert link, a commit message box, and Review, Fetch, Pull and Push
-   buttons. Click a file's name for a side-by-side diff against HEAD. The
+   and a Revert link, a commit message box, and Review, Git log, Fetch, Pull
+   and Push buttons. Click a file's name for a side-by-side diff against HEAD. The
    Commit button counts the ticked files ("Commit 2") and stays grey until
    there is a message.
 
@@ -234,8 +234,8 @@ It refuses an address other machines could reach.
    line". Limits show for Pro and Max sign-ins and cost only with an API key,
    both only for sessions started after you turn the switch on.
 
-8. Settings. Settings is the upper of the two icons at the bottom left; the
-   lower one is the terminal. Its sections are Appearance, keys, terminal;
+8. Settings. Settings is the top one of the three icons at the bottom left,
+   above TODO and the terminal. Its sections are Appearance, keys, terminal;
    Claude and API keys; Notifications; Remote and account; Devices; Audit log;
    Updates; Help and logs. You can change the shortcuts here.
 

@@ -55,3 +55,28 @@ inside Claude Code.
 
 Removing the computer you are connected to from a phone or browser ends that
 connection. Only someone at that computer can turn remote access on again.
+
+## Deleting the account
+
+Delete account, at the foot of Settings, "Remote and account", deletes the
+relay account with every desktop on it, this computer included. Remote access
+turns off on each of them, and no device can reach them through the relay until
+they join an account again. Paired devices are kept. To confirm, type `delete`
+in the dialog. This cannot be undone.
+
+From the command line:
+
+```sh
+flockdeck remote delete-account
+```
+
+says what goes, then asks you to type `delete`. Anything else deletes nothing.
+It needs an interactive terminal and cannot be run inside Claude Code.
+
+Only a computer on the account can delete it. On a paired phone or browser the
+button is greyed out and says to delete the account from a computer on the
+account, so a lost or stolen device cannot delete it.
+
+While the account has a subscription, both refuse and say to cancel it from
+Billing first, because deleting the account does not cancel it. The account can
+be deleted once the period you paid for has ended.

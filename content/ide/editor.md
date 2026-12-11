@@ -25,6 +25,42 @@ lines fold, its blocks are used, and the syntax gives the rest.
 To hide the markers, turn off "Fold markers beside the line numbers" in
 Settings, "Appearance, keys, terminal", under Editor.
 
+## Back, Forward and recent places
+
+Going to a definition, a search result, a symbol, a TODO item or any other
+place in a file is a jump. Back (Alt+-, or Cmd+[ on a Mac) returns the caret
+to where it was before the jump, in the file and on the line it was on, and
+Forward (Alt+=, or Cmd+] on a Mac) goes the other way. Moving the caret within
+a line is not a jump.
+
+Recent files (Ctrl+E) lists the files you opened last, newest first, without
+the one on screen, so Enter goes back to the file before it. Recent locations
+(Ctrl+Shift+E) lists the places the caret jumped from and to, with the text of
+each line in a file the editor has open. Type in either list to filter it.
+
+## Bookmarks
+
+Ctrl+F2 bookmarks the line the caret is on, and pressed again on that line,
+takes the bookmark off. Bookmarks (Ctrl+Shift+F2) lists them, with a filter;
+pick one to go to its line. "Remove all bookmarks" is in Search (Ctrl+P).
+
+A bookmarked line has a mark beside its number. As you edit the file, the
+bookmark moves with its line. Bookmarks and the recent lists are kept by
+project, in this browser.
+
+## Structure and Go to symbol
+
+The Structure tool window (Alt+7, or Cmd+Shift+7 on a Mac) lists the open
+file's classes, functions and other symbols as a tree, from the file's
+[language server](language-servers.md).
+The symbol the caret is in is marked, and the mark moves with the caret. Up and
+Down move between symbols, Right and Left open and close one, and Enter or a
+click goes to it. Type in the box above the tree to list only the symbols whose
+names contain the text.
+
+Go to symbol (Alt+Shift+N) searches every symbol in the checkout by name and
+opens the file at the one you pick. It is the Symbols filter of the search box.
+
 ## Reformat code
 
 Ctrl+Alt+L, or "Reformat code" in the editor's menu, formats the selection, or
@@ -53,18 +89,64 @@ reason. So is a file open in the editor with unsaved edits: save or close it,
 then preview again. If you change the search or the replacement after a
 preview, preview again before replacing. Replace needs an Owner device.
 
+## TODO
+
+The TODO view lists the comments in the checkout that hold TODO, FIXME, HACK or
+XXX, grouped by file, with each line's text. Open it with the TODO button in
+the side bar, the TODO tab beside Problems, or "TODO" in Search (Ctrl+P). Click
+a line to open the file there. While the view is open, it updates when files
+change on disk.
+
+A word counts when it is a whole word in the same letter case, after the start
+of a comment on its line: `//`, `/*`, `#`, `--` or `<!--`, or a line of a block
+comment that starts with `*`. So `// TODO: rename` is listed, while a `todo`
+in lower case, and a TODO with no comment start before it on its line, are
+not. Files that git ignores are left
+out, as they are in a text search. The view lists up to 500 items.
+
+Change the words in Settings, "Appearance, keys, terminal", under TODO. Type
+them separated by spaces or commas, then press Save words. Each is letters,
+digits or `_`.
+
+## Run configurations
+
+A run configuration is a named command for a project, such as the tests or the
+dev server. Open "Run configurations" from Search (Ctrl+P) to list them, and
+press New run configuration to add one: a name, the command, and optionally a
+folder of the checkout to run it in. The command is one line, as you would type
+it in the terminal.
+
+Run starts a new terminal in the dock, in the checkout open now, and types the
+command into it. The terminal stays open when the command ends, so you can read
+the output and type more. Each configuration is also in Search as "Run" and its
+name.
+
+Alt+F10 runs the last configuration again. It closes the terminal of the
+earlier run first, so reruns do not pile up. If the command was changed since
+it last ran, from this window or another, Alt+F10 opens the list instead, so
+you see the new command before you run it.
+
+Run configurations are kept by Flockdeck, not in the repository, so opening a
+project never brings commands with it. Adding, changing and running them needs
+an Owner device. A Watch device sees their names but not their commands, which
+can hold a token.
+
 ## Local history
 
 The host keeps earlier versions of the text files in your open projects, on
 the computer it runs on. It keeps a version when a file is opened, saved,
 renamed or deleted, when a Claude session edits it, when git changes it (a
-revert, pull, merge or resolved conflict), and when it changes on disk. Files
-in `.git`, files git ignores, binary files and files over 1 MB are not kept.
+revert, pull, merge or resolved conflict), and when it changes on disk, as
+from a command in a terminal. The first change from outside Flockdeck also
+keeps the committed version from before it. Files in `.git`, files git
+ignores, binary files and files over 1 MB are not kept.
 
-"Local history" in a file's tab menu, or in the file tree's menu on a file,
-lists the file's versions, newest first. Each says when it was written and by
+"Local history" in a file's menus (its tab, the editor and the file tree), or
+the Local history button of a file on a phone, lists the file's versions,
+newest first. Each says when it was written and by
 whom: You, the session's name, Git, or "Changed on disk" when the host cannot
-tell. The newest version is shown beside the file as it is now. Choose another
+tell. A change made while a session's Bash command runs carries that
+session's name. The newest version is shown beside the file as it is now. Choose another
 to compare that one.
 
 "Restore this version" puts the version back. The file as it was is kept

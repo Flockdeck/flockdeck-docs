@@ -1,8 +1,9 @@
 # Language servers
 
 Errors, hover, completion, go to definition, find usages, rename, quick fixes,
-symbol search, formatting and folding come from language servers on the machine that runs the host. Flockdeck does
-not ship or download them.
+symbol search, a file's structure, formatting and folding come from language
+servers on the machine that runs the host. Flockdeck does not ship or download
+them.
 
 ## Install
 
@@ -37,6 +38,18 @@ It checks in standard mode unless the project's `pyrightconfig.json` or
 outside the project, never one inside it, such as the project's `.venv`. A
 virtual environment named with `venvPath` and `venv` in the project's
 configuration is still read for its packages, but its Python is not run.
+
+Python formatting, with ruff:
+
+```sh
+pip install ruff
+```
+
+basedpyright does not format, so Reformat code runs `ruff server` for Python
+files. Like basedpyright's Python, it is taken from `PATH` outside the project.
+It follows the project's `pyproject.toml`, `ruff.toml` or `.ruff.toml`, and
+runs no other program. Its lint problems are not shown. Without ruff,
+Reformat code for a Python file says to install it.
 
 Restart the host after changing its `PATH`. A server installed into a folder
 already on it is found the next time you open a file.

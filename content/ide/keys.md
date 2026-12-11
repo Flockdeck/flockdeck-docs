@@ -1,26 +1,39 @@
 # Keys
 
 F1 lists the keys, with any you have changed. Change the ones in the first table
-under Settings, "Appearance, keys, terminal".
+under Settings, "Appearance, keys, terminal". A change made on a Mac applies to
+Macs, and one made on Windows or Linux applies there.
 
 | Action | Windows and Linux | macOS |
 | --- | --- | --- |
 | Search files, sessions and actions | Ctrl+P, or Shift twice | Cmd+P, or Shift twice |
-| Files | Alt+1 | Option+1 |
-| Sessions | Alt+2 | Option+2 |
-| Changes | Alt+3 | Option+3 |
-| Worktrees | Alt+4 | Option+4 |
-| Team | Alt+5 | Option+5 |
-| Show or hide terminal | Alt+0 | Option+0 |
-| Next session that needs you | Alt+J | Option+J |
-| Previous session that needs you | Alt+K | Option+K |
+| Go to symbol | Alt+Shift+N | Cmd+Option+O |
+| Files | Alt+1 | Cmd+Option+1 |
+| Sessions | Alt+2 | Cmd+Option+2 |
+| Changes | Alt+3 | Cmd+Option+3 |
+| Worktrees | Alt+4 | Cmd+Option+4 |
+| Team | Alt+5 | Cmd+Option+5 |
+| Structure | Alt+7 | Cmd+Shift+7 |
+| Show or hide terminal | Alt+0 | Cmd+Option+0 |
+| Next session that needs you | Alt+J | Cmd+Option+] |
+| Previous session that needs you | Alt+K | Cmd+Option+[ |
 | Save the open file | Ctrl+S | Cmd+S |
 | Replace in files | Ctrl+Shift+H | Cmd+Shift+H |
+| Run the last configuration again | Alt+F10 | Cmd+F10 |
+| Back | Alt+- | Cmd+[ |
+| Forward | Alt+= | Cmd+] |
+| Recent files | Ctrl+E | Cmd+E |
+| Recent locations | Ctrl+Shift+E | Cmd+Shift+E |
+| Bookmark the line | Ctrl+F2 | Cmd+F2 |
+| Bookmarks | Ctrl+Shift+F2 | Cmd+Shift+F2 |
 | Commit, from the message box | Ctrl+Enter | Cmd+Enter |
 | Start, from New session | Ctrl+Enter | Cmd+Enter |
 
-On macOS the app writes Option as Alt. While a terminal has focus it gets every
-key except the Alt (Option) ones, so those work from a terminal too.
+On macOS the app writes Option as Alt. No Mac default uses Option alone, so
+Option keeps typing characters such as the en dash. While a terminal has the focus, it gets
+every key except Files to Team, Structure, Show or hide terminal, the next and
+previous session that needs you, and Run the last configuration again, which
+work from a terminal too.
 
 ## In the editor
 
@@ -30,20 +43,21 @@ These keys work while the editor has the focus, and cannot be changed.
 | --- | --- | --- |
 | Add a caret | Alt+click | Option+click |
 | Select a column | Alt+Shift+drag, or drag with the middle button | Option+Shift+drag, or drag with the middle button |
-| Select the word, then add each next occurrence | Alt+J | Option+J |
-| Take the newest occurrence out again | Alt+Shift+J | Option+Shift+J |
-| Select every occurrence | Ctrl+Alt+Shift+J | Cmd+Option+Shift+J |
+| Select the word, then add each next occurrence | Alt+J | Ctrl+G |
+| Take the newest occurrence out again | Alt+Shift+J | Ctrl+Shift+G |
+| Select every occurrence | Ctrl+Alt+Shift+J | Ctrl+Cmd+G |
 | Fold the block at the caret | Ctrl+- | Cmd+- |
 | Unfold the block at the caret | Ctrl+= | Cmd+= |
 | Fold or unfold every block | Ctrl+Shift+- or Ctrl+Shift+= | Cmd+Shift+- or Cmd+Shift+= |
-| Reformat the selection, or the file | Ctrl+Alt+L | Cmd+Option+L |
+| Reformat the selection, or the file | Ctrl+Alt+L | Ctrl+Shift+L |
 | Go to definition | Ctrl+B | Cmd+B |
 | Find usages | Alt+F7 | Option+F7 |
 | Rename a symbol | Shift+F6 | Shift+F6 |
 
-Alt+J is the editor's while the editor has the focus. Anywhere else it goes to
-the next session that needs you. If you move that shortcut to other keys, the
-editor keeps Alt+J. [Editing](editor.md) has more on carets, folding and
+On Windows and Linux, Alt+J is the editor's while the editor has the focus.
+Anywhere else it goes to the next session that needs you. If you move that
+shortcut to other keys, the editor keeps Alt+J. On a Mac, where Option with a
+letter types a character, the editor uses Ctrl+G instead. [Editing](editor.md) has more on carets, folding and
 formatting.
 
 ## Menus
@@ -55,9 +69,22 @@ what has the focus. In a terminal Shift+F10 goes to the program, so use the
 Menu key there. The arrow keys move through the menu, Enter chooses, and Esc or
 Tab closes it.
 
-On a touch screen, a long press on a button, tab or row opens its menu. A long
-press on text is left to the browser, so you can still select text.
+On a touch screen, a long press opens the same menus: on a button, tab or row,
+the menu of that item; in a text field, Cut, Copy, Paste and Select all; on a
+link, Open link and Copy link address; on selected text, Copy. A long press on
+text that is not selected is left to the browser, which selects the word and
+shows its handles. Long-press the selection again for Copy.
+
+Safari on iPhone and iPad does not pass a long press on to the page, so there a
+long press opens no Flockdeck menu. In text and fields you get iOS's own edit
+menu, and on buttons, tabs and rows nothing appears. Use the item's own buttons
+instead. On an iPad with a mouse or trackpad, a secondary click opens the menu
+as it does on a computer.
 
 Items that change something are greyed out on a Watch device. When the browser
 does not let Flockdeck read the clipboard, Paste says to press Ctrl+V (Cmd+V)
-instead.
+instead, or on a touch screen to paste from the keyboard.
+
+Paste in a terminal, from the menu or the keys, keeps tabs and line breaks and
+drops every other control character. Copied text cannot end the paste early and
+press keys in the shell or in Claude.

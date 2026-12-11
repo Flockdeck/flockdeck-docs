@@ -16,7 +16,8 @@ variable if both are set. `flockdeck-relay serve -h` prints the same list.
 | `-acme-email` | | | Contact address for Let's Encrypt. Refused without `-acme-domain`. |
 | `-http-addr` | | `:80` | With `-acme-domain`, the address answering ACME challenges and redirecting to https. Refused without `-acme-domain`. |
 | `-tls-cert` / `-tls-key` | | | Your own certificate and key, which go together. Renewed files are picked up within a minute. |
-| `-admin-addr` | | `127.0.0.1:8081` | Loopback address for the admin endpoints that `invite`, `stats`, `plan`, `account`, `desktop` and `audit export` use. Empty turns them off. See [Admin and invites](admin-and-invites.html). |
+| `-admin-addr` | | `127.0.0.1:8081` | Address for the admin endpoints that `invite`, `stats`, `plan`, `account`, `desktop` and `audit export` use. Keep it on loopback unless an admin panel in another pod reads them. Empty turns them off. See [Admin and invites](admin-and-invites.html). |
+| `-admin-token-file` | `FLOCKDECK_RELAY_ADMIN_TOKEN` | | File holding the admin endpoints' token, at least 32 characters. Without it the relay makes one at start. |
 
 ## Storage
 
@@ -52,11 +53,12 @@ Rate limits count per client address. Behind a proxy, they need
 | `-ide-tunnels` | | `512` | Tunnels open at once (below 0: no limit). |
 | `-ide-tunnels-per-address` | | `32` | Tunnels open from one address at once (below 0: no limit). |
 | `-ide-tunnels-per-host` | | `32` | Tunnels open to one desktop at once (below 0: no limit). |
-| `-ide-waiting` | | `128` | Device sockets not yet joined to a desktop (below 0: no limit). |
+| `-ide-waiting` | | `1024` | Device sockets not yet joined to a desktop (below 0: no limit). |
 | `-ide-waiting-per-address` | | `8` | Such sockets from one address (below 0: no limit). |
+| `-ide-waiting-per-network` | | `32` | Such sockets from one IPv4 /24 or IPv6 /48 (below 0: no limit). |
 | `-ide-waiting-per-host` | | `8` | Such sockets for one desktop (below 0: no limit). |
 | `-ide-dial-timeout` | | `0` (10s) | How long a desktop has to dial a tunnel. |
-| `-ide-first-message-timeout` | | `0` (10s) | How long a new socket has to say what it wants. |
+| `-ide-first-message-timeout` | | `0` (5s) | How long a new socket has to say what it wants. |
 
 ## Logging and memory
 

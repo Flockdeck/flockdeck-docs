@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keys | Flockdeck docs</title>
-<meta name="description" content="F1 lists the keys, with any you have changed. Change the ones in the first table under Settings, &#34;Appearance, keys, terminal&#34;.">
+<meta name="description" content="F1 lists the keys, with any you have changed. Change the ones in the first table under Settings, &#34;Appearance, keys, terminal&#34;. A change made on a Mac applies to Macs, and one made on Windows or Linux applies there.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Keys | Flockdeck docs">
-<meta property="og:description" content="F1 lists the keys, with any you have changed. Change the ones in the first table under Settings, &#34;Appearance, keys, terminal&#34;.">
+<meta property="og:description" content="F1 lists the keys, with any you have changed. Change the ones in the first table under Settings, &#34;Appearance, keys, terminal&#34;. A change made on a Mac applies to Macs, and one made on Windows or Linux applies there.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/keys.html">
 <meta name="twitter:card" content="summary">
@@ -54,7 +54,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.5</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.6</a></li>
       
     </ol>
   </div>
@@ -82,7 +82,8 @@
     <p class="eyebrow">Using Flockdeck</p>
 <h1 id="keys">Keys</h1>
 <p class="doc-lede">F1 lists the keys, with any you have changed. Change the ones in the first table
-under Settings, &quot;Appearance, keys, terminal&quot;.</p>
+under Settings, &quot;Appearance, keys, terminal&quot;. A change made on a Mac applies to
+Macs, and one made on Windows or Linux applies there.</p>
 <table>
 <thead>
 <tr>
@@ -98,44 +99,54 @@ under Settings, &quot;Appearance, keys, terminal&quot;.</p>
 <td>Cmd+P, or Shift twice</td>
 </tr>
 <tr>
+<td>Go to symbol</td>
+<td>Alt+Shift+N</td>
+<td>Cmd+Option+O</td>
+</tr>
+<tr>
 <td>Files</td>
 <td>Alt+1</td>
-<td>Option+1</td>
+<td>Cmd+Option+1</td>
 </tr>
 <tr>
 <td>Sessions</td>
 <td>Alt+2</td>
-<td>Option+2</td>
+<td>Cmd+Option+2</td>
 </tr>
 <tr>
 <td>Changes</td>
 <td>Alt+3</td>
-<td>Option+3</td>
+<td>Cmd+Option+3</td>
 </tr>
 <tr>
 <td>Worktrees</td>
 <td>Alt+4</td>
-<td>Option+4</td>
+<td>Cmd+Option+4</td>
 </tr>
 <tr>
 <td>Team</td>
 <td>Alt+5</td>
-<td>Option+5</td>
+<td>Cmd+Option+5</td>
+</tr>
+<tr>
+<td>Structure</td>
+<td>Alt+7</td>
+<td>Cmd+Shift+7</td>
 </tr>
 <tr>
 <td>Show or hide terminal</td>
 <td>Alt+0</td>
-<td>Option+0</td>
+<td>Cmd+Option+0</td>
 </tr>
 <tr>
 <td>Next session that needs you</td>
 <td>Alt+J</td>
-<td>Option+J</td>
+<td>Cmd+Option+]</td>
 </tr>
 <tr>
 <td>Previous session that needs you</td>
 <td>Alt+K</td>
-<td>Option+K</td>
+<td>Cmd+Option+[</td>
 </tr>
 <tr>
 <td>Save the open file</td>
@@ -146,6 +157,41 @@ under Settings, &quot;Appearance, keys, terminal&quot;.</p>
 <td>Replace in files</td>
 <td>Ctrl+Shift+H</td>
 <td>Cmd+Shift+H</td>
+</tr>
+<tr>
+<td>Run the last configuration again</td>
+<td>Alt+F10</td>
+<td>Cmd+F10</td>
+</tr>
+<tr>
+<td>Back</td>
+<td>Alt+-</td>
+<td>Cmd+[</td>
+</tr>
+<tr>
+<td>Forward</td>
+<td>Alt+=</td>
+<td>Cmd+]</td>
+</tr>
+<tr>
+<td>Recent files</td>
+<td>Ctrl+E</td>
+<td>Cmd+E</td>
+</tr>
+<tr>
+<td>Recent locations</td>
+<td>Ctrl+Shift+E</td>
+<td>Cmd+Shift+E</td>
+</tr>
+<tr>
+<td>Bookmark the line</td>
+<td>Ctrl+F2</td>
+<td>Cmd+F2</td>
+</tr>
+<tr>
+<td>Bookmarks</td>
+<td>Ctrl+Shift+F2</td>
+<td>Cmd+Shift+F2</td>
 </tr>
 <tr>
 <td>Commit, from the message box</td>
@@ -159,8 +205,11 @@ under Settings, &quot;Appearance, keys, terminal&quot;.</p>
 </tr>
 </tbody>
 </table>
-<p>On macOS the app writes Option as Alt. While a terminal has focus it gets every
-key except the Alt (Option) ones, so those work from a terminal too.</p>
+<p>On macOS the app writes Option as Alt. No Mac default uses Option alone, so
+Option keeps typing characters such as the en dash. While a terminal has the focus, it gets
+every key except Files to Team, Structure, Show or hide terminal, the next and
+previous session that needs you, and Run the last configuration again, which
+work from a terminal too.</p>
 <h2 id="in-the-editor">In the editor</h2>
 <p>These keys work while the editor has the focus, and cannot be changed.</p>
 <table>
@@ -185,17 +234,17 @@ key except the Alt (Option) ones, so those work from a terminal too.</p>
 <tr>
 <td>Select the word, then add each next occurrence</td>
 <td>Alt+J</td>
-<td>Option+J</td>
+<td>Ctrl+G</td>
 </tr>
 <tr>
 <td>Take the newest occurrence out again</td>
 <td>Alt+Shift+J</td>
-<td>Option+Shift+J</td>
+<td>Ctrl+Shift+G</td>
 </tr>
 <tr>
 <td>Select every occurrence</td>
 <td>Ctrl+Alt+Shift+J</td>
-<td>Cmd+Option+Shift+J</td>
+<td>Ctrl+Cmd+G</td>
 </tr>
 <tr>
 <td>Fold the block at the caret</td>
@@ -215,7 +264,7 @@ key except the Alt (Option) ones, so those work from a terminal too.</p>
 <tr>
 <td>Reformat the selection, or the file</td>
 <td>Ctrl+Alt+L</td>
-<td>Cmd+Option+L</td>
+<td>Ctrl+Shift+L</td>
 </tr>
 <tr>
 <td>Go to definition</td>
@@ -234,9 +283,10 @@ key except the Alt (Option) ones, so those work from a terminal too.</p>
 </tr>
 </tbody>
 </table>
-<p>Alt+J is the editor's while the editor has the focus. Anywhere else it goes to
-the next session that needs you. If you move that shortcut to other keys, the
-editor keeps Alt+J. <a href="editor.html">Editing</a> has more on carets, folding and
+<p>On Windows and Linux, Alt+J is the editor's while the editor has the focus.
+Anywhere else it goes to the next session that needs you. If you move that
+shortcut to other keys, the editor keeps Alt+J. On a Mac, where Option with a
+letter types a character, the editor uses Ctrl+G instead. <a href="editor.html">Editing</a> has more on carets, folding and
 formatting.</p>
 <h2 id="menus">Menus</h2>
 <p>Right-click opens Flockdeck's own menu, not the browser's: in the editor, on
@@ -245,11 +295,22 @@ fields. From the keyboard, press the Menu key or Shift+F10 to open the menu for
 what has the focus. In a terminal Shift+F10 goes to the program, so use the
 Menu key there. The arrow keys move through the menu, Enter chooses, and Esc or
 Tab closes it.</p>
-<p>On a touch screen, a long press on a button, tab or row opens its menu. A long
-press on text is left to the browser, so you can still select text.</p>
+<p>On a touch screen, a long press opens the same menus: on a button, tab or row,
+the menu of that item; in a text field, Cut, Copy, Paste and Select all; on a
+link, Open link and Copy link address; on selected text, Copy. A long press on
+text that is not selected is left to the browser, which selects the word and
+shows its handles. Long-press the selection again for Copy.</p>
+<p>Safari on iPhone and iPad does not pass a long press on to the page, so there a
+long press opens no Flockdeck menu. In text and fields you get iOS's own edit
+menu, and on buttons, tabs and rows nothing appears. Use the item's own buttons
+instead. On an iPad with a mouse or trackpad, a secondary click opens the menu
+as it does on a computer.</p>
 <p>Items that change something are greyed out on a Watch device. When the browser
 does not let Flockdeck read the clipboard, Paste says to press Ctrl+V (Cmd+V)
-instead.</p>
+instead, or on a touch screen to paste from the keyboard.</p>
+<p>Paste in a terminal, from the menu or the keys, keeps tabs and line breaks and
+drops every other control character. Copied text cannot end the paste early and
+press keys in the shell or in Claude.</p>
 
   </article>
 </main>

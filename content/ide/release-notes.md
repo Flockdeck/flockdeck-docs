@@ -1,66 +1,74 @@
-# Release notes for v1.0.5
+# Release notes for v1.0.6
 
-This release adds editor, review and git features, local history, and the
-desktops on your account in Settings. It updates v1.0.3 as usual. v1.0.4 was
-tagged but never released.
-
-If a v1.0.3 host is still running when you update, quit it and open Flockdeck
-again. The window now opens only a host that proves it holds the token.
-
-## Editing
-
-- More than one caret: Alt+click adds one, and Alt+J selects the word, then
-  each next occurrence. See [several carets](editor.md#several-carets).
-- [Folding](editor.md#folding), with markers beside the line numbers, Ctrl+-
-  and Ctrl+=.
-- [Reformat code](editor.md#reformat-code) (Ctrl+Alt+L) through the language
-  server.
-- Python, through basedpyright (`pip install basedpyright`). It uses the Python
-  on your PATH, never one inside the project.
-- [Replace in files](editor.md#replace-in-files) (Ctrl+Shift+H), with a preview
-  of every change.
-- [Right-click menus](keys.md#menus) everywhere in the app, also from the Menu
-  key or Shift+F10.
-
-## Review and git
-
-- [Comment on lines of a diff](review.md#comments-for-a-session), and send the
-  comments to the session working in that worktree.
-- [Git log](review.md#history) for a checkout, a branch or a file, with each
-  commit's files and diffs.
-- [Annotate with git blame](review.md#blame) in the editor.
-- [Stage, unstage and revert](review.md#stage-unstage-and-revert-part-of-a-file)
-  single hunks of a diff.
-
-## Local history
-
-Flockdeck keeps earlier versions of the text files in your open projects: when
-you save, when a session edits a file, when git changes it, and when it changes
-on disk. "Local history" on a file or folder lists them, compares any one with
-the file as it is now, and restores it. Settings, "Appearance, keys, terminal",
-sets how long they are kept. See [local history](editor.md#local-history).
-
-## Remote access
-
-- Settings, "Remote and account", lists the
-  [desktops on your account](pairing.md#desktops-on-your-account), each with
-  Remove, and makes join codes for adding another computer.
-- `flockdeck remote desktops` and `flockdeck remote remove` do the same from a
-  terminal.
-- Pair by email and single sign-on are gone.
+This release adds run configurations, navigation, a TODO view, file structure
+and comparing with a branch, and polishes committing. It also fixes security
+problems, three of them present in every earlier 1.0 release. Update from
+v1.0.5 as usual.
 
 ## Security
 
-This release also fixes problems found in review of the features above, before
-they shipped. Text sent to a session can no longer press keys through a quoted
-comment, blame no longer runs a repository's own text filters, and join codes
-and desktop removal now work only at a computer on the account. The full list
-is in [the changes file](https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md).
+- With usage reading on, Flockdeck passed a status line command from a
+  project's own `.claude` settings to Claude Code, so a cloned repository's
+  command could run before anyone trusted the folder. Only your own status
+  line, from your user settings, is used now.
+- Copied text pasted into a terminal can no longer end the paste early and
+  press keys. A paste keeps no control characters but tab and line breaks.
+- Listing what a helper changed no longer runs a clean filter that the
+  repository's own git configuration names.
+- Only a computer on the account can
+  [delete the account](pairing.md#deleting-the-account). A device connected
+  through the relay cannot.
+
+[Security and encryption](security.md) has more.
+
+## Running and navigating
+
+- [Run configurations](editor.md#run-configurations): named commands for a
+  project, each run in a new terminal from the Run configurations tab or the
+  search box. Alt+F10 runs the last one again. Flockdeck keeps them, and never
+  reads them from a repository.
+- [Back and Forward](editor.md#back-forward-and-recent-places) (Alt+- and
+  Alt+=, or Cmd+[ and Cmd+] on a Mac) through the places you jumped to, recent
+  files (Ctrl+E) and recent locations (Ctrl+Shift+E).
+- [Bookmarks](editor.md#bookmarks) (Ctrl+F2), which stay on their line as you
+  edit.
+- [Structure](editor.md#structure-and-go-to-symbol) (Alt+7, or Cmd+Shift+7 on
+  a Mac) lists the open file's symbols as a tree, and Go to symbol
+  (Alt+Shift+N) searches the project's.
+- A [TODO view](editor.md#todo) lists the TODO, FIXME, HACK and XXX comments
+  in a project.
+
+## Git and review
+
+- [Compare with branch](review.md#compare-with-a-branch-or-commit) shows a
+  file as a branch or commit has it beside your working copy.
+- The [git log](review.md#git-log) has a branch picker, and shows which
+  session made a commit.
+- [Amend the last commit](review.md#amend-and-recent-messages) from Changes,
+  with a warning when it is already pushed. A menu offers your recent commit
+  messages, and [several checked files revert](review.md#revert-files)
+  together.
+- [Local history](editor.md#local-history) now keeps changes made in a shell,
+  and credits a change made by a session's Bash command to that session.
+- Python is formatted with [ruff](language-servers.md#install), when it is
+  installed.
+
+## Account and phone
+
+- Settings, "Remote and account", Delete account, and
+  `flockdeck remote delete-account`
+  [delete your relay account](pairing.md#deleting-the-account).
+- On a [phone](phone.md), a file has Local history and Git history buttons.
+- A [long press](keys.md#menus) opens the app's menu on touch screens.
 
 ## Also
 
-Many fixes to sessions, terminals, files, search, worktrees and the phone.
+- The app starts faster, and an idle host uses about a quarter of the
+  processor time it did.
+- If one of the host's own files is damaged, the host moves it aside and
+  starts, instead of not starting.
+- Screen readers hear more of what Replace in files, the git log and the
+  review views do.
 
-Support for the app before Flockdeck 1.0 is gone: the first run no longer
-imports its projects or relay account, and the installers no longer handle its
-files.
+The full list is in
+[the changes file](https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md).

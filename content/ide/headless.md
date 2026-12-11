@@ -21,7 +21,7 @@ and the archive for its processor:
 | Linux, Arm | `flockdeck_<version>_linux_arm64.tar.gz` |
 
 ```sh
-v=v1.0.3   # the version to install
+v=v1.0.6   # the version to install
 base=https://github.com/Flockdeck/flockdeck/releases/download/$v
 curl -fLO "$base/flockdeck_${v}_linux_amd64.tar.gz"
 curl -fLO "$base/checksums.txt"
