@@ -200,6 +200,19 @@ changed and not committed say "Not committed", also before you save. Click an
 annotation to open its commit, or use "Show commit" in the menu on a line. The
 same menu item, now "Hide annotations", turns them off.
 
+## History of selected lines
+
+Select some lines, or put the caret on one, and choose "Show history for
+lines" in the editor's menu. It lists the commits that changed those lines,
+newest first, up to 100, each with what it did to them. git follows the lines
+back as they moved within the file. The lines are counted in the file as last
+committed, so with uncommitted changes above them, pick them in a file that
+has none, or commit first. Click a commit's id to open it.
+
+As with blame, a repository whose own git config names a program to run on
+its files is refused, and no program for showing diffs runs. A Watch device
+can see a line history too.
+
 ## Stage, unstage and revert part of a file
 
 Open a file's diff from Changes. Each hunk of a change that is not staged has
