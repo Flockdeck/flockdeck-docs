@@ -18,3 +18,55 @@ When the host runs on Windows with Claude Code 2.1.336 or later, you can answer
 Claude's permission requests and questions from the phone. Answer within 10
 minutes. After that the card says "Timed out", and you answer in the session's
 terminal.
+
+## The terminal
+
+Under a session's terminal is a field to type to Claude and a row of keys:
+Esc, Tab, Shift Tab, the arrows, Enter, New line, Backspace and Ctrl+C. Enter
+sends the prompt. New line starts a new line in it, as Ctrl+J does on a
+keyboard. Ctrl applies to the next letter typed in the field, so Ctrl then R
+sends Ctrl+R. After you send, the terminal scrolls to the newest output. When
+you have scrolled back, Latest takes you there.
+
+Below the terminal:
+
+- Find searches the terminal's output, shows "2 of 5" for the match you are
+  on, and steps between matches.
+- Select makes a drag select text instead of scrolling. Copy then copies it.
+- Text size steps through the sizes, and the phone keeps your choice.
+- Attach photo sends a picture to Claude.
+- Rename and End session act on the session, as they do on the computer.
+
+A Watch device can scroll, find and copy, but has no field, keys or session
+buttons.
+
+## One terminal in two windows
+
+A terminal has one size, and the window that last typed into it sets it. When
+you type on the phone, the terminal takes the phone's width. When you go back to
+the computer and type there, it takes the computer's again.
+
+A window that has not typed shows the terminal at its current size. If it is
+too wide, the window uses smaller text, down to 10 px, then scrolls sideways.
+It says "Sized by another window" until you type there. A Watch device never sets
+the size.
+
+## Notifications
+
+Settings, Notifications, has "Push to this device", which sends a notification
+to the phone when a session waits for you, finishes its turn or stops with an
+error, even while the page is closed. Choose which of the three each device
+gets, and send a test to check it works. On an iPhone, add Flockdeck to the
+home screen first: Safari sends notifications only to a web app opened from
+there.
+
+Each paired computer sends its own notifications, so a phone paired with
+several can have push on for some and off for others. Tapping a notification
+opens the computer that sent it. Its notifications go once you open that
+computer and nothing there is waiting for you. Forgetting a computer on the
+phone stops its notifications.
+
+A computer sends a device at most one notification of each kind a minute. One
+that comes sooner is sent when the minute is up, and a "waiting" one only if a
+session still waits by then. No "waiting" notification is sent for a session
+open on a screen that is in view.
