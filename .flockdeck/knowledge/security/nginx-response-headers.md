@@ -20,7 +20,7 @@ Set once at server level in [nginx.conf](/build/nginx-conf.md), each with `alway
 
 The `/ide/` location (`try_files`) and the `/app` redirect set no `add_header` of their own, so they inherit all six. Adding one to a location would drop the inherited set there.
 
-`server_tokens off` hides the nginx version.
+`server_tokens off` hides the nginx version, and `absolute_redirect off` makes every redirect name a path, so none sends a browser to `http://` behind the TLS proxy.
 
 The pages have no script, no inline style and nothing from another host, which is all the policy allows. CI's check job step "Pages keep to the content policy" fails on a page or `docs.css` that breaks this.
 
