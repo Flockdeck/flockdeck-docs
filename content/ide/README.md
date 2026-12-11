@@ -17,4 +17,4 @@ repository's `ide/docs` holds developer documents only.
 - [Settings](settings.md)
 - [Security and encryption](security.md)
 - [Troubleshooting](troubleshooting.md)
-- [Release notes for v1.0.6](release-notes.md)
+- [Release notes](release-notes.md)
