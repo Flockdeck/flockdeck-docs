@@ -32,8 +32,9 @@ Macs, and one made on Windows or Linux applies there.
 | Commit, from the message box | Ctrl+Enter | Cmd+Enter |
 | Start, from New session | Ctrl+Enter | Cmd+Enter |
 
-On macOS the app writes Option as Alt. No Mac default uses Option alone, so
-Option keeps typing characters such as the en dash. While a terminal has the focus, it gets
+On macOS the app writes Option as Alt. No Mac default uses Option with a letter,
+digit or punctuation key, so Option keeps typing characters such as the en
+dash. While a terminal has the focus, it gets
 every key except Files to Problems, Structure, Show or hide terminal, the next and
 previous session that needs you, and Run the last configuration again, which
 work from a terminal too.
@@ -85,8 +86,8 @@ On Windows and Linux, Alt+J is the editor's while the editor has the focus.
 Anywhere else it goes to the next session that needs you. If you move that
 shortcut to other keys, the editor keeps Alt+J. On a Mac, where Option with a
 letter types a character, the editor uses Ctrl+G instead. Where Flockdeck has a window of its own, as an
-installed app, Ctrl+W and Ctrl+Shift+W also extend and shrink the selection. In
-a browser tab, Ctrl+W closes the tab. [Editing](editor.md) has more on carets,
+installed app, Ctrl+W and Ctrl+Shift+W (Cmd+W and Cmd+Shift+W on a Mac) also
+extend and shrink the selection. In a browser tab, that key closes the tab. [Editing](editor.md) has more on carets,
 folding and formatting.
 
 While a program being debugged is stopped, F9 continues, F8 steps over, F7
