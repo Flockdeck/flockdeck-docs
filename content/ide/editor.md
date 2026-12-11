@@ -55,7 +55,9 @@ left out and counted. Each folder can hold up to 10000 files. Files of the
 same size are read to tell them apart, up to 256 MB in all, and any after
 that are listed as "Same size, not compared".
 
-A comparison closes when either side is moved or deleted.
+A comparison closes when either side is moved or deleted. When the right
+file goes and the left one has unsaved changes, the left file stays open in
+its own tab.
 
 ## Several carets
 
@@ -152,8 +154,8 @@ formatting, so a file with no server has no "Reformat code". Some servers
 format only whole files: clear the selection first. The changes are one edit,
 which one undo takes back, and the file is left unsaved.
 
-To format every file as you save it, turn on "Reformat files in ... as they
-are saved" under Editor in Settings, Appearance, keys, terminal. It is kept
+To format every file as you save it, turn on "Reformat files in ... with
+the language server when they are saved" under Editor in Settings, Appearance, keys, terminal. It is kept
 for each project, on the host, so every device saves the same way. Saving a
 changed file then formats it first. When its server cannot format it, the
 file is saved as it is, and Flockdeck says why.
