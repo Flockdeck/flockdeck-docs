@@ -205,9 +205,11 @@ same menu item, now "Hide annotations", turns them off.
 Select some lines, or put the caret on one, and choose "Show history for
 lines" in the editor's menu. It lists the commits that changed those lines,
 newest first, up to 100, each with what it did to them. git follows the lines
-back as they moved within the file. The lines are counted in the file as last
-committed, so with uncommitted changes above them, pick them in a file that
-has none, or commit first. Click a commit's id to open it.
+back as they moved within the file. Uncommitted changes are allowed for: the
+tab says where the last commit has the lines when that differs, and which of
+them are not committed yet and so have no history. Save the file first; the
+item waits for a save while it has unsaved changes. Click a commit's id to
+open it.
 
 As with blame, a repository whose own git config names a program to run on
 its files is refused, and no program for showing diffs runs. A Watch device
