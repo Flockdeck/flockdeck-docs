@@ -17,7 +17,14 @@ log follows it through renames.
 Branch, above the commits, picks whose commits to list: "This checkout", or
 one of the project's local branches, the one with the newest commit first. A branch's log
 opens as its own tab, named after the branch. A file's log keeps to that
-file on the branch you pick. A Watch device can pick a branch too.
+file on the branch you pick. A Watch device can pick a branch too. A branch
+made or deleted while the log is open shows in the list straight away.
+
+Git reads a short name by its own order, so a branch named like a commit's
+short id, or a tag and a branch with one name, could mean two things. When a
+name the window sends could, Flockdeck refuses it and names both readings,
+instead of acting on whichever git takes first. Pick it from a list, or name it
+in full, such as refs/heads/fix.
 
 Each row has the commit's subject, author, date and short id. When the host saw
 a session make the commit, "by" and the session's name follow the author. Load
@@ -365,6 +372,10 @@ their first line. Pick one to put it back in the box.
 
 Review shows the diff of a worktree's branch against the branch it merges
 into, file by file.
+
+<!-- feat/review-diff: describe "Not committed yet" (the worktree's uncommitted
+changes beside the branch's commits) and the per-file cut (a file's diff cut
+at its limit, with how to see the rest) once it lands. -->
 
 ### Viewed files
 
