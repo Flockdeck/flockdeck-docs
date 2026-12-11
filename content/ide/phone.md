@@ -11,14 +11,16 @@ branches and push or delete tags. Once a pull has asked whether to merge or
 rebase, Review says which it does, with Ask again. A device with the Watch
 role cannot answer or type.
 
-Under Worktrees, Review lists each worktree with its state and how many commits
-its branch is behind the project folder's branch. At 20 or more it is marked
-stale. Rebase onto the project's branch replays the worktree's commits on top
+Under Worktrees, Review lists each worktree with its state, how many commits
+its branch is behind the project folder's branch, and whether it merges cleanly
+now. At 20 or more commits behind it is marked stale. Rebase onto the project's branch replays the worktree's commits on top
 of it. With a session running in the worktree, it asks a second time, since
 the files change under the session. Remove... deletes the worktree's folder and
 says which ignored files, which git does not keep, go with it. For a merged
 branch it offers Remove with branch, or Remove, keep branch. These are the
-same confirmations as on the computer, and need an Owner device.
+same confirmations as on the computer, and need an Owner device. Below the
+list, name a new branch and press Create worktree to make one, and Prune
+drops git's record of worktrees whose folders are gone.
 
 A file opened from Files has two buttons at the top. Local history lists the
 versions the host kept of it, as [local history](editor.md#local-history) does
