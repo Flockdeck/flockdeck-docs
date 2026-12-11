@@ -151,7 +151,8 @@ When the checkout has a package.json, the list also shows its scripts under
 configuration. A script that is just `node --test` or `vitest` is added as
 that command, `vitest` as `npx vitest`, so it can run in the test runner.
 Any other is added as `npm run <name>`, or `pnpm`, `yarn` or `bun` when the
-checkout has that tool's lock file.
+checkout has that tool's lock file. When that tool would also run the script's
+pre or post script, such as `pretest` before `test`, the row shows it too.
 
 Run configurations are kept by Flockdeck, not in the repository, so opening a
 project never brings commands with it. A script becomes one only when you
