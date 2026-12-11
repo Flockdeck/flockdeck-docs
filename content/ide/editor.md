@@ -162,6 +162,15 @@ types the caret is in. Click one to go to its name.
   one you choose. Flockdeck keeps them in the window's memory only, never on
   disk, so they are gone when the window closes or reloads.
 
+## Go to line
+
+Type a colon and a line number in Search, such as `:120`, then Enter, to go
+to that line of the file on screen. Clicking the line and column in the
+status bar, or "Go to line" in Search, opens Search with the colon typed.
+
+Two open files with the same name show their folders in their tabs, and
+every file tab shows its path on hover.
+
 ## Back, Forward and recent places
 
 Going to a definition, a search result, a symbol, a TODO item or any other
