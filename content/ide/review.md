@@ -238,10 +238,17 @@ asks whether to merge or rebase:
 - Rebase replays your commits on top of what was pulled, which rewrites them.
 - Fetch only updates what you know of the remote and changes nothing here.
 
-The answer is remembered for the project while "Remember for this project" is
+The answer is kept for the project while "Remember for this project" is
 ticked, and Changes then says "Pull merges here." or "Pull rebases here."
-beside Pull. "Ask again" forgets it. A pull that stops for conflicts opens
-them and shows the merge or rebase card, to continue or abort.
+beside Pull. The computer keeps it, so every browser and phone pulls the
+same way, and nothing in the repository can set it. "Ask again" forgets it. A
+pull that stops for conflicts opens them and shows the merge or rebase card,
+to continue or abort.
+
+Unlike the operations above, a pull runs the repository's own hooks, as Commit
+does. Every pull is refused in a repository whose own git config names a
+filter, a merge driver or a signing program, other than the standard Git LFS
+filters.
 
 Fetch, beside Pull, only fetches.
 
