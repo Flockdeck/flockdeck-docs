@@ -12,9 +12,16 @@ An update is installed only when the release's checksum list carries a
 signature the program already trusts.
 
 Text pasted into a terminal keeps tabs and line breaks and drops every other
-control character, so copied text cannot end the paste early and send keys to the shell
-or to Claude. The same goes for text Flockdeck types into a session, such as a
-review comment or a prompt from the phone.
+control character, so copied text cannot end the paste early and send keys to
+the shell or to Claude. The same goes for text Flockdeck types into a session,
+such as a review comment or a prompt from the phone.
+
+Opening a project runs none of its commands. Run configurations are kept by
+Flockdeck, never read from the repository. "Read limits from the status line",
+under Usage, runs only the status line from your own Claude Code user
+settings, never one a project's `.claude` settings name. Blame, comparing a
+file with a branch, and listing what a helper changed run none of the
+repository's own text conversion or filter programs.
 
 Only a computer on the relay account can make a join code, remove another
 desktop or [delete the account](pairing.md#deleting-the-account). A paired

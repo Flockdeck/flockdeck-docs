@@ -1,8 +1,9 @@
 # Language servers
 
 Errors, hover, completion, go to definition, find usages, rename, quick fixes,
-symbol search, a file's structure, formatting and folding come from language servers on the machine that runs the host. Flockdeck does
-not ship or download them.
+symbol search, a file's structure, formatting and folding come from language
+servers on the machine that runs the host. Flockdeck does not ship or download
+them.
 
 ## Install
 

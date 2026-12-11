@@ -10,7 +10,7 @@ device with the Watch role cannot answer or type.
 A file opened from Files has two buttons at the top. Local history lists the
 versions the host kept of it, as [local history](editor.md#local-history) does
 on the computer. Git history lists the commits that changed it, with the same
-branch picker as the [git log](review.md#history). What they open, such as a
+branch picker as the [git log](review.md#git-log). What they open, such as a
 commit or a diff, opens on top, and Back returns to the one before. A Watch
 device can read both but cannot restore a version.
 

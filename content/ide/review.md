@@ -3,25 +3,27 @@
 Changes (Alt+3) lists the uncommitted files of the open checkout, with the
 commit box and Fetch, Pull and Push. Review shows a worktree's checks, its
 diff against the branch it merges into, and the merge. This page covers
-reading history, staging parts of a file, and sending review comments to a
-session.
+reading history, comparing, committing, reverting, and sending review comments
+to a session.
 
-## History
+## Git log
 
-History, next to Review in Changes, lists the commits of the open checkout.
-"Show history" in a worktree's menu lists that worktree's commits. For one
-file, "Show history" is in the editor's menu, the file's tab menu, the file
-tree and the menu of a row in Changes. A file's history follows it through
-renames.
+Git log, next to Review under the commit box in Changes, lists the commits of
+the open checkout. "Show git history" in a worktree's menu lists that
+worktree's commits. For one file, "Show git history" is in the editor's menu,
+the file's tab menu, the file tree and the menu of a row in Changes. A file's
+log follows it through renames.
 
 Branch, above the commits, picks whose commits to list: "This checkout", or
-one of the project's local branches, most recently used first. A branch's log
-opens as its own tab, named after the branch. A file's history keeps to that
+one of the project's local branches, the one with the newest commit first. A branch's log
+opens as its own tab, named after the branch. A file's log keeps to that
 file on the branch you pick. A Watch device can pick a branch too.
 
-Each row has the commit's subject, author, date and short id. Load more shows
-the next 100 commits. The menu on a row has Show commit, Copy commit id, and
-for a file's history, Show diff of this file and Compare with the working copy.
+Each row has the commit's subject, author, date and short id. When the host saw
+a session make the commit, "by" and the session's name follow the author. Load
+more shows the next 100 commits. The menu on a row has Show commit, Copy
+commit id, and for a file's log, Show diff of this file and Compare with the
+working copy.
 
 A commit opens in a tab with its author, date, message and the files it
 changed. Click a file for the diff of that commit, or "Compare with working
@@ -30,7 +32,7 @@ copy" beside it for the file at that commit next to the working copy.
 ## Compare with a branch or commit
 
 "Compare with branch..." is in every menu of a file, beside Local history and
-Show history, and in the search box (Ctrl+P) while the file is open. Pick a
+Show git history, and in the search box (Ctrl+P) while the file is open. Pick a
 branch, and the file as that branch has it shows on the left, with the working
 copy on the right. If the file has unsaved changes, the right side shows them
 and says so. Pick another branch above the comparison to compare with that one.

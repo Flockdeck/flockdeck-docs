@@ -28,9 +28,10 @@ Settings, "Appearance, keys, terminal", under Editor.
 ## Back, Forward and recent places
 
 Going to a definition, a search result, a symbol, a TODO item or any other
-place in a file is a jump. Back (Alt+-, or Cmd+[ on a Mac) returns the caret to where it was
-before the jump, in the file and on the line it was on, and Forward (Alt+=,
-or Cmd+] on a Mac) goes the other way. Moving the caret within a line is not a jump.
+place in a file is a jump. Back (Alt+-, or Cmd+[ on a Mac) returns the caret
+to where it was before the jump, in the file and on the line it was on, and
+Forward (Alt+=, or Cmd+] on a Mac) goes the other way. Moving the caret within
+a line is not a jump.
 
 Recent files (Ctrl+E) lists the files you opened last, newest first, without
 the one on screen, so Enter goes back to the file before it. Recent locations
@@ -49,8 +50,9 @@ project, in this browser.
 
 ## Structure and Go to symbol
 
-The Structure tool window (Alt+7, or Cmd+Shift+7 on a Mac) lists the open file's classes, functions and
-other symbols as a tree, from the file's [language server](language-servers.md).
+The Structure tool window (Alt+7, or Cmd+Shift+7 on a Mac) lists the open
+file's classes, functions and other symbols as a tree, from the file's
+[language server](language-servers.md).
 The symbol the caret is in is marked, and the mark moves with the caret. Up and
 Down move between symbols, Right and Left open and close one, and Enter or a
 click goes to it. Type in the box above the tree to list only the symbols whose
@@ -98,11 +100,13 @@ change on disk.
 A word counts when it is a whole word in the same letter case, after the start
 of a comment on its line: `//`, `/*`, `#`, `--` or `<!--`, or a line of a block
 comment that starts with `*`. So `// TODO: rename` is listed, while a `todo`
-in lower case and TODO inside a string are not. Files that git ignores are left
+in lower case, and a TODO with no comment start before it on its line, are
+not. Files that git ignores are left
 out, as they are in a text search. The view lists up to 500 items.
 
-Change the words under Settings > General > TODO. Type them separated by spaces
-or commas, then press Save words. Each is letters, digits or `_`.
+Change the words in Settings, "Appearance, keys, terminal", under TODO. Type
+them separated by spaces or commas, then press Save words. Each is letters,
+digits or `_`.
 
 ## Run configurations
 
@@ -132,13 +136,17 @@ can hold a token.
 The host keeps earlier versions of the text files in your open projects, on
 the computer it runs on. It keeps a version when a file is opened, saved,
 renamed or deleted, when a Claude session edits it, when git changes it (a
-revert, pull, merge or resolved conflict), and when it changes on disk. Files
-in `.git`, files git ignores, binary files and files over 1 MB are not kept.
+revert, pull, merge or resolved conflict), and when it changes on disk, as
+from a command in a terminal. The first change from outside Flockdeck also
+keeps the committed version from before it. Files in `.git`, files git
+ignores, binary files and files over 1 MB are not kept.
 
-"Local history" in a file's tab menu, or in the file tree's menu on a file,
-lists the file's versions, newest first. Each says when it was written and by
+"Local history" in a file's menus (its tab, the editor and the file tree), or
+the Local history button of a file on a phone, lists the file's versions,
+newest first. Each says when it was written and by
 whom: You, the session's name, Git, or "Changed on disk" when the host cannot
-tell. The newest version is shown beside the file as it is now. Choose another
+tell. A change made while a session's Bash command runs carries that
+session's name. The newest version is shown beside the file as it is now. Choose another
 to compare that one.
 
 "Restore this version" puts the version back. The file as it was is kept
