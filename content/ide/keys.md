@@ -35,6 +35,8 @@ uses it.
 | Bookmark the line with a mnemonic | Alt+Shift+F2 | Cmd+Option+F2 |
 | Bookmarks | Ctrl+Shift+F2 | Cmd+Shift+F2 |
 | Settings | Ctrl+, | Cmd+, |
+| Go to line, in the installed app | Ctrl+G | Cmd+L |
+| Next or previous region: toolbar, stripes, panes, editor, status bar | F6 or Shift+F6 | F6 or Shift+F6 |
 | Commit, from the message box | Ctrl+Enter | Cmd+Enter |
 | Start, from New session | Ctrl+Enter | Cmd+Enter |
 
@@ -52,6 +54,12 @@ leaves the tab open. In the file tree, Changes, Structure and the session and
 team lists, the arrow keys move, Home and End go to the first and last row,
 and Tab leaves the list; coming back lands on the row you left. Type the start
 of a name to go to it, even when its row is scrolled out of sight.
+
+Esc in a pane outside the editor puts the focus back in the editor, unless
+the focus is in a field or a menu is open. F6 and Shift+F6 move between the
+regions of the window, back to where the focus was in each, from a terminal
+too. In the editor, Shift+F6 is Rename. A window with a mouse keeps this
+layout however narrow it is, such as a small screen at 200% zoom.
 
 ## In the editor
 
@@ -145,4 +153,8 @@ press keys in the shell or in Claude.
 
 A web address in a terminal opens in a new browser tab with Ctrl+click
 (Cmd+click on a Mac), and so does a link a program writes as a link. A
-plain click selects text, as in other terminals.
+path of a file in the project, such as `src/app.ts:12:5`, opens in the
+editor at that line and column the same way. A session's terminal looks
+for the file in the session's checkout first, which in a folder of several
+repositories is its repository. A plain click selects text, as in other
+terminals.
