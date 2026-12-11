@@ -22,8 +22,10 @@ file on the branch you pick. A Watch device can pick a branch too.
 Each row has the commit's subject, author, date and short id. When the host saw
 a session make the commit, "by" and the session's name follow the author. Load
 more shows the next 100 commits. The menu on a row has Show commit, Copy
-commit id, and for a file's log, Show diff of this file and Compare with the
-working copy.
+commit id, and for a file's log, Show diff of this file, "Show the file at
+this commit" and Compare with the working copy. "Show the file at this
+commit" opens the file read only as that commit had it, under its name then
+if it has been renamed since.
 
 A commit opens in a tab with its author, date, message and the files it
 changed. Click a file for the diff of that commit, or "Compare with working
@@ -49,32 +51,53 @@ Pick a branch to see what you can do with it:
 - Delete, which asks first. A branch with commits that are not merged
   anywhere asks a second time, since deleting it can lose them.
 
-In the git log, the menu on a commit has "New branch from here..." to start a
-branch at that commit, and Cherry-pick to apply that commit's changes to the
-branch checked out as a new commit.
+In the git log, the menu on a commit has:
+
+- "New branch from here..." to start a branch at that commit;
+- Cherry-pick, to apply that commit's changes to the branch checked out as a
+  new commit;
+- Revert commit, to add a commit that undoes that one. A merge commit cannot
+  be cherry-picked or reverted;
+- "Reset branch to here...", in the checkout's own log, for any commit but
+  the newest. It asks first, then moves the branch back to that commit. The
+  commits after it leave the branch, and your files are not changed: Reset
+  leaves the changes those commits made unstaged, and "Reset and keep
+  staged" leaves them staged. If a commit was made after the log was shown,
+  the reset is refused.
 
 ### When git stops for conflicts
 
-A merge, rebase or cherry-pick that conflicts opens the first conflicting
-file in a conflict tab, and Changes shows a card for what is under way.
+A merge, rebase, cherry-pick or revert that conflicts opens the first
+conflicting file in a conflict tab, and Changes shows a card for what is
+under way.
+
+The conflict tab shows one conflicting block at a time, with Previous and
+Next, in three columns: your lines, the lines as they were before both
+changes, and their lines. Keep on a column puts those lines in the result,
+and Keep both puts yours then theirs. The result below is the whole file
+and can be edited. When no markers are left, Mark resolved saves it and
+stages it. "Take yours whole..." and "Take theirs whole..." resolve the file
+with one side as it was before; the other side's changes to the file are
+dropped, including those git merged without a conflict.
+
 Resolve each file, then:
 
-- for a merge or a cherry-pick, commit as usual: every staged file goes into
-  the commit;
+- for a merge, a cherry-pick or a revert, commit as usual: every staged file
+  goes into the commit;
 - for a rebase, press "Continue rebase" on the card. The rebase may stop again
   at a later commit.
 
 Abort on the card puts the branch back as it was before, and loses the
 resolutions made so far.
 
-Before a checkout, merge, rebase, cherry-pick, stash or abort changes files,
+Before a checkout, merge, rebase, cherry-pick, revert, stash or abort changes files,
 [Local history](editor.md#local-history) keeps the files with changes and
 the ones the operation will write over.
 
 Flockdeck runs none of the repository's hooks for these. It refuses them in a
 repository whose own git config names a filter, a merge driver or a signing
 program, other than the standard Git LFS filters, since git would run that
-program. A Watch device sees none of this, and only sees that a merge is under
+program. Commit and amend are refused in such a repository too. A Watch device sees none of this, and only sees that a merge is under
 way.
 
 ## Stash
@@ -122,8 +145,14 @@ Open a file's diff from Changes. Each hunk of a change that is not staged has
 Stage and "Revert...". Each hunk of a staged change has Unstage. When a file
 has both, "Not staged" and "Staged" above the diff switch between them.
 
-Revert asks first, then throws away the hunk's unstaged changes. If the file
-changed after the diff was shown, the hunk is refused. Look at the diff again.
+To act on some lines of a hunk, click the + or - beside each changed line
+you want. The hunk's buttons then say how many lines they act on, such as
+"Stage 2 lines", and the rest of the hunk stays as it is. Click a line again
+to leave it out. A changed diff clears the lines picked.
+
+Revert asks first, then throws away the unstaged changes of the hunk, or of
+the lines picked. If the file changed after the diff was shown, the hunk is
+refused. Look at the diff again.
 A file with a merge conflict, a file not yet in git, and a staged rename are
 staged or unstaged whole. A Watch device sees the buttons but cannot use them.
 
