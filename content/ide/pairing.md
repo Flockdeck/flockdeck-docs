@@ -7,8 +7,10 @@ for a join code or an invite, enter it there, or set `FLOCKDECK_REMOTE_JOIN` or
 [a machine with no screen](headless.md#4-turn-on-remote-access).
 
 1. Run `flockdeck remote pair`, or press "Pair a device" in Settings. The link
-   works once, for 10 minutes.
-2. Open it on the other device and name the device. It shows a 40 digit safety
+   works once, for 10 minutes. Settings shows it with a QR code, as the
+   command does in a terminal.
+2. Scan the code with the other device's camera, or open the link there, and
+   name the device. It shows a 40 digit safety
    code.
 3. At the computer, run `flockdeck remote verify` and answer yes only if every
    digit matches.
@@ -89,5 +91,6 @@ be deleted once the period you paid for has ended.
 A phone or browser paired with a desktop whose account has no trial or
 subscription left can't connect to it. It says "Flockdeck Remote's trial or
 subscription has ended for this account" and to subscribe in Flockdeck on your
-desktop, under Settings > Remote and account. It keeps trying, and connects
-once the account has a trial or subscription again.
+desktop, under Settings > Remote and account. It has no Retry button: it keeps
+trying by itself, and connects once the account has a trial or subscription
+again. Choose another machine goes back to your list.

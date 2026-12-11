@@ -11,8 +11,9 @@ Worktrees page where you review, merge and remove their branches.
 "+ New session", at the top right, opens the form.
 
 - Folder. "New worktree" is selected first: the session gets a new branch, in
-  a folder of its own next to the project named `<project>-<branch>`. Type the
-  branch name in Branch. The other choice, the project's name with
+  a folder of its own next to the project named `<project>-<branch>`. Branch
+  starts as `session-1`, or the next number no branch has yet; type over it
+  to use another name. The phone's Start does the same. The other choice, the project's name with
   "(shared)", runs the session in the project folder itself.
 - Name, shown on the session's tab and in the lists. Left empty, the session
   takes the start of its first message, or else its branch.
@@ -24,7 +25,7 @@ Worktrees page where you review, merge and remove their branches.
 
 The form shows the exact `claude` command it will run. Start session, or
 Ctrl+Enter (Cmd+Enter on a Mac), starts it. Start session stays grey, and says
-why, until the form is complete: a new worktree needs a branch name.
+why, while the branch name is empty, taken or not one git allows.
 
 ## Follow your sessions
 

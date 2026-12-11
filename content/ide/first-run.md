@@ -165,7 +165,9 @@ no address is printed. Closing the window leaves the host running.
 The part after `#` is the access token. Anyone on this computer who has it can
 use your sessions and terminals, so treat it like a password: don't paste it
 into chats or issues, and don't redirect the host's output to a file other
-people can read.
+people can read. A host started again prints a new token. A window, or the
+phone page, that still has the old one asks for the new address: paste it
+and press Connect.
 
 The host listens on 127.0.0.1 only. `--addr 127.0.0.1:8080` picks a fixed port.
 It refuses an address other machines could reach.
@@ -175,7 +177,10 @@ It refuses an address other machines could reach.
 1. Open a project. The first screen says "Open a project" and asks for the
    full path of a folder. Click the box under that line (screen readers call
    it "Folder path"), type the full path of a git folder and press Enter. `~`
-   stands for your home folder, as in `~/code/app`. Projects you closed are
+   stands for your home folder, as in `~/code/app`. Choose folder... beside
+   the box picks the folder instead: the desktop window opens your system's
+   folder dialog, and a browser or the phone lists the computer's folders,
+   starting at your home folder. Projects you closed are
    listed below the box, with Reopen. The file tree
    shows on the left, and files with uncommitted changes say "changed". The
    middle says "No sessions in demo" (your folder's name) with New session and
@@ -188,8 +193,9 @@ It refuses an address other machines could reach.
    numbers and syntax colours. Changed lines have a mark in the margin.
 
 3. Start a session. Click "+ New session" at the top right. "New worktree"
-   (a new branch in its own folder) is selected first and needs a branch name;
-   Start session stays grey and says "Name the branch" until you type one. To
+   (a new branch in its own folder) is selected first, with the branch name
+   `session-1` filled in, or the next number no branch has yet. Change it if
+   you like, then press Start session. To
    work in the project folder itself, pick the button named after the project
    and "(shared)", then Start session. The form shows the exact `claude`
    command it will run. The session opens in a tab with Claude's terminal, and
@@ -350,7 +356,8 @@ once, when it starts.
 ### Signing in
 
 "Sign in to Claude" on the first screen, or in the F1 list, opens a terminal
-that runs `claude auth login`. Follow Claude's prompts there. Flockdeck never
+that runs `claude auth login`. The first screen shows it until the computer's
+Claude Code says it is signed in. Follow Claude's prompts there. Flockdeck never
 asks for your Claude password. An `ANTHROPIC_API_KEY` in the host's
 environment overrides a subscription sign-in.
 

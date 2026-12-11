@@ -45,7 +45,8 @@ computer. A merge whose conflicts you resolved to your side lists no file and
 is still committed: write the message and press Commit.
 
 With no project open on the computer, Start has a field for a folder: type
-its full path and press Open. Until then, Review and Files point you there. A
+its full path and press Open, or press Choose folder... to pick it from the
+computer's folders, starting at your home folder. Until then, Review and Files point you there. A
 Watch device can't open one, and its Start says how to become an owner.
 
 The search at the top of Files finds file names and text. The File mask field
