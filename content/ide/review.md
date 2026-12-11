@@ -6,6 +6,43 @@ diff against the branch it merges into, and the merge. This page covers
 reading history, branches, comparing, committing, stashing, reverting, and
 sending review comments to a session.
 
+## Projects with several repositories
+
+A project folder can be one git repository or hold several, such as a folder
+of related clones opened as one project. Flockdeck looks for repositories up to
+three folders down. It skips hidden folders, package and build folders such as
+`node_modules`, `vendor` and `dist`, linked worktrees and submodules, and
+notices a repository cloned in or removed within 15 seconds. Files, search and
+the editor cover the whole folder, and files outside every repository are
+there too.
+
+Git works on one repository at a time, as in a project of one:
+
+- Changes has a Repository list in its header, with each repository and its
+  branch. Status, commit, push, pull, stash and Branches act on the one
+  picked. Opening a file picks the repository that holds it, unless a commit
+  message is being written.
+- The git log, blame, the changed-line marks, Compare with a branch or commit,
+  and the history of selected lines read the file's own repository. A file in
+  no repository has local history only.
+- New worktree, on the Worktrees page, and New session, for a session in a new
+  worktree, have a Repository field, which starts at the repository of the
+  file open. The worktree is made next to that repository, inside the project
+  folder.
+- Worktrees lists every repository's worktrees. Review, the merge card, the
+  merge order, rebasing and the conflict forecast compare each branch with its
+  own repository's checkout.
+- Search, Replace in files and local history follow each repository's
+  `.gitignore`.
+- Language servers get each repository as a workspace folder, so each Go
+  module or package is its own. Run configurations offer the `package.json`
+  scripts of every repository, each to run in its folder.
+- On the phone, Review has the same Repository list, and Start asks which
+  repository a new worktree is of.
+
+A project folder that is itself a repository has no Repository list, and
+works as it always has.
+
 ## Git log
 
 Git log, next to Review under the commit box in Changes, lists the commits of
