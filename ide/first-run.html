@@ -148,7 +148,7 @@ files here.</p>
 <p>Run these in the folder you downloaded to. Each compares the file's SHA-256
 with its line in <code>checksums.txt</code>.</p>
 <p>Windows, in PowerShell:</p>
-<pre><code class="language-powershell">$v = 'v1.0.3'   # the version you downloaded
+<pre><code class="language-powershell">$v = 'v1.0.10'   # the version you downloaded
 $f = &quot;flockdeck_${v}_windows_amd64.zip&quot;
 $want = ((Select-String -SimpleMatch $f checksums.txt).Line -split '\s+')[0]
 (Get-FileHash $f -Algorithm SHA256).Hash -eq $want
@@ -183,7 +183,7 @@ window and quit the host (Settings, Updates, &quot;Stop every session and quit&q
 <p>If Windows shows &quot;Windows protected your PC&quot; when you open the installer or
 one of the programs, click More info, then Run anyway.</p>
 <h3 id="macos">macOS</h3>
-<pre><code class="language-sh">v=v1.0.6   # the version you downloaded
+<pre><code class="language-sh">v=v1.0.10   # the version you downloaded
 mkdir flockdeck
 tar -xzf flockdeck_${v}_darwin_arm64.tar.gz -C flockdeck
 cd flockdeck
@@ -197,14 +197,14 @@ the message about <code>flockdeck</code>, and run it again. Do the same for
 <h3 id="linux">Linux</h3>
 <p>The packages install <code>/usr/bin/flockdeck</code>, <code>/usr/bin/flockdeck-app</code> and a
 systemd user unit, and start nothing.</p>
-<pre><code class="language-sh">v=v1.0.6   # the version you downloaded
+<pre><code class="language-sh">v=v1.0.10   # the version you downloaded
 sudo apt install ./flockdeck_${v}_linux_amd64.deb
 </code></pre>
-<pre><code class="language-sh">v=v1.0.6   # the version you downloaded
+<pre><code class="language-sh">v=v1.0.10   # the version you downloaded
 sudo dnf install ./flockdeck_${v}_linux_amd64.rpm
 </code></pre>
 <p>From the tar.gz:</p>
-<pre><code class="language-sh">v=v1.0.6   # the version you downloaded
+<pre><code class="language-sh">v=v1.0.10   # the version you downloaded
 mkdir flockdeck
 tar -xzf flockdeck_${v}_linux_amd64.tar.gz -C flockdeck
 cd flockdeck

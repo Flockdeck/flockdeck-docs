@@ -45,7 +45,7 @@ with its line in `checksums.txt`.
 Windows, in PowerShell:
 
 ```powershell
-$v = 'v1.0.3'   # the version you downloaded
+$v = 'v1.0.10'   # the version you downloaded
 $f = "flockdeck_${v}_windows_amd64.zip"
 $want = ((Select-String -SimpleMatch $f checksums.txt).Line -split '\s+')[0]
 (Get-FileHash $f -Algorithm SHA256).Hash -eq $want
@@ -104,7 +104,7 @@ one of the programs, click More info, then Run anyway.
 ### macOS
 
 ```sh
-v=v1.0.6   # the version you downloaded
+v=v1.0.10   # the version you downloaded
 mkdir flockdeck
 tar -xzf flockdeck_${v}_darwin_arm64.tar.gz -C flockdeck
 cd flockdeck
@@ -123,19 +123,19 @@ The packages install `/usr/bin/flockdeck`, `/usr/bin/flockdeck-app` and a
 systemd user unit, and start nothing.
 
 ```sh
-v=v1.0.6   # the version you downloaded
+v=v1.0.10   # the version you downloaded
 sudo apt install ./flockdeck_${v}_linux_amd64.deb
 ```
 
 ```sh
-v=v1.0.6   # the version you downloaded
+v=v1.0.10   # the version you downloaded
 sudo dnf install ./flockdeck_${v}_linux_amd64.rpm
 ```
 
 From the tar.gz:
 
 ```sh
-v=v1.0.6   # the version you downloaded
+v=v1.0.10   # the version you downloaded
 mkdir flockdeck
 tar -xzf flockdeck_${v}_linux_amd64.tar.gz -C flockdeck
 cd flockdeck
