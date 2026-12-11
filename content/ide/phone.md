@@ -26,6 +26,11 @@ need an Owner device. Below the list, name a new branch and press Create
 worktree to make one, and Prune drops git's record of worktrees whose folders
 are gone.
 
+Each worktree with commits to merge has a merge card on Review. Show the diff,
+under it, opens the branch's diff as the computer has it: mark files viewed,
+comment on lines, and undo a change, as described in
+[reviewing an agent's branch](review.md#review-an-agents-branch).
+
 A file opened from Files has two buttons at the top. Local history lists the
 versions the host kept of it, as [local history](editor.md#local-history) does
 on the computer. Git history lists the commits that changed it, with the same

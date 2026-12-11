@@ -361,6 +361,41 @@ replaced.
 "Recent messages" lists the last 20 messages committed in the project, by
 their first line. Pick one to put it back in the box.
 
+## Review an agent's branch
+
+Review shows the diff of a worktree's branch against the branch it merges
+into, file by file.
+
+### Viewed files
+
+Tick Viewed on a file once you have read it. The file folds away, and the top
+of the diff counts "3 of 8 files viewed". The mark lasts until the agent
+changes that file again, so a file that comes back unfolded has new changes.
+Marks are kept on this device, at most 500 for a worktree, and go when the
+worktree is removed. When the browser's storage is full, a mark holds until
+the page closes and the window says so.
+
+### Undo one change
+
+Each change in the branch diff has "Undo this change...". Confirmed, it puts
+those lines back as the branch it merges into has them, in the file in the
+agent's worktree. The result is an uncommitted change there, which the agent
+sees in git status, and local history keeps the file as it was. Commit it in
+the worktree or tell the session. While a session is running in the worktree,
+Flockdeck asks a second time: the session may still hold the old text and
+write it back on its next save, so pausing it first is safer.
+
+The change is refused, and the dialog says why, when:
+
+- the branch has moved on, or the file differs from the diff shown: look at
+  the diff again;
+- the file has uncommitted changes in the worktree: commit or revert them
+  first;
+- the lines no longer come out of the file cleanly;
+- the change is to a symbolic link or a submodule.
+
+Undoing a change needs an Owner device.
+
 ## What a session did on its branch
 
 "What it did on its branch", in a session's menu, opens a tab with the work on
@@ -391,11 +426,18 @@ under Review, in a file's diff from Changes, and on the phone's Review screen.
    one first.
 
 The session gets every draft of the worktree as one prompt: each file and line,
-the lines quoted, then your comment. The drafts are then deleted. Sending waits
-while the session is starting, or asking you something: answer it first.
+the lines quoted, then your comment. Sending waits while the session is
+starting, or asking you something: answer it first.
 
-Drafts are kept by the host, so the desk and the phone show the same ones, and
-closing the window loses none. When lines change after you comment on them,
-the comment is listed above the diff as outdated, and the prompt says those
-lines have changed. Removing the worktree deletes its drafts. Comments need an
-Owner device.
+Only drafts are sent. A sent comment stays on its lines, marked "Sent to" the
+session with the time, and can no longer be edited. Press Resolve once the
+session has dealt with it, or Reopen to open it again. The bar above the diff
+counts the sent comments still open beside the drafts. When a worktree has as
+many comments as the host keeps, a new draft takes the place of the oldest
+resolved one.
+
+Comments are kept by the host, so the desk and the phone show the same ones, and
+closing the window loses none. When lines change after you comment on them, the
+comment is listed above the diff as outdated, and the prompt says those lines
+have changed. Removing the worktree deletes its comments. Comments need an Owner
+device.
