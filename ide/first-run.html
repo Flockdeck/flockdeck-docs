@@ -16,8 +16,8 @@
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/first-run.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/first-run.html">
-<link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.css">
+<link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.65cf5b0229.css">
 
 </head>
 <body>
@@ -44,6 +44,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html" aria-current="page">First run</a></li>
+      <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
       <li><a href="/ide/phone.html">Phone</a></li>
@@ -54,7 +55,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.10</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.11</a></li>
       
     </ol>
   </div>
@@ -281,6 +282,24 @@ under &quot;Blocked:&quot;, that there is nothing to merge, because the branch h
 commits main lacks. A commit made outside the IDE, in any of the project's
 folders, shows in Worktrees within a few seconds: a merged branch with a new
 commit says &quot;clean&quot; again, not &quot;merged&quot;.</p>
+<p>Worktrees also forecasts conflicts: when git predicts that a worktree's
+work will not merge cleanly with another's, or with the project folder's
+branch, its row says which and in how many files. So does the row of each
+session working there, in Sessions, as &quot;Predicted to conflict with main in
+2 files.&quot; Click that line, or choose Show the conflict forecast in the
+session's menu, to open Worktrees. The status bar counts the predicted
+conflicts, as &quot;1 predicted conflict&quot;, and clicking it opens Worktrees too.</p>
+<p>Each row's State says how many commits its branch is behind main, and
+marks it stale at 20 or more. &quot;Rebase onto main&quot; replays the branch's
+commits on top of main. With a session running in the worktree it asks a
+second time, since the files change under the session. The Merge column
+says whether the branch merges into main cleanly now (&quot;merges cleanly
+now&quot;, or &quot;conflicts with main: rebase it first&quot;), and which other branches
+would need a rebase once it lands. Above the table, Worktrees names the
+branches that can land first without breaking another. Remove deletes a
+worktree's folder and names the ignored files, which git does not keep,
+that go with it. For a merged branch it offers &quot;Remove with branch&quot;, or
+&quot;Remove, keep branch&quot;.</p>
 </li>
 <li>
 <p>Usage. Click Usage at the top right. It lists each session's context,
@@ -386,6 +405,10 @@ says so.</p>
 </code></pre>
 <p>A local build prints <code>dev</code>. Start it as in <a href="#start">start</a>.</p>
 
+    <nav class="docs-pager" aria-label="Previous and next pages">
+      <a class="prev" href="/ide/install.html"><span class="eyebrow">Previous</span> Install</a>
+      <a class="next" href="/ide/sessions.html"><span class="eyebrow">Next</span> Sessions and worktrees</a>
+    </nav>
   </article>
 </main>
 
