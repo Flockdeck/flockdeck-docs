@@ -6,13 +6,14 @@ Macs, and one made on Windows or Linux applies there.
 
 | Action | Windows and Linux | macOS |
 | --- | --- | --- |
-| Search files, sessions and actions | Ctrl+P, or Shift twice | Cmd+P, or Shift twice |
+| Search files, sessions, actions, settings and symbols | Ctrl+P, or Shift twice | Cmd+P, or Shift twice |
 | Go to symbol | Alt+Shift+N | Cmd+Option+O |
 | Files | Alt+1 | Cmd+Option+1 |
 | Sessions | Alt+2 | Cmd+Option+2 |
 | Changes | Alt+3 | Cmd+Option+3 |
 | Worktrees | Alt+4 | Cmd+Option+4 |
 | Team | Alt+5 | Cmd+Option+5 |
+| Problems | Alt+6 | Cmd+Option+6 |
 | Structure | Alt+7 | Cmd+Shift+7 |
 | Show or hide terminal | Alt+0 | Cmd+Option+0 |
 | Next session that needs you | Alt+J | Cmd+Option+] |
@@ -20,6 +21,8 @@ Macs, and one made on Windows or Linux applies there.
 | Save the open file | Ctrl+S | Cmd+S |
 | Replace in files | Ctrl+Shift+H | Cmd+Shift+H |
 | Run the last configuration again | Alt+F10 | Cmd+F10 |
+| Run to cursor, while debugging | Alt+F9 | Cmd+F9 |
+| Evaluate expression, while debugging | Alt+F8 | Cmd+Option+F8 |
 | Back | Alt+- | Cmd+[ |
 | Forward | Alt+= | Cmd+] |
 | Recent files | Ctrl+E | Cmd+E |
@@ -29,13 +32,14 @@ Macs, and one made on Windows or Linux applies there.
 | Commit, from the message box | Ctrl+Enter | Cmd+Enter |
 | Start, from New session | Ctrl+Enter | Cmd+Enter |
 
-On macOS the app writes Option as Alt. No Mac default uses Option alone, so
-Option keeps typing characters such as the en dash. While a terminal has the focus, it gets
-every key except Files to Team, Structure, Show or hide terminal, the next and
+On macOS the app writes Option as Alt. No Mac default uses Option with a letter,
+digit or punctuation key, so Option keeps typing characters such as the en
+dash. While a terminal has the focus, it gets
+every key except Files to Problems, Structure, Show or hide terminal, the next and
 previous session that needs you, and Run the last configuration again, which
 work from a terminal too.
 
-The keys for Files to Team and Structure move the focus into the window they
+The keys for Files to Problems and Structure move the focus into the window they
 show. Pressed again while the focus is there, they hide it and put the focus
 back where it was. Worktrees is a tab, so its key puts the focus back and
 leaves the tab open. In the file tree, Structure and the session and team
@@ -58,7 +62,12 @@ These keys work while the editor has the focus, and cannot be changed.
 | Fold or unfold every block | Ctrl+Shift+- or Ctrl+Shift+= | Cmd+Shift+- or Cmd+Shift+= |
 | Reformat the selection, or the file | Ctrl+Alt+L | Ctrl+Shift+L |
 | Go to definition | Ctrl+B | Cmd+B |
+| Go to implementations | Ctrl+Alt+B | Ctrl+Shift+I |
+| Go to type definition | Ctrl+Alt+Shift+B | Ctrl+Shift+B |
 | Find usages | Alt+F7 | Option+F7 |
+| Call hierarchy | Ctrl+Alt+H | Ctrl+Shift+H |
+| Type hierarchy | Ctrl+Alt+Shift+H | Ctrl+Shift+T |
+| Quick documentation | Ctrl+Alt+Q | Ctrl+J |
 | Rename a symbol | Shift+F6 | Shift+F6 |
 | Quick fixes and refactorings | Alt+Enter | Ctrl+Enter or Option+Enter |
 | Show the parameters of the call | Ctrl+Shift+Space | Cmd+Shift+Space |
@@ -66,14 +75,24 @@ These keys work while the editor has the focus, and cannot be changed.
 | Move the line up or down | Alt+Shift+Up or Down | Option+Shift+Up or Down |
 | Extend the selection | Alt+Shift+Right | Option+Up |
 | Shrink the selection | Alt+Shift+Left | Option+Down |
+| Next or previous problem in the file | F2 or Shift+F2 | F2 or Shift+F2 |
+| Write the live template before the caret, then go to its next or previous field | Tab, then Tab or Shift+Tab | Tab, then Tab or Shift+Tab |
+| Set or clear a breakpoint | Ctrl+F8 | Cmd+F8 |
+| Give the line's breakpoint a condition, hit count or log message | Ctrl+Shift+F8 | Cmd+Shift+F8 |
+| Run or debug the test the caret is in | Ctrl+Shift+F10 or Ctrl+Shift+F9 | Ctrl+Shift+R or Ctrl+Shift+D |
+| Next or previous conflict, in the merge editor | Ctrl+F7 or Ctrl+Shift+F7 | Cmd+F7 or Cmd+Shift+F7 |
 
 On Windows and Linux, Alt+J is the editor's while the editor has the focus.
 Anywhere else it goes to the next session that needs you. If you move that
 shortcut to other keys, the editor keeps Alt+J. On a Mac, where Option with a
 letter types a character, the editor uses Ctrl+G instead. Where Flockdeck has a window of its own, as an
-installed app, Ctrl+W and Ctrl+Shift+W also extend and shrink the selection. In
-a browser tab, Ctrl+W closes the tab. [Editing](editor.md) has more on carets,
+installed app, Ctrl+W and Ctrl+Shift+W (Cmd+W and Cmd+Shift+W on a Mac) also
+extend and shrink the selection. In a browser tab, that key closes the tab. [Editing](editor.md) has more on carets,
 folding and formatting.
+
+While a program being debugged is stopped, F9 continues, F8 steps over, F7
+steps into and Shift+F8 steps out, from anywhere in the window. [Debugging
+Go](editor.md#debugging-go) has more.
 
 ## Menus
 

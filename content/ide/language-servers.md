@@ -1,7 +1,8 @@
 # Language servers
 
-Errors, hover, completion, signatures, inlay hints, go to definition, find
-usages, rename, quick fixes and refactorings, symbol search, a file's
+Errors, hover and quick documentation, completion, signatures, inlay hints, go
+to definition, implementations and type definition, find usages, call and type
+hierarchies, rename, quick fixes and refactorings, symbol search, a file's
 structure, formatting and folding come from language servers on the machine that runs the host. Flockdeck does not ship or download
 them.
 
@@ -110,6 +111,36 @@ without typing, and Esc hides it.
 Inlay hints show what the server knows between the code, such as the type of a
 variable or the name of a parameter. Turn them on with "Inlay hints" in
 Settings, "Appearance, keys, terminal", under Editor. They are off by default.
+
+## Problems
+
+The Problems window, Alt+6 or the triangle in the side bar, lists every error,
+warning and note the language servers have reported for the checkout, grouped
+by file. Tick Errors, Warnings or Information to choose what it shows; errors
+and warnings are shown at first. Click a problem to open the file at its line.
+In the editor, F2 goes to the next problem in the file and Shift+F2 to the
+previous one, round from the end to the start.
+
+A server's problems for a file are listed while the file is open in the
+editor or the server reports them. The window shows up to 1,000.
+
+## Going round the code
+
+Ctrl+B, or Ctrl+click, goes to where the name at the caret is defined.
+Go to implementations (Ctrl+Alt+B) goes to where an interface or method is
+implemented, and Go to type definition (Ctrl+Alt+Shift+B) to where the type
+of a variable is defined. Where there are several places, the dock lists them.
+
+Call hierarchy (Ctrl+Alt+H) lists in the dock the functions that call the one
+at the caret. Open one to see what calls it, a level at a time, and switch to
+Callees for what it calls. Type hierarchy (Ctrl+Alt+Shift+H) lists the
+supertypes and subtypes of a type the same way. In Go, gopls shows a type
+hierarchy from version 0.17.
+
+Quick documentation (Ctrl+Alt+Q) shows the hover card for the name at the
+caret, until the caret moves or you press Escape. All of these are also in the
+editor's right-click menu, and on a Mac their keys are in
+[Keyboard shortcuts](keys.md).
 
 ## Large files and definitions
 

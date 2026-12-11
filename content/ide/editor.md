@@ -151,6 +151,102 @@ project never brings commands with it. Adding, changing and running them needs
 an Owner device. A Watch device sees their names but not their commands, which
 can hold a token.
 
+## Debugging Go
+
+A run configuration whose command is `go run` or `go test` has Debug beside
+Run. Debug runs the program under Delve, the Go debugger, in a terminal of the
+dock, where its output goes as with Run. Delve (`dlv`) has to be installed on
+the host's machine.
+
+Click left of a line number, or press Ctrl+F8 on the line, to set a
+breakpoint; do it again to clear it. Breakpoints are kept for the project and
+move with their lines as you edit.
+
+Right-click a breakpoint's dot or the gutter beside any line, or press
+Ctrl+Shift+F8 (Cmd+Shift+F8 on a Mac) on the line, to give it:
+
+- a condition, such as `i > 10`. The program stops there only when it is
+  true.
+- a hit count: `5` stops on the fifth time the line runs, `>= 5` on the fifth
+  and after, and `% 5` on every fifth.
+- a log message, such as `i is {i}`. A logpoint does not stop the program. Each
+  time the line runs, it writes the message to the debug terminal, with each
+  part in braces replaced by its value.
+
+A dot with a condition or hit count has a small question mark, and a logpoint
+is a diamond. A breakpoint shows hollow when Delve could not set it, such as on
+a blank line or with a condition it cannot read. Point at the dot to see why.
+
+When the program stops, the editor opens the file with the line marked, and
+the Debug view in the dock shows:
+
+- the step bar: Continue (F9), Step over (F8), Step into (F7), Step out
+  (Shift+F8), Run to cursor, Pause and Stop. The step keys work anywhere in
+  the window while the program is stopped. Run to cursor (Alt+F9) runs to the
+  caret's line, stopping sooner at a breakpoint on the way.
+- the call stack. Click a frame to see its line and its variables. When the
+  program has more than one goroutine, pick one from the Thread list to see its
+  frames; the steps then step that goroutine. Pause stops every goroutine.
+- Evaluate: type an expression and press Enter to read it in the frame shown.
+  It is read again at each stop. Alt+F8 puts the selected text in it. Watch adds
+  the expression to the watches.
+- Watches: type an expression and press Enter. Each one is read in the frame
+  shown, at each stop. Up to 20 are kept for the project in this browser.
+- the frame's variables. A struct, slice or map opens when you click it, and a
+  long slice shows its elements a hundred at a time.
+
+The frames, the watches and the variables are each one Tab stop. Up and Down
+move through them, Right opens a variable and Left closes it or goes to the one
+it is in. Delete on a watch removes it.
+
+Watches, Evaluate, conditions and log messages read values. They cannot call
+a function in the program.
+
+Debugging needs an Owner device. A Watch device shows no breakpoints and
+offers no Debug.
+
+## Running Go tests
+
+A run configuration whose command is `go test` has Test beside Run and Debug.
+Test runs it in the Tests view of the dock, which lists each package, test
+and subtest with a tick, a cross or a dash for passed, failed or skipped, and
+how long it took. Untick "Show passed" to hide the tests that passed.
+
+Click a test to see its output. A file and line in it, such as
+`parse_test.go:42`, opens the file at that line. Rerun runs everything again,
+or the test you clicked. Rerun failed runs again each test that had a
+failure, with all its subtests. When only one subtest failed, it runs that
+subtest on its own. Stop ends a run.
+
+In a `_test.go` file, each test function has a green mark left of its line.
+Click it to run or debug that test. Ctrl+Shift+F10 runs the test the caret is
+in, and Ctrl+Shift+F9 debugs it (Ctrl+Shift+R and Ctrl+Shift+D on a Mac).
+
+Running tests needs an Owner device. A Watch device has no Tests view.
+
+## Live templates
+
+Type a template's abbreviation and press Tab to write the template. Its fields
+are selected one at a time: type over one and press Tab for the next, or
+Shift+Tab for the one before. Where no template fits, Tab indents as usual. A
+template is written only after a whole word, so `x.iferr` stays as it is.
+
+| Abbreviation | Language | Writes |
+| --- | --- | --- |
+| `iferr` | Go | `if err != nil { return err }` |
+| `forr` | Go | A `for ... := range` loop |
+| `test` | Go | A test function |
+| `main` | Go | `func main()` |
+| `fn` | TypeScript and JavaScript | A function |
+| `test` | TypeScript and JavaScript | A `test("...", () => {})` call |
+
+Add your own in Settings, Live templates, with New template. Give an
+abbreviation of letters, digits or `_`, the language it is for, or every
+language, and the text. In the text, `${1:name}` is a field that starts as
+"name", and `${}` is where the caret ends. One of yours comes before the
+editor's own with the same abbreviation. The host keeps them for you; a
+project's files never add one.
+
 ## Local history
 
 The host keeps earlier versions of the text files in your open projects, on

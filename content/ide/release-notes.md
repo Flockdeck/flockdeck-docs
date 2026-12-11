@@ -1,76 +1,70 @@
-# Release notes for v1.0.7
+# Release notes for v1.0.8
 
-This release adds branch and stash actions, rename with a preview,
-refactorings and signature help, more of the editor's JetBrains keys and a
-better phone. It also closes security gaps in merging, committing and phone
-notifications. Update from v1.0.6 as usual.
+This release adds a debugger and a test runner for Go, a three-pane merge
+editor, interactive rebase, a Push dialog, a Problems window, live templates
+and more ways round the code. It also closes security gaps in continuing a
+rebase and in reverting changes. Update from v1.0.7 as usual.
 
 ## Security
 
-- Merging, and the new branch, stash, cherry-pick and rebase actions, no
-  longer run a checkout filter, merge driver or signing program that the
-  repository's own git configuration names. Commit and Amend no longer run a
-  signing program named there. Each is refused with the setting named, and
-  the same programs in your own global configuration are still used.
-- A watching device can no longer stop the notifications your other devices
-  get, by saying it has a session on screen.
-- A language server's answer to rename, a quick fix, signature help or inlay
-  hints is size-checked before it is read.
+- Continuing a rebase, cherry-pick or revert no longer runs a command or
+  merge strategy that something in the repository wrote into git's own
+  files. It is refused, naming what was found, and Abort still works.
+  Continue on a rebase came in v1.0.7.
+- Reverting a hunk, picked lines or a whole file, and taking yours or
+  theirs in a conflict, no longer run a checkout filter that the
+  repository's own git configuration names.
+- Every language server answer, completion and hover included, is
+  size-checked before it is read.
 
 [Security and encryption](security.md) has more.
 
-## Branches and stash
+## Debugging and tests
 
-- The branch name at the foot of Changes opens [Branches](review.md#branches):
-  check out a local or remote branch, start a new branch, merge a branch in,
-  rebase onto it, rename it or delete it. An unmerged branch is deleted only
-  after a second question.
-- The git log's commit menu can start a branch at a commit or cherry-pick it.
-- [Stash](review.md#stash)... in Changes puts your changes aside with a
-  message, and the Stashes tab pops, applies or drops them.
-- A merge, rebase or cherry-pick that
-  [stops for conflicts](review.md#when-git-stops-for-conflicts) opens the
-  conflict tabs, and the card in Changes continues or aborts it.
-- Local history keeps a copy of every file these actions may write over.
+- [A debugger for Go](editor.md#debugging-go). A run configuration whose
+  command is `go run` or `go test` has Debug beside Run, which runs it under
+  Delve (`dlv`, installed separately). Set breakpoints in the gutter or with
+  Ctrl+F8, then step, continue, pause, and read the call stack, variables
+  and watches.
+- Breakpoints can have a condition, a hit count, or a log message that
+  writes to the debug terminal instead of stopping. Run to cursor and
+  Evaluate work while the program is stopped.
+- [A test runner for Go](editor.md#running-go-tests) shows each package,
+  test and subtest with its result, time and output. Rerun everything, the
+  test chosen or the failed ones, and run or debug one test from the mark
+  beside `func TestX`.
+
+## Git
+
+- [Conflicts](review.md#when-git-stops-for-conflicts) open in a merge
+  editor: yours, the result and theirs side by side, with buttons in the
+  gutter to take a side or both.
+- [Interactive rebase](review.md#interactive-rebase) from the git log
+  reorders, rewords, squashes, fixes up or drops your commits. Commits
+  already pushed are rewritten only after a second question.
+- [Push...](review.md#push) shows what a push sends and where. After an
+  amend or a rebase of pushed commits, it offers only a force push with
+  lease, which is refused if the remote moved.
+- Revert a commit, reset the branch to a commit, show a file as a commit
+  had it, and [stage or revert single lines](review.md#stage-unstage-and-revert-part-of-a-file).
 
 ## Editor
 
-- [Rename](language-servers.md#rename) (Shift+F6) shows every file and line
-  it will change first, then saves them, so local history keeps each earlier
-  version.
-- Alt+Enter (Ctrl+Enter or Option+Enter on a Mac) offers the language
-  server's refactorings and Organize imports as well as
-  [quick fixes](language-servers.md#quick-fixes-signatures-and-inlay-hints).
-  Signature help shows a call's parameters as you type, and inlay hints can
-  be turned on under Settings, Editor.
-- [Ctrl+D duplicates](editor.md#lines-and-selections) the line or selection,
-  Alt+Shift+Up and Down move the line, and Alt+Shift+Right and Left extend
-  and shrink the selection.
-- [Sticky lines](editor.md#sticky-lines-and-the-breadcrumb) keep the start
-  of the blocks you are in at the top, and each name in the breadcrumb goes
-  to its declaration.
-- Moving the caret in a large file is several times quicker.
-
-## Phone and remote
-
-- The window that typed into a terminal last
-  [sets its size](phone.md#one-terminal-in-two-windows). Opening a session
-  on the phone no longer resizes it on the desktop.
-- Each paired machine has its own
-  [notifications](phone.md#notifications). A tap opens the machine that sent
-  it, and they clear once nothing there waits. None is sent for a session
-  you have on screen.
-- The [phone's terminal](phone.md#the-terminal) can select and copy text,
-  find, rename and end a session, and has Ctrl, Backspace and New line keys.
-- A phone that cannot reach its machine can choose another machine or
-  forget it, and reconnects at once after waking or changing network.
+- [Go to implementations, type definition, call and type
+  hierarchies](language-servers.md#going-round-the-code), and quick
+  documentation.
+- The [Problems window](language-servers.md#problems) (Alt+6) lists every
+  problem the language servers report, and F2 and Shift+F2 move between
+  them in the editor.
+- [Live templates](editor.md#live-templates): type an abbreviation and press
+  Tab. Go and TypeScript have built-in ones, and you can add your own in
+  Settings.
+- Shift twice also finds settings and symbols.
 
 ## Also
 
-- The file tree, Structure and the session list are each one Tab stop, with
-  the arrow keys inside, and screen readers hear the trees as trees.
-- A tool window's shortcut moves the focus into it, and pressed again puts
-  the focus back.
+- Every new view works from the keyboard, and screen readers hear where the
+  debugger stopped, test results and each conflict taken.
 
 The full list is in
 [the changes file](https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md).

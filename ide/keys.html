@@ -54,7 +54,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.7</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.8</a></li>
       
     </ol>
   </div>
@@ -94,7 +94,7 @@ Macs, and one made on Windows or Linux applies there.</p>
 </thead>
 <tbody>
 <tr>
-<td>Search files, sessions and actions</td>
+<td>Search files, sessions, actions, settings and symbols</td>
 <td>Ctrl+P, or Shift twice</td>
 <td>Cmd+P, or Shift twice</td>
 </tr>
@@ -127,6 +127,11 @@ Macs, and one made on Windows or Linux applies there.</p>
 <td>Team</td>
 <td>Alt+5</td>
 <td>Cmd+Option+5</td>
+</tr>
+<tr>
+<td>Problems</td>
+<td>Alt+6</td>
+<td>Cmd+Option+6</td>
 </tr>
 <tr>
 <td>Structure</td>
@@ -162,6 +167,16 @@ Macs, and one made on Windows or Linux applies there.</p>
 <td>Run the last configuration again</td>
 <td>Alt+F10</td>
 <td>Cmd+F10</td>
+</tr>
+<tr>
+<td>Run to cursor, while debugging</td>
+<td>Alt+F9</td>
+<td>Cmd+F9</td>
+</tr>
+<tr>
+<td>Evaluate expression, while debugging</td>
+<td>Alt+F8</td>
+<td>Cmd+Option+F8</td>
 </tr>
 <tr>
 <td>Back</td>
@@ -205,12 +220,13 @@ Macs, and one made on Windows or Linux applies there.</p>
 </tr>
 </tbody>
 </table>
-<p>On macOS the app writes Option as Alt. No Mac default uses Option alone, so
-Option keeps typing characters such as the en dash. While a terminal has the focus, it gets
-every key except Files to Team, Structure, Show or hide terminal, the next and
+<p>On macOS the app writes Option as Alt. No Mac default uses Option with a letter,
+digit or punctuation key, so Option keeps typing characters such as the en
+dash. While a terminal has the focus, it gets
+every key except Files to Problems, Structure, Show or hide terminal, the next and
 previous session that needs you, and Run the last configuration again, which
 work from a terminal too.</p>
-<p>The keys for Files to Team and Structure move the focus into the window they
+<p>The keys for Files to Problems and Structure move the focus into the window they
 show. Pressed again while the focus is there, they hide it and put the focus
 back where it was. Worktrees is a tab, so its key puts the focus back and
 leaves the tab open. In the file tree, Structure and the session and team
@@ -278,9 +294,34 @@ row you left. Type the start of a name to go to it.</p>
 <td>Cmd+B</td>
 </tr>
 <tr>
+<td>Go to implementations</td>
+<td>Ctrl+Alt+B</td>
+<td>Ctrl+Shift+I</td>
+</tr>
+<tr>
+<td>Go to type definition</td>
+<td>Ctrl+Alt+Shift+B</td>
+<td>Ctrl+Shift+B</td>
+</tr>
+<tr>
 <td>Find usages</td>
 <td>Alt+F7</td>
 <td>Option+F7</td>
+</tr>
+<tr>
+<td>Call hierarchy</td>
+<td>Ctrl+Alt+H</td>
+<td>Ctrl+Shift+H</td>
+</tr>
+<tr>
+<td>Type hierarchy</td>
+<td>Ctrl+Alt+Shift+H</td>
+<td>Ctrl+Shift+T</td>
+</tr>
+<tr>
+<td>Quick documentation</td>
+<td>Ctrl+Alt+Q</td>
+<td>Ctrl+J</td>
 </tr>
 <tr>
 <td>Rename a symbol</td>
@@ -317,15 +358,48 @@ row you left. Type the start of a name to go to it.</p>
 <td>Alt+Shift+Left</td>
 <td>Option+Down</td>
 </tr>
+<tr>
+<td>Next or previous problem in the file</td>
+<td>F2 or Shift+F2</td>
+<td>F2 or Shift+F2</td>
+</tr>
+<tr>
+<td>Write the live template before the caret, then go to its next or previous field</td>
+<td>Tab, then Tab or Shift+Tab</td>
+<td>Tab, then Tab or Shift+Tab</td>
+</tr>
+<tr>
+<td>Set or clear a breakpoint</td>
+<td>Ctrl+F8</td>
+<td>Cmd+F8</td>
+</tr>
+<tr>
+<td>Give the line's breakpoint a condition, hit count or log message</td>
+<td>Ctrl+Shift+F8</td>
+<td>Cmd+Shift+F8</td>
+</tr>
+<tr>
+<td>Run or debug the test the caret is in</td>
+<td>Ctrl+Shift+F10 or Ctrl+Shift+F9</td>
+<td>Ctrl+Shift+R or Ctrl+Shift+D</td>
+</tr>
+<tr>
+<td>Next or previous conflict, in the merge editor</td>
+<td>Ctrl+F7 or Ctrl+Shift+F7</td>
+<td>Cmd+F7 or Cmd+Shift+F7</td>
+</tr>
 </tbody>
 </table>
 <p>On Windows and Linux, Alt+J is the editor's while the editor has the focus.
 Anywhere else it goes to the next session that needs you. If you move that
 shortcut to other keys, the editor keeps Alt+J. On a Mac, where Option with a
 letter types a character, the editor uses Ctrl+G instead. Where Flockdeck has a window of its own, as an
-installed app, Ctrl+W and Ctrl+Shift+W also extend and shrink the selection. In
-a browser tab, Ctrl+W closes the tab. <a href="editor.html">Editing</a> has more on carets,
+installed app, Ctrl+W and Ctrl+Shift+W (Cmd+W and Cmd+Shift+W on a Mac) also
+extend and shrink the selection. In a browser tab, that key closes the tab. <a href="editor.html">Editing</a> has more on carets,
 folding and formatting.</p>
+<p>While a program being debugged is stopped, F9 continues, F8 steps over, F7
+steps into and Shift+F8 steps out, from anywhere in the window. <a href="editor.html#debugging-go">Debugging
+Go</a> has more.</p>
 <h2 id="menus">Menus</h2>
 <p>Right-click opens Flockdeck's own menu, not the browser's: in the editor, on
 tabs, files, Changes rows, worktrees, sessions, projects, terminals and text
