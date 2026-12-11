@@ -10,8 +10,8 @@ The menu on a file or folder in the tree has New file, New file from a
 template, New folder, Copy, Paste, Duplicate, Rename and Delete. On a row,
 Ctrl+C copies, Ctrl+V pastes into its folder and Ctrl+D duplicates it (Cmd
 on a Mac), F2 renames and Delete deletes. A copy whose name is taken is
-named like "a copy.txt". Copying leaves out git's own folders, and refuses
-a folder that holds a link.
+named like "a copy.txt". Copying leaves out git's own folders, and is
+refused for a link, or a folder that holds one.
 
 Drag a row onto a folder, or onto a file in it, to move it there. Renaming
 or moving a file or folder asks the language servers what else has to
