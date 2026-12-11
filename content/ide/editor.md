@@ -27,6 +27,28 @@ folder, a Go test file, a TypeScript module, or one of your
 [Local history](#local-history) keeps every file of a folder that is moved,
 copied or deleted, so you can put each one back.
 
+## Comparing files and folders
+
+To compare two files, choose Select for compare in the tree's menu on one,
+then "Compare with" and its name on the other. They open side by side, the
+one picked first on the left, with any unsaved changes. Both sides are read
+only; Open above them opens either file to change it.
+
+"Compare with clipboard", in the tree's menu on a file and in the editor's
+menu, puts the file beside the text on the clipboard. The browser may ask
+whether the page can read the clipboard. The clipboard's text is kept only
+while the window is open, and at most 5 MB of it.
+
+Folders compare the same way. The comparison lists, folder by folder, each
+file that one folder has and the other does not, and each file in both whose
+contents differ. Click a changed file to open it beside its namesake, or an
+added or removed one to open it. Git's own folders are left out. Links are
+left out and counted. Each folder can hold up to 10000 files. Files of the
+same size are read to tell them apart, up to 256 MB in all, and any after
+that are listed as "Same size, not read".
+
+A comparison closes when either side is moved or deleted.
+
 ## Several carets
 
 - Alt+click adds a caret.
