@@ -200,6 +200,24 @@ a function in the program.
 Debugging needs an Owner device. A Watch device shows no breakpoints and
 offers no Debug.
 
+## Running Go tests
+
+A run configuration whose command is `go test` has Test beside Run and Debug.
+Test runs it in the Tests view of the dock, which lists each package, test
+and subtest with a tick, a cross or a dash for passed, failed or skipped, and
+how long it took. "Show passed" hides the tests that passed.
+
+Click a test to see its output. A file and line in it, such as
+`parse_test.go:42`, opens the file at that line. Rerun runs everything again,
+or the test you clicked. Rerun failed runs only the tests that failed: in a
+table test, only the failed rows. Stop ends a run.
+
+In a `_test.go` file, each test function has a green mark left of its line.
+Click it to run or debug that test. Ctrl+Shift+F10 runs the test the caret is
+in, and Ctrl+Shift+F9 debugs it (Ctrl+Shift+R and Ctrl+Shift+D on a Mac).
+
+Running tests needs an Owner device. A Watch device has no Tests view.
+
 ## Local history
 
 The host keeps earlier versions of the text files in your open projects, on

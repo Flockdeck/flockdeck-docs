@@ -60,7 +60,12 @@ These keys work while the editor has the focus, and cannot be changed.
 | Fold or unfold every block | Ctrl+Shift+- or Ctrl+Shift+= | Cmd+Shift+- or Cmd+Shift+= |
 | Reformat the selection, or the file | Ctrl+Alt+L | Ctrl+Shift+L |
 | Go to definition | Ctrl+B | Cmd+B |
+| Go to implementations | Ctrl+Alt+B | Ctrl+Shift+I |
+| Go to type definition | Ctrl+Alt+Shift+B | Ctrl+Shift+B |
 | Find usages | Alt+F7 | Option+F7 |
+| Call hierarchy | Ctrl+Alt+H | Ctrl+Shift+H |
+| Type hierarchy | Ctrl+Alt+Shift+H | Ctrl+Shift+T |
+| Quick documentation | Ctrl+Alt+Q | Ctrl+J |
 | Rename a symbol | Shift+F6 | Shift+F6 |
 | Quick fixes and refactorings | Alt+Enter | Ctrl+Enter or Option+Enter |
 | Show the parameters of the call | Ctrl+Shift+Space | Cmd+Shift+Space |
@@ -69,6 +74,7 @@ These keys work while the editor has the focus, and cannot be changed.
 | Extend the selection | Alt+Shift+Right | Option+Up |
 | Shrink the selection | Alt+Shift+Left | Option+Down |
 | Set or clear a breakpoint | Ctrl+F8 | Cmd+F8 |
+| Run or debug the test the caret is in | Ctrl+Shift+F10 or Ctrl+Shift+F9 | Ctrl+Shift+R or Ctrl+Shift+D |
 | Next or previous conflict, in the merge editor | Ctrl+F7 or Ctrl+Shift+F7 | Cmd+F7 or Cmd+Shift+F7 |
 
 On Windows and Linux, Alt+J is the editor's while the editor has the focus.
