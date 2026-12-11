@@ -34,6 +34,19 @@ undone, and closed projects reopened. Update from v1.0.11 as usual.
   and when [the port is taken](first-run.md#the-port-is-taken), each with
   what to do next.
 
+## Sessions come back
+
+- [Sessions come back](sessions.md) however Flockdeck stops: after Quit
+  Flockdeck, Ctrl+C, signing out, shutting down the computer, an update or a
+  crash, the sessions that were running start again the next time it starts,
+  each in its conversation. A session you ended stays ended.
+- Flockdeck [starts in the background when you sign in](settings.md#startup),
+  with no window, so your sessions are back after a restart of the computer.
+  Turn it off in Settings, General, "Start Flockdeck when you sign in", or with
+  `flockdeck autostart off`.
+- Settings, Updates has "Quit Flockdeck" in place of "Stop every session and
+  quit", and the settings page "Appearance, keys, terminal" is now General.
+
 ## Faster over the relay
 
 - The phone and the remote client send their first reads together. On a
@@ -94,6 +107,11 @@ undone, and closed projects reopened. Update from v1.0.11 as usual.
 
 ## Projects and search
 
+- A project folder can hold several git repositories, such as a folder of
+  related clones. Git features work on the repository of the file open, or
+  the one picked in Changes, and Worktrees, the conflict forecast, search and
+  local history cover each repository. A project that is one repository works
+  as before.
 - [Replace in files](editor.md#replace-in-files) has Undo replace, which puts
   each file back as it was just before. A file written since, by anything, is
   left alone, and the notice says which.

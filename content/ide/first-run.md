@@ -257,9 +257,9 @@ It refuses an address other machines could reach.
    both only for sessions started after you turn the switch on.
 
 8. Settings. Settings is the top one of the icons at the bottom left, above
-   Problems, TODO, Bookmarks, Tests, Debug and the terminal. Its sections are Appearance,
-   keys, terminal; Live templates; Claude and API keys; Notifications; Remote and account; Devices; Audit log;
-   Updates; Help and logs. You can change the shortcuts here.
+   Problems, TODO, Bookmarks, Tests, Debug and the terminal. Its sections are General,
+   Live templates, Claude and API keys, Notifications, Remote and account, Devices, Audit log,
+   Updates, and Help and logs. You can change the shortcuts here.
 
 9. Shortcuts. F1 opens the list of keyboard shortcuts. Shift twice, or
    Ctrl+P, searches files, sessions, actions, settings and symbols. Alt+1 to Alt+5 open Files,

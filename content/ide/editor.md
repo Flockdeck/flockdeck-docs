@@ -30,7 +30,7 @@ wherever it is, with the focus in it.
 
 Each device keeps its own layout, which is there the next time Flockdeck
 opens. Reset layout, in a pane's Options, in Search, and in Settings under
-"Appearance, keys, terminal", puts every pane back where it started. The
+General, puts every pane back where it started. The
 phone keeps its own layout.
 
 ## The file tree
