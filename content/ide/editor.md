@@ -209,8 +209,9 @@ how long it took. "Show passed" hides the tests that passed.
 
 Click a test to see its output. A file and line in it, such as
 `parse_test.go:42`, opens the file at that line. Rerun runs everything again,
-or the test you clicked. Rerun failed runs only the tests that failed: in a
-table test, only the failed rows. Stop ends a run.
+or the test you clicked. Rerun failed runs again each test that had a
+failure, with all its subtests. When only one subtest failed, it runs that
+subtest on its own. Stop ends a run.
 
 In a `_test.go` file, each test function has a green mark left of its line.
 Click it to run or debug that test. Ctrl+Shift+F10 runs the test the caret is
