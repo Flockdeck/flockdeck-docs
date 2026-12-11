@@ -171,6 +171,13 @@ Keep yours keeps your side, or your commit for a submodule, and Keep theirs
 keeps theirs. Each shows only where that side still has the file. For a file,
 Delete the file is there too.
 
+On the [phone](phone.md), Resolve conflict on a conflicted file in Review opens
+it, and so does a merge that stops on a conflict. In place of the merge editor,
+each block shows its sides one under another, each with Keep, and Keep both
+below them. Take whole and Apply work as on the computer, and so do the
+buttons for a file with no text to merge. To edit the result by hand, or to
+resolve a block whose sides git wrote unclearly, use a computer.
+
 Resolve each file, then:
 
 - for a merge, a cherry-pick or a revert, commit as usual: every staged file
