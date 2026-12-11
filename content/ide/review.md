@@ -361,6 +361,20 @@ replaced.
 "Recent messages" lists the last 20 messages committed in the project, by
 their first line. Pick one to put it back in the box.
 
+## What a session did on its branch
+
+"What it did on its branch", in a session's menu, opens a tab with the work on
+the session's branch that the project folder's branch does not have yet:
+
+- its commits, newest first, the last 20 of them;
+- each file it changed, with the lines added and removed;
+- how the checks went on the branch's latest commit, or which commit they ran on
+  when it is an earlier one.
+
+Branch diff opens the whole diff under Review, and Merge... opens the merge
+beside it. A session in another project switches the window to that project
+first. A Watch device sees the summary and the diff, but not Merge....
+
 ## Comments for a session
 
 Review the diff the way you would review a colleague's, then hand the comments
