@@ -1,74 +1,76 @@
-# Release notes for v1.0.6
+# Release notes for v1.0.7
 
-This release adds run configurations, navigation, a TODO view, file structure
-and comparing with a branch, and polishes committing. It also fixes security
-problems, three of them present in every earlier 1.0 release. Update from
-v1.0.5 as usual.
+This release adds branch and stash actions, rename with a preview,
+refactorings and signature help, more of the editor's JetBrains keys and a
+better phone. It also closes security gaps in merging, committing and phone
+notifications. Update from v1.0.6 as usual.
 
 ## Security
 
-- With usage reading on, Flockdeck passed a status line command from a
-  project's own `.claude` settings to Claude Code, so a cloned repository's
-  command could run before anyone trusted the folder. Only your own status
-  line, from your user settings, is used now.
-- Copied text pasted into a terminal can no longer end the paste early and
-  press keys. A paste keeps no control characters but tab and line breaks.
-- Listing what a helper changed no longer runs a clean filter that the
-  repository's own git configuration names.
-- Only a computer on the account can
-  [delete the account](pairing.md#deleting-the-account). A device connected
-  through the relay cannot.
+- Merging, and the new branch, stash, cherry-pick and rebase actions, no
+  longer run a checkout filter, merge driver or signing program that the
+  repository's own git configuration names. Commit and Amend no longer run a
+  signing program named there. Each is refused with the setting named, and
+  the same programs in your own global configuration are still used.
+- A watching device can no longer stop the notifications your other devices
+  get, by saying it has a session on screen.
+- A language server's answer to rename, a quick fix, signature help or inlay
+  hints is size-checked before it is read.
 
 [Security and encryption](security.md) has more.
 
-## Running and navigating
+## Branches and stash
 
-- [Run configurations](editor.md#run-configurations): named commands for a
-  project, each run in a new terminal from the Run configurations tab or the
-  search box. Alt+F10 runs the last one again. Flockdeck keeps them, and never
-  reads them from a repository.
-- [Back and Forward](editor.md#back-forward-and-recent-places) (Alt+- and
-  Alt+=, or Cmd+[ and Cmd+] on a Mac) through the places you jumped to, recent
-  files (Ctrl+E) and recent locations (Ctrl+Shift+E).
-- [Bookmarks](editor.md#bookmarks) (Ctrl+F2), which stay on their line as you
-  edit.
-- [Structure](editor.md#structure-and-go-to-symbol) (Alt+7, or Cmd+Shift+7 on
-  a Mac) lists the open file's symbols as a tree, and Go to symbol
-  (Alt+Shift+N) searches the project's.
-- A [TODO view](editor.md#todo) lists the TODO, FIXME, HACK and XXX comments
-  in a project.
+- The branch name at the foot of Changes opens [Branches](review.md#branches):
+  check out a local or remote branch, start a new branch, merge a branch in,
+  rebase onto it, rename it or delete it. An unmerged branch is deleted only
+  after a second question.
+- The git log's commit menu can start a branch at a commit or cherry-pick it.
+- [Stash](review.md#stash)... in Changes puts your changes aside with a
+  message, and the Stashes tab pops, applies or drops them.
+- A merge, rebase or cherry-pick that
+  [stops for conflicts](review.md#when-git-stops-for-conflicts) opens the
+  conflict tabs, and the card in Changes continues or aborts it.
+- Local history keeps a copy of every file these actions may write over.
 
-## Git and review
+## Editor
 
-- [Compare with branch](review.md#compare-with-a-branch-or-commit) shows a
-  file as a branch or commit has it beside your working copy.
-- The [git log](review.md#git-log) has a branch picker, and shows which
-  session made a commit.
-- [Amend the last commit](review.md#amend-and-recent-messages) from Changes,
-  with a warning when it is already pushed. A menu offers your recent commit
-  messages, and [several checked files revert](review.md#revert-files)
-  together.
-- [Local history](editor.md#local-history) now keeps changes made in a shell,
-  and credits a change made by a session's Bash command to that session.
-- Python is formatted with [ruff](language-servers.md#install), when it is
-  installed.
+- [Rename](language-servers.md#rename) (Shift+F6) shows every file and line
+  it will change first, then saves them, so local history keeps each earlier
+  version.
+- Alt+Enter (Ctrl+Enter or Option+Enter on a Mac) offers the language
+  server's refactorings and Organize imports as well as
+  [quick fixes](language-servers.md#quick-fixes-signatures-and-inlay-hints).
+  Signature help shows a call's parameters as you type, and inlay hints can
+  be turned on under Settings, Editor.
+- [Ctrl+D duplicates](editor.md#lines-and-selections) the line or selection,
+  Alt+Shift+Up and Down move the line, and Alt+Shift+Right and Left extend
+  and shrink the selection.
+- [Sticky lines](editor.md#sticky-lines-and-the-breadcrumb) keep the start
+  of the blocks you are in at the top, and each name in the breadcrumb goes
+  to its declaration.
+- Moving the caret in a large file is several times quicker.
 
-## Account and phone
+## Phone and remote
 
-- Settings, "Remote and account", Delete account, and
-  `flockdeck remote delete-account`
-  [delete your relay account](pairing.md#deleting-the-account).
-- On a [phone](phone.md), a file has Local history and Git history buttons.
-- A [long press](keys.md#menus) opens the app's menu on touch screens.
+- The window that typed into a terminal last
+  [sets its size](phone.md#one-terminal-in-two-windows). Opening a session
+  on the phone no longer resizes it on the desktop.
+- Each paired machine has its own
+  [notifications](phone.md#notifications). A tap opens the machine that sent
+  it, and they clear once nothing there waits. None is sent for a session
+  you have on screen.
+- The [phone's terminal](phone.md#the-terminal) can select and copy text,
+  find, rename and end a session, and has Ctrl, Backspace and New line keys.
+- A phone that cannot reach its machine can choose another machine or
+  forget it, and reconnects at once after waking or changing network.
 
 ## Also
 
-- The app starts faster, and an idle host uses about a quarter of the
-  processor time it did.
-- If one of the host's own files is damaged, the host moves it aside and
-  starts, instead of not starting.
-- Screen readers hear more of what Replace in files, the git log and the
-  review views do.
+- The file tree, Structure and the session list are each one Tab stop, with
+  the arrow keys inside, and screen readers hear the trees as trees.
+- A tool window's shortcut moves the focus into it, and pressed again puts
+  the focus back.
 
 The full list is in
 [the changes file](https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md).
