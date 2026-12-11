@@ -4,23 +4,24 @@ Open the pairing link on the phone and follow [pairing and roles](pairing.md).
 On a narrow screen Flockdeck has its own layout, with tabs for Sessions, Start,
 Review, Files and More. Sessions lists what needs you and opens each session's
 terminal. A session whose worktree git predicts will conflict with another's,
-or with the project folder's branch, says so under its name. On Review, tap a line's number in a diff to leave a comment for the
-session, as described in [git and review](review.md#comments-for-a-session).
-Review also has Commit, Push..., Pull and Branches..., where you switch
-branches and push or delete tags. Once a pull has asked whether to merge or
-rebase, Review says which it does, with Ask again. A device with the Watch
-role cannot answer or type.
+or with the project folder's branch, says so under its name. On Review, tap a
+line's number in a diff to leave a comment for the session, as described in
+[git and review](review.md#comments-for-a-session). Review also has Commit,
+Push..., Pull and Branches..., where you switch branches and push or delete
+tags. Once a pull has asked whether to merge or rebase, Review says which it
+does, with Ask again. A device with the Watch role cannot answer or type.
 
 Under Worktrees, Review lists each worktree with its state, how many commits
 its branch is behind the project folder's branch, and whether it merges cleanly
-now. At 20 or more commits behind it is marked stale. Rebase onto the project's branch replays the worktree's commits on top
-of it. With a session running in the worktree, it asks a second time, since
-the files change under the session. Remove... deletes the worktree's folder and
-says which ignored files, which git does not keep, go with it. For a merged
-branch it offers Remove with branch, or Remove, keep branch. These are the
-same confirmations as on the computer, and need an Owner device. Below the
-list, name a new branch and press Create worktree to make one, and Prune
-drops git's record of worktrees whose folders are gone.
+now. At 20 or more commits behind it is marked stale. Rebase onto the project's
+branch replays the worktree's commits on top of it. With a session running in
+the worktree, it asks a second time, since the files change under the session.
+Remove... deletes the worktree's folder and says which ignored files, which git
+does not keep, go with it. For a merged branch it offers Remove with branch, or
+Remove, keep branch. These are the same confirmations as on the computer, and
+need an Owner device. Below the list, name a new branch and press Create
+worktree to make one, and Prune drops git's record of worktrees whose folders
+are gone.
 
 A file opened from Files has two buttons at the top. Local history lists the
 versions the host kept of it, as [local history](editor.md#local-history) does
