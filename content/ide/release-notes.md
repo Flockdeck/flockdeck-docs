@@ -3,9 +3,11 @@
 This release forecasts conflicts between worktrees, gives each branch its
 place in the merge order, shows where a merge would conflict before you make
 it, and lets you rebase a worktree or remove it with its branch, from the
-computer or the phone. Search and Replace in files take
-a file mask. It also fixes git in less common repositories, and settings
-shared between versions. Update from v1.0.10 as usual.
+computer or the phone. Reviewing an agent's branch gains viewed marks, undoing
+one change, and comments that stay once sent, and a session's menu shows what
+it did on its branch. Search and Replace in files take a file mask. It also
+fixes git in less common repositories, and settings shared between versions.
+Update from v1.0.10 as usual.
 
 ## Worktrees
 
@@ -29,6 +31,25 @@ shared between versions. Update from v1.0.10 as usual.
   passed, failed, are running and have not run, and says when they ran on
   an earlier commit than the one to merge.
 
+## Review
+
+- In [an agent's branch diff](review.md#review-an-agents-branch), tick Viewed
+  on a file once you have read it. It folds away, the diff counts the files
+  viewed, and the mark lasts on this device until the agent changes the file
+  again.
+- "Undo this change..." on a change in the branch diff puts those lines back
+  in the agent's worktree as an uncommitted change the agent sees. With a
+  session running there, it asks a second time.
+- [Review comments](review.md#comments-for-a-session) sent to a session stay
+  on their lines, saying which session they went to and when, and can be
+  resolved or reopened. Only drafts are sent.
+- ["What it did on its branch"](review.md#what-a-session-did-on-its-branch),
+  in a session's menu, shows the session's commits, each file it changed with
+  the lines added and removed, and how the checks went, with the branch diff
+  and the merge a step away. A Watch device can see it too.
+<!-- feat/review-diff: add "Not committed yet" and the per-file cut here once
+it lands. -->
+
 ## Search
 
 - [Search and Replace in files](editor.md#replace-in-files) take a file
@@ -41,7 +62,10 @@ shared between versions. Update from v1.0.10 as usual.
   behind, and how it merges. It can rebase a worktree, remove it, make a new
   one and prune stale entries, with the same confirmations as the computer.
 - A session row on the phone says when its worktree is predicted to
-  conflict.
+  conflict, and Branch beside it shows what the session did on its branch.
+- Show the diff, under a merge card on Review, opens the branch's diff as the
+  computer has it, with viewed marks, comments and undo. Its Viewed and Undo
+  buttons are a finger's size, and long names wrap.
 
 ## Fixes
 
@@ -83,6 +107,29 @@ shared between versions. Update from v1.0.10 as usual.
   filter changed.
 - Stash this file... names the file in its dialog.
 - A comparison with a branch is read again when a commit moves that branch.
+- The branch pick in the git log and the comparisons lists a branch made or
+  deleted while it is open.
+- A name that git could read as two things, such as a branch named like a
+  commit's short id, or a tag and a branch with one name, is refused with
+  both readings named, instead of acting on whichever git takes first.
+- Merging or rebasing onto a branch takes the branch even where a tag has
+  its name, and a remote branch can be checked out when a tag shares its
+  name.
+- Copy refuses a folder that holds Flockdeck's state folder, also when a
+  link leads to it, as Rename does.
+- Continuing a rebase whose todo list is larger than 16 MB is refused, with
+  a message to finish it in a terminal, so the whole list is always
+  checked.
+- A window with many busy sessions asks the host for less: views of the
+  same merge or checks share one read, a burst of git changes is read again
+  once rather than once per change, and a merge card scrolled out of view
+  waits until it is shown.
+- The dialog for pruning stale worktrees spells out control and direction
+  characters in the folder names it lists.
+- A commit's short id has the same length everywhere, so the merge card and
+  its checks name a commit as the git log does.
+- The phone's Review counts the project's checks as the computer does, by
+  check rather than by run.
 
 The full list is in
 [the changes file](https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md).
