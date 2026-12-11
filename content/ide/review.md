@@ -27,6 +27,22 @@ this commit" and Compare with the working copy. "Show the file at this
 commit" opens the file read only as that commit had it, under its name then
 if it has been renamed since.
 
+"Filter by author", "Filter by message" and "Filter by path", above the
+commits, narrow the log. Author and message match their text anywhere,
+ignoring case. The path keeps to a file or folder; "Show git history" in a folder's menu in the file tree opens the
+log of everything under it. A narrowed log does not offer Undo commit,
+Reset or Rebase.
+
+"Undo last commit...", under the commit box, and "Undo commit..." on the
+newest commit of the log, take the last commit off the branch and leave its
+changes staged, with its message back in the commit box. A merge commit or
+the first commit cannot be undone this way.
+
+"Compare with the working tree", on a commit of the log, and "Compare with
+branch...", under the commit box, list the files of the working tree that
+differ from that commit or branch. Click one to open it beside the working
+copy. Files not yet in git are not listed.
+
 A commit opens in a tab with its author, date, message and the files it
 changed. Click a file for the diff of that commit, or "Compare with working
 copy" beside it for the file at that commit next to the working copy.
@@ -175,6 +191,49 @@ Stashes, beside it, opens a tab listing the stashes, newest first:
 
 If the changes conflict with the files now, the conflicts open as they do for
 a merge, and a popped stash is kept until you pop or drop it again.
+
+"Stash this file...", in the menu of a row in Changes, stashes only that
+file's changes. On a ticked row, when several are ticked, it reads "Stash 3
+checked files..." and stashes all of them.
+
+"To branch..." on a stash makes a new branch at the commit the stash was
+made on, switches to it, and applies the stash there, where it cannot
+conflict with later commits. The stash is deleted once it applies.
+
+## Ignore files
+
+"Add to .gitignore", in the file tree's menu and on a file in Changes that
+is not yet in git, adds a line to the checkout's .gitignore that matches
+only that file or folder. The .gitignore is made if there is none, and
+local history keeps it as it was. A file git already tracks stays tracked.
+If .gitignore has unsaved changes, save them first.
+
+## Patches
+
+"Copy as patch", in the menu of a row in Changes, copies that file's
+changes as a patch; on a ticked row, "Copy 3 checked files as a patch"
+copies all of them. Files not yet in git are
+left out.
+
+"Apply patch from clipboard...", under the commit box, and "Apply patch..."
+on a .patch or .diff file in the file tree, first say which files the patch
+changes, then apply it when you confirm. A patch applies whole or not at
+all, and local history keeps each file first. A patch that makes or changes
+a link or a submodule, or that changes a file outside the checkout, in
+git's own folder, or through a link, is refused. Applying a patch needs an
+Owner device.
+
+## Bisect
+
+Bisect finds the commit that brought in a fault. In the git log, pick a
+commit without the fault and choose "Bisect from here as good". The newest
+commit counts as bad. Git checks out a commit halfway between, and Changes
+shows it with how many commits are left. Test it, then mark it Good, Bad,
+or Skip if it cannot be tested. When the first bad commit is found, Changes
+names it, with a link to show it. End bisect goes back to where you started.
+
+Commits are only marked by hand here. A bisect started in a terminal with
+other words for good and bad is shown, and is marked in the terminal.
 
 ## Compare with a branch or commit
 
