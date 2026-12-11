@@ -79,7 +79,8 @@ Tick "Amend last commit" under the commit box to replace the last commit
 instead of adding one. An empty box fills with the last commit's message.
 The ticked files are added to the commit; with none ticked, only the message
 changes. If the last commit is already on a remote branch, the box says which:
-the amended commit is a new one, so pushing it there needs a force push. If
+the amended commit is a new one, so Push refuses it there, and only a force
+push from a terminal replaces it. If
 another commit lands first, the amend is refused, so the wrong commit is never
 replaced.
 
