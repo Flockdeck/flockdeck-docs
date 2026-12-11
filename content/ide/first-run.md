@@ -234,9 +234,9 @@ It refuses an address other machines could reach.
    line". Limits show for Pro and Max sign-ins and cost only with an API key,
    both only for sessions started after you turn the switch on.
 
-8. Settings. Settings is the top one of the three icons at the bottom left,
-   above TODO and the terminal. Its sections are Appearance, keys, terminal;
-   Claude and API keys; Notifications; Remote and account; Devices; Audit log;
+8. Settings. Settings is the top one of the icons at the bottom left, above
+   Problems, TODO, Tests, Debug and the terminal. Its sections are Appearance,
+   keys, terminal; Live templates; Claude and API keys; Notifications; Remote and account; Devices; Audit log;
    Updates; Help and logs. You can change the shortcuts here.
 
 9. Shortcuts. F1 opens the list of keyboard shortcuts. Shift twice, or
