@@ -55,12 +55,13 @@ Update from v1.0.10 as usual.
 
 - [Search and Replace in files](editor.md#replace-in-files) take a file
   mask: globs separated by commas, such as `*.go, !vendor/`, where `!`
-  leaves files out. Each project keeps its mask.
+  leaves files out. So does the search in the phone's Files. Each project
+  keeps its mask.
 
 ## Phone
 
 - The [phone's](phone.md) Review shows each worktree's state, how far it is
-  behind, and how it merges. It can rebase a worktree, remove it, make a new
+  behind, how it merges, and which branches can land first. It can rebase a worktree, remove it, make a new
   one and prune stale entries, with the same confirmations as the computer.
 - A session row on the phone says when its worktree is predicted to
   conflict, and Branch beside it shows what the session did on its branch.

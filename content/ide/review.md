@@ -429,7 +429,8 @@ the session's branch that the project folder's branch does not have yet:
 
 Branch diff opens the whole diff under Review, and Merge... opens the merge
 beside it. A session in another project switches the window to that project
-first. A Watch device sees the summary and the diff, but not Merge....
+first. A Watch device sees the summary, but not Branch diff or Merge..., which
+need an Owner device.
 
 ## Comments for a session
 

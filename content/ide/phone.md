@@ -16,7 +16,8 @@ A device with the Watch role cannot answer or type.
 
 Under Worktrees, Review lists each worktree with its state, how many commits
 its branch is behind the project folder's branch, and whether it merges cleanly
-now. At 20 or more commits behind it is marked stale. Rebase onto the project's
+now, and above the list it names the branches that can land first without
+breaking another. At 20 or more commits behind it is marked stale. Rebase onto the project's
 branch replays the worktree's commits on top of it. With a session running in
 the worktree, it asks a second time, since the files change under the session.
 Remove... deletes the worktree's folder and says which ignored files, which git
@@ -30,6 +31,10 @@ Each worktree with commits to merge has a merge card on Review. Show the diff,
 under it, opens the branch's diff as the computer has it: mark files viewed,
 comment on lines, and undo a change, as described in
 [reviewing an agent's branch](review.md#review-an-agents-branch).
+
+The search at the top of Files finds file names and text. The File mask field
+under it keeps the search to some files, with the same globs as the
+computer's [search](editor.md#replace-in-files), such as `*.go, !vendor/`.
 
 A file opened from Files has two buttons at the top. Local history lists the
 versions the host kept of it, as [local history](editor.md#local-history) does
