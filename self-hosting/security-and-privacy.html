@@ -133,7 +133,7 @@ Settings, &quot;Audit log&quot;.</p>
 <p><code>-audit-ip</code> adds the address each event came from, and <code>-audit-retention</code>
 bounds how long events are kept. Both need <code>-audit</code>.</p>
 <h2 id="operating-a-relay-securely">Operating a relay securely</h2>
-<p>Use TLS on every hop (see <a href="requirements.html">Requirements</a>), keep the admin
+<p>Serve the relay over HTTPS (see <a href="requirements.html">Requirements</a>), keep the admin
 API on loopback (<code>-admin-addr</code>; empty turns it off, see
 <a href="admin-and-invites.html">Admin and invites</a>), back up and restrict access to
 the data directory or database, and keep the relay current (see

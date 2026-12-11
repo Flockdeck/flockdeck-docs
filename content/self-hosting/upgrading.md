@@ -1,9 +1,11 @@
 # Upgrading
 
 The relay is one process, and you don't migrate its database by hand: a newer
-release updates its own tables when it starts. Changes to the schema only add
-tables and columns, so the release before runs on the database a newer one
-left behind, unless a release's notes say otherwise.
+release updates its own tables when it starts. Changes to the schema add
+tables and columns, and drop the ones of features that were removed. The
+release before runs on the database a newer one left behind: it ignores tables
+and columns it doesn't know, and makes any of its own that are missing. A
+release whose notes say otherwise says what to do instead.
 
 ## Before an upgrade
 
@@ -36,8 +38,7 @@ keep running.
 
 ## Going back
 
-Put the previous image or binary back: it ignores what it doesn't know. A
-release whose notes say otherwise says what to do instead.
+Put the previous image or binary back, and start it on the same data.
 
 ## Checking what's running
 

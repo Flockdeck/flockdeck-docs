@@ -101,9 +101,10 @@ are renewed; or</li>
 <li>a reverse proxy or load balancer in front of it that terminates TLS, with
 the relay behind it on plain HTTP.</li>
 </ul>
-<p>Whichever you choose, WebSocket upgrades have to reach the relay and responses
-must not be buffered: desktops and devices both hold long-lived WebSocket
-connections.</p>
+<p>Whichever you choose, WebSocket upgrades have to reach the relay, responses
+must not be buffered, and an idle timeout in front of the relay has to be a
+minute or more: desktops and devices both hold long-lived WebSocket
+connections. The relay pings each desktop's connection every 30 seconds.</p>
 <h2 id="compute">Compute</h2>
 <p>One small Go process. In a container, set <code>-memory-limit</code> a little under the
 container's own limit; see <a href="configuration.html">Configuration</a>.</p>

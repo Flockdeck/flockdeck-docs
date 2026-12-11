@@ -71,7 +71,7 @@ bounds how long events are kept. Both need `-audit`.
 
 ## Operating a relay securely
 
-Use TLS on every hop (see [Requirements](requirements.html)), keep the admin
+Serve the relay over HTTPS (see [Requirements](requirements.html)), keep the admin
 API on loopback (`-admin-addr`; empty turns it off, see
 [Admin and invites](admin-and-invites.html)), back up and restrict access to
 the data directory or database, and keep the relay current (see

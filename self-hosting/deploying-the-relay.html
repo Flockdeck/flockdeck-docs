@@ -91,8 +91,11 @@ your browser client (see <a href="connecting-desktops.html">Connecting desktops<
 or <code>go install</code> for it. A licensed company is given a kit for running it: the
 image, a Helm chart, and the upgrade and security guides. With a checkout and
 a Go toolchain of the version in <code>go.mod</code>, one command builds it:</p>
-<pre><code>go build -trimpath -o flockdeck-relay ./cmd/flockdeck-relay
+<pre><code>make build
 </code></pre>
+<p>It writes <code>flockdeck-relay</code> with the checkout's git tag as its version, which
+<code>flockdeck-relay version</code> and the startup log report. A plain <code>go build</code>
+reports <code>dev</code>.</p>
 <p>Run the binary under whatever process supervisor your platform uses (systemd,
 a container orchestrator's restart policy). The relay doesn't daemonize.</p>
 <h2 id="as-a-container">As a container</h2>

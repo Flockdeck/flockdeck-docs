@@ -24,9 +24,10 @@ covered in [Deploying the relay](deploying-the-relay.html):
 - a reverse proxy or load balancer in front of it that terminates TLS, with
   the relay behind it on plain HTTP.
 
-Whichever you choose, WebSocket upgrades have to reach the relay and responses
-must not be buffered: desktops and devices both hold long-lived WebSocket
-connections.
+Whichever you choose, WebSocket upgrades have to reach the relay, responses
+must not be buffered, and an idle timeout in front of the relay has to be a
+minute or more: desktops and devices both hold long-lived WebSocket
+connections. The relay pings each desktop's connection every 30 seconds.
 
 ## Compute
 

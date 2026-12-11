@@ -1,8 +1,8 @@
 # Configuration
 
-Every flag `flockdeck-relay serve` takes, with the environment variable that
+The flags `flockdeck-relay serve` takes, with the environment variable that
 does the same thing where one exists. A flag wins over its environment
-variable if both are set. `flockdeck-relay serve -h` prints the same list.
+variable if both are set. `flockdeck-relay serve -h` prints them all.
 
 ## Network and TLS
 
@@ -17,7 +17,7 @@ variable if both are set. `flockdeck-relay serve -h` prints the same list.
 | `-http-addr` | | `:80` | With `-acme-domain`, the address answering ACME challenges and redirecting to https. Refused without `-acme-domain`. |
 | `-tls-cert` / `-tls-key` | | | Your own certificate and key, which go together. Renewed files are picked up within a minute. |
 | `-admin-addr` | | `127.0.0.1:8081` | Address for the admin endpoints that `invite`, `stats`, `plan`, `account`, `desktop` and `audit export` use. Keep it on loopback unless an admin panel in another pod reads them. Empty turns them off. See [Admin and invites](admin-and-invites.html). |
-| `-admin-token-file` | `FLOCKDECK_RELAY_ADMIN_TOKEN` | | File holding the admin endpoints' token, at least 32 characters. Without it the relay makes one at start. |
+| `-admin-token-file` | `FLOCKDECK_RELAY_ADMIN_TOKEN` | | File holding the admin endpoints' token, at least 32 characters. The environment variable holds the token itself; give one or the other, not both. Without either, the relay makes a token at start. |
 
 ## Storage
 
@@ -45,7 +45,7 @@ Rate limits count per client address. Behind a proxy, they need
 | Flag | Env | Default | What it does |
 | --- | --- | --- | --- |
 | `-register-per-hour` | | `5` | Accounts made, and join codes that don't work, per client address per hour (0: no limit). |
-| `-connects-per-minute` | | `60` | Connections opened with a desktop token that doesn't work, per client address per minute (0: no limit). |
+| `-connects-per-minute` | | `60` | Calls made with a desktop token that doesn't work, per client address per minute (0: no limit). |
 | `-ide-attempts-per-minute` | | `30` | Pairing and connect attempts per client address per minute (below 0: no limit). |
 | `-ide-host-attempts-per-minute` | | `60` | Connects, rendezvous calls, route sets and control connections per desktop per minute (below 0: no limit). |
 | `-ide-controls` | | `1000` | Desktops connected at once (below 0: no limit). |

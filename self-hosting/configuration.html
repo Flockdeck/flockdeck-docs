@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Configuration | Flockdeck docs</title>
-<meta name="description" content="Every flag flockdeck-relay serve takes, with the environment variable that does the same thing where one exists. A flag wins over its environment variable if both are set. flockdeck-relay serve -h prints the same list.">
+<meta name="description" content="The flags flockdeck-relay serve takes, with the environment variable that does the same thing where one exists. A flag wins over its environment variable if both are set. flockdeck-relay serve -h prints them all.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Configuration | Flockdeck docs">
-<meta property="og:description" content="Every flag flockdeck-relay serve takes, with the environment variable that does the same thing where one exists. A flag wins over its environment variable if both are set. flockdeck-relay serve -h prints the same list.">
+<meta property="og:description" content="The flags flockdeck-relay serve takes, with the environment variable that does the same thing where one exists. A flag wins over its environment variable if both are set. flockdeck-relay serve -h prints them all.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/self-hosting/configuration.html">
 <meta name="twitter:card" content="summary">
@@ -82,9 +82,9 @@
   <article class="prose">
     <p class="eyebrow">Self-hosting</p>
 <h1 id="configuration">Configuration</h1>
-<p class="doc-lede">Every flag <code>flockdeck-relay serve</code> takes, with the environment variable that
+<p class="doc-lede">The flags <code>flockdeck-relay serve</code> takes, with the environment variable that
 does the same thing where one exists. A flag wins over its environment
-variable if both are set. <code>flockdeck-relay serve -h</code> prints the same list.</p>
+variable if both are set. <code>flockdeck-relay serve -h</code> prints them all.</p>
 <h2 id="network-and-tls">Network and TLS</h2>
 <table>
 <thead>
@@ -154,7 +154,7 @@ variable if both are set. <code>flockdeck-relay serve -h</code> prints the same 
 <td><code>-admin-token-file</code></td>
 <td><code>FLOCKDECK_RELAY_ADMIN_TOKEN</code></td>
 <td></td>
-<td>File holding the admin endpoints' token, at least 32 characters. Without it the relay makes one at start.</td>
+<td>File holding the admin endpoints' token, at least 32 characters. The environment variable holds the token itself; give one or the other, not both. Without either, the relay makes a token at start.</td>
 </tr>
 </tbody>
 </table>
@@ -255,7 +255,7 @@ variable if both are set. <code>flockdeck-relay serve -h</code> prints the same 
 <td><code>-connects-per-minute</code></td>
 <td></td>
 <td><code>60</code></td>
-<td>Connections opened with a desktop token that doesn't work, per client address per minute (0: no limit).</td>
+<td>Calls made with a desktop token that doesn't work, per client address per minute (0: no limit).</td>
 </tr>
 <tr>
 <td><code>-ide-attempts-per-minute</code></td>
