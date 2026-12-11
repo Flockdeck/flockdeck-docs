@@ -151,6 +151,34 @@ project never brings commands with it. Adding, changing and running them needs
 an Owner device. A Watch device sees their names but not their commands, which
 can hold a token.
 
+## Debugging Go
+
+A run configuration whose command is `go run` or `go test` has Debug beside
+Run. Debug runs the program under Delve, the Go debugger, in a terminal of the
+dock, where its output goes as with Run. Delve (`dlv`) has to be installed on
+the host's machine.
+
+Click left of a line number, or press Ctrl+F8 on the line, to set a
+breakpoint; do it again to clear it. Breakpoints are kept for the project and
+move with their lines as you edit. A breakpoint shows hollow when Delve could
+not place it, such as on a blank line or a comment.
+
+When the program stops, the editor opens the file with the line marked, and
+the Debug view in the dock shows:
+
+- the step bar: Continue (F9), Step over (F8), Step into (F7), Step out
+  (Shift+F8), Pause and Stop. The keys work anywhere in the window while the
+  program is stopped.
+- the call stack. Click a frame to see its line and its variables.
+- Watches: type an expression and press Enter. Each one is read in the frame
+  shown, at each stop. A watch reads values and cannot call a function. Up to
+  20 are kept for the project in this browser.
+- the frame's variables. A struct, slice or map opens when you click it, and a
+  long slice shows its elements a hundred at a time.
+
+Debugging needs an Owner device. A Watch device shows no breakpoints and
+offers no Debug.
+
 ## Local history
 
 The host keeps earlier versions of the text files in your open projects, on

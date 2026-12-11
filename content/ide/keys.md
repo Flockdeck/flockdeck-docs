@@ -66,6 +66,7 @@ These keys work while the editor has the focus, and cannot be changed.
 | Move the line up or down | Alt+Shift+Up or Down | Option+Shift+Up or Down |
 | Extend the selection | Alt+Shift+Right | Option+Up |
 | Shrink the selection | Alt+Shift+Left | Option+Down |
+| Set or clear a breakpoint | Ctrl+F8 | Cmd+F8 |
 
 On Windows and Linux, Alt+J is the editor's while the editor has the focus.
 Anywhere else it goes to the next session that needs you. If you move that
@@ -74,6 +75,10 @@ letter types a character, the editor uses Ctrl+G instead. Where Flockdeck has a 
 installed app, Ctrl+W and Ctrl+Shift+W also extend and shrink the selection. In
 a browser tab, Ctrl+W closes the tab. [Editing](editor.md) has more on carets,
 folding and formatting.
+
+While a program being debugged is stopped, F9 continues, F8 steps over, F7
+steps into and Shift+F8 steps out, from anywhere in the window. [Debugging
+Go](editor.md#debugging-go) has more.
 
 ## Menus
 
