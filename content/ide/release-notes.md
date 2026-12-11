@@ -1,178 +1,111 @@
-# Release notes for v1.0.11
+# Release notes for v1.0.12
 
-This release forecasts conflicts between worktrees, gives each branch its
-place in the merge order, shows where a merge would conflict before you make
-it, and lets you rebase a worktree or remove it with its branch, from the
-computer or the phone. Reviewing an agent's branch gains viewed marks, undoing
-one change, and comments that stay once sent, and a session's menu shows what
-it did on its branch. Search and Replace in files take a file mask. It also
-fixes git in SHA-256 repositories and on long Windows paths, and keeps
-settings saved by a newer version. Update from v1.0.10 as usual.
+This release brings the editor's keys and tools closer to a JetBrains IDE:
+Find in files and Find in folder, comment, join and case keys, Paste from
+history, Surround with, Refactor This and a key for Settings. The test runner
+runs pytest, and run marks start a Go program or a single JavaScript or Python
+test. Replace in files can be undone, and closed projects reopened. Large
+checkouts, the file tree, Changes and everything over the relay are faster,
+and devices come back within seconds after the relay restarts. Update from
+v1.0.11 as usual.
 
-## Worktrees
+## Editor
 
-- [Worktrees](first-run.md) forecasts conflicts. When git predicts that a
-  worktree's work will not merge cleanly with another's, or with the project
-  folder's branch, its row says which and in how many files. So does each
-  session working there, and the status bar counts the predicted conflicts.
-- Each worktree says how many commits its branch is behind the project's,
-  and is marked stale at 20 or more. Rebase onto the project's branch
-  replays its commits on top. With a session running in the worktree, it
-  asks a second time.
-- The Merge column says whether each branch merges cleanly now, and which
-  other branches would need a rebase once it lands. Worktrees names the
-  branches that can land first without breaking another.
-- Removing a merged worktree deletes its branch in the same step, and the
-  dialog still names the ignored files that go with it. "Remove, keep
-  branch" leaves the branch.
-- Before a merge, the merge card lists where it would conflict: each
-  region's file and line, with what each branch has there.
-- The merge card, on the computer and the phone, counts the checks that
-  passed, failed, are running and have not run, and says when they ran on
-  an earlier commit than the one to merge.
+- [Find in files](editor.md#find-in-files) has a key, Ctrl+Shift+F
+  (Cmd+Shift+F on a Mac). It searches for the selected text when that is on
+  one line.
+- Find in folder..., on a folder in the file tree, searches only that
+  folder. The project's kept file mask stays as it was.
+- Ctrl+/ (Cmd+/) comments or uncomments lines, and Ctrl+Shift+/
+  (Cmd+Option+/) puts a block comment round the selection or takes it away.
+- Ctrl+Shift+J [joins lines](editor.md#lines-and-selections), and
+  Ctrl+Shift+U (Cmd+Shift+U) toggles the case of a word or the selection.
+  Both are in the editor's menu too, which is the way to join lines in a
+  browser tab, where the browser keeps Ctrl+Shift+J.
+- Paste from history, Ctrl+Shift+V (Cmd+Shift+V), lists the last 20 texts
+  copied or cut in the editor and pastes the one you pick. They are kept
+  until the window closes.
+- [Surround with](editor.md#surround-with), Alt+Shift+T (Cmd+Option+T),
+  wraps the selection or the caret's line in if, for, try, with or a block,
+  depending on the language, or in brackets or quotes.
+- [Refactor This](language-servers.md#quick-fixes-signatures-and-inlay-hints),
+  Ctrl+Alt+Shift+T (Ctrl+T on a Mac), lists the language server's
+  refactorings of the selection or at the caret, such as extract or inline.
+- Settings opens with Ctrl+, (Cmd+, on a Mac). An app shortcut can now be
+  Ctrl or Cmd with a comma.
+- The [file mask](editor.md#replace-in-files) of Find and Replace in files
+  reads character classes such as `[0-9]` and `[!0-9]`.
 
-## Review
+## Running and testing
 
-- In [an agent's branch diff](review.md#review-an-agents-branch), tick Viewed
-  on a file once you have read it. It folds away, the diff counts the files
-  viewed, and the mark lasts on this device until the agent changes the file
-  again.
-- "Undo this change..." on a change in the branch diff puts those lines back
-  in the agent's worktree as an uncommitted change the agent sees. With a
-  session running there, it asks a second time.
-- [Review comments](review.md#comments-for-a-session) sent to a session stay
-  on their lines, saying which session they went to and when, and can be
-  resolved or reopened. Only drafts are sent.
-- ["What it did on its branch"](review.md#what-a-session-did-on-its-branch),
-  in a session's menu, shows the session's commits, each file it changed with
-  the lines added and removed, and how the checks went, with the branch diff
-  and the merge a step away. A Watch device can see it too.
-- The branch diff shows the agent's work not committed yet in its own group,
-  for reading. A large diff lists every file with its counts, and a file too
-  large to show opens in Compare.
+- The [test runner](editor.md#running-tests) runs pytest. A pytest or
+  `python -m pytest` configuration lists its tests by file, class and test,
+  with each failure's output, and Rerun and Rerun failed run tests by their
+  node ids.
+- Run marks in the gutter: `func main` in a Go program runs or debugs it,
+  making a run configuration on the first click if there is none. Each test
+  in a node --test, vitest or pytest file runs alone, before any run has
+  listed it. Ctrl+Shift+F10 (Ctrl+Shift+R on a Mac) runs the test the caret
+  is in.
 
-## Search
+## Projects and search
 
-- [Search and Replace in files](editor.md#replace-in-files) take a file
-  mask: globs separated by commas, such as `*.go, !vendor/`, where `!`
-  leaves files out. So does the search in the phone's Files. Each project
-  keeps its mask.
+- [Replace in files](editor.md#replace-in-files) has Undo replace, which puts
+  each file back as it was just before. A file written since is left alone,
+  and the notice says which.
+- The Projects tab lists the ten projects closed most recently, with Reopen,
+  and the notice after Close has Undo. Reopening a folder brings back its
+  sessions.
 
-## Phone
+## Phone and Watch devices
 
-- The [phone's](phone.md) Review shows each worktree's state, how far it is
-  behind, how it merges, and which branches can land first. It can rebase a
-  worktree, remove it, make a new one and prune stale entries, with the same
-  confirmations as the computer.
-- A session row on the phone says when its worktree is predicted to
-  conflict, and Branch beside it shows what the session did on its branch.
-- Show the diff, under a merge card on Review, opens the branch's diff as the
-  computer has it, with viewed marks, comments and undo. Its Viewed and Undo
-  buttons are a finger's size, and long names wrap.
-- A conflicted file on Review has Resolve conflict, to keep yours, theirs or
-  both for each block. A merge, cherry-pick, revert or rebase under way shows
-  with Abort and, for a rebase, Continue.
-- A file in Files has Compare with branch..., beside its local and git
-  history.
-- With no project open, the phone's Start opens a folder.
-
-## Sessions and helpers
-
-- Sessions and helpers that were running when Flockdeck updated or restarted
-  start again once it is back, one at a time and in the permission mode they
-  were last in. This works from the next restart after installing v1.0.11.
-  Stop every session and quit still stops them for good.
-- Helpers no longer stop at Claude Code's question about trusting a folder.
-  Attached images are kept in the project's own checkout, under
-  `.flockdeck/attachments`, which git ignores.
-- A session held at a question from Claude before it starts says it is
-  waiting on a startup prompt, not starting.
-
-## Keys
-
-- [Shortcut changes](keys.md) are kept separately for a Mac and for Windows
-  and Linux. Reformat code on a Mac is Ctrl+Shift+L.
+- A Watch device no longer sees buttons and menu items it can't use. Where
+  it is told what it can't do, it reads "Only an owner device can do this".
+- The [phone](phone.md) uses the desk's words: Start session, New session
+  when there are none, "No changes in" a branch, and Commit with the number
+  of files.
+- The phone's status line says "this computer" for a page opened on the
+  host's own computer.
+- A phone or browser paired with a desktop whose Flockdeck Remote trial or
+  subscription has ended [says so](pairing.md#when-the-trial-or-subscription-ends),
+  and to subscribe in Flockdeck on the desktop under Settings > Remote and
+  account.
+- Settings and `flockdeck remote` call each machine on the Remote account a
+  [desktop](pairing.md#desktops-on-your-account).
 
 ## Faster
 
-- The phone downloads a third less when it starts.
-- A burst of file changes, a session's state change or a keystroke redraws
-  only what changed, and typing a commit message stays quick with thousands
-  of changed files.
-- A minimised window stops polling.
+- The phone and the remote client send their first reads together. On a
+  link with 150 ms round trips, a project's changes show 0.5 s after opening
+  instead of 2.2 s.
+- A reconnect sends only what changed. With 10,000 changed files it takes
+  1.6 KB instead of 680 KB, and with 20 open files of 50 KB, 8 KB instead of
+  1 MB.
+- Review on the phone reads eight diffs at a time: 20 changed files take
+  0.3 s instead of 3.1 s on the same link.
+- After a relay restart, the host tries again every 0.5 to 1.5 s for about a
+  minute. Phones and browsers spread their first tries and wait less between
+  them: after a 3 second outage a device is back 0.8 s after the relay on
+  average, instead of 2.3 s.
+- The file tree and Changes draw only the rows in sight, so a folder of
+  10,000 files opens in about a tenth of a second instead of nearly two.
+  [Typing a name](keys.md) still reaches every row.
+- Listing a large checkout is eight times faster: 20,000 files take 0.33 s
+  on Windows instead of 2.6 s. The command box, search and status gain from
+  it.
+- The phone fetches 62 KB before its first screen instead of 86 KB.
+- With Structure open, typing no longer redraws it for each key.
+- The host does less for each chunk of a session's output and for its check
+  of branches every 2 seconds.
 
 ## Fixes
 
-- A rebase started from Flockdeck moves only the branch rebased, even where
-  the repository sets rebase.updateRefs. It is refused while the checkout
-  has uncommitted changes, even where rebase.autoStash is set.
-- In a repository of SHA-256 objects, blame shows its commits, and the first
-  commit and diffs before it open.
-- On Windows, a file whose path is longer than 260 characters shows in
-  Changes and can be committed. A rename that changes only the case of a
-  name can be committed on Windows and macOS.
-- A submodule that both sides of a merge moved to different commits can be
-  [resolved in the window](review.md#when-git-stops-for-conflicts), by
-  keeping your commit or theirs.
-- A file whose name is not UTF-8 is refused with a message, instead of an
-  action reaching a different file.
-- A commit made during a bisect takes only the files chosen.
-- Staging, unstaging or reverting tens of thousands of files at once no
-  longer keeps the host busy for seconds.
-- A key typed in a file's tab just after an edit to the file in another
-  view is kept, and a file moved or renamed while open keeps its caret and
-  undo history.
-- Replace in files with a pattern such as `\bx*` replaces every match the
-  preview listed.
-- Settings saved by a newer version are kept when an older one opens them.
-- [Settings refuses](keys.md) an app shortcut that an editor key already
-  has, since inside a file the editor's key comes first.
-- TODO keeps up while a session writes files without pause.
-- With several sessions waiting, answering the one the notice names brings
-  back a notice for one still waiting.
-- File, folder, branch, remote and worktree names, commit subjects and
-  authors, and each side of a conflict region show control and direction
-  characters spelled out everywhere in the window, so a name cannot read as
-  another.
-- With the project folder on no branch, Worktrees says a worktree is behind,
-  or conflicts with, "the project folder's commit".
-- The bisect card's buttons wait for a mark to finish, so a second press of
-  Good or Bad on a slow connection no longer marks the next commit too.
-- The git log keeps to its filter when Load more was pressed just before the
-  filter changed.
-- Stash this file... names the file in its dialog.
-- A comparison with a branch is read again when a commit moves that branch.
-- The branch pick in the git log and the comparisons lists a branch made or
-  deleted while it is open.
-- A name that git could read as two things, such as a branch named like a
-  commit's short id, or a tag and a branch with one name, is refused with
-  both readings named, instead of acting on whichever git takes first.
-- Merging or rebasing onto a branch takes the branch even where a tag has
-  its name, and a remote branch can be checked out when a tag shares its
-  name.
-- Copy refuses a folder that holds Flockdeck's state folder, also when a
-  link leads to it, as Rename does.
-- Continuing a rebase whose todo list is larger than 16 MB is refused, with
-  a message to finish it in a terminal, so the whole list is always
-  checked.
-- A window with many busy sessions asks the host for less: views of the
-  same merge or checks share one read, a burst of git changes is read again
-  once rather than once per change, and a merge card scrolled out of view
-  waits until it is shown.
-- The dialog for pruning stale worktrees spells out control and direction
-  characters in the folder names it lists.
-- A commit's short id has the same length everywhere, so the merge card and
-  its checks name a commit as the git log does.
-- The phone's Review counts the project's checks as the computer does, by
-  check rather than by run.
-
-## Accessibility
-
-- When a confirmation's action removes the button that opened it, as
-  removing a worktree or pruning does, the focus goes to the nearest control
-  still there instead of the top of the page.
-- Removing, making and pruning worktrees, and resolving or reopening a
-  comment, say so when done, which a screen reader reads out.
+- The desktop app in a release has no developer tools and no webview
+  right-click menu, and ignores a development server's address.
+- A test file or pytest id picked to run again is refused when it could read
+  as an option.
+- Start a team no longer shows "No role can start helpers" for a moment
+  while the roles load.
 
 The full list is in
 [the changes file](https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md).
