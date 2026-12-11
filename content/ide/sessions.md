@@ -85,7 +85,12 @@ A session whose role can start helpers gets three tools from Flockdeck:
   session asks for one. Flockdeck asks you first, showing the task, worktree,
   model, role and permission mode, with Start helper and Refuse. "Ask before a
   session starts a helper", in Settings, "Claude and API keys", turns the
-  question off.
+  question off. In a project folder that holds several repositories, the
+  worktree is of the repository `spawn`'s `repo` names, such as `api` or
+  `libs/shared`. A session in one repository's checkout gets a worktree of
+  that repository. A session working in the project folder itself, when it
+  names none, gets the repository of the file it changed last, and is asked
+  to name one when it has changed none. The question shows the repository.
 - `wait` waits until one of its helpers finishes, needs you or exits.
 - `result` reads a helper's state, final answer, branch, commits and changed
   files.

@@ -4,6 +4,10 @@ Settings is the top one of the icons at the bottom left, above Problems, TODO,
 Bookmarks, Tests, Debug and the terminal. Ctrl+, (Cmd+, on a Mac) opens it too. Changes save at once and the host keeps them. A Watch device can only
 read them.
 
+"Search settings", above the list of sections, narrows the list to the
+sections with a setting whose name has what you type, and names those
+settings under each section. Enter opens the first.
+
 | Section | What is there |
 | --- | --- |
 | General | Whether Flockdeck starts when you sign in, accent colour, shortcuts, the editor's fold markers, format on save for the project, terminal font size, scrollback, cursor and screen reader mode, how long [local history](editor.md#local-history) keeps versions and how much space it takes, and the [TODO](editor.md#todo) words. |

@@ -142,3 +142,7 @@ instead, or on a touch screen to paste from the keyboard.
 Paste in a terminal, from the menu or the keys, keeps tabs and line breaks and
 drops every other control character. Copied text cannot end the paste early and
 press keys in the shell or in Claude.
+
+A web address in a terminal opens in a new browser tab with Ctrl+click
+(Cmd+click on a Mac), and so does a link a program writes as a link. A
+plain click selects text, as in other terminals.
