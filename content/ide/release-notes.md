@@ -100,6 +100,26 @@ v1.0.9 as usual.
   untracked file the branch adds, so an ignored file such as a .env is not
   replaced.
 - Replace in files keeps each file it changes in local history.
+- A file whose read ends short is not opened for editing, so it cannot be
+  saved over the whole file.
+- When local history is full, a file saved again and again no longer
+  pushes out the two newest versions of other files.
+- Removing a worktree names the ignored files it deletes, and deleting a
+  branch says how to restore it.
+- A full disk is reported as such, and a local history version or audit
+  entry written while it was full no longer hides the next one.
+- The notice that a session is waiting goes when the session ends, and on
+  the phone, what you type while a prompt is being sent stays in the field.
+- A window watching a folder of more than 20,000 files, such as
+  node_modules, no longer rereads it every second.
+
+## Also
+
+- The Bookmarks view and a folder comparison's file list are each one Tab
+  stop, with the arrow keys inside. A line the tests missed has a dashed
+  coverage bar, so it isn't told apart by colour alone. Screen readers
+  hear each bisect step, the coverage when a run ends, and how many
+  commits a git log filter matches.
 
 The full list is in
 [the changes file](https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md).
