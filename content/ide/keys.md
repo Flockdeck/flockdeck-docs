@@ -35,6 +35,13 @@ every key except Files to Team, Structure, Show or hide terminal, the next and
 previous session that needs you, and Run the last configuration again, which
 work from a terminal too.
 
+The keys for Files to Team and Structure move the focus into the window they
+show. Pressed again while the focus is there, they hide it and put the focus
+back where it was. Worktrees is a tab, so its key puts the focus back and
+leaves the tab open. In the file tree, Structure and the session and team
+lists, the arrow keys move and Tab leaves the list; coming back lands on the
+row you left. Type the start of a name to go to it.
+
 ## In the editor
 
 These keys work while the editor has the focus, and cannot be changed.
