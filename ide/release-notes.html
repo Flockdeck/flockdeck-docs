@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.8 | Flockdeck docs</title>
-<meta name="description" content="This release adds a debugger and a test runner for Go, a three-pane merge editor, interactive rebase, a Push dialog, a Problems window, live templates and more ways round the code. It also closes security gaps in continuing a rebase and in reverting changes. Update from v1.0.7 as usual.">
+<title>Release notes for v1.0.9 | Flockdeck docs</title>
+<meta name="description" content="This release fixes one bug. A file of 64 KiB to 256 KiB could open with only its first 64 KiB when the machine&#39;s answer arrived all at once, and saving it then would have cut the file short. Reading a file, a side of a comparison, a download or a local history version now waits for all of it. Please update from v1.0.8.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.8 | Flockdeck docs">
-<meta property="og:description" content="This release adds a debugger and a test runner for Go, a three-pane merge editor, interactive rebase, a Push dialog, a Problems window, live templates and more ways round the code. It also closes security gaps in continuing a rebase and in reverting changes. Update from v1.0.7 as usual.">
+<meta property="og:title" content="Release notes for v1.0.9 | Flockdeck docs">
+<meta property="og:description" content="This release fixes one bug. A file of 64 KiB to 256 KiB could open with only its first 64 KiB when the machine&#39;s answer arrived all at once, and saving it then would have cut the file short. Reading a file, a side of a comparison, a download or a local history version now waits for all of it. Please update from v1.0.8.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
@@ -54,7 +54,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.8</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.9</a></li>
       
     </ol>
   </div>
@@ -80,11 +80,18 @@
 
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
-<h1 id="release-notes-for-v108">Release notes for v1.0.8</h1>
-<p class="doc-lede">This release adds a debugger and a test runner for Go, a three-pane merge
-editor, interactive rebase, a Push dialog, a Problems window, live templates
-and more ways round the code. It also closes security gaps in continuing a
-rebase and in reverting changes. Update from v1.0.7 as usual.</p>
+<h1 id="release-notes-for-v109">Release notes for v1.0.9</h1>
+<p class="doc-lede">This release fixes one bug. A file of 64 KiB to 256 KiB could open with
+only its first 64 KiB when the machine's answer arrived all at once, and
+saving it then would have cut the file short. Reading a file, a side of a
+comparison, a download or a local history version now waits for all of it.
+Please update from v1.0.8.</p>
+<p>If a file of that size looks cut short after an earlier save, its
+<a href="editor.html#local-history">local history</a> has the version from before the
+save.</p>
+<p>The rest of this page is what v1.0.8 added: a debugger and a test runner
+for Go, a three-pane merge editor, interactive rebase, a Push dialog, a
+Problems window, live templates and more ways round the code.</p>
 <h2 id="security">Security</h2>
 <ul>
 <li>Continuing a rebase, cherry-pick or revert no longer runs a command or

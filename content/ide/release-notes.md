@@ -1,9 +1,18 @@
-# Release notes for v1.0.8
+# Release notes for v1.0.9
 
-This release adds a debugger and a test runner for Go, a three-pane merge
-editor, interactive rebase, a Push dialog, a Problems window, live templates
-and more ways round the code. It also closes security gaps in continuing a
-rebase and in reverting changes. Update from v1.0.7 as usual.
+This release fixes one bug. A file of 64 KiB to 256 KiB could open with
+only its first 64 KiB when the machine's answer arrived all at once, and
+saving it then would have cut the file short. Reading a file, a side of a
+comparison, a download or a local history version now waits for all of it.
+Please update from v1.0.8.
+
+If a file of that size looks cut short after an earlier save, its
+[local history](editor.md#local-history) has the version from before the
+save.
+
+The rest of this page is what v1.0.8 added: a debugger and a test runner
+for Go, a three-pane merge editor, interactive rebase, a Push dialog, a
+Problems window, live templates and more ways round the code.
 
 ## Security
 
