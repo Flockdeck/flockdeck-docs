@@ -63,7 +63,34 @@ In the git log, the menu on a commit has:
   commits after it leave the branch, and your files are not changed: Reset
   leaves the changes those commits made unstaged, and "Reset and keep
   staged" leaves them staged. If a commit was made after the log was shown,
-  the reset is refused.
+  the reset is refused;
+- "Rebase the commits after this...", in the checkout's own log, when the
+  commits above it up to the newest are a straight line with no merge
+  commit. See [Interactive rebase](#interactive-rebase).
+
+### Interactive rebase
+
+The rebase dialog lists the commits after the one you picked, oldest first.
+Move a commit with Up and Down, and choose what happens to each:
+
+- Pick keeps it as it is.
+- Reword keeps its changes with a new message, typed in the dialog.
+- "Squash into the one above" folds its changes into the commit above it in
+  the list, and adds its message to that commit's.
+- "Fix up into the one above" folds its changes in and drops its message.
+- Drop leaves it out.
+
+Rebase stays unavailable while the plan would change nothing, starts with a
+squash or fix up, or rewords a commit to an empty message. If a commit was
+made after the log was shown, the rebase is refused.
+
+If some of the commits are already on the branch's upstream, Flockdeck asks
+a second time before rewriting them. Anyone who has them keeps the old ones,
+and pushing the rewritten branch then needs a force push with lease (see
+[Push](#push)).
+
+A rebase that stops for a conflict shows the rebase card, as any rebase does:
+resolve the files, then continue or abort.
 
 ### When git stops for conflicts
 
@@ -182,15 +209,29 @@ Before git changes a file, [Local history](editor.md#local-history) keeps it
 as it was, if it is a text file under 1 MB. Open the file's Local history to
 get a reverted change back. The same goes for a reverted hunk.
 
+## Push
+
+Push... in Changes opens the Push dialog. It shows the remote branch the push
+goes to and the commits it sends, as of the last fetch. For a branch the
+remote does not have yet, "Track ... as this branch's upstream" is ticked;
+untick it to push without setting the upstream.
+
+After an amend or a rebase of commits that were pushed, the remote branch has
+commits your branch no longer has. The dialog then warns that the push
+replaces them, lists them, and offers only "Force push with lease". That push
+goes through only if the remote branch is still where your last fetch saw
+it; if someone pushed since, it is refused, and you can fetch and look before
+trying again. A plain force push is never offered.
+
 ## Amend and recent messages
 
 Tick "Amend last commit" under the commit box to replace the last commit
 instead of adding one. An empty box fills with the last commit's message.
 The ticked files are added to the commit; with none ticked, only the message
 changes. If the last commit is already on a remote branch, the box says which:
-the amended commit is a new one, so Push refuses it there, and only a force
-push from a terminal replaces it. If
-another commit lands first, the amend is refused, so the wrong commit is never
+the amended commit is a new one, so a plain push is refused there, and the
+Push dialog offers to replace it with a force push with lease. If another
+commit lands first, the amend is refused, so the wrong commit is never
 replaced.
 
 "Recent messages" lists the last 20 messages committed in the project, by
