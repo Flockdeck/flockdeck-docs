@@ -51,9 +51,26 @@ Pick a branch to see what you can do with it:
 - Delete, which asks first. A branch with commits that are not merged
   anywhere asks a second time, since deleting it can lose them.
 
+### Tags
+
+Branches also lists the tags, newest first, with the commit each is on and an
+annotated tag's message. Filter narrows them too. Pick a tag to:
+
+- start a new branch from it;
+- Push tag, which sends it to the remote the branch pushes to;
+- Delete..., which deletes it here only. If the tag was pushed, the remote
+  keeps it. "Delete here and on the remote..." asks a second time, since
+  anyone who fetched the tag keeps it and anything that points at it, such
+  as a release, loses it.
+
+The git log shows each tag beside the commit it is on. "New tag here..." in a
+commit's menu asks for a name, checked as a branch name is, and an optional
+message. With a message the tag is annotated; without one it is lightweight.
+
 In the git log, the menu on a commit has:
 
 - "New branch from here..." to start a branch at that commit;
+- "New tag here..." to tag it (see [Tags](#tags));
 - Cherry-pick, to apply that commit's changes to the branch checked out as a
   new commit;
 - Revert commit, to add a commit that undoes that one. A merge commit cannot
@@ -211,9 +228,26 @@ Before git changes a file, [Local history](editor.md#local-history) keeps it
 as it was, if it is a text file under 1 MB. Open the file's Local history to
 get a reverted change back. The same goes for a reverted hunk.
 
+## Pull
+
+Pull brings the branch up to date with the remote branch it tracks. When your
+branch has commits the remote does not, as well as missing some of its, Pull
+asks whether to merge or rebase:
+
+- Merge adds a commit that joins the two.
+- Rebase replays your commits on top of what was pulled, which rewrites them.
+- Fetch only updates what you know of the remote and changes nothing here.
+
+The answer is remembered for the project while "Remember for this project" is
+ticked, and Changes then says "Pull merges here." or "Pull rebases here."
+beside Pull. "Ask again" forgets it. A pull that stops for conflicts opens
+them and shows the merge or rebase card, to continue or abort.
+
+Fetch, beside Pull, only fetches.
+
 ## Push
 
-Push... in Changes opens the Push dialog. It shows the remote branch the push
+Push... in Changes, or on the phone's Review screen, opens the Push dialog. It shows the remote branch the push
 goes to and the commits it sends, as of the last fetch. For a branch the
 remote does not have yet, "Track ... as this branch's upstream" is ticked;
 untick it to push without setting the upstream.
