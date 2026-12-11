@@ -6,13 +6,14 @@ Macs, and one made on Windows or Linux applies there.
 
 | Action | Windows and Linux | macOS |
 | --- | --- | --- |
-| Search files, sessions and actions | Ctrl+P, or Shift twice | Cmd+P, or Shift twice |
+| Search files, sessions, actions, settings and symbols | Ctrl+P, or Shift twice | Cmd+P, or Shift twice |
 | Go to symbol | Alt+Shift+N | Cmd+Option+O |
 | Files | Alt+1 | Cmd+Option+1 |
 | Sessions | Alt+2 | Cmd+Option+2 |
 | Changes | Alt+3 | Cmd+Option+3 |
 | Worktrees | Alt+4 | Cmd+Option+4 |
 | Team | Alt+5 | Cmd+Option+5 |
+| Problems | Alt+6 | Cmd+Option+6 |
 | Structure | Alt+7 | Cmd+Shift+7 |
 | Show or hide terminal | Alt+0 | Cmd+Option+0 |
 | Next session that needs you | Alt+J | Cmd+Option+] |
@@ -33,11 +34,11 @@ Macs, and one made on Windows or Linux applies there.
 
 On macOS the app writes Option as Alt. No Mac default uses Option alone, so
 Option keeps typing characters such as the en dash. While a terminal has the focus, it gets
-every key except Files to Team, Structure, Show or hide terminal, the next and
+every key except Files to Problems, Structure, Show or hide terminal, the next and
 previous session that needs you, and Run the last configuration again, which
 work from a terminal too.
 
-The keys for Files to Team and Structure move the focus into the window they
+The keys for Files to Problems and Structure move the focus into the window they
 show. Pressed again while the focus is there, they hide it and put the focus
 back where it was. Worktrees is a tab, so its key puts the focus back and
 leaves the tab open. In the file tree, Structure and the session and team
@@ -73,6 +74,8 @@ These keys work while the editor has the focus, and cannot be changed.
 | Move the line up or down | Alt+Shift+Up or Down | Option+Shift+Up or Down |
 | Extend the selection | Alt+Shift+Right | Option+Up |
 | Shrink the selection | Alt+Shift+Left | Option+Down |
+| Next or previous problem in the file | F2 or Shift+F2 | F2 or Shift+F2 |
+| Write the live template before the caret, then go to its next or previous field | Tab, then Tab or Shift+Tab | Tab, then Tab or Shift+Tab |
 | Set or clear a breakpoint | Ctrl+F8 | Cmd+F8 |
 | Run or debug the test the caret is in | Ctrl+Shift+F10 or Ctrl+Shift+F9 | Ctrl+Shift+R or Ctrl+Shift+D |
 | Next or previous conflict, in the merge editor | Ctrl+F7 or Ctrl+Shift+F7 | Cmd+F7 or Cmd+Shift+F7 |

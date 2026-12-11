@@ -219,6 +219,29 @@ in, and Ctrl+Shift+F9 debugs it (Ctrl+Shift+R and Ctrl+Shift+D on a Mac).
 
 Running tests needs an Owner device. A Watch device has no Tests view.
 
+## Live templates
+
+Type a template's abbreviation and press Tab to write the template. Its fields
+are selected one at a time: type over one and press Tab for the next, or
+Shift+Tab for the one before. Where no template fits, Tab indents as usual. A
+template is written only after a whole word, so `x.iferr` stays as it is.
+
+| Abbreviation | Language | Writes |
+| --- | --- | --- |
+| `iferr` | Go | `if err != nil { return err }` |
+| `forr` | Go | A `for ... := range` loop |
+| `test` | Go | A test function |
+| `main` | Go | `func main()` |
+| `fn` | TypeScript and JavaScript | A function |
+| `test` | TypeScript and JavaScript | A `test("...", () => {})` call |
+
+Add your own in Settings, Live templates, with New template. Give an
+abbreviation of letters, digits or `_`, the language it is for, or every
+language, and the text. In the text, `${1:name}` is a field that starts as
+"name", and `${}` is where the caret ends. One of yours comes before the
+editor's own with the same abbreviation. The host keeps them for you; a
+project's files never add one.
+
 ## Local history
 
 The host keeps earlier versions of the text files in your open projects, on

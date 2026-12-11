@@ -240,7 +240,7 @@ It refuses an address other machines could reach.
    Updates; Help and logs. You can change the shortcuts here.
 
 9. Shortcuts. F1 opens the list of keyboard shortcuts. Shift twice, or
-   Ctrl+P, searches files, sessions and actions. Alt+1 to Alt+5 open Files,
+   Ctrl+P, searches files, sessions, actions, settings and symbols. Alt+1 to Alt+5 open Files,
    Sessions, Changes, Worktrees and Team; Alt+0 shows the terminal; Alt+J and
    Alt+K jump to the next and previous session that needs you.
 

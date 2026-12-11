@@ -112,6 +112,18 @@ Inlay hints show what the server knows between the code, such as the type of a
 variable or the name of a parameter. Turn them on with "Inlay hints" in
 Settings, "Appearance, keys, terminal", under Editor. They are off by default.
 
+## Problems
+
+The Problems window, Alt+6 or the triangle in the side bar, lists every error,
+warning and note the language servers have reported for the checkout, grouped
+by file. Tick Errors, Warnings or Information to choose what it shows; errors
+and warnings are shown at first. Click a problem to open the file at its line.
+In the editor, F2 goes to the next problem in the file and Shift+F2 to the
+previous one, round from the end to the start.
+
+A server's problems for a file are listed while the file is open in the
+editor or the server reports them. The window shows up to 1,000.
+
 ## Going round the code
 
 Ctrl+B, or Ctrl+click, goes to where the name at the caret is defined.

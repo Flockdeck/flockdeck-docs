@@ -7,6 +7,7 @@ read them.
 | Section | What is there |
 | --- | --- |
 | Appearance, keys, terminal | Accent colour, shortcuts, the editor's fold markers, terminal font size, scrollback, cursor and screen reader mode, how long [local history](editor.md#local-history) keeps versions and how much space it takes, and the [TODO](editor.md#todo) words. |
+| Live templates | Your [live templates](editor.md#live-templates), and the editor's own. |
 | Claude and API keys | The model for each project, whether to ask before a session starts a helper, the Claude Code sign-in and update, and API keys. |
 | Notifications | Notices in the page and from the browser when a session waits or finishes its turn, and push to paired devices. |
 | Remote and account | Remote access, the relay, an optional join code or invite, a join code for another computer, pairing, your relay account and billing, the [desktops on the account](pairing.md#desktops-on-your-account), and [deleting the account](pairing.md#deleting-the-account). |
