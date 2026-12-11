@@ -279,17 +279,13 @@ another browser.
 ## Subscribe
 
 Turn remote access on once, so that this computer has an account at the
-relay. Then open Settings, "Remote and account", and press Subscribe on the
-Plan row. The subscribe page opens in your browser. On a paired device it opens
-in a new tab there. Each link works once, for ten minutes, so press Subscribe
-again for another visit.
+relay. Then open Settings, "Remote and account", and press Billing on the Plan
+row. The subscribe page opens in your browser, or your billing page if you
+already subscribe. On a paired device it opens in a new tab there. Each link
+works once, for ten minutes, so press Billing again for another visit.
 
-Once you subscribe, the button is Manage billing, and [Billing](settings.md#billing)
-has the rest: switching between monthly and yearly, cancelling, the card and
-your receipts.
-
-With `FLOCKDECK_NO_OPEN` set for the host, these buttons on this computer open
-nothing and say so.
+With `FLOCKDECK_NO_OPEN` set for the host, Billing on this computer opens
+nothing and says so.
 
 ## Updates
 

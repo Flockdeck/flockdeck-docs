@@ -136,7 +136,7 @@ button is greyed out and says to delete the account from a desktop on the
 account, so a lost or stolen device cannot delete it.
 
 While the account has a subscription, both refuse and say to cancel it from
-[Billing](settings.md#billing) first, because deleting the account does not cancel it. The account can
+Billing first, because deleting the account does not cancel it. The account can
 be deleted once the period you paid for has ended.
 
 ## When the trial or subscription ends
