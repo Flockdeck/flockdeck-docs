@@ -3,8 +3,8 @@
 Changes (Alt+3) lists the uncommitted files of the open checkout, with the
 commit box and Fetch, Pull and Push. Review shows a worktree's checks, its
 diff against the branch it merges into, and the merge. This page covers
-reading history, comparing, committing, reverting, and sending review comments
-to a session.
+reading history, branches, comparing, committing, stashing, reverting, and
+sending review comments to a session.
 
 ## Git log
 
@@ -28,6 +28,69 @@ working copy.
 A commit opens in a tab with its author, date, message and the files it
 changed. Click a file for the diff of that commit, or "Compare with working
 copy" beside it for the file at that commit next to the working copy.
+
+## Branches
+
+The branch name at the foot of Changes opens Branches, which lists the local
+branches, the one with the newest commit first, and the remote branches.
+Filter narrows both lists. Under a local branch's name it says when the branch
+is checked out here or in another worktree, which remote branch it tracks, and
+when it has commits that the branch checked out does not.
+
+Pick a branch to see what you can do with it:
+
+- Check out. Changes you have not committed come along, unless the other
+  branch changes the same files, when git refuses and nothing moves. A remote
+  branch is checked out as a new local branch of the same name that tracks
+  it. A branch checked out in another worktree cannot be checked out here.
+- New branch from here, which asks for a name and checks the new branch out.
+- Merge into the branch checked out, or rebase the branch checked out onto it.
+- Rename.
+- Delete, which asks first. A branch with commits that are not merged
+  anywhere asks a second time, since deleting it can lose them.
+
+In the git log, the menu on a commit has "New branch from here..." to start a
+branch at that commit, and Cherry-pick to apply that commit's changes to the
+branch checked out as a new commit.
+
+### When git stops for conflicts
+
+A merge, rebase or cherry-pick that conflicts opens the first conflicting
+file in a conflict tab, and Changes shows a card for what is under way.
+Resolve each file, then:
+
+- for a merge or a cherry-pick, commit as usual: every staged file goes into
+  the commit;
+- for a rebase, press "Continue rebase" on the card. The rebase may stop again
+  at a later commit.
+
+Abort on the card puts the branch back as it was before, and loses the
+resolutions made so far.
+
+Before a checkout, merge, rebase, cherry-pick, stash or abort changes files,
+[Local history](editor.md#local-history) keeps the files with changes and
+the ones the operation will write over.
+
+Flockdeck runs none of the repository's hooks for these. It refuses them in a
+repository whose own git config names a filter, a merge driver or a signing
+program, other than the standard Git LFS filters, since git would run that
+program. A Watch device sees none of this, and only sees that a merge is under
+way.
+
+## Stash
+
+Stash..., at the foot of Changes, puts the checkout's uncommitted changes
+aside with a message you give, and leaves the files as the last commit has
+them. Files not yet in git stay where they are.
+
+Stashes, beside it, opens a tab listing the stashes, newest first:
+
+- Pop brings the changes back and deletes the stash.
+- Apply brings them back and keeps the stash.
+- Drop deletes the stash after a question.
+
+If the changes conflict with the files now, the conflicts open as they do for
+a merge, and a popped stash is kept until you pop or drop it again.
 
 ## Compare with a branch or commit
 
