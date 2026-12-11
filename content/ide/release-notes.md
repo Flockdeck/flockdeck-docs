@@ -101,6 +101,14 @@ undone, and closed projects reopened. Update from v1.0.11 as usual.
   and the notice after Close has Undo. Reopening a folder brings back its
   sessions.
 
+## Billing
+
+- [Billing](settings.md#billing) in Settings, under "Remote and account",
+  shows the plan's price, the renewal date and the card. You can switch
+  between monthly and yearly, with the amount charged or credited shown first,
+  cancel and resume, and download your receipts. After a failed payment it
+  shows the date remote access carries on until, with Update payment method.
+
 ## Phone and Watch devices
 
 - A Watch device no longer sees buttons and menu items it can't use. Where
