@@ -34,7 +34,7 @@ state:
 | State | Meaning |
 | --- | --- |
 | working | Claude is running. |
-| waiting | Claude needs your answer, to a permission request or a question. The row says what for. |
+| waiting | Claude needs your answer, to a permission request or a question. The row says what for. A question Claude asks before the session starts, such as whether to trust the folder, shows as "waiting on a startup prompt". |
 | finished | Claude ended its turn. |
 | exited | The process has stopped. |
 
@@ -44,13 +44,29 @@ Under Notifications in Settings you can have the browser tell you when a
 session waits or finishes.
 
 A row's menu has Rename, Restart (Resume once it has exited), Session info,
-Attach image, Find in terminal and End session. Earlier, at the top of
+"What it did on its branch", Attach image, Find in terminal and End session.
+"What it did on its branch" shows the branch's newest commits, each file it
+changed with the lines added and removed, and how the checks went on its head,
+with the branch diff and the merge a step away. Earlier, at the top of
 Sessions, lists this project's earlier Claude Code conversations, including
 ones you had outside Flockdeck, and resumes any of them as a session.
 
-Closing the window leaves the sessions running. Settings, Updates, "Stop every
-session and quit" stops them and the host; their conversations can be resumed
-afterwards.
+Closing the window leaves the sessions running. When Flockdeck restarts, for
+an update say, it starts again the sessions and helpers that were running, one
+at a time, each resuming its conversation in the permission mode it was last
+in, so a session can still reach its helpers. Settings, Updates, "Stop every
+session and quit" stops them and the host for good; their conversations can be
+resumed by hand afterwards.
+
+### The conflict forecast
+
+Flockdeck asks git, for each session's working tree, whether its changes would
+conflict with another session's or with the project folder's branch. A
+session that would says so on its row, here and on the phone: "Predicted to
+conflict with" each other session and how many files. Clicking it, or "Show
+the conflict forecast" in the row's menu, opens Worktrees, and the status bar
+counts the predicted conflicts. The forecast is read again after a git change,
+and at most every 10 seconds while files change.
 
 ## Roles and helpers
 
@@ -94,7 +110,20 @@ sessions running in it and its state, "clean", "merged" or the number of
 changed files.
 
 Overlap names files changed in more than one worktree, and sessions sharing a
-folder, so you can see two lines of work meeting before you merge them.
+folder, and says which of those git predicts will conflict.
+
+State also says how many commits a worktree's branch is behind the project's
+branch. At 20 or more it is marked stale. "Rebase onto <branch>...", in the
+row's menu, replays the branch on top of the project's branch. It is refused
+while the worktree has uncommitted changes, and asks a second time when a
+session is running there, since its files change under the session. A rebase
+that stops on conflicts leaves them in the worktree's Changes.
+
+Merge gives each branch's place in the merge order: "merges cleanly now",
+"conflicts with <branch>: rebase it first", or that it merges cleanly but the
+named branches would need a rebase once it lands, with their files. Above the
+table, "Can land first, breaking no other branch" names the branches to merge
+first.
 
 To make a worktree without starting a session, type a branch name under the
 table and press Create worktree, or Enter. Each row has:
@@ -103,9 +132,11 @@ table and press Create worktree, or Enter. Each row has:
 - Review, to read the branch and merge it. See [review a branch](#review-a-branch).
 - Changes, the worktree's uncommitted files.
 - Show git history, the branch's log.
-- Remove, which deletes the folder. The dialog names any ignored files that go
-  with it, since git keeps no copy of them. A worktree a session is using says
-  why it is kept.
+- Remove, which deletes the folder. For a branch that is merged, "Remove with
+  branch" deletes the branch too, since its commits are in the project's
+  branch, and "Remove, keep branch" leaves it. The dialog names any ignored
+  files that go with the folder, since git keeps no copy of them. A worktree a
+  session is using says why it is kept.
 
 When a worktree's folder has been deleted by hand, "Prune N stale", under the
 table, drops git's record of it.
@@ -117,8 +148,16 @@ lacks and each changed file, side by side. Leave a comment on a line to send it
 to the session, as [git and review](review.md#comments-for-a-session)
 describes.
 
+Mark a file viewed to fold it away; the mark goes once the agent changes the
+file again. The agent's uncommitted work shows in a group of its own, and a
+hunk of its committed work can be undone, which takes it back out of the file
+in its worktree as an uncommitted change the agent sees.
+
 The merge card says whether the branch can merge into the project's branch,
-and what blocks it, such as uncommitted changes in the project folder. It runs
-the project's own checks once you have allowed them. Merge... shows the exact
+and what blocks it, such as uncommitted changes in the project folder. Before
+a merge it lists where it would conflict: each region's file and line, with
+what each branch has there. It runs the project's own checks once you have
+allowed them, and counts those that passed, failed, are running and have not
+run. Merge... shows the exact
 commit and the commit it goes into before anything is merged.
 [First run](first-run.md#try-it) walks through one merge.
