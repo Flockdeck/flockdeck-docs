@@ -7,6 +7,7 @@ repository's `ide/docs` holds developer documents only.
 
 - [Install](install.md)
 - [First run](first-run.md)
+- [Sessions and worktrees](sessions.md)
 - [A machine with no screen](headless.md)
 - [Pairing and roles](pairing.md)
 - [Phone](phone.md)
