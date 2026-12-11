@@ -7,9 +7,9 @@ hover, go to definition and the other code features come from
 ## Arranging panes
 
 Files, Sessions, Changes, Review, Structure, Team, the terminal, Problems,
-Tests, Debug, Settings, Worktrees and Run configurations are panes. Each
-can sit at the left, the right or the bottom of the window, in the editor
-as a tab, or float over the window.
+Tests, Debug, Search, Replace in files, Settings, Worktrees and Run
+configurations are panes. Each can sit at the left, the right or the
+bottom of the window, in the editor as a tab, or float over the window.
 
 - Drag a pane by its head. While you drag, the place it would land is
   highlighted: the top or bottom half of the left or right side, the left
@@ -26,12 +26,20 @@ as a tab, or float over the window.
 
 A pane keeps what it shows when it moves: a terminal keeps its output, and
 lists keep their scroll position. Its stripe button and key open it
-wherever it is, with the focus in it.
+wherever it is, with the focus in it. The button follows the pane: a pane
+at the right has its button in a stripe at the right edge of the window,
+and one at the bottom has its button at the foot of the stripe on that
+side.
+
+Search opens as a popup with Ctrl+P or Shift twice. As a pane, from its
+stripe button or Move to, it stays open after you pick a result and keeps
+what you typed. Replace in files opens in its pane wherever that is, with
+the search it was opened from.
 
 Each device keeps its own layout, which is there the next time Flockdeck
 opens. Reset layout, in a pane's Options, in Search, and in Settings under
-General, puts every pane back where it started. The
-phone keeps its own layout.
+General, puts every pane back where it started. The phone keeps its own
+layout.
 
 ## The file tree
 
