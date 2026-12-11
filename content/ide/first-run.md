@@ -313,12 +313,15 @@ Settings, General, "Start Flockdeck when you sign in", or with
 `flockdeck autostart status` says which it is. Only the computer itself can
 turn it on; a paired device can turn it off.
 
-On Linux with the systemd user unit enabled (see [headless.md](headless.md)),
-the unit starts the host at sign-in and no autostart entry is written. Turn it
-off with `systemctl --user disable flockdeck`.
+With the desktop app installed, sign-in starts the app in the tray with no
+window, and the app starts the host. With only the host installed, sign-in
+starts the host by itself.
 
-On Windows, with the desktop app installed, sign-in starts the app in the tray
-with no window, and the app starts the host.
+On Linux with the systemd user unit enabled (see [headless.md](headless.md)),
+the unit starts the host at sign-in and no autostart entry is written. The
+unit is a service, so it starts the host alone, without the desktop app or
+its tray; open the app to get them. Turn the unit off with
+`systemctl --user disable flockdeck`.
 
 ## The desktop app
 
