@@ -27,6 +27,22 @@ this commit" and Compare with the working copy. "Show the file at this
 commit" opens the file read only as that commit had it, under its name then
 if it has been renamed since.
 
+"Filter by author", "Filter by message" and "Filter by path", above the
+commits, narrow the log. Author and message match their text anywhere,
+ignoring case. The path keeps to a file or folder; "Show git history" in a folder's menu in the file tree opens the
+log of everything under it. A narrowed log does not offer Undo commit,
+Reset or Rebase.
+
+"Undo last commit...", under the commit box, and "Undo commit..." on the
+newest commit of the log, take the last commit off the branch and leave its
+changes staged, with its message back in the commit box. A merge commit or
+the first commit cannot be undone this way.
+
+"Compare with the working tree", on a commit of the log, and "Compare with
+branch...", under the commit box, list the files of the working tree that
+differ from that commit or branch. Click one to open it beside the working
+copy. Files not yet in git are not listed.
+
 A commit opens in a tab with its author, date, message and the files it
 changed. Click a file for the diff of that commit, or "Compare with working
 copy" beside it for the file at that commit next to the working copy.
@@ -51,9 +67,26 @@ Pick a branch to see what you can do with it:
 - Delete, which asks first. A branch with commits that are not merged
   anywhere asks a second time, since deleting it can lose them.
 
+### Tags
+
+Branches also lists the tags, newest first, with the commit each is on and an
+annotated tag's message. Filter narrows them too. Pick a tag to:
+
+- start a new branch from it;
+- Push tag, which sends it to the remote the branch pushes to;
+- Delete..., which deletes it here only. If the tag was pushed, the remote
+  keeps it. "Delete here and on the remote..." asks a second time, since
+  anyone who fetched the tag keeps it and anything that points at it, such
+  as a release, loses it.
+
+The git log shows each tag beside the commit it is on. "New tag here..." in a
+commit's menu asks for a name, checked as a branch name is, and an optional
+message. With a message the tag is annotated; without one it is lightweight.
+
 In the git log, the menu on a commit has:
 
 - "New branch from here..." to start a branch at that commit;
+- "New tag here..." to tag it (see [Tags](#tags));
 - Cherry-pick, to apply that commit's changes to the branch checked out as a
   new commit;
 - Revert commit, to add a commit that undoes that one. A merge commit cannot
@@ -107,8 +140,8 @@ scrolls, the others keep the same block beside it.
 Each block in conflict is marked in all three panes, and the gutter beside
 its first line has buttons: » in yours takes your lines into the result, «
 in theirs takes their lines, and + in the result keeps both, yours first.
-Take yours, Keep both and Take theirs above the panes, or Keep in the
-columns below when they are shown, do the same for the block the caret is in.
+Take yours, Keep both and Take theirs above the panes, or the Keep buttons
+in the columns below when they are shown, do the same for the block the caret is in.
 Ctrl+F7 and Ctrl+Shift+F7 (Cmd+F7 and Cmd+Shift+F7 on a Mac), or Next and
 Previous above the panes, go to the next and previous block. F7 alone is
 the debugger's.
@@ -159,6 +192,49 @@ Stashes, beside it, opens a tab listing the stashes, newest first:
 If the changes conflict with the files now, the conflicts open as they do for
 a merge, and a popped stash is kept until you pop or drop it again.
 
+"Stash this file...", in the menu of a row in Changes, stashes only that
+file's changes. On a ticked row, when several are ticked, it reads "Stash 3
+checked files..." and stashes all of them.
+
+"To branch..." on a stash makes a new branch at the commit the stash was
+made on, switches to it, and applies the stash there, where it cannot
+conflict with later commits. The stash is deleted once it applies.
+
+## Ignore files
+
+"Add to .gitignore", in the file tree's menu and on a file in Changes that
+is not yet in git, adds a line to the checkout's .gitignore that matches
+only that file or folder. The .gitignore is made if there is none, and
+local history keeps it as it was. A file git already tracks stays tracked.
+If .gitignore has unsaved changes, save them first.
+
+## Patches
+
+"Copy as patch", in the menu of a row in Changes, copies that file's
+changes as a patch; on a ticked row, "Copy 3 checked files as a patch"
+copies all of them. Files not yet in git are
+left out.
+
+"Apply patch from clipboard...", under the commit box, and "Apply patch..."
+on a .patch or .diff file in the file tree, first say which files the patch
+changes, then apply it when you confirm. A patch applies whole or not at
+all, and local history keeps each file first. A patch that makes or changes
+a link or a submodule, or that changes a file outside the checkout, in
+git's own folder, or through a link, is refused. Applying a patch needs an
+Owner device.
+
+## Bisect
+
+Bisect finds the commit that brought in a fault. In the git log, pick a
+commit without the fault and choose "Bisect from here as good". The newest
+commit counts as bad. Git checks out a commit halfway between, and Changes
+shows it with how many commits are left. Test it, then mark it Good, Bad,
+or Skip if it cannot be tested. When the first bad commit is found, Changes
+names it, with a link to show it. End bisect goes back to where you started.
+
+Commits are only marked by hand here. A bisect started in a terminal with
+other words for good and bad is shown, and is marked in the terminal.
+
 ## Compare with a branch or commit
 
 "Compare with branch..." is in every menu of a file, beside Local history and
@@ -182,6 +258,21 @@ the commit that last changed each line, beside the line numbers. Lines you have
 changed and not committed say "Not committed", also before you save. Click an
 annotation to open its commit, or use "Show commit" in the menu on a line. The
 same menu item, now "Hide annotations", turns them off.
+
+## History of selected lines
+
+Select some lines, or put the caret on one, and choose "Show history for
+line 12" or "Show history for lines 12-20" in the editor's menu. It lists the commits that changed those lines,
+newest first, up to 100, each with what it did to them. git follows the lines
+back as they moved within the file. Uncommitted changes are allowed for: the
+tab says where the last commit has the lines when that differs, and which of
+them are not committed yet and so have no history. Save the file first; the
+item waits for a save while it has unsaved changes. Click a commit's id to
+open it.
+
+As with blame, a repository whose own git config names a program to run on
+its files is refused, and no program for showing diffs runs. A Watch device
+can see a line history too.
 
 ## Stage, unstage and revert part of a file
 
@@ -211,9 +302,33 @@ Before git changes a file, [Local history](editor.md#local-history) keeps it
 as it was, if it is a text file under 1 MB. Open the file's Local history to
 get a reverted change back. The same goes for a reverted hunk.
 
+## Pull
+
+Pull brings the branch up to date with the remote branch it tracks. When your
+branch has commits the remote does not, as well as missing some of its, Pull
+asks whether to merge or rebase:
+
+- Merge adds a commit that joins the two.
+- Rebase replays your commits on top of what was pulled, which rewrites them.
+- Fetch only updates what you know of the remote and changes nothing here.
+
+The answer is kept for the project while "Remember for this project" is
+ticked, and Changes then says "Pull merges here." or "Pull rebases here."
+beside Pull. The computer keeps it, so every browser and phone pulls the
+same way, and nothing in the repository can set it. "Ask again" forgets it. A
+pull that stops for conflicts opens them and shows the merge or rebase card,
+to continue or abort.
+
+Unlike the operations above, a pull runs the repository's own hooks, as Commit
+does. Every pull is refused in a repository whose own git config names a
+filter, a merge driver or a signing program, other than the standard Git LFS
+filters.
+
+Fetch, beside Pull, only fetches.
+
 ## Push
 
-Push... in Changes opens the Push dialog. It shows the remote branch the push
+Push... in Changes, or on the phone's Review screen, opens the Push dialog. It shows the remote branch the push
 goes to and the commits it sends, as of the last fetch. For a branch the
 remote does not have yet, "Track ... as this branch's upstream" is ticked;
 untick it to push without setting the upstream.

@@ -28,6 +28,7 @@ Macs, and one made on Windows or Linux applies there.
 | Recent files | Ctrl+E | Cmd+E |
 | Recent locations | Ctrl+Shift+E | Cmd+Shift+E |
 | Bookmark the line | Ctrl+F2 | Cmd+F2 |
+| Bookmark the line with a mnemonic | Alt+Shift+F2 | Cmd+Option+F2 |
 | Bookmarks | Ctrl+Shift+F2 | Cmd+Shift+F2 |
 | Commit, from the message box | Ctrl+Enter | Cmd+Enter |
 | Start, from New session | Ctrl+Enter | Cmd+Enter |
@@ -61,6 +62,7 @@ These keys work while the editor has the focus, and cannot be changed.
 | Unfold the block at the caret | Ctrl+= | Cmd+= |
 | Fold or unfold every block | Ctrl+Shift+- or Ctrl+Shift+= | Cmd+Shift+- or Cmd+Shift+= |
 | Reformat the selection, or the file | Ctrl+Alt+L | Ctrl+Shift+L |
+| Optimize imports | Ctrl+Alt+O | Ctrl+Shift+O |
 | Go to definition | Ctrl+B | Cmd+B |
 | Go to implementations | Ctrl+Alt+B | Ctrl+Shift+I |
 | Go to type definition | Ctrl+Alt+Shift+B | Ctrl+Shift+B |
@@ -78,7 +80,7 @@ These keys work while the editor has the focus, and cannot be changed.
 | Next or previous problem in the file | F2 or Shift+F2 | F2 or Shift+F2 |
 | Write the live template before the caret, then go to its next or previous field | Tab, then Tab or Shift+Tab | Tab, then Tab or Shift+Tab |
 | Set or clear a breakpoint | Ctrl+F8 | Cmd+F8 |
-| Give the line's breakpoint a condition, hit count or log message | Ctrl+Shift+F8 | Cmd+Shift+F8 |
+| Edit the line's breakpoint: condition, hit count or log message | Ctrl+Shift+F8 | Cmd+Shift+F8 |
 | Run or debug the test the caret is in | Ctrl+Shift+F10 or Ctrl+Shift+F9 | Ctrl+Shift+R or Ctrl+Shift+D |
 | Next or previous conflict, in the merge editor | Ctrl+F7 or Ctrl+Shift+F7 | Cmd+F7 or Cmd+Shift+F7 |
 
@@ -109,11 +111,12 @@ link, Open link and Copy link address; on selected text, Copy. A long press on
 text that is not selected is left to the browser, which selects the word and
 shows its handles. Long-press the selection again for Copy.
 
-Safari on iPhone and iPad does not pass a long press on to the page, so there a
-long press opens no Flockdeck menu. In text and fields you get iOS's own edit
-menu, and on buttons, tabs and rows nothing appears. Use the item's own buttons
-instead. On an iPad with a mouse or trackpad, a secondary click opens the menu
-as it does on a computer.
+A menu opens once the finger has been held still for a moment. Moving the
+finger scrolls instead, and lifting it early is a tap. On an iPad with a mouse
+or trackpad, a secondary click opens the menu as it does on a computer.
+
+On a touch screen, such as a tablet, everything you tap is at least 44 pixels
+tall, and the tab bars, tool window bar and status bar are taller to fit.
 
 Items that change something are greyed out on a Watch device. When the browser
 does not let Flockdeck read the clipboard, Paste says to press Ctrl+V (Cmd+V)

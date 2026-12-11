@@ -1,12 +1,12 @@
 # Settings
 
 Settings is the top one of the icons at the bottom left, above Problems, TODO,
-Tests, Debug and the terminal. Changes save at once and the host keeps them. A Watch device can only
+Bookmarks, Tests, Debug and the terminal. Changes save at once and the host keeps them. A Watch device can only
 read them.
 
 | Section | What is there |
 | --- | --- |
-| Appearance, keys, terminal | Accent colour, shortcuts, the editor's fold markers, terminal font size, scrollback, cursor and screen reader mode, how long [local history](editor.md#local-history) keeps versions and how much space it takes, and the [TODO](editor.md#todo) words. |
+| Appearance, keys, terminal | Accent colour, shortcuts, the editor's fold markers, format on save for the project, terminal font size, scrollback, cursor and screen reader mode, how long [local history](editor.md#local-history) keeps versions and how much space it takes, and the [TODO](editor.md#todo) words. |
 | Live templates | Your [live templates](editor.md#live-templates), and the editor's own. |
 | Claude and API keys | The model for each project, whether to ask before a session starts a helper, the Claude Code sign-in and update, and API keys. |
 | Notifications | Notices in the page and from the browser when a session waits or finishes its turn, and push to paired devices. |

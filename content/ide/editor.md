@@ -4,6 +4,64 @@ Click a file in the tree, or find it with Ctrl+P, to open it in a tab. Errors,
 hover, go to definition and the other code features come from
 [language servers](language-servers.md). [Keys](keys.md) lists every key.
 
+## The file tree
+
+The menu on a file or folder in the tree has New file, New file from a
+template, New folder, Copy, Paste, Duplicate, Rename and Delete. On a row,
+Ctrl+C copies, Ctrl+V pastes into its folder and Ctrl+D duplicates it (Cmd
+on a Mac), F2 renames and Delete deletes. A copy whose name is taken is
+named like "a copy.txt". Copying leaves out git's own folders, and is
+refused for a link, or a folder that holds one.
+
+Drag a row onto a folder, or onto a file in it, to move it there. On a touch
+screen, where rows are not dragged, use Move to... in the row's menu and type
+the folder as a path from the top of the project, "/" being the top. Renaming
+or moving a file or folder asks the language servers what else has to
+change, such as imports. When there is something, a preview lists each
+file and line, as for a rename, and nothing changes until you choose Move.
+Those files are saved first, then the move is made. A file with unsaved
+edits cannot be moved until they are saved.
+
+"Rename file..." on an editor tab's menu renames that file in its folder the
+same way, and the tab follows it.
+
+New file from a template starts a Go file with its package named for the
+folder, a Go test file, a TypeScript module, or one of your
+[live templates](#live-templates).
+
+[Local history](#local-history) keeps every file of a folder that is moved,
+copied or deleted, so you can put each one back.
+
+## Comparing files and folders
+
+To compare two files, choose Select for compare in the tree's menu on one,
+then "Compare with" and its name on the other. They open side by side, the
+one picked first on the left, with any unsaved changes. You can change the
+file on the left there, as in its own tab: Save or Ctrl+S saves it, and
+local history keeps it. The right side is read only; Open above it opens
+that file in its own tab.
+
+"Compare with clipboard", in the tree's menu on a file and in the editor's
+menu, puts the file beside the text on the clipboard, which is read only.
+The browser may ask
+whether the page can read the clipboard. The clipboard's text is kept only
+while the window is open, and at most 5 MB of it.
+
+Folders compare the same way. The comparison lists, folder by folder, each
+file that one folder has and the other does not, and each file in both whose
+contents differ. Click a changed file to open it beside its namesake, or an
+added or removed one to open it. From the keyboard, the list is one Tab
+stop: Up and Down move through the files, and Enter opens one. Git's own folders are left out. Links are
+left out and counted. Each folder can hold up to 10000 files. Files of the
+same size are read to tell them apart, up to 256 MB in all, and any after
+that are listed as "Same size, not compared". At most 5000 files are
+listed, and the comparison says when some are left out. Comparing folders
+needs an Owner device.
+
+A comparison closes when either side is moved or deleted. When the right
+file goes and the left one has unsaved changes, the left file stays open in
+its own tab.
+
 ## Several carets
 
 - Alt+click adds a caret.
@@ -41,9 +99,11 @@ types the caret is in. Click one to go to its name.
   nothing is selected.
 - Alt+Shift+Up and Down (Option+Shift on a Mac) move the caret's line, or the
   selected lines.
-- Alt+Shift+Right (Option+Up on a Mac) extends the selection: the word, then
-  what the brackets around it hold, then the brackets too, and on out to the
-  whole file. Alt+Shift+Left (Option+Down) goes back a step.
+- Alt+Shift+Right (Option+Up on a Mac) extends the selection to the next
+  larger piece of code, as the file's language server sees it. Without a
+  server, or with several carets, it is the word, then what the brackets
+  around it hold, then the brackets too, and on out to the whole file.
+  Alt+Shift+Left (Option+Down) goes back a step.
 
 ## Back, Forward and recent places
 
@@ -64,9 +124,19 @@ Ctrl+F2 bookmarks the line the caret is on, and pressed again on that line,
 takes the bookmark off. Bookmarks (Ctrl+Shift+F2) lists them, with a filter;
 pick one to go to its line. "Remove all bookmarks" is in Search (Ctrl+P).
 
-A bookmarked line has a mark beside its number. As you edit the file, the
-bookmark moves with its line. Bookmarks and the recent lists are kept by
-project, in this browser.
+Alt+Shift+F2 (Cmd+Option+F2 on a Mac) bookmarks the line with a mnemonic: a
+digit or letter of your choice, which only that bookmark has. In Bookmarks,
+type the mnemonic and press Enter to go to it.
+
+A bookmarked line has a mark beside its number, or its mnemonic. As you edit
+the file, the bookmark moves with its line. Bookmarks and the recent lists
+are kept by project, in this browser.
+
+The Bookmarks view in the dock, on the tool window bar beside TODO, lists
+every bookmark by file and line, with the text of the line when the file is
+open. Click one to go to it, or Remove to take it off. From the keyboard,
+the view is one Tab stop: Up and Down move, Enter goes to a bookmark and
+Delete removes it.
 
 ## Structure and Go to symbol
 
@@ -88,6 +158,18 @@ the whole file when nothing is selected. The language server does the
 formatting, so a file with no server has no "Reformat code". Some servers
 format only whole files: clear the selection first. The changes are one edit,
 which one undo takes back, and the file is left unsaved.
+
+To format every file as you save it, turn on "Reformat files in ... with
+the language server when they are saved" under Editor in Settings, Appearance, keys, terminal. It is kept
+for each project, on the host, so every device saves the same way. Saving a
+changed file then formats it first. When its server cannot format it, the
+file is saved as it is, and Flockdeck says why.
+
+## Optimize imports
+
+Ctrl+Alt+O (Ctrl+Shift+O on a Mac), or "Optimize imports" in the editor's
+menu, sorts the file's imports and removes those it does not use, as the
+language server does it. The file is left unsaved, as with a quick fix.
 
 ## Replace in files
 
@@ -146,8 +228,17 @@ earlier run first, so reruns do not pile up. If the command was changed since
 it last ran, from this window or another, Alt+F10 opens the list instead, so
 you see the new command before you run it.
 
+When the checkout has a package.json, the list also shows its scripts under
+"From package.json", each with what it runs. Add makes one a run
+configuration. A script that is just `node --test` or `vitest` is added as
+that command, `vitest` as `npx vitest`, so it can run in the test runner.
+Any other is added as `npm run <name>`, or `pnpm`, `yarn` or `bun` when the
+checkout has that tool's lock file. When that tool would also run the script's
+pre or post script, such as `pretest` before `test`, the row shows it too.
+
 Run configurations are kept by Flockdeck, not in the repository, so opening a
-project never brings commands with it. Adding, changing and running them needs
+project never brings commands with it. A script becomes one only when you
+add it, and the configuration keeps the command as you saw it. Adding, changing and running them needs
 an Owner device. A Watch device sees their names but not their commands, which
 can hold a token.
 
@@ -205,15 +296,18 @@ a function in the program.
 Debugging needs an Owner device. A Watch device shows no breakpoints and
 offers no Debug.
 
-## Running Go tests
+## Running tests
 
-A run configuration whose command is `go test` has Test beside Run and Debug.
-Test runs it in the Tests view of the dock, which lists each package, test
-and subtest with a tick, a cross or a dash for passed, failed or skipped, and
-how long it took. Untick "Show passed" to hide the tests that passed.
+A run configuration whose command is `go test`, `node --test` or `vitest` has
+Test beside Run. `vitest` can also be run through `npx`, `pnpm`, `yarn`,
+`bunx` or `npm exec`. Test runs it in the Tests view of the dock, which lists
+each Go package or test file, its tests and subtests, with a tick, a cross or
+a dash for passed, failed or skipped, and how long each took. Go tests show
+as they finish. JavaScript tests show when the run ends, and vitest needs the
+project's packages installed. Untick "Show passed" to hide the tests that passed.
 
-Click a test to see its output. A file and line in it, such as
-`parse_test.go:42`, opens the file at that line. Rerun runs everything again,
+Click a test to see its output. In Go output, a file and line such as
+`parse_test.go:42` opens the file at that line. Rerun runs everything again,
 or the test you clicked. Rerun failed runs again each test that had a
 failure, with all its subtests. When only one subtest failed, it runs that
 subtest on its own. Stop ends a run.
@@ -222,7 +316,17 @@ In a `_test.go` file, each test function has a green mark left of its line.
 Click it to run or debug that test. Ctrl+Shift+F10 runs the test the caret is
 in, and Ctrl+Shift+F9 debugs it (Ctrl+Shift+R and Ctrl+Shift+D on a Mac).
 
-Running tests needs an Owner device. A Watch device has no Tests view.
+A `go test` or `vitest` configuration also has Coverage, which runs its tests
+and records which lines they ran. The editor then shows a bar beside each line
+of code in those files: green where the tests ran it, half green and half red
+where they ran part of it, and red where they did not run it. In the Tests
+view, Coverage lists each package's and file's share of statements covered;
+click a file to open it. Untick "Show coverage in the editor" to hide the
+bars. They come back with the next coverage run. For vitest, the project needs
+a coverage provider installed, `@vitest/coverage-v8` or
+`@vitest/coverage-istanbul`.
+
+Running tests needs an Owner device. A Watch device has no Tests view and no coverage.
 
 ## Live templates
 
