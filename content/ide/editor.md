@@ -50,7 +50,8 @@ while the window is open, and at most 5 MB of it.
 Folders compare the same way. The comparison lists, folder by folder, each
 file that one folder has and the other does not, and each file in both whose
 contents differ. Click a changed file to open it beside its namesake, or an
-added or removed one to open it. Git's own folders are left out. Links are
+added or removed one to open it. From the keyboard, the list is one Tab
+stop: Up and Down move through the files, and Enter opens one. Git's own folders are left out. Links are
 left out and counted. Each folder can hold up to 10000 files. Files of the
 same size are read to tell them apart, up to 256 MB in all, and any after
 that are listed as "Same size, not compared". At most 5000 files are
@@ -133,7 +134,9 @@ are kept by project, in this browser.
 
 The Bookmarks view in the dock, on the tool window bar beside TODO, lists
 every bookmark by file and line, with the text of the line when the file is
-open. Click one to go to it, or Remove to take it off.
+open. Click one to go to it, or Remove to take it off. From the keyboard,
+the view is one Tab stop: Up and Down move, Enter goes to a bookmark and
+Delete removes it.
 
 ## Structure and Go to symbol
 
