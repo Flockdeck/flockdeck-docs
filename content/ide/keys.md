@@ -62,12 +62,18 @@ These keys work while the editor has the focus, and cannot be changed.
 | Rename a symbol | Shift+F6 | Shift+F6 |
 | Quick fixes and refactorings | Alt+Enter | Ctrl+Enter or Option+Enter |
 | Show the parameters of the call | Ctrl+Shift+Space | Cmd+Shift+Space |
+| Duplicate the selection, or the line | Ctrl+D | Cmd+D |
+| Move the line up or down | Alt+Shift+Up or Down | Option+Shift+Up or Down |
+| Extend the selection | Alt+Shift+Right | Option+Up |
+| Shrink the selection | Alt+Shift+Left | Option+Down |
 
 On Windows and Linux, Alt+J is the editor's while the editor has the focus.
 Anywhere else it goes to the next session that needs you. If you move that
 shortcut to other keys, the editor keeps Alt+J. On a Mac, where Option with a
-letter types a character, the editor uses Ctrl+G instead. [Editing](editor.md) has more on carets, folding and
-formatting.
+letter types a character, the editor uses Ctrl+G instead. Where Flockdeck has a window of its own, as an
+installed app, Ctrl+W and Ctrl+Shift+W also extend and shrink the selection. In
+a browser tab, Ctrl+W closes the tab. [Editing](editor.md) has more on carets,
+folding and formatting.
 
 ## Menus
 
