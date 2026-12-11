@@ -52,13 +52,15 @@ with the branch diff and the merge a step away. Earlier, at the top of
 Sessions, lists this project's earlier Claude Code conversations, including
 ones you had outside Flockdeck, and resumes any of them as a session.
 
-Closing the window leaves the sessions running. When Flockdeck restarts, for
-an update say, it starts again the sessions and helpers that were running, one
-at a time, each resuming its conversation in the permission mode it was last
-in, so a session can still reach its helpers. Settings, Updates, "Stop every
-session and quit" stops them and the host for good, and so do Ctrl+C where
-`flockdeck serve` runs and stopping its service: the next start brings none of
-them back. Their conversations can be resumed by hand afterwards.
+Closing the window leaves the sessions running. The sessions and helpers
+running when the host stops start again the next time it starts, whatever
+stopped it: an update, Quit Flockdeck in Settings, Ctrl+C where
+`flockdeck serve` runs, stopping its service, signing out, shutting down the
+computer or a crash. They start one at a time, each resuming its conversation
+in the permission mode it was last in, so a session can still reach its
+helpers. A session you ended, or whose Claude exited by itself, stays stopped.
+Flockdeck starts when you sign in, so after a restart of the computer the
+sessions come back on their own; see [Settings](settings.md#startup).
 
 ### The conflict forecast
 

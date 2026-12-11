@@ -1,7 +1,7 @@
 # Keys
 
 F1 lists the keys, with any you have changed. Change the ones in the first table
-under Settings, "Appearance, keys, terminal". A change made on a Mac applies to
+under Settings, General. A change made on a Mac applies to
 Macs, and one made on Windows or Linux applies there. Settings refuses a key
 the browser keeps for itself, one terminals use, and one the editor already
 has, since inside a file the editor's key comes first. It says what already

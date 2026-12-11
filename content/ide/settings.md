@@ -6,14 +6,14 @@ read them.
 
 | Section | What is there |
 | --- | --- |
-| Appearance, keys, terminal | Accent colour, shortcuts, the editor's fold markers, format on save for the project, terminal font size, scrollback, cursor and screen reader mode, how long [local history](editor.md#local-history) keeps versions and how much space it takes, and the [TODO](editor.md#todo) words. |
+| General | Whether Flockdeck starts when you sign in, accent colour, shortcuts, the editor's fold markers, format on save for the project, terminal font size, scrollback, cursor and screen reader mode, how long [local history](editor.md#local-history) keeps versions and how much space it takes, and the [TODO](editor.md#todo) words. |
 | Live templates | Your [live templates](editor.md#live-templates), and the editor's own. |
 | Claude and API keys | The model for each project, whether to ask before a session starts a helper, the Claude Code sign-in and update, and API keys. |
 | Notifications | Notices in the page and from the browser when a session waits or finishes its turn, and push to paired devices. |
 | Remote and account | Remote access, the relay, an optional join code or invite, a join code for another desktop, pairing, your relay account and billing, the [desktops on the account](pairing.md#desktops-on-your-account), and [deleting the account](pairing.md#deleting-the-account). |
 | Devices | Paired devices and their roles. |
 | Audit log | Changes to paired devices, and who made them. |
-| Updates | The version, "Check now", "Install a version", "Check once a day" and "Restart Flockdeck". At the computer only: "Detach" and "Quit". |
+| Updates | The version, "Check now", "Install a version", "Check once a day" and "Restart Flockdeck". At the computer only: "Detach" and "Quit Flockdeck". |
 | Help and logs | This documentation, the version and the host's log. |
 
 ## Updates and restart
@@ -24,5 +24,15 @@ Flockdeck is back, it starts the sessions and helpers that were running again,
 one at a time, each resuming its conversation. "Wait until idle" restarts once
 no session is working.
 
-"Detach" closes the window and leaves sessions running. "Stop every session and
-quit", then "Quit", stops the host and every session.
+"Detach" closes the window and leaves sessions running. "Quit Flockdeck", then
+"Quit", stops the host and its sessions. The sessions running then start again
+the next time Flockdeck starts.
+
+## Startup
+
+"Start Flockdeck when you sign in", in General, is on from the first start. The
+host then starts in the background, with no window, each time you sign in to
+the computer, and the sessions that were running start again. Turning it off
+removes the entry the system starts; `flockdeck autostart on|off|status` does
+the same from a terminal. A paired device can turn it off, and only the
+computer itself can turn it on.

@@ -92,7 +92,7 @@ window. It does not add that folder to your PATH, so give a command such as
 `%LOCALAPPDATA%\Programs\flockdeck` instead and adds that folder to your PATH.
 
 To run the installer again over an installed copy, first close the desktop
-window and quit the host (Settings, Updates, "Stop every session and quit").
+window and quit the host (Settings, Updates, "Quit Flockdeck").
 
 If Windows shows "Windows protected your PC" when you open the installer or
 one of the programs, click More info, then Run anyway.
@@ -299,19 +299,32 @@ To stop the daily check, turn it off in Settings, Updates, or set
 a missing desktop window. "Check now", "Install and restart" and
 `flockdeck update` still work.
 
+## Start at sign-in
+
+Flockdeck starts in the background when you sign in to the computer, with no
+window, and the sessions that were running start again. The first start of the
+host sets this up for your user, with no administrator rights: an entry in the
+current user's Run key on Windows, a LaunchAgent in `~/Library/LaunchAgents`
+on macOS, and an entry in `~/.config/autostart` on Linux. Turn it off in
+Settings, General, "Start Flockdeck when you sign in", or with
+`flockdeck autostart off`. `flockdeck autostart on` turns it back on, and
+`flockdeck autostart status` says which it is. Only the computer itself can
+turn it on; a paired device can turn it off.
+
 ## Stop
 
-Settings, Updates, "Stop every session and quit", then Quit. The dialog says
-how many sessions are running. Their current turns are lost, and the
-conversations can be resumed. The host exits and the page shows a "Lost
-connection to <computer>" box. To use Flockdeck again, run `flockdeck serve`
-and open the address it prints. A new host has a new token, so the old tab asks
-for that address. In the desktop window, close the window and open Flockdeck
-again, which starts the host.
+Settings, Updates, "Quit Flockdeck", then Quit. The dialog says how many
+sessions are busy; their current turns are lost. The sessions running then
+start again, each in its conversation, the next time Flockdeck starts. The
+host exits and the page shows a "Lost connection to <computer>" box. To use
+Flockdeck again, run `flockdeck serve` and open the address it prints. A new
+host has a new token, so the old tab asks for that address. In the desktop
+window, close the window and open Flockdeck again, which starts the host.
 
 Ctrl+C in the window where `flockdeck serve` runs also quits the host, and so
-does stopping its service. Either way the sessions stay stopped the next time
-the host starts.
+do stopping its service, signing out and shutting down. The sessions start
+again with the next host in each case. To end a session for good, use End
+session on its row.
 
 ## Reset
 

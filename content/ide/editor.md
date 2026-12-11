@@ -81,14 +81,13 @@ Shift they fold and unfold every block. Where the language server says which
 lines fold, its blocks are used, and the syntax gives the rest.
 
 To hide the markers, turn off "Fold markers beside the line numbers" in
-Settings, "Appearance, keys, terminal", under Editor.
+Settings, General, under Editor.
 
 ## Sticky lines and the breadcrumb
 
 While you scroll through a function, class or other block, its first line
 stays at the top of the editor, up to the three innermost. Click one to go to
-it. Turn them off with "Sticky lines" in Settings, "Appearance, keys,
-terminal", under Editor.
+it. Turn them off with "Sticky lines" in Settings, General, under Editor.
 
 Above the editor, the breadcrumb shows the file's path, then the functions and
 types the caret is in. Click one to go to its name.
@@ -181,7 +180,7 @@ format only whole files: clear the selection first. The changes are one edit,
 which one undo takes back, and the file is left unsaved.
 
 To format every file as you save it, turn on "Reformat files in ... with
-the language server when they are saved" under Editor in Settings, Appearance, keys, terminal. It is kept
+the language server when they are saved" under Editor in Settings, General. It is kept
 for each project, on the host, so every device saves the same way. Saving a
 changed file then formats it first. When its server cannot format it, the
 file is saved as it is, and Flockdeck says why.
@@ -258,7 +257,7 @@ in lower case, and a TODO with no comment start before it on its line, are
 not. Files that git ignores are left
 out, as they are in a text search. The view lists up to 500 items.
 
-Change the words in Settings, "Appearance, keys, terminal", under TODO. Type
+Change the words in Settings, General, under TODO. Type
 them separated by spaces or commas, then press Save words. Each is letters,
 digits or `_`.
 
@@ -471,7 +470,7 @@ empty space below the files, lists the files under the folder that have
 versions kept, newest change first. A deleted file is marked "(deleted)".
 Open it and restore a version to bring it back.
 
-Settings, "Appearance, keys, terminal", under Local history, sets how long
+Settings, General, under Local history, sets how long
 versions are kept (7 to 365 days, 30 by default) and how much space they may
 take (64 MB to 4 GB, 256 MB by default). The oldest versions go first when
 either limit is reached.
