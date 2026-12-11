@@ -81,6 +81,7 @@ settings saved by a newer version. Update from v1.0.10 as usual.
 - Sessions and helpers that were running when Flockdeck updated or restarted
   start again once it is back, one at a time and in the permission mode they
   were last in. This works from the next restart after installing v1.0.11.
+  Stop every session and quit still stops them for good.
 - Helpers no longer stop at Claude Code's question about trusting a folder.
   Attached images are kept in the project's own checkout, under
   `.flockdeck/attachments`, which git ignores.
