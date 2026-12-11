@@ -55,8 +55,9 @@ Closing the window leaves the sessions running. When Flockdeck restarts, for
 an update say, it starts again the sessions and helpers that were running, one
 at a time, each resuming its conversation in the permission mode it was last
 in, so a session can still reach its helpers. Settings, Updates, "Stop every
-session and quit" stops them and the host for good; their conversations can be
-resumed by hand afterwards.
+session and quit" stops them and the host for good, and so do Ctrl+C where
+`flockdeck serve` runs and stopping its service: the next start brings none of
+them back. Their conversations can be resumed by hand afterwards.
 
 ### The conflict forecast
 

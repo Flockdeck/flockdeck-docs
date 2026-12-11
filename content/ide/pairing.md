@@ -30,7 +30,7 @@ on, changing the relay and quitting the host.
 
 Each computer that runs Flockdeck with remote access on is a desktop on your
 relay account. Settings, "Remote and account", lists them under Desktops, each
-with its state: "This computer", "Online", "Last seen" and a date, or "Not seen
+with its state: "This desktop", "Online", "Last seen" and a date, or "Not seen
 yet". From the command line:
 
 ```sh
@@ -38,11 +38,11 @@ flockdeck remote desktops
 ```
 
 prints one line for each desktop: its id, its name and its state, with "(this
-computer)" after this one's name.
+desktop)" after this one's name.
 
 To put another computer on the same account, press "Create code" under "Join
-code for another computer". It shows a code that works once, when it expires,
-and the command to run on the other computer:
+code for another desktop". It shows a code that works once, when it expires,
+and the command to run on the other desktop:
 
 ```sh
 FLOCKDECK_REMOTE_JOIN=<code> flockdeck remote enable
@@ -51,7 +51,7 @@ FLOCKDECK_REMOTE_JOIN=<code> flockdeck remote enable
 To take a desktop off the account, press Remove beside it, or run
 `flockdeck remote remove <desktop>` with its name or id. Both ask first. Only
 that desktop goes. The desktops and devices it added stay. With no desktop
-named, `flockdeck remote remove` removes this computer: remote access turns off
+named, `flockdeck remote remove` removes this desktop: remote access turns off
 and its relay credential is deleted. Paired devices are kept, and
 `flockdeck remote enable` joins an account again. `remote remove` cannot be run
 inside Claude Code.
@@ -62,7 +62,7 @@ connection. Only someone at that computer can turn remote access on again.
 ## Deleting the account
 
 Delete account, at the foot of Settings, "Remote and account", deletes the
-relay account with every desktop on it, this computer included. Remote access
+relay account with every desktop on it, this one included. Remote access
 turns off on each of them, and no device can reach them through the relay until
 they join an account again. Paired devices are kept. To confirm, type `delete`
 in the dialog. This cannot be undone.
@@ -76,10 +76,18 @@ flockdeck remote delete-account
 says what goes, then asks you to type `delete`. Anything else deletes nothing.
 It needs an interactive terminal and cannot be run inside Claude Code.
 
-Only a computer on the account can delete it. On a paired phone or browser the
-button is greyed out and says to delete the account from a computer on the
+Only a desktop on the account can delete it. On a paired phone or browser the
+button is greyed out and says to delete the account from a desktop on the
 account, so a lost or stolen device cannot delete it.
 
 While the account has a subscription, both refuse and say to cancel it from
 Billing first, because deleting the account does not cancel it. The account can
 be deleted once the period you paid for has ended.
+
+## When the trial or subscription ends
+
+A phone or browser paired with a desktop whose account has no trial or
+subscription left can't connect to it. It says "Flockdeck Remote's trial or
+subscription has ended for this account" and to subscribe in Flockdeck on your
+desktop, under Settings > Remote and account. It keeps trying, and connects
+once the account has a trial or subscription again.

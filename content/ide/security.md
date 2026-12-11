@@ -23,7 +23,7 @@ settings, never one a project's `.claude` settings name. Blame, comparing a
 file with a branch, and listing what a helper changed run none of the
 repository's own text conversion or filter programs.
 
-Only a computer on the relay account can make a join code, remove another
+Only a desktop on the relay account can make a join code, remove another
 desktop or [delete the account](pairing.md#deleting-the-account). A paired
 device cannot.
 

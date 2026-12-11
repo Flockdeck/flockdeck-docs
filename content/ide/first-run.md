@@ -301,7 +301,8 @@ for that address. In the desktop window, close the window and open Flockdeck
 again, which starts the host.
 
 Ctrl+C in the window where `flockdeck serve` runs also quits the host, and so
-does stopping its service.
+does stopping its service. Either way the sessions stay stopped the next time
+the host starts.
 
 ## Reset
 

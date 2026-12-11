@@ -2,8 +2,10 @@
 
 Open the pairing link on the phone and follow [pairing and roles](pairing.md).
 On a narrow screen Flockdeck has its own layout, with tabs for Sessions, Start,
-Review, Files and More. Sessions lists what needs you and opens each session's
-terminal. A session whose worktree git predicts will conflict with another's, or
+Review, Files and More. The line at the very top says "encrypted" through the
+relay, "this computer" for a page opened on the host's own computer, and
+"offline" while the connection is down. Sessions lists what needs you and opens
+each session's terminal. A session whose worktree git predicts will conflict with another's, or
 with the project folder's branch, says so under its name. Branch, beside a
 session, shows what it did on its branch, as described in [git and
 review](review.md#what-a-session-did-on-its-branch), and Review there opens that

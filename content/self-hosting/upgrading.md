@@ -29,8 +29,9 @@ the binary and start it again. Never run two relays against the same data.
 
 Pin the image tag, so the relay is upgraded when you say so. Stop the old
 relay before starting the new one (a recreate, not a rolling restart). A
-restart drops every desktop's connection; desktops reconnect by themselves,
-usually within a minute, and paired devices stay paired. A pairing link open
+restart drops every desktop's connection. Desktops, phones and browsers
+reconnect by themselves within a few seconds of the new relay being ready, and
+paired devices stay paired. A pairing link open
 during the upgrade stops working, so make a new one. Agents on the computers
 keep running.
 

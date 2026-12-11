@@ -48,9 +48,10 @@ work from a terminal too.
 The keys for Files to Problems and Structure move the focus into the window they
 show. Pressed again while the focus is there, they hide it and put the focus
 back where it was. Worktrees is a tab, so its key puts the focus back and
-leaves the tab open. In the file tree, Structure and the session and team
-lists, the arrow keys move and Tab leaves the list; coming back lands on the
-row you left. Type the start of a name to go to it.
+leaves the tab open. In the file tree, Changes, Structure and the session and
+team lists, the arrow keys move, Home and End go to the first and last row,
+and Tab leaves the list; coming back lands on the row you left. Type the start
+of a name to go to it, even when its row is scrolled out of sight.
 
 ## In the editor
 
