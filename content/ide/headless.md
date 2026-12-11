@@ -10,25 +10,23 @@ invite a relay may ask for.
 
 ## 1. Download and check
 
-Releases are on <https://github.com/Flockdeck/flockdeck/releases>, tagged
-`v*`. In the names below, `<version>` is the release's tag. The download section of <https://flockdeck.ai/#ide> links the same files and
-lists each one's SHA-256. On the machine, download `checksums.txt`
-and the archive for its processor:
+The latest release's files are at `https://dl.flockdeck.ai/latest/`. The
+install section of <https://flockdeck.ai/#install> links them and lists each
+one's SHA-256. On the machine, download the archive for its processor:
 
 | Machine | File |
 | --- | --- |
-| Linux, Intel or AMD | `flockdeck_<version>_linux_amd64.tar.gz` |
-| Linux, Arm | `flockdeck_<version>_linux_arm64.tar.gz` |
+| Linux, Intel or AMD | `flockdeck_linux_amd64.tar.gz` |
+| Linux, Arm | `flockdeck_linux_arm64.tar.gz` |
 
 ```sh
-v=v1.0.6   # the version to install
-base=https://github.com/Flockdeck/flockdeck/releases/download/$v
-curl -fLO "$base/flockdeck_${v}_linux_amd64.tar.gz"
-curl -fLO "$base/checksums.txt"
-sha256sum --ignore-missing -c checksums.txt
+curl -fLO https://dl.flockdeck.ai/latest/flockdeck_linux_amd64.tar.gz
+sha256sum flockdeck_linux_amd64.tar.gz
 ```
 
-`sha256sum` prints the archive's name and `OK`.
+Compare the hash `sha256sum` prints with the one the site lists for the file.
+Every release, with its signed `checksums.txt`, is on
+<https://github.com/Flockdeck/flockdeck/releases>.
 
 The `.deb` and `.rpm` packages install `/usr/bin/flockdeck` and a systemd user
 unit that runs it, and start nothing; see [first run](first-run.md#linux). The
@@ -52,7 +50,7 @@ On the machine, as the user who will own the sessions:
 
 ```sh
 mkdir flockdeck
-tar -xzf flockdeck_${v}_linux_amd64.tar.gz -C flockdeck
+tar -xzf flockdeck_linux_amd64.tar.gz -C flockdeck
 cd flockdeck
 sh install.sh --no-app flockdeck
 ```

@@ -7,6 +7,7 @@ repository's `ide/docs` holds developer documents only.
 
 - [Install](install.md)
 - [First run](first-run.md)
+- [Sessions and worktrees](sessions.md)
 - [A machine with no screen](headless.md)
 - [Pairing and roles](pairing.md)
 - [Phone](phone.md)
@@ -17,4 +18,4 @@ repository's `ide/docs` holds developer documents only.
 - [Settings](settings.md)
 - [Security and encryption](security.md)
 - [Troubleshooting](troubleshooting.md)
-- [Release notes for v1.0.6](release-notes.md)
+- [Release notes](release-notes.md)

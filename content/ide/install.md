@@ -4,9 +4,11 @@ Flockdeck runs as one host per user, `flockdeck serve`, which you open in a
 browser or in the desktop window, `flockdeck-app`. It needs git and Claude Code
 2.1.269 or later.
 
-Downloads are on the [GitHub releases page](https://github.com/Flockdeck/flockdeck/releases).
+The latest release's files are linked from the install section of
+<https://flockdeck.ai/#install>, and every release is on the
+[GitHub releases page](https://github.com/Flockdeck/flockdeck/releases).
 [First run](first-run.md) lists the file for each system and shows how to check
-it against `checksums.txt`. To build it yourself, see the end of that page, or
+it. To build it yourself, see the end of that page, or
 [a machine with no screen](headless.md).
 
 The install scripts download the latest release, check it against its
@@ -24,7 +26,7 @@ irm https://flockdeck.ai/install.ps1 | iex
 
 ## Windows
 
-Run `flockdeck_<version>_windows-installer.exe`. It installs for you only, in
+Run `flockdeck_windows-installer.exe`. It installs for you only, in
 `%LOCALAPPDATA%\Programs\Flockdeck IDE`, and adds Flockdeck to the Start menu.
 If Windows says the publisher is unknown, click More info, then Run anyway. You
 can also unpack the zip for your processor (amd64 or arm64) into any folder.

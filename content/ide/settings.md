@@ -19,9 +19,10 @@ read them.
 ## Updates and restart
 
 Nothing installs by itself. "Install and restart" downloads the update, checks
-its signature and restarts. A restart stops every session, and you can resume
-the conversations afterwards. "Wait until idle" restarts once no session is
-working.
+its signature and restarts. A restart ends any turn in progress. When
+Flockdeck is back, it starts the sessions and helpers that were running again,
+one at a time, each resuming its conversation. "Wait until idle" restarts once
+no session is working.
 
 "Detach" closes the window and leaves sessions running. "Stop every session and
 quit", then "Quit", stops the host and every session.
