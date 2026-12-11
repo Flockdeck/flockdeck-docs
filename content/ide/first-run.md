@@ -172,9 +172,11 @@ It refuses an address other machines could reach.
 
 ## Try it
 
-1. Open a project. The first screen says "Open a project" and "Enter a
-   folder path." Click the box under that line (screen readers call it "Folder
-   path"), type the full path of a git folder and press Enter. The file tree
+1. Open a project. The first screen says "Open a project" and asks for the
+   full path of a folder. Click the box under that line (screen readers call
+   it "Folder path"), type the full path of a git folder and press Enter. `~`
+   stands for your home folder, as in `~/code/app`. Projects you closed are
+   listed below the box, with Reopen. The file tree
    shows on the left, and files with uncommitted changes say "changed". The
    middle says "No sessions in demo" (your folder's name) with New session and
    Resume. The project's name at the top left opens a menu, and its "Open
@@ -283,7 +285,8 @@ nothing and says so.
 
 Once a day Flockdeck checks for a newer release. It tells you and installs
 nothing: use Settings, Updates, or `flockdeck update`. A download is checked
-against the release signature before it is installed.
+against the release signature before it is installed. Installing restarts
+Flockdeck, and the open sessions start again once it is back.
 
 To stop the daily check, turn it off in Settings, Updates, or set
 `FLOCKDECK_UPDATE=off` for the host. The variable also stops the host fetching
@@ -324,22 +327,23 @@ Worktree folders are not in it; remove them in Worktrees or with
 ### The port is taken
 
 With `--addr`, a port in use fails with
-`bind: Only one usage of each socket address ... is normally permitted`. Pick
-another port, or leave `--addr` out to get a free one.
+`bind: Only one usage of each socket address ... is normally permitted`, and
+`serve` says to pick another port with `--addr`, or leave `--addr` out to use a
+free one.
 
 ### A host is already running
 
 A second `serve` stops with
 `a Flockdeck host is already running for this user` and names the address it
-listens on, without the token. Use the address the first one printed, or stop
-it first. To run a second, separate host for testing, set `APPDATA` to an empty
+listens on, without the token. Run `flockdeck` with no command to open it, or
+stop it first. To run a second, separate host for testing, set `APPDATA` to an empty
 folder in that window so it has its own state folder.
 
 ### Claude was not found
 
 If `claude` is not on the PATH the host started with, New session shows
-"Claude did not start: Claude Code was not found on PATH", with links to
-install and sign in. Install Claude Code, check `claude --version` in a new
+"Claude did not start: Claude Code was not found on PATH. Install it, then
+restart Flockdeck.", with links to install and sign in. Install Claude Code, check `claude --version` in a new
 window, and start the host from a window where that works. The host reads PATH
 once, when it starts.
 
