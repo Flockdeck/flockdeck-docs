@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Language servers | Flockdeck docs</title>
-<meta name="description" content="Errors, hover, completion, go to definition, find usages, rename, quick fixes, symbol search, a file&#39;s structure, formatting and folding come from language servers on the machine that runs the host. Flockdeck does not ship or download them.">
+<meta name="description" content="Errors, hover, completion, signatures, inlay hints, go to definition, find usages, rename, quick fixes and refactorings, symbol search, a file&#39;s structure, formatting and folding come from language servers on the machine that runs the host. Flockdeck does not ship or download them.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Language servers | Flockdeck docs">
-<meta property="og:description" content="Errors, hover, completion, go to definition, find usages, rename, quick fixes, symbol search, a file&#39;s structure, formatting and folding come from language servers on the machine that runs the host. Flockdeck does not ship or download them.">
+<meta property="og:description" content="Errors, hover, completion, signatures, inlay hints, go to definition, find usages, rename, quick fixes and refactorings, symbol search, a file&#39;s structure, formatting and folding come from language servers on the machine that runs the host. Flockdeck does not ship or download them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/language-servers.html">
 <meta name="twitter:card" content="summary">
@@ -54,7 +54,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.6</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.7</a></li>
       
     </ol>
   </div>
@@ -81,9 +81,9 @@
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
 <h1 id="language-servers">Language servers</h1>
-<p class="doc-lede">Errors, hover, completion, go to definition, find usages, rename, quick fixes,
-symbol search, a file's structure, formatting and folding come from language
-servers on the machine that runs the host. Flockdeck does not ship or download
+<p class="doc-lede">Errors, hover, completion, signatures, inlay hints, go to definition, find
+usages, rename, quick fixes and refactorings, symbol search, a file's
+structure, formatting and folding come from language servers on the machine that runs the host. Flockdeck does not ship or download
 them.</p>
 <h2 id="install">Install</h2>
 <p>Go, with gopls:</p>
@@ -135,9 +135,29 @@ all LSP recommendations&quot; to stop the dialog. To remove a plugin that was
 installed:</p>
 <pre><code class="language-sh">claude plugin uninstall gopls-lsp@claude-plugins-official
 </code></pre>
-<h2 id="large-files-quick-fixes-and-definitions">Large files, quick fixes and definitions</h2>
-<p>Files over 384 KB get no code intelligence. Quick fixes edit existing files in
-the project and leave them unsaved. A definition outside the project, such as
+<h2 id="rename">Rename</h2>
+<p>Rename (Shift+F6) asks the server what is at the caret first, and says so when
+there is nothing to rename. After you type the new name, a preview lists every
+file and line the rename changes, and nothing changes until you choose Rename
+there. The files are then saved, so <a href="editor.html#local-history">local history</a>
+keeps the version before the rename, and you can restore it there. A file with
+unsaved edits of its own keeps the rename unsaved with them.</p>
+<p>A rename that would change a file outside the project or in <code>.git</code>, or create,
+move or delete a file, is refused whole.</p>
+<h2 id="quick-fixes-signatures-and-inlay-hints">Quick fixes, signatures and inlay hints</h2>
+<p>Alt+Enter (Ctrl+Enter or Option+Enter on a Mac) lists the server's quick fixes for
+the problem at the caret, its refactorings for the selection, and Organize
+imports. Only the ones that edit existing files in the project are listed;
+none runs a command on the machine. A quick fix is made in the editor and left
+unsaved.</p>
+<p>Typing ( or , in a call shows the call's signature above it, with the argument
+being typed in bold. Ctrl+Shift+Space (Cmd+Shift+Space on a Mac) shows it
+without typing, and Esc hides it.</p>
+<p>Inlay hints show what the server knows between the code, such as the type of a
+variable or the name of a parameter. Turn them on with &quot;Inlay hints&quot; in
+Settings, &quot;Appearance, keys, terminal&quot;, under Editor. They are off by default.</p>
+<h2 id="large-files-and-definitions">Large files and definitions</h2>
+<p>Files over 384 KB get no code intelligence. A definition outside the project, such as
 one in the standard library, is named but not opened. To search TypeScript
 symbols, open one of the project's TypeScript files first.</p>
 

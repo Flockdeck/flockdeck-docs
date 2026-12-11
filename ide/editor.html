@@ -54,7 +54,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.6</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.7</a></li>
       
     </ol>
   </div>
@@ -101,6 +101,23 @@ Shift they fold and unfold every block. Where the language server says which
 lines fold, its blocks are used, and the syntax gives the rest.</p>
 <p>To hide the markers, turn off &quot;Fold markers beside the line numbers&quot; in
 Settings, &quot;Appearance, keys, terminal&quot;, under Editor.</p>
+<h2 id="sticky-lines-and-the-breadcrumb">Sticky lines and the breadcrumb</h2>
+<p>While you scroll through a function, class or other block, its first line
+stays at the top of the editor, up to the three innermost. Click one to go to
+it. Turn them off with &quot;Sticky lines&quot; in Settings, &quot;Appearance, keys,
+terminal&quot;, under Editor.</p>
+<p>Above the editor, the breadcrumb shows the file's path, then the functions and
+types the caret is in. Click one to go to its name.</p>
+<h2 id="lines-and-selections">Lines and selections</h2>
+<ul>
+<li>Ctrl+D (Cmd+D on a Mac) duplicates the selection, or the caret's line when
+nothing is selected.</li>
+<li>Alt+Shift+Up and Down (Option+Shift on a Mac) move the caret's line, or the
+selected lines.</li>
+<li>Alt+Shift+Right (Option+Up on a Mac) extends the selection: the word, then
+what the brackets around it hold, then the brackets too, and on out to the
+whole file. Alt+Shift+Left (Option+Down) goes back a step.</li>
+</ul>
 <h2 id="back-forward-and-recent-places">Back, Forward and recent places</h2>
 <p>Going to a definition, a search result, a symbol, a TODO item or any other
 place in a file is a jump. Back (Alt+-, or Cmd+[ on a Mac) returns the caret

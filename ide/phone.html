@@ -54,7 +54,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.6</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.7</a></li>
       
     </ol>
   </div>
@@ -97,6 +97,48 @@ device can read both but cannot restore a version.</p>
 Claude's permission requests and questions from the phone. Answer within 10
 minutes. After that the card says &quot;Timed out&quot;, and you answer in the session's
 terminal.</p>
+<h2 id="the-terminal">The terminal</h2>
+<p>Under a session's terminal is a field to type to Claude and a row of keys:
+Esc, Tab, Shift Tab, the arrows, Enter, New line, Backspace and Ctrl+C. Enter
+sends the prompt. New line starts a new line in it, as Ctrl+J does on a
+keyboard. Ctrl applies to the next letter typed in the field, so Ctrl then R
+sends Ctrl+R. After you send, the terminal scrolls to the newest output. When
+you have scrolled back, Latest takes you there.</p>
+<p>Below the terminal:</p>
+<ul>
+<li>Find searches the terminal's output, shows &quot;2 of 5&quot; for the match you are
+on, and steps between matches.</li>
+<li>Select makes a drag select text instead of scrolling. Copy then copies it.</li>
+<li>Text size steps through the sizes, and the phone keeps your choice.</li>
+<li>Attach photo sends a picture to Claude.</li>
+<li>Rename and End session act on the session, as they do on the computer.</li>
+</ul>
+<p>A Watch device can scroll, find and copy, but has no field, keys or session
+buttons.</p>
+<h2 id="one-terminal-in-two-windows">One terminal in two windows</h2>
+<p>A terminal has one size, and the window that last typed into it sets it. When
+you type on the phone, the terminal takes the phone's width. When you go back to
+the computer and type there, it takes the computer's again.</p>
+<p>A window that has not typed shows the terminal at its current size. If it is
+too wide, the window uses smaller text, down to 10 px, then scrolls sideways.
+It says &quot;Sized by another window&quot; until you type there. A Watch device never sets
+the size.</p>
+<h2 id="notifications">Notifications</h2>
+<p>Settings, Notifications, has &quot;Push to this device&quot;, which sends a notification
+to the phone when a session waits for you, finishes its turn or stops with an
+error, even while the page is closed. Choose which of the three each device
+gets, and send a test to check it works. On an iPhone, add Flockdeck to the
+home screen first: Safari sends notifications only to a web app opened from
+there.</p>
+<p>Each paired computer sends its own notifications, so a phone paired with
+several can have push on for some and off for others. Tapping a notification
+opens the computer that sent it. Its notifications go once you open that
+computer and nothing there is waiting for you. Forgetting a computer on the
+phone stops its notifications.</p>
+<p>A computer sends a device at most one notification of each kind a minute. One
+that comes sooner is sent when the minute is up, and a &quot;waiting&quot; one only if a
+session still waits by then. No &quot;waiting&quot; notification is sent for a session
+open on a screen that is in view.</p>
 
   </article>
 </main>
