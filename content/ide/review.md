@@ -157,6 +157,13 @@ whole..." resolve the file with one side as it was before; the other side's
 changes to the file are dropped, including those git merged without a
 conflict.
 
+A file that has no text to merge shows buttons in place of the panes. That is
+a file one side deleted and the other changed, a file that is not text or is
+too large to show, or a submodule that both sides moved to different commits.
+Keep yours keeps your side, or your commit for a submodule, and Keep theirs
+keeps theirs. Each shows only where that side still has the file. For a file,
+Delete the file is there too.
+
 Resolve each file, then:
 
 - for a merge, a cherry-pick or a revert, commit as usual: every staged file
