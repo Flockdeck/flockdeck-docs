@@ -249,7 +249,9 @@ which files are read: globs split by commas, such as <code>*.go, !vendor/</code>
 that starts with <code>!</code> leaves files out. One with a <code>/</code> is matched against the
 path from the top of the project, and one that ends in <code>/</code>, such as
 <code>internal/api/</code>, takes the whole folder. A glob without a <code>/</code> is matched
-against the file name. Search keeps the mask for each project. It lists up to
+against the file name. <code>*</code> matches any run of characters within a folder, <code>**</code>
+crosses folders, <code>?</code> matches one character, and <code>[0-9]</code> one of the characters
+in the brackets, with <code>[!0-9]</code> one that is not. Letter case does not matter. Search keeps the mask for each project. It lists up to
 500 matches, and Enter on one opens the file at that line.</p>
 <h2 id="replace-in-files">Replace in files</h2>
 <p>Ctrl+Shift+H opens &quot;Replace in files&quot;. It is also in Search (Ctrl+P), as the

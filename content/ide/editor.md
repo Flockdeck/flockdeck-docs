@@ -205,7 +205,9 @@ which files are read: globs split by commas, such as `*.go, !vendor/`. A glob
 that starts with `!` leaves files out. One with a `/` is matched against the
 path from the top of the project, and one that ends in `/`, such as
 `internal/api/`, takes the whole folder. A glob without a `/` is matched
-against the file name. Search keeps the mask for each project. It lists up to
+against the file name. `*` matches any run of characters within a folder, `**`
+crosses folders, `?` matches one character, and `[0-9]` one of the characters
+in the brackets, with `[!0-9]` one that is not. Letter case does not matter. Search keeps the mask for each project. It lists up to
 500 matches, and Enter on one opens the file at that line.
 
 ## Replace in files
