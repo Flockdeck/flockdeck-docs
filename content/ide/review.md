@@ -16,12 +16,28 @@ notices a repository cloned in or removed within 15 seconds. Files, search and
 the editor cover the whole folder, and files outside every repository are
 there too.
 
-Git works on one repository at a time, as in a project of one:
+Changes shows every repository at once, each in a group with its branch and
+how far it is ahead or behind. The repository of the file open comes first,
+then those changed most recently, and each group appears as soon as its
+status is read. After that, a group is read again only when something changes
+in its repository. Click a repository's name to close its group; a closed
+group is not read until it is opened again. Its menu has "Show only this
+repository", Git log and Review.
 
-- Changes has a Repository list in its header, with each repository and its
-  branch. Status, commit, push, pull, stash and Branches act on the one
-  picked. Opening a file picks the repository that holds it, unless a commit
-  message is being written.
+One commit message serves them all: Commit takes the checked files of each
+repository and makes one commit in each, with the same message, and says how
+many it commits to, as "Commit to 2 repositories". Fetch fetches every
+repository, and Pull and Push act on each repository with commits to pull or
+push, naming how many.
+
+The Repository list in the header of Changes picks one repository instead.
+Changes then works as in a project of one, with Amend, Stash, Branches and the
+Push dialog, for that repository.
+
+Elsewhere git works on one repository at a time:
+
+- Branches, the Push dialog and Stashes act on the repository picked, or the
+  one that holds the file open.
 - The git log, blame, the changed-line marks, Compare with a branch or commit,
   and the history of selected lines read the file's own repository. A file in
   no repository has local history only.
@@ -37,8 +53,9 @@ Git works on one repository at a time, as in a project of one:
 - Language servers get each repository as a workspace folder, so each Go
   module or package is its own. Run configurations offer the `package.json`
   scripts of every repository, each to run in its folder.
-- On the phone, Review has the same Repository list, and Start asks which
-  repository a new worktree is of.
+- On the phone, Review groups the changes of every repository in the same
+  way, with the same Repository list, and Start asks which repository a new
+  worktree is of.
 
 A project folder that is itself a repository has no Repository list, and
 works as it always has.
