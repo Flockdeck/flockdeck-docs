@@ -4,8 +4,8 @@ Scan the pairing code shown in Flockdeck on your desktop, under Settings >
 Remote and account > Pair a device, or open the pairing link on the phone, and
 follow [pairing and roles](pairing.md). The remote page opened with no machine
 paired says the same.
-On a phone, either way up, and in a narrow window, Flockdeck has its own
-layout, with tabs for Sessions, Start, Review, Files and More. Sessions shows
+On a phone, either way up, and on a touch screen under 700 pixels wide,
+Flockdeck has its own layout, with tabs for Sessions, Start, Review, Files and More. Sessions shows
 how many sessions are waiting for an answer, whichever tab is open. Notices
 appear just above the tabs. More has Open the full IDE, the computer's layout;
 Phone layout, in its status bar, comes back. The line at the very top says "encrypted" through the

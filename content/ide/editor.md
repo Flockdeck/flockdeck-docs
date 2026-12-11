@@ -167,6 +167,7 @@ types the caret is in. Click one to go to its name.
 Type a colon and a line number in Search, such as `:120`, then Enter, to go
 to that line of the file on screen. Clicking the line and column in the
 status bar, or "Go to line" in Search, opens Search with the colon typed.
+In the installed app, Ctrl+G (Cmd+L on a Mac) does the same.
 
 Two open files with the same name show their folders in their tabs, and
 every file tab shows its path on hover.

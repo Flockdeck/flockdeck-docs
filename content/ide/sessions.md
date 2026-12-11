@@ -44,6 +44,9 @@ and Cmd+Option+[ on a Mac) go to the next and previous one that needs you.
 Under Notifications in Settings you can have the browser tell you when a
 session waits or finishes.
 
+Interrupt, in a session's header, sends Esc to Claude, which stops its
+turn.
+
 A row's menu has Rename, Restart (Resume once it has exited), Session info,
 "What it did on its branch", Attach image, Find in terminal and End session.
 "What it did on its branch" shows the branch's newest commits, each file it
