@@ -88,10 +88,9 @@ on it, over SSH or at the console. Use the <a href="https://github.com/Flockdeck
 at <code>https://app.flockdeck.ai</code>. Step 4 covers the email address, join code or
 invite a relay may ask for.</p>
 <h2 id="1-download-and-check">1. Download and check</h2>
-<p>Releases are on <a href="https://github.com/Flockdeck/flockdeck/releases">https://github.com/Flockdeck/flockdeck/releases</a>, tagged
-<code>v*</code>. In the names below, <code>&lt;version&gt;</code> is the release's tag. The download section of <a href="https://flockdeck.ai/#ide">https://flockdeck.ai/#ide</a> links the same files and
-lists each one's SHA-256. On the machine, download <code>checksums.txt</code>
-and the archive for its processor:</p>
+<p>The latest release's files are at <code>https://dl.flockdeck.ai/latest/</code>. The
+install section of <a href="https://flockdeck.ai/#install">https://flockdeck.ai/#install</a> links them and lists each
+one's SHA-256. On the machine, download the archive for its processor:</p>
 <table>
 <thead>
 <tr>
@@ -102,21 +101,20 @@ and the archive for its processor:</p>
 <tbody>
 <tr>
 <td>Linux, Intel or AMD</td>
-<td><code>flockdeck_&lt;version&gt;_linux_amd64.tar.gz</code></td>
+<td><code>flockdeck_linux_amd64.tar.gz</code></td>
 </tr>
 <tr>
 <td>Linux, Arm</td>
-<td><code>flockdeck_&lt;version&gt;_linux_arm64.tar.gz</code></td>
+<td><code>flockdeck_linux_arm64.tar.gz</code></td>
 </tr>
 </tbody>
 </table>
-<pre><code class="language-sh">v=v1.0.10   # the version to install
-base=https://github.com/Flockdeck/flockdeck/releases/download/$v
-curl -fLO &quot;$base/flockdeck_${v}_linux_amd64.tar.gz&quot;
-curl -fLO &quot;$base/checksums.txt&quot;
-sha256sum --ignore-missing -c checksums.txt
+<pre><code class="language-sh">curl -fLO https://dl.flockdeck.ai/latest/flockdeck_linux_amd64.tar.gz
+sha256sum flockdeck_linux_amd64.tar.gz
 </code></pre>
-<p><code>sha256sum</code> prints the archive's name and <code>OK</code>.</p>
+<p>Compare the hash <code>sha256sum</code> prints with the one the site lists for the file.
+Every release, with its signed <code>checksums.txt</code>, is on
+<a href="https://github.com/Flockdeck/flockdeck/releases">https://github.com/Flockdeck/flockdeck/releases</a>.</p>
 <p>The <code>.deb</code> and <code>.rpm</code> packages install <code>/usr/bin/flockdeck</code> and a systemd user
 unit that runs it, and start nothing; see <a href="first-run.html#linux">first run</a>. The
 steps below use the archive.</p>
@@ -131,7 +129,7 @@ in step 2.</p>
 <h2 id="2-install">2. Install</h2>
 <p>On the machine, as the user who will own the sessions:</p>
 <pre><code class="language-sh">mkdir flockdeck
-tar -xzf flockdeck_${v}_linux_amd64.tar.gz -C flockdeck
+tar -xzf flockdeck_linux_amd64.tar.gz -C flockdeck
 cd flockdeck
 sh install.sh --no-app flockdeck
 </code></pre>
