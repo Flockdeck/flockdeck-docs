@@ -53,7 +53,7 @@ contents differ. Click a changed file to open it beside its namesake, or an
 added or removed one to open it. Git's own folders are left out. Links are
 left out and counted. Each folder can hold up to 10000 files. Files of the
 same size are read to tell them apart, up to 256 MB in all, and any after
-that are listed as "Same size, not read".
+that are listed as "Same size, not compared".
 
 A comparison closes when either side is moved or deleted.
 
