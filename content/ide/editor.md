@@ -234,7 +234,17 @@ In a `_test.go` file, each test function has a green mark left of its line.
 Click it to run or debug that test. Ctrl+Shift+F10 runs the test the caret is
 in, and Ctrl+Shift+F9 debugs it (Ctrl+Shift+R and Ctrl+Shift+D on a Mac).
 
-Running tests needs an Owner device. A Watch device has no Tests view.
+A `go test` or `vitest` configuration also has Coverage, which runs its tests
+and records which lines they ran. The editor then shows a bar beside each line
+of code in those files: green where the tests ran it, half green and half red
+where they ran part of it, and red where they did not run it. In the Tests
+view, Coverage lists each package's and file's share of statements covered;
+click a file to open it. Untick "Show coverage in the editor" to hide the
+bars. They come back with the next coverage run. For vitest, the project needs
+a coverage provider installed, `@vitest/coverage-v8` or
+`@vitest/coverage-istanbul`.
+
+Running tests needs an Owner device. A Watch device has no Tests view and no coverage.
 
 ## Live templates
 
