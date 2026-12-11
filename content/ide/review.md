@@ -124,8 +124,8 @@ scrolls, the others keep the same block beside it.
 Each block in conflict is marked in all three panes, and the gutter beside
 its first line has buttons: » in yours takes your lines into the result, «
 in theirs takes their lines, and + in the result keeps both, yours first.
-Take yours, Keep both and Take theirs above the panes, or Keep in the
-columns below when they are shown, do the same for the block the caret is in.
+Take yours, Keep both and Take theirs above the panes, or the Keep buttons
+in the columns below when they are shown, do the same for the block the caret is in.
 Ctrl+F7 and Ctrl+Shift+F7 (Cmd+F7 and Cmd+Shift+F7 on a Mac), or Next and
 Previous above the panes, go to the next and previous block. F7 alone is
 the debugger's.
@@ -203,7 +203,7 @@ same menu item, now "Hide annotations", turns them off.
 ## History of selected lines
 
 Select some lines, or put the caret on one, and choose "Show history for
-lines" in the editor's menu. It lists the commits that changed those lines,
+line 12" or "Show history for lines 12-20" in the editor's menu. It lists the commits that changed those lines,
 newest first, up to 100, each with what it did to them. git follows the lines
 back as they moved within the file. Uncommitted changes are allowed for: the
 tab says where the last commit has the lines when that differs, and which of
