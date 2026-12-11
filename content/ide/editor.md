@@ -162,7 +162,8 @@ Click left of a line number, or press Ctrl+F8 on the line, to set a
 breakpoint; do it again to clear it. Breakpoints are kept for the project and
 move with their lines as you edit.
 
-Right-click a breakpoint's dot, or the gutter beside any line, to give it:
+Right-click a breakpoint's dot or the gutter beside any line, or press
+Ctrl+Shift+F8 (Cmd+Shift+F8 on a Mac) on the line, to give it:
 
 - a condition, such as `i > 10`. The program stops there only when it is
   true.
@@ -193,6 +194,10 @@ the Debug view in the dock shows:
   shown, at each stop. Up to 20 are kept for the project in this browser.
 - the frame's variables. A struct, slice or map opens when you click it, and a
   long slice shows its elements a hundred at a time.
+
+The frames, the watches and the variables are each one Tab stop. Up and Down
+move through them, Right opens a variable and Left closes it or goes to the one
+it is in. Delete on a watch removes it.
 
 Watches, Evaluate, conditions and log messages read values. They cannot call
 a function in the program.
