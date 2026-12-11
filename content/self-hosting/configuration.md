@@ -2,10 +2,7 @@
 
 The flags `flockdeck-relay serve` takes, with the environment variable that
 does the same thing where one exists. A flag wins over its environment
-variable if both are set. `flockdeck-relay serve -h` prints them all. It also
-lists `-billing-url`, `-billing-addr`, `-enforce-plans`, `-trial-length`,
-`-grace-length` and `-plan-names`, which are for the shared relay's
-subscriptions; leave them unset.
+variable if both are set. `flockdeck-relay serve -h` prints them all.
 
 ## Network and TLS
 
