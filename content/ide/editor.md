@@ -160,21 +160,42 @@ the host's machine.
 
 Click left of a line number, or press Ctrl+F8 on the line, to set a
 breakpoint; do it again to clear it. Breakpoints are kept for the project and
-move with their lines as you edit. A breakpoint shows hollow when Delve could
-not place it, such as on a blank line or a comment.
+move with their lines as you edit.
+
+Right-click a breakpoint's dot, or the gutter beside any line, to give it:
+
+- a condition, such as `i > 10`. The program stops there only when it is
+  true.
+- a hit count: `5` stops on the fifth time the line runs, `>= 5` on the fifth
+  and after, and `% 5` on every fifth.
+- a log message, such as `i is {i}`. A logpoint does not stop the program. Each
+  time the line runs, it writes the message to the debug terminal, with each
+  part in braces replaced by its value.
+
+A dot with a condition or hit count has a small question mark, and a logpoint
+is a diamond. A breakpoint shows hollow when Delve could not set it, such as on
+a blank line or with a condition it cannot read. Point at the dot to see why.
 
 When the program stops, the editor opens the file with the line marked, and
 the Debug view in the dock shows:
 
 - the step bar: Continue (F9), Step over (F8), Step into (F7), Step out
-  (Shift+F8), Pause and Stop. The keys work anywhere in the window while the
-  program is stopped.
-- the call stack. Click a frame to see its line and its variables.
+  (Shift+F8), Run to cursor, Pause and Stop. The step keys work anywhere in
+  the window while the program is stopped. Run to cursor (Alt+F9) runs to the
+  caret's line, stopping sooner at a breakpoint on the way.
+- the call stack. Click a frame to see its line and its variables. When the
+  program has more than one goroutine, pick one from the Thread list to see its
+  frames; the steps then step that goroutine. Pause stops every goroutine.
+- Evaluate: type an expression and press Enter to read it in the frame shown.
+  It is read again at each stop. Alt+F8 puts the selected text in it. Watch adds
+  the expression to the watches.
 - Watches: type an expression and press Enter. Each one is read in the frame
-  shown, at each stop. A watch reads values and cannot call a function. Up to
-  20 are kept for the project in this browser.
+  shown, at each stop. Up to 20 are kept for the project in this browser.
 - the frame's variables. A struct, slice or map opens when you click it, and a
   long slice shows its elements a hundred at a time.
+
+Watches, Evaluate, conditions and log messages read values. They cannot call
+a function in the program.
 
 Debugging needs an Owner device. A Watch device shows no breakpoints and
 offers no Debug.

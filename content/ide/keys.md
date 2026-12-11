@@ -20,6 +20,8 @@ Macs, and one made on Windows or Linux applies there.
 | Save the open file | Ctrl+S | Cmd+S |
 | Replace in files | Ctrl+Shift+H | Cmd+Shift+H |
 | Run the last configuration again | Alt+F10 | Cmd+F10 |
+| Run to cursor, while debugging | Alt+F9 | Cmd+F9 |
+| Evaluate expression, while debugging | Alt+F8 | Cmd+Option+F8 |
 | Back | Alt+- | Cmd+[ |
 | Forward | Alt+= | Cmd+] |
 | Recent files | Ctrl+E | Cmd+E |
