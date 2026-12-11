@@ -6,14 +6,25 @@ for a join code or an invite, enter it there, or set `FLOCKDECK_REMOTE_JOIN` or
 `FLOCKDECK_REMOTE_INVITE` for the command. See
 [a machine with no screen](headless.md#4-turn-on-remote-access).
 
-1. Run `flockdeck remote pair`, or press "Pair a device" in Settings. The link
-   works once, for 10 minutes. Settings shows it with a QR code, as the
-   command does in a terminal.
+1. In Settings, "Remote and account", press Pair beside "Pair a device", or
+   run `flockdeck remote pair`. Settings shows a QR code first, then the link
+   with Copy link; the command prints both in a terminal. The link works
+   once, and the dialog counts down its 10 minutes. Once it has expired, New
+   code makes another.
 2. Scan the code with the other device's camera, or open the link there, and
-   name the device. It shows a 40 digit safety
-   code.
-3. At the computer, run `flockdeck remote verify` and answer yes only if every
-   digit matches.
+   name the device. It shows a 40 digit safety code.
+3. At the computer, check the code. The Settings dialog moves on to it by
+   itself once the device has opened the link; from a terminal, run
+   `flockdeck remote verify`. Answer yes only if every digit matches.
+
+While remote access is on, Settings also shows the remote page's address as
+a QR code, "Scan to open on your phone", and `flockdeck remote status` prints
+it. A phone that opens the remote page with no machine paired says where to
+find the pairing code.
+
+A join code for another desktop, made in Settings, comes with a QR code of
+the code. A desktop cannot scan it: it is there to carry the code to the
+other desktop with your phone.
 
 A verified device has one of two roles. Watch can look. Owner can also type,
 change files and commit. A Watch device has no buttons or menu items that

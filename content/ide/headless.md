@@ -108,7 +108,9 @@ flockdeck remote enable
 flockdeck remote status
 ```
 
-`status` says `connected` once the host has reached the relay.
+`status` says `connected` once the host has reached the relay. Both commands
+end with the remote page's address and, in a terminal, its QR code: scan it
+to open the remote page on your phone.
 
 The first time, the relay needs a verified email address to create an
 account, and `enable` prints three steps and then waits:
@@ -143,8 +145,9 @@ In an SSH or console shell, not a terminal inside the IDE:
 flockdeck remote pair
 ```
 
-Open the link, or scan the code, on your laptop or phone. It works once, for 10
-minutes. Name the device. It shows a 40 digit safety code.
+Scan the QR code it prints with your phone, or open the link on your laptop
+or phone. It works once, for 10 minutes. Name the device. It shows a 40 digit
+safety code.
 
 ## 6. Verify it
 

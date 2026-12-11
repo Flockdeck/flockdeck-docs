@@ -1,6 +1,9 @@
 # Phone
 
-Open the pairing link on the phone and follow [pairing and roles](pairing.md).
+Scan the pairing code shown in Flockdeck on your desktop, under Settings >
+Remote and account > Pair a device, or open the pairing link on the phone, and
+follow [pairing and roles](pairing.md). The remote page opened with no machine
+paired says the same.
 On a narrow screen Flockdeck has its own layout, with tabs for Sessions, Start,
 Review, Files and More. The line at the very top says "encrypted" through the
 relay, "this computer" for a page opened on the host's own computer, and
