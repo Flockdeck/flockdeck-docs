@@ -31,11 +31,14 @@ copied or deleted, so you can put each one back.
 
 To compare two files, choose Select for compare in the tree's menu on one,
 then "Compare with" and its name on the other. They open side by side, the
-one picked first on the left, with any unsaved changes. Both sides are read
-only; Open above them opens either file to change it.
+one picked first on the left, with any unsaved changes. You can change the
+file on the left there, as in its own tab: Save or Ctrl+S saves it, and
+local history keeps it. The right side is read only; Open above it opens
+that file in its own tab.
 
 "Compare with clipboard", in the tree's menu on a file and in the editor's
-menu, puts the file beside the text on the clipboard. The browser may ask
+menu, puts the file beside the text on the clipboard, which is read only.
+The browser may ask
 whether the page can read the clipboard. The clipboard's text is kept only
 while the window is open, and at most 5 MB of it.
 
