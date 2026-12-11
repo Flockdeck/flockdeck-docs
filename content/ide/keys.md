@@ -1,7 +1,8 @@
 # Keys
 
 F1 lists the keys, with any you have changed. Change the ones in the first table
-under Settings, "Appearance, keys, terminal".
+under Settings, "Appearance, keys, terminal". A change made on a Mac applies to
+Macs, and one made on Windows or Linux applies there.
 
 | Action | Windows and Linux | macOS |
 | --- | --- | --- |
@@ -48,7 +49,7 @@ These keys work while the editor has the focus, and cannot be changed.
 | Fold the block at the caret | Ctrl+- | Cmd+- |
 | Unfold the block at the caret | Ctrl+= | Cmd+= |
 | Fold or unfold every block | Ctrl+Shift+- or Ctrl+Shift+= | Cmd+Shift+- or Cmd+Shift+= |
-| Reformat the selection, or the file | Ctrl+Alt+L | Cmd+Option+L |
+| Reformat the selection, or the file | Ctrl+Alt+L | Ctrl+Shift+L |
 | Go to definition | Ctrl+B | Cmd+B |
 | Find usages | Alt+F7 | Option+F7 |
 | Rename a symbol | Shift+F6 | Shift+F6 |
