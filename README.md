@@ -30,12 +30,19 @@ How to run the relay on your own infrastructure, in the order of
 
 ## Everything else
 
-`index.html`, the stylesheet, the fonts and the icons come from `cmd/docgen`'s
-embedded assets, with the same palette, type and prose rules as flockdeck-site
+`index.html`, the stylesheet, the fonts, the icons and the search come from
+`cmd/docgen`'s embedded assets, with the same palette, type and prose rules as flockdeck-site
 (flockdeck.ai). They are copied rather than linked across origins, because the
 two sites are deployed separately. The stylesheet and the fonts are named for
 their content, as `docs.<fingerprint>.css`, so nginx keeps them for a year, and
 each regeneration removes the copies it replaced.
+
+The search box in the header is `search.<fingerprint>.js`. It searches
+`search.<fingerprint>.json`, which `docgen` writes from the pages: one entry
+for the text under each second- and third-level heading, with its page's
+title, section and the heading's anchor. The script fetches the index from
+this site the first time the box is used, and the search runs in the
+browser.
 
 ## Keeping the docs current
 
