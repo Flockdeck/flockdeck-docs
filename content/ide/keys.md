@@ -6,19 +6,19 @@ under Settings, "Appearance, keys, terminal".
 | Action | Windows and Linux | macOS |
 | --- | --- | --- |
 | Search files, sessions and actions | Ctrl+P, or Shift twice | Cmd+P, or Shift twice |
-| Go to symbol | Alt+Shift+N | Option+Shift+N |
-| Files | Alt+1 | Option+1 |
-| Sessions | Alt+2 | Option+2 |
-| Changes | Alt+3 | Option+3 |
-| Worktrees | Alt+4 | Option+4 |
-| Team | Alt+5 | Option+5 |
+| Go to symbol | Alt+Shift+N | Cmd+Option+O |
+| Files | Alt+1 | Cmd+Option+1 |
+| Sessions | Alt+2 | Cmd+Option+2 |
+| Changes | Alt+3 | Cmd+Option+3 |
+| Worktrees | Alt+4 | Cmd+Option+4 |
+| Team | Alt+5 | Cmd+Option+5 |
 | Structure | Alt+7 | Cmd+Shift+7 |
-| Show or hide terminal | Alt+0 | Option+0 |
-| Next session that needs you | Alt+J | Option+J |
-| Previous session that needs you | Alt+K | Option+K |
+| Show or hide terminal | Alt+0 | Cmd+Option+0 |
+| Next session that needs you | Alt+J | Cmd+Option+] |
+| Previous session that needs you | Alt+K | Cmd+Option+[ |
 | Save the open file | Ctrl+S | Cmd+S |
 | Replace in files | Ctrl+Shift+H | Cmd+Shift+H |
-| Run the last configuration again | Alt+F10 | Option+F10 |
+| Run the last configuration again | Alt+F10 | Cmd+F10 |
 | Back | Alt+- | Cmd+[ |
 | Forward | Alt+= | Cmd+] |
 | Recent files | Ctrl+E | Cmd+E |
@@ -28,8 +28,11 @@ under Settings, "Appearance, keys, terminal".
 | Commit, from the message box | Ctrl+Enter | Cmd+Enter |
 | Start, from New session | Ctrl+Enter | Cmd+Enter |
 
-On macOS the app writes Option as Alt. While a terminal has focus it gets every
-key except the Alt (Option) ones, so those work from a terminal too.
+On macOS the app writes Option as Alt. No Mac default uses Option alone, so
+Option keeps typing characters such as the en dash. While a terminal has the focus, it gets
+every key except Files to Team, Structure, Show or hide terminal, the next and
+previous session that needs you, and Run the last configuration again, which
+work from a terminal too.
 
 ## In the editor
 
@@ -39,9 +42,9 @@ These keys work while the editor has the focus, and cannot be changed.
 | --- | --- | --- |
 | Add a caret | Alt+click | Option+click |
 | Select a column | Alt+Shift+drag, or drag with the middle button | Option+Shift+drag, or drag with the middle button |
-| Select the word, then add each next occurrence | Alt+J | Option+J |
-| Take the newest occurrence out again | Alt+Shift+J | Option+Shift+J |
-| Select every occurrence | Ctrl+Alt+Shift+J | Cmd+Option+Shift+J |
+| Select the word, then add each next occurrence | Alt+J | Ctrl+G |
+| Take the newest occurrence out again | Alt+Shift+J | Ctrl+Shift+G |
+| Select every occurrence | Ctrl+Alt+Shift+J | Ctrl+Cmd+G |
 | Fold the block at the caret | Ctrl+- | Cmd+- |
 | Unfold the block at the caret | Ctrl+= | Cmd+= |
 | Fold or unfold every block | Ctrl+Shift+- or Ctrl+Shift+= | Cmd+Shift+- or Cmd+Shift+= |
@@ -50,9 +53,10 @@ These keys work while the editor has the focus, and cannot be changed.
 | Find usages | Alt+F7 | Option+F7 |
 | Rename a symbol | Shift+F6 | Shift+F6 |
 
-Alt+J is the editor's while the editor has the focus. Anywhere else it goes to
-the next session that needs you. If you move that shortcut to other keys, the
-editor keeps Alt+J. [Editing](editor.md) has more on carets, folding and
+On Windows and Linux, Alt+J is the editor's while the editor has the focus.
+Anywhere else it goes to the next session that needs you. If you move that
+shortcut to other keys, the editor keeps Alt+J. On a Mac, where Option with a
+letter types a character, the editor uses Ctrl+G instead. [Editing](editor.md) has more on carets, folding and
 formatting.
 
 ## Menus
