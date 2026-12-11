@@ -31,6 +31,7 @@ Macs, and one made on Windows or Linux applies there.
 | Bookmark the line | Ctrl+F2 | Cmd+F2 |
 | Bookmark the line with a mnemonic | Alt+Shift+F2 | Cmd+Option+F2 |
 | Bookmarks | Ctrl+Shift+F2 | Cmd+Shift+F2 |
+| Settings | Ctrl+, | Cmd+, |
 | Commit, from the message box | Ctrl+Enter | Cmd+Enter |
 | Start, from New session | Ctrl+Enter | Cmd+Enter |
 
@@ -73,6 +74,8 @@ These keys work while the editor has the focus, and cannot be changed.
 | Quick documentation | Ctrl+Alt+Q | Ctrl+J |
 | Rename a symbol | Shift+F6 | Shift+F6 |
 | Quick fixes and refactorings | Alt+Enter | Ctrl+Enter or Option+Enter |
+| Refactor this: the server's refactorings only | Ctrl+Alt+Shift+T | Ctrl+T |
+| Surround the selection, or the line, with if, for, try, a block, brackets or quotes | Alt+Shift+T | Cmd+Option+T |
 | Show the parameters of the call | Ctrl+Shift+Space | Cmd+Shift+Space |
 | Duplicate the selection, or the line | Ctrl+D | Cmd+D |
 | Move the line up or down | Alt+Shift+Up or Down | Option+Shift+Up or Down |

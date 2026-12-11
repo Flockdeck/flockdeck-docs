@@ -337,9 +337,9 @@ offers no Debug.
 
 ## Running tests
 
-A run configuration whose command is `go test`, `node --test` or `vitest` has
-Test beside Run. `vitest` can also be run through `npx`, `pnpm`, `yarn`,
-`bunx` or `npm exec`. Test runs it in the Tests view of the dock, which lists
+A run configuration whose command is `go test`, `node --test`, `vitest` or
+`pytest` has Test beside Run. `vitest` can also be run through `npx`, `pnpm`,
+`yarn`, `bunx` or `npm exec`, and `pytest` as `python -m pytest`. Test runs it in the Tests view of the dock, which lists
 each Go package or test file, its tests and subtests, with a tick, a cross or
 a dash for passed, failed or skipped, and how long each took. Go tests show
 as they finish. JavaScript tests show when the run ends, and vitest needs the
@@ -369,6 +369,14 @@ In a Go program, `func main` has a mark too. Click it to run or debug the
 folder's `go run .` configuration. If the folder has none, Run or Debug makes
 one first, named after the folder, which you can change in Run
 configurations.
+
+A `pytest` or `python -m pytest` configuration runs in the Tests view too,
+listed by file, class and test. In a `test_*.py` or `*_test.py` file, each
+`test_` function, `Test` class and `test_` method has a run mark, which runs
+it alone with the project's pytest configuration nearest the file. Rerun and
+the marks name each test by its pytest node id, such as
+`tests/test_math.py::TestDiv::test_by_zero`. pytest has no Coverage run, and
+its tests are run, not debugged.
 
 A `go test` or `vitest` configuration also has Coverage, which runs its tests
 and records which lines they ran. The editor then shows a bar beside each line
@@ -404,6 +412,24 @@ language, and the text. In the text, `${1:name}` is a field that starts as
 "name", and `${}` is where the caret ends. One of yours comes before the
 editor's own with the same abbreviation. The host keeps them for you; a
 project's files never add one.
+
+### Surround with
+
+Alt+Shift+T (Cmd+Option+T on a Mac) puts a template round the selection.
+Choose one from the menu at the caret:
+
+| Language | Templates |
+| --- | --- |
+| Go | `if`, `for ... range` and a `{ }` block |
+| TypeScript and JavaScript | `if`, `for ... of`, `try / catch` and a `{ }` block |
+| Python | `if`, `for ... in`, `try / except` and `with` |
+| Any file | `( )`, `[ ]` and the three kinds of quotes |
+
+`if`, `for`, `try`, `with` and a block take every line the selection touches,
+or the caret's line, and indent them one step further. Brackets and quotes
+go round exactly the text selected, or the line's text when nothing is. The
+template's fields, such as the condition of an `if`, are then filled in as a
+live template's are, with Tab.
 
 ## Local history
 
