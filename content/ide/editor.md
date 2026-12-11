@@ -20,6 +20,9 @@ file and line, as for a rename, and nothing changes until you choose Move.
 Those files are saved first, then the move is made. A file with unsaved
 edits cannot be moved until they are saved.
 
+"Rename file..." on an editor tab's menu renames that file in its folder the
+same way, and the tab follows it.
+
 New file from a template starts a Go file with its package named for the
 folder, a Go test file, a TypeScript module, or one of your
 [live templates](#live-templates).
@@ -89,9 +92,11 @@ types the caret is in. Click one to go to its name.
   nothing is selected.
 - Alt+Shift+Up and Down (Option+Shift on a Mac) move the caret's line, or the
   selected lines.
-- Alt+Shift+Right (Option+Up on a Mac) extends the selection: the word, then
-  what the brackets around it hold, then the brackets too, and on out to the
-  whole file. Alt+Shift+Left (Option+Down) goes back a step.
+- Alt+Shift+Right (Option+Up on a Mac) extends the selection to the next
+  larger piece of code, as the file's language server sees it. Without a
+  server, or with several carets, it is the word, then what the brackets
+  around it hold, then the brackets too, and on out to the whole file.
+  Alt+Shift+Left (Option+Down) goes back a step.
 
 ## Back, Forward and recent places
 
@@ -112,9 +117,17 @@ Ctrl+F2 bookmarks the line the caret is on, and pressed again on that line,
 takes the bookmark off. Bookmarks (Ctrl+Shift+F2) lists them, with a filter;
 pick one to go to its line. "Remove all bookmarks" is in Search (Ctrl+P).
 
-A bookmarked line has a mark beside its number. As you edit the file, the
-bookmark moves with its line. Bookmarks and the recent lists are kept by
-project, in this browser.
+Alt+Shift+F2 (Cmd+Option+F2 on a Mac) bookmarks the line with a mnemonic: a
+digit or letter of your choice, which only that bookmark has. In Bookmarks,
+type the mnemonic and press Enter to go to it.
+
+A bookmarked line has a mark beside its number, or its mnemonic. As you edit
+the file, the bookmark moves with its line. Bookmarks and the recent lists
+are kept by project, in this browser.
+
+The Bookmarks view in the dock, on the tool window bar beside TODO, lists
+every bookmark by file and line, with the text of the line when the file is
+open. Click one to go to it, or Remove to take it off.
 
 ## Structure and Go to symbol
 
@@ -136,6 +149,18 @@ the whole file when nothing is selected. The language server does the
 formatting, so a file with no server has no "Reformat code". Some servers
 format only whole files: clear the selection first. The changes are one edit,
 which one undo takes back, and the file is left unsaved.
+
+To format every file as you save it, turn on "Reformat files in ... as they
+are saved" under Editor in Settings, Appearance, keys, terminal. It is kept
+for each project, on the host, so every device saves the same way. Saving a
+changed file then formats it first. When its server cannot format it, the
+file is saved as it is, and Flockdeck says why.
+
+## Optimize imports
+
+Ctrl+Alt+O (Ctrl+Shift+O on a Mac), or "Optimize imports" in the editor's
+menu, sorts the file's imports and removes those it does not use, as the
+language server does it. The file is left unsaved, as with a quick fix.
 
 ## Replace in files
 

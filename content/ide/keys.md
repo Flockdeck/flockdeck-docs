@@ -28,6 +28,7 @@ Macs, and one made on Windows or Linux applies there.
 | Recent files | Ctrl+E | Cmd+E |
 | Recent locations | Ctrl+Shift+E | Cmd+Shift+E |
 | Bookmark the line | Ctrl+F2 | Cmd+F2 |
+| Bookmark the line with a mnemonic | Alt+Shift+F2 | Cmd+Option+F2 |
 | Bookmarks | Ctrl+Shift+F2 | Cmd+Shift+F2 |
 | Commit, from the message box | Ctrl+Enter | Cmd+Enter |
 | Start, from New session | Ctrl+Enter | Cmd+Enter |
@@ -61,6 +62,7 @@ These keys work while the editor has the focus, and cannot be changed.
 | Unfold the block at the caret | Ctrl+= | Cmd+= |
 | Fold or unfold every block | Ctrl+Shift+- or Ctrl+Shift+= | Cmd+Shift+- or Cmd+Shift+= |
 | Reformat the selection, or the file | Ctrl+Alt+L | Ctrl+Shift+L |
+| Optimize imports | Ctrl+Alt+O | Ctrl+Shift+O |
 | Go to definition | Ctrl+B | Cmd+B |
 | Go to implementations | Ctrl+Alt+B | Ctrl+Shift+I |
 | Go to type definition | Ctrl+Alt+Shift+B | Ctrl+Shift+B |
