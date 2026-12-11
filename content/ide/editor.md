@@ -62,6 +62,27 @@ edits cannot be moved until they are saved.
 "Rename file..." on an editor tab's menu renames that file in its folder the
 same way, and the tab follows it.
 
+Select in Files (Alt+F1, or Cmd+Option+F1 on a Mac) shows the file on screen
+in the tree, with its folders opened and its row selected. It is also in the
+editor's menu, the file tab's menu and Search.
+
+## Tabs and splits
+
+A tab's menu has Close, Close others, Close all, Close tabs to the right and
+Close unmodified tabs. Closing several tabs asks once about those with
+unsaved changes. Pin tab keeps a tab at the front of its group, without a
+close button, and the Close items leave it open; Unpin tab undoes it. New
+tabs open after the pinned ones, and pins are kept with the layout.
+
+Split right moves a tab into a new group beside its own. Unsplit puts the
+tabs of a group into the group beside it, and Unsplit all, with three
+groups, makes one. Search lists the same items for the tab on screen.
+
+Copy reference, in the editor's menu and in Search, copies the file's path
+and the caret's line, such as `src/app.ts:12`, or the lines selected, such
+as `src/app.ts:3-5`. Copy path, in the editor's menu, the file tab's menu
+and Search, copies the path.
+
 New file from a template starts a Go file with its package named for the
 folder, a Go test file, a TypeScript module, or one of your
 [live templates](#live-templates).
@@ -295,7 +316,9 @@ The TODO view lists the comments in the checkout that hold TODO, FIXME, HACK or
 XXX, grouped by file, with each line's text. Open it with the TODO button in
 the side bar, the TODO tab beside Problems, or "TODO" in Search (Ctrl+P). Click
 a line to open the file there. While the view is open, it updates when files
-change on disk.
+change on disk. Above the list, choose Project, Current file or Changed
+files to list the items of every file, the file on screen, or the files git
+reports as changed.
 
 A word counts when it is a whole word in the same letter case, after the start
 of a comment on its line: `//`, `/*`, `#`, `--` or `<!--`, or a line of a block

@@ -110,6 +110,9 @@ or inlining one. Select the code first; at a caret, the server offers what it
 can do there. "No refactorings here" means the server has none for that
 place.
 
+Completion shows the chosen item's documentation beside the list, when the
+server sends it with the items, as gopls does.
+
 Typing ( or , in a call shows the call's signature above it, with the argument
 being typed in bold. Ctrl+Shift+Space (Cmd+Shift+Space on a Mac) shows it
 without typing, and Esc hides it.
