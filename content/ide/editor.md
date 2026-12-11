@@ -185,6 +185,10 @@ search, which takes the search with it.
    those, then preview again.
 3. Untick the matches, or whole files, to leave as they are.
 4. Press Replace. It says how many matches it replaced in how many files.
+5. To take it back, press Undo replace under that line. Each file goes back
+   to the version [local history](#local-history) kept just before the
+   replace. A file written since the replace is left as it is and listed with
+   the reason.
 
 A file that changed after the preview is left as it is and listed with the
 reason. So is a file open in the editor with unsaved edits: save or close it,

@@ -118,7 +118,7 @@ or trackpad, a secondary click opens the menu as it does on a computer.
 On a touch screen, such as a tablet, everything you tap is at least 44 pixels
 tall, and the tab bars, tool window bar and status bar are taller to fit.
 
-Items that change something are greyed out on a Watch device. When the browser
+A Watch device's menus leave out the items that change something. When the browser
 does not let Flockdeck read the clipboard, Paste says to press Ctrl+V (Cmd+V)
 instead, or on a touch screen to paste from the keyboard.
 

@@ -10,6 +10,14 @@ branches and push or delete tags. Once a pull has asked whether to merge or
 rebase, Review says which it does, with Ask again. A device with the Watch
 role cannot answer or type.
 
+With no project open on the machine, Start has a field for a folder: type
+its full path and press Open. Review and Files then show that project.
+
+While a merge, cherry-pick, revert or rebase is under way, Review shows it
+with Abort, and for a rebase Continue rebase, as Changes does on the
+computer. A merge whose conflicts you resolved to your side lists no file and
+is still committed: write the message and press Commit.
+
 A file opened from Files has two buttons at the top. Local history lists the
 versions the host kept of it, as [local history](editor.md#local-history) does
 on the computer. Git history lists the commits that changed it, with the same

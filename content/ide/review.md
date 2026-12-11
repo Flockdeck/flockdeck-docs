@@ -289,7 +289,7 @@ Revert asks first, then throws away the unstaged changes of the hunk, or of
 the lines picked. If the file changed after the diff was shown, the hunk is
 refused. Look at the diff again.
 A file with a merge conflict, a file not yet in git, and a staged rename are
-staged or unstaged whole. A Watch device sees the buttons but cannot use them.
+staged or unstaged whole. A Watch device has none of these buttons.
 
 ## Revert files
 
