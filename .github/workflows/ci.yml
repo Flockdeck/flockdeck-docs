@@ -73,6 +73,23 @@ jobs:
           done < <(find . -name '*.html' -not -path './.git/*')
           exit "$missing"
 
+      # The pages need nothing the Content-Security-Policy in nginx.conf
+      # refuses: no script, no inline style or event handler, and nothing
+      # loaded from another host.
+      - name: Pages keep to the content policy
+        run: |
+          found=0
+          while IFS= read -r page; do
+            if grep -nEi '<script|<style|[[:space:]]style=|[[:space:]]on[a-z]+=|(src|srcset)="(https?:)?//|<link[^>]*rel="(stylesheet|preload|icon|apple-touch-icon)"[^>]*href="(https?:)?//' "$page"; then
+              echo "$page has what the content policy refuses (above)"
+              found=1
+            fi
+          done < <(find . -name '*.html' -not -path './.git/*')
+          if grep -nE 'url\((["'"'"']?)(https?:)?//|@import' docs.css; then
+            echo "docs.css loads from another host (above)"; found=1
+          fi
+          exit "$found"
+
       # The markup closes its tags.
       - name: HTML parses
         run: |
@@ -163,7 +180,8 @@ jobs:
           for f in "" index.html ide/ ide/install.html self-hosting/overview.html docs.css favicon.ico favicon.svg app/getting-started.html no-such-page; do
             headers=$(curl -sSI "http://127.0.0.1:8080/$f" | tr -d '\r')
             for h in "Cache-Control: no-cache" "Strict-Transport-Security: max-age=31536000" "X-Content-Type-Options: nosniff" \
-              "Referrer-Policy: strict-origin-when-cross-origin" "X-Frame-Options: DENY"; do
+              "Referrer-Policy: strict-origin-when-cross-origin" "X-Frame-Options: DENY" \
+              "Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"; do
               printf '%s\n' "$headers" | grep -qix "$h" || { echo "/$f is served without '$h'"; exit 1; }
             done
             server=$(printf '%s\n' "$headers" | grep -i '^server:' || true)
