@@ -4,6 +4,29 @@ Click a file in the tree, or find it with Ctrl+P, to open it in a tab. Errors,
 hover, go to definition and the other code features come from
 [language servers](language-servers.md). [Keys](keys.md) lists every key.
 
+## The file tree
+
+The menu on a file or folder in the tree has New file, New file from a
+template, New folder, Copy, Paste, Duplicate, Rename and Delete. On a row,
+Ctrl+C copies, Ctrl+V pastes into its folder and Ctrl+D duplicates it (Cmd
+on a Mac), F2 renames and Delete deletes. A copy whose name is taken is
+named like "a copy.txt". Copying leaves out git's own folders, and refuses
+a folder that holds a link.
+
+Drag a row onto a folder, or onto a file in it, to move it there. Renaming
+or moving a file or folder asks the language servers what else has to
+change, such as imports. When there is something, a preview lists each
+file and line, as for a rename, and nothing changes until you choose Move.
+Those files are saved first, then the move is made. A file with unsaved
+edits cannot be moved until they are saved.
+
+New file from a template starts a Go file with its package named for the
+folder, a Go test file, a TypeScript module, or one of your
+[live templates](#live-templates).
+
+[Local history](#local-history) keeps every file of a folder that is moved,
+copied or deleted, so you can put each one back.
+
 ## Several carets
 
 - Alt+click adds a caret.
