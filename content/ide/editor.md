@@ -25,6 +25,26 @@ lines fold, its blocks are used, and the syntax gives the rest.
 To hide the markers, turn off "Fold markers beside the line numbers" in
 Settings, "Appearance, keys, terminal", under Editor.
 
+## Sticky lines and the breadcrumb
+
+While you scroll through a function, class or other block, its first line
+stays at the top of the editor, up to the three innermost. Click one to go to
+it. Turn them off with "Sticky lines" in Settings, "Appearance, keys,
+terminal", under Editor.
+
+Above the editor, the breadcrumb shows the file's path, then the functions and
+types the caret is in. Click one to go to its name.
+
+## Lines and selections
+
+- Ctrl+D (Cmd+D on a Mac) duplicates the selection, or the caret's line when
+  nothing is selected.
+- Alt+Shift+Up and Down (Option+Shift on a Mac) move the caret's line, or the
+  selected lines.
+- Alt+Shift+Right (Option+Up on a Mac) extends the selection: the word, then
+  what the brackets around it hold, then the brackets too, and on out to the
+  whole file. Alt+Shift+Left (Option+Down) goes back a step.
+
 ## Back, Forward and recent places
 
 Going to a definition, a search result, a symbol, a TODO item or any other

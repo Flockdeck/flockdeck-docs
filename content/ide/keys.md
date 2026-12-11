@@ -35,6 +35,13 @@ every key except Files to Team, Structure, Show or hide terminal, the next and
 previous session that needs you, and Run the last configuration again, which
 work from a terminal too.
 
+The keys for Files to Team and Structure move the focus into the window they
+show. Pressed again while the focus is there, they hide it and put the focus
+back where it was. Worktrees is a tab, so its key puts the focus back and
+leaves the tab open. In the file tree, Structure and the session and team
+lists, the arrow keys move and Tab leaves the list; coming back lands on the
+row you left. Type the start of a name to go to it.
+
 ## In the editor
 
 These keys work while the editor has the focus, and cannot be changed.
@@ -53,12 +60,20 @@ These keys work while the editor has the focus, and cannot be changed.
 | Go to definition | Ctrl+B | Cmd+B |
 | Find usages | Alt+F7 | Option+F7 |
 | Rename a symbol | Shift+F6 | Shift+F6 |
+| Quick fixes and refactorings | Alt+Enter | Ctrl+Enter or Option+Enter |
+| Show the parameters of the call | Ctrl+Shift+Space | Cmd+Shift+Space |
+| Duplicate the selection, or the line | Ctrl+D | Cmd+D |
+| Move the line up or down | Alt+Shift+Up or Down | Option+Shift+Up or Down |
+| Extend the selection | Alt+Shift+Right | Option+Up |
+| Shrink the selection | Alt+Shift+Left | Option+Down |
 
 On Windows and Linux, Alt+J is the editor's while the editor has the focus.
 Anywhere else it goes to the next session that needs you. If you move that
 shortcut to other keys, the editor keeps Alt+J. On a Mac, where Option with a
-letter types a character, the editor uses Ctrl+G instead. [Editing](editor.md) has more on carets, folding and
-formatting.
+letter types a character, the editor uses Ctrl+G instead. Where Flockdeck has a window of its own, as an
+installed app, Ctrl+W and Ctrl+Shift+W also extend and shrink the selection. In
+a browser tab, Ctrl+W closes the tab. [Editing](editor.md) has more on carets,
+folding and formatting.
 
 ## Menus
 
