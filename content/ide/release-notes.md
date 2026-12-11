@@ -1,8 +1,9 @@
 # Release notes for v1.0.11
 
 This release forecasts conflicts between worktrees, gives each branch its
-place in the merge order, and lets you rebase a worktree or remove it with
-its branch, from the computer or the phone. Search and Replace in files take
+place in the merge order, shows where a merge would conflict before you make
+it, and lets you rebase a worktree or remove it with its branch, from the
+computer or the phone. Search and Replace in files take
 a file mask. It also fixes git in less common repositories, and settings
 shared between versions. Update from v1.0.10 as usual.
 
@@ -22,7 +23,11 @@ shared between versions. Update from v1.0.10 as usual.
 - Removing a merged worktree deletes its branch in the same step, and the
   dialog still names the ignored files that go with it. Remove, keep branch
   leaves the branch.
-- <!-- TODO: the hunk-level merge preview, once the git helper's branch lands. -->
+- Before a merge, the merge card lists where it would conflict: each
+  region's file and line, with what each branch has there.
+- The merge card, on the computer and the phone, counts the checks that
+  passed, failed, are running and have not run, and says when they ran on
+  an earlier commit than the one to merge.
 
 ## Search
 
@@ -67,6 +72,17 @@ shared between versions. Update from v1.0.10 as usual.
 - TODO keeps up while a session writes files without pause.
 - With several sessions waiting, answering the one the notice names brings
   back a notice for one still waiting.
+- File, folder, branch, remote and worktree names, commit subjects and
+  authors show control and direction characters spelled out everywhere in
+  the window, so a name cannot read as another.
+- With the project folder on no branch, Worktrees says a worktree is behind,
+  or conflicts with, "the project folder's commit".
+- The bisect card's buttons wait for a mark to finish, so a second press of
+  Good or Bad on a slow connection no longer marks the next commit too.
+- The git log keeps to its filter when Load more was pressed just before the
+  filter changed.
+- Stash this file... names the file in its dialog.
+- A comparison with a branch is read again when a commit moves that branch.
 
 The full list is in
 [the changes file](https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md).
