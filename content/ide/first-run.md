@@ -91,8 +91,9 @@ window. It does not add that folder to your PATH, so give a command such as
 `install.ps1` (`irm https://flockdeck.ai/install.ps1 | iex`) installs in
 `%LOCALAPPDATA%\Programs\flockdeck` instead and adds that folder to your PATH.
 
-To run the installer again over an installed copy, first close the desktop
-window and quit the host (Settings, Updates, "Quit Flockdeck").
+To run the installer again over an installed copy, first quit Flockdeck (Quit
+Flockdeck in the tray icon's menu, or Settings, Updates, "Quit Flockdeck") and
+close the window.
 
 If Windows shows "Windows protected your PC" when you open the installer or
 one of the programs, click More info, then Run anyway.
@@ -160,7 +161,8 @@ time the host starts.
 
 The desktop window, `flockdeck-app` (Flockdeck in the Start menu after the
 installer), starts the host if none is running and shows the page itself, so
-no address is printed. Closing the window leaves the host running.
+no address is printed. Closing the window leaves the host running, and the
+app in the tray (see [The desktop app](#the-desktop-app)).
 
 The part after `#` is the access token. Anyone on this computer who has it can
 use your sessions and terminals, so treat it like a password: don't paste it
@@ -315,6 +317,42 @@ On Linux with the systemd user unit enabled (see [headless.md](headless.md)),
 the unit starts the host at sign-in and no autostart entry is written. Turn it
 off with `systemctl --user disable flockdeck`.
 
+On Windows, with the desktop app installed, sign-in starts the app in the tray
+with no window, and the app starts the host.
+
+## The desktop app
+
+The desktop app puts an icon in the Windows notification area, the macOS menu
+bar, or a Linux desktop's tray where the desktop has one. The icon has a
+waiting mark while a session needs you, and on a Mac the number of them beside
+it. Click it to open the window (on a Mac, click it for its menu). Its menu
+has:
+
+- Open Flockdeck
+- each session that needs you, which opens that session
+- Pair a device, which opens Settings at "Remote and account"
+- Start at sign-in, the same setting as in Settings, General
+- Quit Flockdeck, which asks first and says what quitting stops
+
+Closing the window leaves the app in the tray, and the host and its sessions
+running. Open Flockdeck again, from the tray, the Start menu or the dock, and
+the window comes back. Starting the app while it runs shows its window.
+
+The taskbar button on Windows and the dock icon on a Mac show how many
+sessions need you.
+
+When a session waits, the app shows a system notification if the window is not
+in front, and with the window closed. Clicking it opens the session. "Also when
+a session finishes its turn", in Settings, Notifications, adds one for a
+session that finishes. A notification says only that something needs you, as
+it can show on a locked screen. Turn them off with "System notification" in the
+same place. On a Mac, allow them the first time macOS asks.
+
+On a Mac the app has a menu bar. The Flockdeck menu has Settings (Cmd+,) and
+Pair a device, View has the tool windows, and Go has the rest of the
+[shortcuts](keys.md), each with the keys Settings gives it. Edit and Window
+are the usual ones, and Cmd+W closes the window.
+
 ## Stop
 
 Settings, Updates, "Quit Flockdeck", then Quit. The dialog says how many
@@ -323,7 +361,11 @@ start again, each in its conversation, the next time Flockdeck starts. The
 host exits and the page shows a "Lost connection to <computer>" box. To use
 Flockdeck again, run `flockdeck serve` and open the address it prints. A new
 host has a new token, so the old tab asks for that address. In the desktop
-window, close the window and open Flockdeck again, which starts the host.
+app, open Flockdeck again, which starts the host. With the host quit, closing
+the window quits the app as well.
+
+Quit Flockdeck in the desktop app's tray menu, or Cmd+Q on a Mac, opens the
+same question.
 
 Ctrl+C in the window where `flockdeck serve` runs also quits the host, and so
 do stopping its service, signing out and shutting down. The sessions start

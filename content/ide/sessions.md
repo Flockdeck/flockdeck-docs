@@ -42,7 +42,9 @@ state:
 The status bar counts the sessions waiting, and Alt+J and Alt+K (Cmd+Option+]
 and Cmd+Option+[ on a Mac) go to the next and previous one that needs you.
 Under Notifications in Settings you can have the browser tell you when a
-session waits or finishes.
+session waits or finishes. The desktop app does this with the system's
+notifications, also with its window closed, and its tray icon lists the
+sessions that need you (see [The desktop app](first-run.md#the-desktop-app)).
 
 Interrupt, in a session's header, sends Esc to Claude, which stops its
 turn.
