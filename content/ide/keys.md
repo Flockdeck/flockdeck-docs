@@ -19,6 +19,12 @@ under Settings, "Appearance, keys, terminal".
 | Save the open file | Ctrl+S | Cmd+S |
 | Replace in files | Ctrl+Shift+H | Cmd+Shift+H |
 | Run the last configuration again | Alt+F10 | Option+F10 |
+| Back | Alt+- | Option+- |
+| Forward | Alt+= | Option+= |
+| Recent files | Ctrl+E | Cmd+E |
+| Recent locations | Ctrl+Shift+E | Cmd+Shift+E |
+| Bookmark the line | Ctrl+F2 | Cmd+F2 |
+| Bookmarks | Ctrl+Shift+F2 | Cmd+Shift+F2 |
 | Commit, from the message box | Ctrl+Enter | Cmd+Enter |
 | Start, from New session | Ctrl+Enter | Cmd+Enter |
 

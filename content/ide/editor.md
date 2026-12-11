@@ -25,6 +25,27 @@ lines fold, its blocks are used, and the syntax gives the rest.
 To hide the markers, turn off "Fold markers beside the line numbers" in
 Settings, "Appearance, keys, terminal", under Editor.
 
+## Back, Forward and recent places
+
+Going to a definition, a search result, a symbol, a TODO item or any other
+place in a file is a jump. Back (Alt+-) returns the caret to where it was
+before the jump, in the file and on the line it was on, and Forward (Alt+=)
+goes the other way. Moving the caret within a line is not a jump.
+
+Recent files (Ctrl+E) lists the files you opened last, newest first, without
+the one on screen, so Enter goes back to the file before it. Recent locations
+(Ctrl+Shift+E) lists the places the caret jumped from and to, with the text of
+each line in a file the editor has open. Type in either list to filter it.
+
+## Bookmarks
+
+Ctrl+F2 bookmarks the line the caret is on, and pressed again on that line,
+takes the bookmark off. Bookmarks (Ctrl+Shift+F2) lists them, with a filter;
+pick one to go to its line. "Remove all bookmarks" is in Search (Ctrl+P).
+
+Bookmarks and the recent lists are kept by project, in this browser. A bookmark
+stays on its line number when lines are added above it.
+
 ## Structure and Go to symbol
 
 The Structure tool window (Alt+7) lists the open file's classes, functions and
