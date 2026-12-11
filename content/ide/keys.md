@@ -60,6 +60,8 @@ These keys work while the editor has the focus, and cannot be changed.
 | Go to definition | Ctrl+B | Cmd+B |
 | Find usages | Alt+F7 | Option+F7 |
 | Rename a symbol | Shift+F6 | Shift+F6 |
+| Quick fixes and refactorings | Alt+Enter | Cmd+. or Option+Enter |
+| Show the parameters of the call | Ctrl+Shift+Space | Cmd+Shift+Space |
 
 On Windows and Linux, Alt+J is the editor's while the editor has the focus.
 Anywhere else it goes to the next session that needs you. If you move that

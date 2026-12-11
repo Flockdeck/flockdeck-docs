@@ -1,8 +1,8 @@
 # Language servers
 
-Errors, hover, completion, go to definition, find usages, rename, quick fixes,
-symbol search, a file's structure, formatting and folding come from language
-servers on the machine that runs the host. Flockdeck does not ship or download
+Errors, hover, completion, signatures, inlay hints, go to definition, find
+usages, rename, quick fixes and refactorings, symbol search, a file's
+structure, formatting and folding come from language servers on the machine that runs the host. Flockdeck does not ship or download
 them.
 
 ## Install
@@ -83,9 +83,36 @@ installed:
 claude plugin uninstall gopls-lsp@claude-plugins-official
 ```
 
-## Large files, quick fixes and definitions
+## Rename
 
-Files over 384 KB get no code intelligence. Quick fixes edit existing files in
-the project and leave them unsaved. A definition outside the project, such as
+Rename (Shift+F6) asks the server what is at the caret first, and says so when
+there is nothing to rename. After you type the new name, a preview lists every
+file and line the rename changes, and nothing changes until you choose Rename
+there. The files are then saved, so [local history](editor.md#local-history)
+keeps the version before the rename, and you can restore it there. A file with
+unsaved edits of its own keeps the rename unsaved with them.
+
+A rename that would change a file outside the project or in `.git`, or create,
+move or delete a file, is refused whole.
+
+## Quick fixes, signatures and inlay hints
+
+Alt+Enter (Cmd+. or Option+Enter on a Mac) lists the server's quick fixes for
+the problem at the caret, its refactorings for the selection, and Organize
+imports. Only the ones that edit existing files in the project are listed;
+none runs a command on the machine. A quick fix is made in the editor and left
+unsaved.
+
+Typing ( or , in a call shows the call's signature above it, with the argument
+being typed in bold. Ctrl+Shift+Space (Cmd+Shift+Space on a Mac) shows it
+without typing, and Esc hides it.
+
+Inlay hints show what the server knows between the code, such as the type of a
+variable or the name of a parameter. Turn them on with "Inlay hints" in
+Settings, "Appearance, keys, terminal", under Editor. They are off by default.
+
+## Large files and definitions
+
+Files over 384 KB get no code intelligence. A definition outside the project, such as
 one in the standard library, is named but not opened. To search TypeScript
 symbols, open one of the project's TypeScript files first.
