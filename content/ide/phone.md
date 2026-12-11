@@ -16,9 +16,9 @@ A device with the Watch role cannot answer or type.
 
 Under Worktrees, Review lists each worktree with its state, how many commits
 its branch is behind the project folder's branch, and whether it merges cleanly
-now, and above the list it names the branches that can land first without
-breaking another. At 20 or more commits behind it is marked stale. Rebase onto the project's
-branch replays the worktree's commits on top of it. With a session running in
+now. At 20 or more commits behind it is marked stale. Above the list, Review
+names the branches that can land first without breaking another. Rebase onto
+the project's branch replays the worktree's commits on top of it. With a session running in
 the worktree, it asks a second time, since the files change under the session.
 Remove... deletes the worktree's folder and says which ignored files, which git
 does not keep, go with it. For a merged branch it offers Remove with branch, or

@@ -393,8 +393,7 @@ Tick Viewed on a file once you have read it. The file folds away, and the top
 of the diff counts "3 of 8 files viewed". The mark lasts until the agent
 changes that file again, so a file that comes back unfolded has new changes.
 Marks are kept on this device, at most 500 for a worktree, and go when the
-worktree is removed. When the browser's storage is full, a mark holds until
-the page closes and the window says so.
+worktree is removed.
 
 ### Undo one change
 

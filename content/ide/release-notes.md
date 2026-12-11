@@ -6,8 +6,8 @@ it, and lets you rebase a worktree or remove it with its branch, from the
 computer or the phone. Reviewing an agent's branch gains viewed marks, undoing
 one change, and comments that stay once sent, and a session's menu shows what
 it did on its branch. Search and Replace in files take a file mask. It also
-fixes git in less common repositories, and settings shared between versions.
-Update from v1.0.10 as usual.
+fixes git in SHA-256 repositories and on long Windows paths, and keeps
+settings saved by a newer version. Update from v1.0.10 as usual.
 
 ## Worktrees
 
@@ -23,8 +23,8 @@ Update from v1.0.10 as usual.
   other branches would need a rebase once it lands. Worktrees names the
   branches that can land first without breaking another.
 - Removing a merged worktree deletes its branch in the same step, and the
-  dialog still names the ignored files that go with it. Remove, keep branch
-  leaves the branch.
+  dialog still names the ignored files that go with it. "Remove, keep
+  branch" leaves the branch.
 - Before a merge, the merge card lists where it would conflict: each
   region's file and line, with what each branch has there.
 - The merge card, on the computer and the phone, counts the checks that
@@ -61,8 +61,9 @@ Update from v1.0.10 as usual.
 ## Phone
 
 - The [phone's](phone.md) Review shows each worktree's state, how far it is
-  behind, how it merges, and which branches can land first. It can rebase a worktree, remove it, make a new
-  one and prune stale entries, with the same confirmations as the computer.
+  behind, how it merges, and which branches can land first. It can rebase a
+  worktree, remove it, make a new one and prune stale entries, with the same
+  confirmations as the computer.
 - A session row on the phone says when its worktree is predicted to
   conflict, and Branch beside it shows what the session did on its branch.
 - Show the diff, under a merge card on Review, opens the branch's diff as the
@@ -99,8 +100,9 @@ Update from v1.0.10 as usual.
 - With several sessions waiting, answering the one the notice names brings
   back a notice for one still waiting.
 - File, folder, branch, remote and worktree names, commit subjects and
-  authors show control and direction characters spelled out everywhere in
-  the window, so a name cannot read as another.
+  authors, and each side of a conflict region show control and direction
+  characters spelled out everywhere in the window, so a name cannot read as
+  another.
 - With the project folder on no branch, Worktrees says a worktree is behind,
   or conflicts with, "the project folder's commit".
 - The bisect card's buttons wait for a mark to finish, so a second press of
@@ -132,6 +134,14 @@ Update from v1.0.10 as usual.
   its checks name a commit as the git log does.
 - The phone's Review counts the project's checks as the computer does, by
   check rather than by run.
+
+## Accessibility
+
+- When a confirmation's action removes the button that opened it, as
+  removing a worktree or pruning does, the focus goes to the nearest control
+  still there instead of the top of the page.
+- Removing, making and pruning worktrees, and resolving or reopening a
+  comment, say so when done, which a screen reader reads out.
 
 The full list is in
 [the changes file](https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md).
