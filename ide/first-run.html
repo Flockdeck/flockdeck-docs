@@ -54,7 +54,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.5</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.6</a></li>
       
     </ol>
   </div>
@@ -183,7 +183,7 @@ window and quit the host (Settings, Updates, &quot;Stop every session and quit&q
 <p>If Windows shows &quot;Windows protected your PC&quot; when you open the installer or
 one of the programs, click More info, then Run anyway.</p>
 <h3 id="macos">macOS</h3>
-<pre><code class="language-sh">v=v1.0.3   # the version you downloaded
+<pre><code class="language-sh">v=v1.0.6   # the version you downloaded
 mkdir flockdeck
 tar -xzf flockdeck_${v}_darwin_arm64.tar.gz -C flockdeck
 cd flockdeck
@@ -197,14 +197,14 @@ the message about <code>flockdeck</code>, and run it again. Do the same for
 <h3 id="linux">Linux</h3>
 <p>The packages install <code>/usr/bin/flockdeck</code>, <code>/usr/bin/flockdeck-app</code> and a
 systemd user unit, and start nothing.</p>
-<pre><code class="language-sh">v=v1.0.3   # the version you downloaded
+<pre><code class="language-sh">v=v1.0.6   # the version you downloaded
 sudo apt install ./flockdeck_${v}_linux_amd64.deb
 </code></pre>
-<pre><code class="language-sh">v=v1.0.3   # the version you downloaded
+<pre><code class="language-sh">v=v1.0.6   # the version you downloaded
 sudo dnf install ./flockdeck_${v}_linux_amd64.rpm
 </code></pre>
 <p>From the tar.gz:</p>
-<pre><code class="language-sh">v=v1.0.3   # the version you downloaded
+<pre><code class="language-sh">v=v1.0.6   # the version you downloaded
 mkdir flockdeck
 tar -xzf flockdeck_${v}_linux_amd64.tar.gz -C flockdeck
 cd flockdeck
@@ -270,8 +270,8 @@ out&quot;.</p>
 </li>
 <li>
 <p>Look at changes. Alt+3 opens Changes: each changed file with a tick box
-and a Revert link, a commit message box, and Review, Fetch, Pull and Push
-buttons. Click a file's name for a side-by-side diff against HEAD. The
+and a Revert link, a commit message box, and Review, Git log, Fetch, Pull
+and Push buttons. Click a file's name for a side-by-side diff against HEAD. The
 Commit button counts the ticked files (&quot;Commit 2&quot;) and stays grey until
 there is a message.</p>
 </li>
@@ -297,8 +297,8 @@ line&quot;. Limits show for Pro and Max sign-ins and cost only with an API key,
 both only for sessions started after you turn the switch on.</p>
 </li>
 <li>
-<p>Settings. Settings is the upper of the two icons at the bottom left; the
-lower one is the terminal. Its sections are Appearance, keys, terminal;
+<p>Settings. Settings is the top one of the three icons at the bottom left,
+above TODO and the terminal. Its sections are Appearance, keys, terminal;
 Claude and API keys; Notifications; Remote and account; Devices; Audit log;
 Updates; Help and logs. You can change the shortcuts here.</p>
 </li>

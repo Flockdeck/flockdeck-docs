@@ -1,4 +1,4 @@
-flockdeck-relay: the relay for Flockdeck Remote, which lets you use your own Flockdeck from a phone, tablet or browser.
+flockdeck-relay: the relay for Flockdeck Remote, which lets you use your own Flockdeck from a browser on another device.
 
 Usage:
   flockdeck-relay [serve] -public-url URL -ide-client-origin ORIGIN [flags]
@@ -19,7 +19,7 @@ Usage:
 
 Flags for serve:
   -account-retention duration
-    	how long an account may go unused before it is deleted, with its desktops, unless it has a subscription or one that lapsed within -grace-length; use is a desktop connecting, a registration, a join or a desktop being removed; at least 24h, since a shorter time is refused (0: keep accounts for good) (default 2160h0m0s)
+    	how long an account may go unused before it is deleted, with its desktops, unless it has a subscription or one that lapsed within -grace-length; use is a desktop connecting, a registration, a join or a desktop being removed; at least 24h (0: keep accounts for good) (default 2160h0m0s)
   -acme-domain domain
     	get a certificate from Let's Encrypt for this domain, and for any other names the relay answers to listed after it, comma-separated
   -acme-email address
@@ -27,7 +27,9 @@ Flags for serve:
   -addr address
     	address to listen on (:443 by default with -acme-domain) (default ":8080")
   -admin-addr address
-    	loopback address for the admin endpoints; empty turns them off (default "127.0.0.1:8081")
+    	address for the admin endpoints, loopback unless an admin panel in another pod reads them (:8081); empty turns them off (default "127.0.0.1:8081")
+  -admin-token-file file
+    	file holding the admin endpoints' token, at least 32 characters (or the token itself in FLOCKDECK_RELAY_ADMIN_TOKEN); without either the relay makes one
   -audit
     	keep the audit log: desktops enrolled and removed, invites made, accounts deleted and the log exported, with who did it and when
   -audit-ip
@@ -39,7 +41,7 @@ Flags for serve:
   -billing-url URL
     	the billing service's URL, where a desktop's Billing sends its owner to subscribe, with the key its links are signed with in FLOCKDECK_RELAY_BILLING_LINK_KEY
   -connects-per-minute int
-    	connections opened with a desktop token that does not work, per client address per minute (0: no limit) (default 60)
+    	calls made with a desktop token that does not work, on the desktop API and the IDE channel, per client address per minute (0: no limit) (default 60)
   -data directory
     	directory for the admin credentials, and the database when -database is not given (default "data")
   -database DSN
@@ -47,7 +49,7 @@ Flags for serve:
   -database-ca file
     	file holding the CA certificate the database's TLS certificate is signed by (or the PEM itself in FLOCKDECK_RELAY_DATABASE_CA)
   -enforce-plans
-    	ask every account for a subscription after a free trial, refusing Flockdeck Remote to one that has neither; on by default once -billing-url is set (or FLOCKDECK_RELAY_ENFORCE_PLANS=true or =false, either way)
+    	ask every account for a subscription after a free trial, refusing Flockdeck Remote to one that has neither; on by default once -billing-url is set (or FLOCKDECK_RELAY_ENFORCE_PLANS=true or false)
   -grace-length duration
     	how long an account whose trial or subscription has run out is kept as it was, with -enforce-plans; after that it is deleted if it is not in use (see -account-retention) (default 2160h0m0s)
   -http-addr address
@@ -55,7 +57,7 @@ Flags for serve:
   -ide-attempts-per-minute int
     	IDE channel: pairing and connect attempts per client address per minute (below 0: no limit) (default 30)
   -ide-client-origin origin
-    	the origin of the browser client, hosted apart from the relay, which the remote channel under /api/ide/v1/ serves and the relay's root sends a visitor to (or FLOCKDECK_RELAY_IDE_CLIENT_ORIGIN); required
+    	the origin of the browser client, which is hosted apart from the relay and where the relay's root sends visitors (or FLOCKDECK_RELAY_IDE_CLIENT_ORIGIN); required
   -ide-controls int
     	IDE channel: hosts connected at once (below 0: no limit) (default 1000)
   -ide-controls-per-address int
@@ -63,7 +65,7 @@ Flags for serve:
   -ide-dial-timeout duration
     	IDE channel: how long a host has to dial a tunnel (0: 10s)
   -ide-first-message-timeout duration
-    	IDE channel: how long a new socket has to say what it wants (0: 10s)
+    	IDE channel: how long a new socket has to say what it wants (0: 5s)
   -ide-host-attempts-per-minute int
     	IDE channel: connects, rendezvous calls, route sets and control connections per host per minute (below 0: no limit) (default 60)
   -ide-tunnels int
@@ -73,11 +75,13 @@ Flags for serve:
   -ide-tunnels-per-host int
     	IDE channel: tunnels open to one host at once (below 0: no limit) (default 32)
   -ide-waiting int
-    	IDE channel: device sockets not yet joined to a host (below 0: no limit) (default 128)
+    	IDE channel: device sockets not yet joined to a host (below 0: no limit) (default 1024)
   -ide-waiting-per-address int
     	IDE channel: such sockets from one address (below 0: no limit) (default 8)
   -ide-waiting-per-host int
     	IDE channel: such sockets for one host (below 0: no limit) (default 8)
+  -ide-waiting-per-network int
+    	IDE channel: such sockets from one IPv4 /24 or IPv6 /48 (below 0: no limit) (default 32)
   -log-level string
     	debug, info, warn or error (default "info")
   -mail-from address

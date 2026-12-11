@@ -54,7 +54,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.5</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.6</a></li>
       
     </ol>
   </div>
@@ -147,7 +147,13 @@ variable if both are set. <code>flockdeck-relay serve -h</code> prints the same 
 <td><code>-admin-addr</code></td>
 <td></td>
 <td><code>127.0.0.1:8081</code></td>
-<td>Loopback address for the admin endpoints that <code>invite</code>, <code>stats</code>, <code>plan</code>, <code>account</code>, <code>desktop</code> and <code>audit export</code> use. Empty turns them off. See <a href="admin-and-invites.html">Admin and invites</a>.</td>
+<td>Address for the admin endpoints that <code>invite</code>, <code>stats</code>, <code>plan</code>, <code>account</code>, <code>desktop</code> and <code>audit export</code> use. Keep it on loopback unless an admin panel in another pod reads them. Empty turns them off. See <a href="admin-and-invites.html">Admin and invites</a>.</td>
+</tr>
+<tr>
+<td><code>-admin-token-file</code></td>
+<td><code>FLOCKDECK_RELAY_ADMIN_TOKEN</code></td>
+<td></td>
+<td>File holding the admin endpoints' token, at least 32 characters. Without it the relay makes one at start.</td>
 </tr>
 </tbody>
 </table>
@@ -295,7 +301,7 @@ variable if both are set. <code>flockdeck-relay serve -h</code> prints the same 
 <tr>
 <td><code>-ide-waiting</code></td>
 <td></td>
-<td><code>128</code></td>
+<td><code>1024</code></td>
 <td>Device sockets not yet joined to a desktop (below 0: no limit).</td>
 </tr>
 <tr>
@@ -303,6 +309,12 @@ variable if both are set. <code>flockdeck-relay serve -h</code> prints the same 
 <td></td>
 <td><code>8</code></td>
 <td>Such sockets from one address (below 0: no limit).</td>
+</tr>
+<tr>
+<td><code>-ide-waiting-per-network</code></td>
+<td></td>
+<td><code>32</code></td>
+<td>Such sockets from one IPv4 /24 or IPv6 /48 (below 0: no limit).</td>
 </tr>
 <tr>
 <td><code>-ide-waiting-per-host</code></td>
@@ -319,7 +331,7 @@ variable if both are set. <code>flockdeck-relay serve -h</code> prints the same 
 <tr>
 <td><code>-ide-first-message-timeout</code></td>
 <td></td>
-<td><code>0</code> (10s)</td>
+<td><code>0</code> (5s)</td>
 <td>How long a new socket has to say what it wants.</td>
 </tr>
 </tbody>
