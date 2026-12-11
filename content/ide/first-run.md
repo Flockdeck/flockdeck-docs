@@ -237,6 +237,18 @@ It refuses an address other machines could reach.
    session's menu, to open Worktrees. The status bar counts the predicted
    conflicts, as "1 predicted conflict", and clicking it opens Worktrees too.
 
+   Each row's State says how many commits its branch is behind main, and
+   marks it stale at 20 or more. "Rebase onto main" replays the branch's
+   commits on top of main. With a session running in the worktree it asks a
+   second time, since the files change under the session. The Merge column
+   says whether the branch merges into main cleanly now ("merges cleanly
+   now", or "conflicts with main: rebase it first"), and which other branches
+   would need a rebase once it lands. Above the table, Worktrees names the
+   branches that can land first without breaking another. Remove deletes a
+   worktree's folder and names the ignored files, which git does not keep,
+   that go with it. For a merged branch it offers "Remove with branch", or
+   "Remove, keep branch".
+
 7. Usage. Click Usage at the top right. It lists each session's context,
    cost, CPU and memory, and has one switch, "Read limits from the status
    line". Limits show for Pro and Max sign-ins and cost only with an API key,
