@@ -1,7 +1,7 @@
 # Settings
 
-Settings is the top one of the three icons at the bottom left, above TODO and
-the terminal. Changes save at once and the host keeps them. A Watch device can only
+Settings is the top one of the icons at the bottom left, above Problems, TODO,
+Tests, Debug and the terminal. Changes save at once and the host keeps them. A Watch device can only
 read them.
 
 | Section | What is there |
