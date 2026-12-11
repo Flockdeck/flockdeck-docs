@@ -33,7 +33,7 @@ jobs:
       - name: The site is present and is the site
         run: |
           test -f index.html || { echo "index.html is missing"; exit 1; }
-          test -f docs.css || { echo "docs.css is missing"; exit 1; }
+          ls docs.*.css >/dev/null 2>&1 || { echo "the stylesheet (docs.<fingerprint>.css) is missing"; exit 1; }
           grep -q "<title>" index.html || { echo "index.html has no title"; exit 1; }
           grep -q "Flockdeck" index.html || { echo "index.html does not mention Flockdeck"; exit 1; }
           test -f ide/install.html || { echo "the 'Using Flockdeck' pages are missing"; exit 1; }
@@ -85,8 +85,8 @@ jobs:
               found=1
             fi
           done < <(find . -name '*.html' -not -path './.git/*')
-          if grep -nE 'url\((["'"'"']?)(https?:)?//|@import' docs.css; then
-            echo "docs.css loads from another host (above)"; found=1
+          if grep -nE 'url\((["'"'"']?)(https?:)?//|@import' docs.*.css; then
+            echo "the stylesheet loads from another host (above)"; found=1
           fi
           exit "$found"
 
@@ -152,7 +152,13 @@ jobs:
           grep -q "Flockdeck" /tmp/page || { echo "the served page is not the site"; docker logs check; exit 1; }
           curl -fsS -o /dev/null http://127.0.0.1:8080/ide/install.html
           curl -fsS -o /dev/null http://127.0.0.1:8080/self-hosting/overview.html
-          curl -fsS -o /dev/null http://127.0.0.1:8080/docs.css
+          # The stylesheet and the font the page preloads, by the fingerprinted
+          # names docgen gives them.
+          css=$(grep -o 'href="/docs\.[0-9a-f]\{10\}\.css"' /tmp/page | head -1 | cut -d'"' -f2)
+          font=$(grep -o 'href="/fonts/[a-z-]*\.[0-9a-f]\{10\}\.woff2"' /tmp/page | head -1 | cut -d'"' -f2)
+          [ -n "$css" ] && [ -n "$font" ] || { echo "the page links no fingerprinted stylesheet or font"; exit 1; }
+          curl -fsS -o /dev/null "http://127.0.0.1:8080$css"
+          curl -fsS -o /dev/null "http://127.0.0.1:8080$font"
           # /ide/ is the install page, /self-hosting/ the overview, and the old
           # desktop app's pages under /app/ send their readers there.
           curl -fsS http://127.0.0.1:8080/ide/ | grep -q ">Install</h1>" || { echo "/ide/ is not the install page"; exit 1; }
@@ -185,11 +191,16 @@ jobs:
             code=$(curl -sS -o /dev/null -w '%{http_code}' "http://127.0.0.1:8080/$f")
             [ "$code" = 404 ] || { echo "/$f answers $code, want 404"; exit 1; }
           done
-          # Every answer carries the security headers and no-cache, errors and
-          # redirects included. None names nginx's version.
-          for f in "" index.html ide/ ide/install.html self-hosting/ self-hosting/overview.html docs.css favicon.ico favicon.svg app/getting-started.html no-such-page; do
+          # Every answer carries the security headers, errors and redirects
+          # included, and none names nginx's version. The fingerprinted files
+          # are kept for a year, and everything else is revalidated on every use.
+          for f in "" index.html ide/ ide/install.html self-hosting/ self-hosting/overview.html "${css#/}" "${font#/}" favicon.ico favicon.svg app/getting-started.html no-such-page; do
             headers=$(curl -sSI "http://127.0.0.1:8080/$f" | tr -d '\r')
-            for h in "Cache-Control: no-cache" "Strict-Transport-Security: max-age=31536000" "X-Content-Type-Options: nosniff" \
+            case "$f" in
+              docs.*.css | fonts/*.woff2) cache="Cache-Control: public, max-age=31536000, immutable" ;;
+              *) cache="Cache-Control: no-cache" ;;
+            esac
+            for h in "$cache" "Strict-Transport-Security: max-age=31536000" "X-Content-Type-Options: nosniff" \
               "Referrer-Policy: strict-origin-when-cross-origin" "X-Frame-Options: DENY" \
               "Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"; do
               printf '%s\n' "$headers" | grep -qix "$h" || { echo "/$f is served without '$h'"; exit 1; }

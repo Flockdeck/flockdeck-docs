@@ -30,10 +30,12 @@ How to run the relay on your own infrastructure, in the order of
 
 ## Everything else
 
-`index.html`, `docs.css`, the fonts and the icons come from `cmd/docgen`'s
+`index.html`, the stylesheet, the fonts and the icons come from `cmd/docgen`'s
 embedded assets, with the same palette, type and prose rules as flockdeck-site
 (flockdeck.ai). They are copied rather than linked across origins, because the
-two sites are deployed separately.
+two sites are deployed separately. The stylesheet and the fonts are named for
+their content, as `docs.<fingerprint>.css`, so nginx keeps them for a year, and
+each regeneration removes the copies it replaced.
 
 ## Keeping the docs current
 
