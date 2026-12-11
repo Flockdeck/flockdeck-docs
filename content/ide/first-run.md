@@ -12,60 +12,56 @@ build it yourself, see [build from source](#build-from-source) at the end.
 
 ## Download
 
-Releases are on GitHub, tagged `v*`:
-<https://github.com/Flockdeck/flockdeck/releases/latest>. In the names below,
-`<version>` is the release's tag. The download section of the
-site, <https://flockdeck.ai/#ide>, links the same files and lists each one's
-SHA-256.
+The latest release's files are at `https://dl.flockdeck.ai/latest/`, under the
+names below. The install section of the site, <https://flockdeck.ai/#install>,
+links them and lists each one's SHA-256. Every release, with its files under
+their versioned names, is on GitHub:
+<https://github.com/Flockdeck/flockdeck/releases>.
 
-Download `checksums.txt` and one file for your system:
+Download one file for your system:
 
 | System | File |
 | --- | --- |
-| Windows, Intel or AMD | `flockdeck_<version>_windows_amd64.zip` |
-| Windows on Arm | `flockdeck_<version>_windows_arm64.zip` |
-| Windows, installer for either | `flockdeck_<version>_windows-installer.exe` |
-| macOS, Apple silicon | `flockdeck_<version>_darwin_arm64.tar.gz` (or `.zip`) |
-| macOS, Intel | `flockdeck_<version>_darwin_amd64.tar.gz` (or `.zip`) |
-| Debian, Ubuntu | `flockdeck_<version>_linux_amd64.deb` (`arm64` for Arm) |
-| Fedora, RHEL | `flockdeck_<version>_linux_amd64.rpm` (`arm64` for Arm) |
-| Other Linux | `flockdeck_<version>_linux_amd64.tar.gz` (`arm64` for Arm) |
+| Windows, Intel or AMD | `flockdeck_windows_amd64.zip` |
+| Windows on Arm | `flockdeck_windows_arm64.zip` |
+| Windows, installer for either | `flockdeck_windows-installer.exe` |
+| macOS, Apple silicon | `flockdeck_darwin_arm64.zip` (or `.tar.gz`) |
+| macOS, Intel | `flockdeck_darwin_amd64.zip` (or `.tar.gz`) |
+| Debian, Ubuntu | `flockdeck_linux_amd64.deb` (`arm64` for Arm) |
+| Fedora, RHEL | `flockdeck_linux_amd64.rpm` (`arm64` for Arm) |
+| Other Linux | `flockdeck_linux_amd64.tar.gz` (`arm64` for Arm) |
 
 Each holds two programs, `flockdeck`, the host, and `flockdeck-app`, a desktop
 window onto it, with the licence files. The Linux archive also holds the
 headless install script and systemd unit, and the macOS archive a launch agent
-file. You can use the host alone with any browser. You don't need the `_web`
-files here.
+file. You can use the host alone with any browser.
 
 ## Check the download
 
-Run these in the folder you downloaded to. Each compares the file's SHA-256
-with its line in `checksums.txt`.
+Print the file's SHA-256 and compare it with the one the site's install
+section lists for that file, under "SHA-256 of each file".
 
 Windows, in PowerShell:
 
 ```powershell
-$v = 'v1.0.3'   # the version you downloaded
-$f = "flockdeck_${v}_windows_amd64.zip"
-$want = ((Select-String -SimpleMatch $f checksums.txt).Line -split '\s+')[0]
-(Get-FileHash $f -Algorithm SHA256).Hash -eq $want
+(Get-FileHash flockdeck_windows_amd64.zip -Algorithm SHA256).Hash
 ```
-
-It prints `True`. Put the name of the file you downloaded in `$f`.
 
 macOS:
 
 ```sh
-shasum -a 256 --ignore-missing -c checksums.txt
+shasum -a 256 flockdeck_darwin_arm64.zip
 ```
 
 Linux:
 
 ```sh
-sha256sum --ignore-missing -c checksums.txt
+sha256sum flockdeck_linux_amd64.tar.gz
 ```
 
-Both print the file's name and `OK`.
+Put the name of the file you downloaded in the command. The release's
+`checksums.txt`, which `checksums.txt.sig` beside it signs with the release
+key, lists the same hashes under the versioned names.
 
 ## Install
 
@@ -76,7 +72,7 @@ Windows and macOS warn the first time you open the programs.
 The zip has no folder inside it, so unpack it into one:
 
 ```powershell
-Expand-Archive "flockdeck_${v}_windows_amd64.zip" -DestinationPath flockdeck
+Expand-Archive flockdeck_windows_amd64.zip -DestinationPath flockdeck
 cd flockdeck
 .\flockdeck.exe version
 ```
@@ -104,18 +100,16 @@ one of the programs, click More info, then Run anyway.
 ### macOS
 
 ```sh
-v=v1.0.6   # the version you downloaded
 mkdir flockdeck
-tar -xzf flockdeck_${v}_darwin_arm64.tar.gz -C flockdeck
+unzip flockdeck_darwin_arm64.zip -d flockdeck
 cd flockdeck
 ./flockdeck version
 ```
 
 If macOS will not open `flockdeck` because it cannot check the developer,
-Control-click it in Finder, choose Open, then Open again. If there is no Open
-button, open System Settings, then Privacy & Security, click Open Anyway beside
-the message about `flockdeck`, and run it again. Do the same for
-`flockdeck-app` if you use the window.
+open System Settings, then Privacy & Security, click Open Anyway beside the
+message about `flockdeck`, and run it again. Do the same for `flockdeck-app` if
+you use the window.
 
 ### Linux
 
@@ -123,21 +117,18 @@ The packages install `/usr/bin/flockdeck`, `/usr/bin/flockdeck-app` and a
 systemd user unit, and start nothing.
 
 ```sh
-v=v1.0.6   # the version you downloaded
-sudo apt install ./flockdeck_${v}_linux_amd64.deb
+sudo apt install ./flockdeck_linux_amd64.deb
 ```
 
 ```sh
-v=v1.0.6   # the version you downloaded
-sudo dnf install ./flockdeck_${v}_linux_amd64.rpm
+sudo dnf install ./flockdeck_linux_amd64.rpm
 ```
 
 From the tar.gz:
 
 ```sh
-v=v1.0.6   # the version you downloaded
 mkdir flockdeck
-tar -xzf flockdeck_${v}_linux_amd64.tar.gz -C flockdeck
+tar -xzf flockdeck_linux_amd64.tar.gz -C flockdeck
 cd flockdeck
 ./install.sh --no-service ./flockdeck
 ```
@@ -228,6 +219,26 @@ It refuses an address other machines could reach.
    commits main lacks. A commit made outside the IDE, in any of the project's
    folders, shows in Worktrees within a few seconds: a merged branch with a new
    commit says "clean" again, not "merged".
+
+   Worktrees also forecasts conflicts: when git predicts that a worktree's
+   work will not merge cleanly with another's, or with the project folder's
+   branch, its row says which and in how many files. So does the row of each
+   session working there, in Sessions, as "Predicted to conflict with main in
+   2 files." Click that line, or choose Show the conflict forecast in the
+   session's menu, to open Worktrees. The status bar counts the predicted
+   conflicts, as "1 predicted conflict", and clicking it opens Worktrees too.
+
+   Each row's State says how many commits its branch is behind main, and
+   marks it stale at 20 or more. "Rebase onto main" replays the branch's
+   commits on top of main. With a session running in the worktree it asks a
+   second time, since the files change under the session. The Merge column
+   says whether the branch merges into main cleanly now ("merges cleanly
+   now", or "conflicts with main: rebase it first"), and which other branches
+   would need a rebase once it lands. Above the table, Worktrees names the
+   branches that can land first without breaking another. Remove deletes a
+   worktree's folder and names the ignored files, which git does not keep,
+   that go with it. For a merged branch it offers "Remove with branch", or
+   "Remove, keep branch".
 
 7. Usage. Click Usage at the top right. It lists each session's context,
    cost, CPU and memory, and has one switch, "Read limits from the status

@@ -16,8 +16,8 @@
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/editor.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/editor.html">
-<link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.css">
+<link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.65cf5b0229.css">
 
 </head>
 <body>
@@ -44,6 +44,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
       <li><a href="/ide/phone.html">Phone</a></li>
@@ -54,7 +55,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.10</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.11</a></li>
       
     </ol>
   </div>
@@ -203,7 +204,7 @@ names contain the text.</p>
 <p>Go to symbol (Alt+Shift+N) searches every symbol in the checkout by name and
 opens the file at the one you pick. It is the Symbols filter of the search box.</p>
 <h2 id="reformat-code">Reformat code</h2>
-<p>Ctrl+Alt+L, or &quot;Reformat code&quot; in the editor's menu, formats the selection, or
+<p>Ctrl+Alt+L (Ctrl+Shift+L on a Mac), or &quot;Reformat code&quot; in the editor's menu, formats the selection, or
 the whole file when nothing is selected. The language server does the
 formatting, so a file with no server has no &quot;Reformat code&quot;. Some servers
 format only whole files: clear the selection first. The changes are one edit,
@@ -231,6 +232,14 @@ those, then preview again.</li>
 <li>Untick the matches, or whole files, to leave as they are.</li>
 <li>Press Replace. It says how many matches it replaced in how many files.</li>
 </ol>
+<p>File mask limits which files are searched, here and in a &quot;Text in files&quot;
+search. List globs separated by commas, and start one with <code>!</code> to leave those
+files out: <code>*.go, !*_test.go, !vendor/</code>. A glob without a <code>/</code> matches file
+names in any folder. One with a <code>/</code> matches the path from the checkout's root,
+and one that ends in <code>/</code> takes everything in that folder. <code>*</code> and <code>?</code> stay
+within one folder, and <code>**</code> crosses folders, as in <code>cmd/**/*.go</code>. Letter case
+does not matter. With only <code>!</code> globs, every other file is searched. Each
+project keeps its mask in the window.</p>
 <p>A file that changed after the preview is left as it is and listed with the
 reason. So is a file open in the editor with unsaved edits: save or close it,
 then preview again. If you change the search or the replacement after a
@@ -428,6 +437,10 @@ versions are kept (7 to 365 days, 30 by default) and how much space they may
 take (64 MB to 4 GB, 256 MB by default). The oldest versions go first when
 either limit is reached.</p>
 
+    <nav class="docs-pager" aria-label="Previous and next pages">
+      <a class="prev" href="/ide/phone.html"><span class="eyebrow">Previous</span> Phone</a>
+      <a class="next" href="/ide/review.html"><span class="eyebrow">Next</span> Git and review</a>
+    </nav>
   </article>
 </main>
 

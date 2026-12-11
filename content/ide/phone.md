@@ -3,19 +3,61 @@
 Open the pairing link on the phone and follow [pairing and roles](pairing.md).
 On a narrow screen Flockdeck has its own layout, with tabs for Sessions, Start,
 Review, Files and More. Sessions lists what needs you and opens each session's
-terminal. On Review, tap a line's number in a diff to leave a comment for the
-session, as described in [git and review](review.md#comments-for-a-session).
-Review also has Commit, Push..., Pull and Branches..., where you switch
-branches and push or delete tags. Once a pull has asked whether to merge or
-rebase, Review says which it does, with Ask again. A device with the Watch
-role cannot answer or type.
+terminal. A session whose worktree git predicts will conflict with another's, or
+with the project folder's branch, says so under its name. Branch, beside a
+session, shows what it did on its branch, as described in [git and
+review](review.md#what-a-session-did-on-its-branch), and Review there opens that
+worktree's review. On Review, tap a line's number in a diff to leave a comment
+for the session, as described in [git and
+review](review.md#comments-for-a-session). Review also has Commit, Push..., Pull
+and Branches..., where you switch branches and push or delete tags. Once a pull
+has asked whether to merge or rebase, Review says which it does, with Ask again.
+A device with the Watch role cannot answer or type.
 
-A file opened from Files has two buttons at the top. Local history lists the
+Under Worktrees, Review lists each worktree with its state, how many commits
+its branch is behind the project folder's branch, and whether it merges cleanly
+now. At 20 or more commits behind it is marked stale. Above the list, Review
+names the branches that can land first without breaking another. Rebase onto
+the project's branch replays the worktree's commits on top of it. With a session running in
+the worktree, it asks a second time, since the files change under the session.
+Remove... deletes the worktree's folder and says which ignored files, which git
+does not keep, go with it. For a merged branch it offers Remove with branch, or
+Remove, keep branch. These are the same confirmations as on the computer, and
+need an Owner device. Below the list, name a new branch and press Create
+worktree to make one, and Prune drops git's record of worktrees whose folders
+are gone.
+
+Each worktree with commits to merge has a merge card on Review. Show the diff,
+under it, opens the branch's diff as the computer has it: mark files viewed,
+comment on lines, and undo a change, as described in
+[reviewing an agent's branch](review.md#review-an-agents-branch). A file too
+large to show there has Open it in Compare, and Back to the diff returns to it.
+
+A conflicted file in Review has Resolve conflict, which shows each block of the
+conflict with Keep for yours and theirs, and Keep both, then Apply, as
+described in [when git stops for
+conflicts](review.md#when-git-stops-for-conflicts). Back to Review returns.
+While a merge, cherry-pick, revert or rebase is under way, Review shows it
+with Abort and, for a rebase, Continue, as Changes does on the computer. A
+merge whose conflicts all went your way can be committed from Review.
+
+With no project open on the computer, Start has a field to open a folder,
+and Review and Files point you there. A Watch device can't open one, and its
+Start says how to become an owner.
+
+The search at the top of Files finds file names and text. The File mask field
+under it keeps the search to some files, with the same globs as the
+computer's [search](editor.md#replace-in-files), such as `*.go, !vendor/`.
+
+A file opened from Files has three buttons at the top. Local history lists the
 versions the host kept of it, as [local history](editor.md#local-history) does
 on the computer. Git history lists the commits that changed it, with the same
-branch picker as the [git log](review.md#git-log). What they open, such as a
-commit or a diff, opens on top, and Back returns to the one before. A Watch
-device can read both but cannot restore a version.
+branch picker as the [git log](review.md#git-log). Compare with branch... shows
+the file as a branch you pick has it against the working copy, in one column:
+the working copy's lines, with the branch's lines struck through where they
+differ. What they open, such as a commit or a diff, opens on top, and Back
+returns to the one before. A Watch device can read all three but cannot
+restore a version.
 
 When the host runs on Windows with Claude Code 2.1.336 or later, you can answer
 Claude's permission requests and questions from the phone. Answer within 10

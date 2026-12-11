@@ -17,7 +17,14 @@ log follows it through renames.
 Branch, above the commits, picks whose commits to list: "This checkout", or
 one of the project's local branches, the one with the newest commit first. A branch's log
 opens as its own tab, named after the branch. A file's log keeps to that
-file on the branch you pick. A Watch device can pick a branch too.
+file on the branch you pick. A Watch device can pick a branch too. A branch
+made or deleted while the log is open shows in the list straight away.
+
+Git reads a short name by its own order, so a branch named like a commit's
+short id, or a tag and a branch with one name, could mean two things. When a
+name the window sends could, Flockdeck refuses it and names both readings,
+instead of acting on whichever git takes first. Pick it from a list, or name it
+in full, such as refs/heads/fix.
 
 Each row has the commit's subject, author, date and short id. When the host saw
 a session make the commit, "by" and the session's name follow the author. Load
@@ -156,6 +163,20 @@ while a conflict marker is left. "Take yours whole..." and "Take theirs
 whole..." resolve the file with one side as it was before; the other side's
 changes to the file are dropped, including those git merged without a
 conflict.
+
+A file that has no text to merge shows buttons in place of the panes. That is
+a file one side deleted and the other changed, a file that is not text or is
+too large to show, or a submodule that both sides moved to different commits.
+Keep yours keeps your side, or your commit for a submodule, and Keep theirs
+keeps theirs. Each shows only where that side still has the file. For a file,
+Delete the file is there too.
+
+On the [phone](phone.md), Resolve conflict on a conflicted file in Review opens
+it, and so does a merge that stops on a conflict. In place of the merge editor,
+each block shows its sides one under another, each with Keep, and Keep both
+below them. Take whole and Apply work as on the computer, and so do the
+buttons for a file with no text to merge. To edit the result by hand, or to
+resolve a block whose sides git wrote unclearly, use a computer.
 
 Resolve each file, then:
 
@@ -354,6 +375,69 @@ replaced.
 "Recent messages" lists the last 20 messages committed in the project, by
 their first line. Pick one to put it back in the box.
 
+## Review an agent's branch
+
+Review shows the diff of a worktree's branch against the branch it merges
+into, file by file.
+
+Each file shows its name, with the old one for a rename, and the lines added
+and removed. Every file is listed, up to 1000. When the whole diff is larger
+than the window reads at once, about 256 KB, the files past that point show
+"Too large to show here." with Open it in Compare, which opens the file as the
+branch it merges into has it beside the worktree's copy. On the phone it opens
+in one column, as Compare with branch... does there.
+
+Under the branch's commits, "Not committed yet" shows the agent's changes to
+tracked files that it has not committed, against the branch's last commit.
+They show for reading only: they may change at any moment, so they cannot be
+marked viewed, commented on or undone. If the worktree's git settings would
+run a program to read its files, such as a filter's clean command, the group
+names the setting instead of showing the changes.
+
+### Viewed files
+
+Tick Viewed on a file once you have read it. The file folds away, and the top
+of the diff counts "3 of 8 files viewed". The mark lasts until the agent
+changes that file again, so a file that comes back unfolded has new changes.
+Marks are kept on this device, at most 500 for a worktree, and go when the
+worktree is removed.
+
+### Undo one change
+
+Each change in the branch diff has "Undo this change...". Confirmed, it puts
+those lines back as the branch it merges into has them, in the file in the
+agent's worktree. The result is an uncommitted change there, which the agent
+sees in git status, and local history keeps the file as it was. Commit it in
+the worktree or tell the session. While a session is running in the worktree,
+Flockdeck asks a second time: the session may still hold the old text and
+write it back on its next save, so pausing it first is safer.
+
+The change is refused, and the dialog says why, when:
+
+- the branch has moved on, or the file differs from the diff shown: look at
+  the diff again;
+- the file has uncommitted changes in the worktree: commit or revert them
+  first;
+- the lines no longer come out of the file cleanly;
+- the change is to a symbolic link or a submodule.
+
+Undoing a change needs an Owner device.
+
+## What a session did on its branch
+
+"What it did on its branch", in a session's menu, opens a tab with the work on
+the session's branch that the project folder's branch does not have yet:
+
+- its commits, newest first, the last 20 of them;
+- each file it changed, with the lines added and removed;
+- how the checks went on the branch's latest commit, or which commit they ran on
+  when it is an earlier one.
+
+Branch diff opens the whole diff under Review, and Merge... opens the merge
+beside it. A session in another project switches the window to that project
+first. A Watch device sees the summary, but not Branch diff or Merge..., which
+need an Owner device.
+
 ## Comments for a session
 
 Review the diff the way you would review a colleague's, then hand the comments
@@ -370,11 +454,18 @@ under Review, in a file's diff from Changes, and on the phone's Review screen.
    one first.
 
 The session gets every draft of the worktree as one prompt: each file and line,
-the lines quoted, then your comment. The drafts are then deleted. Sending waits
-while the session is starting, or asking you something: answer it first.
+the lines quoted, then your comment. Sending waits while the session is
+starting, or asking you something: answer it first.
 
-Drafts are kept by the host, so the desk and the phone show the same ones, and
-closing the window loses none. When lines change after you comment on them,
-the comment is listed above the diff as outdated, and the prompt says those
-lines have changed. Removing the worktree deletes its drafts. Comments need an
-Owner device.
+Only drafts are sent. A sent comment stays on its lines, marked "Sent to" the
+session with the time, and can no longer be edited. Press Resolve once the
+session has dealt with it, or Reopen to open it again. The bar above the diff
+counts the sent comments still open beside the drafts. When a worktree has as
+many comments as the host keeps, a new draft takes the place of the oldest
+resolved one.
+
+Comments are kept by the host, so the desk and the phone show the same ones, and
+closing the window loses none. When lines change after you comment on them, the
+comment is listed above the diff as outdated, and the prompt says those lines
+have changed. Removing the worktree deletes its comments. Comments need an Owner
+device.

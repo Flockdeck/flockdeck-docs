@@ -16,8 +16,8 @@
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/first-run.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/first-run.html">
-<link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.css">
+<link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.65cf5b0229.css">
 
 </head>
 <body>
@@ -44,6 +44,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html" aria-current="page">First run</a></li>
+      <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
       <li><a href="/ide/phone.html">Phone</a></li>
@@ -54,7 +55,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.10</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.11</a></li>
       
     </ol>
   </div>
@@ -91,12 +92,12 @@ the phone need 2.1.336 or later and a host on Windows.</li>
 <li>A browser.</li>
 </ul>
 <h2 id="download">Download</h2>
-<p>Releases are on GitHub, tagged <code>v*</code>:
-<a href="https://github.com/Flockdeck/flockdeck/releases/latest">https://github.com/Flockdeck/flockdeck/releases/latest</a>. In the names below,
-<code>&lt;version&gt;</code> is the release's tag. The download section of the
-site, <a href="https://flockdeck.ai/#ide">https://flockdeck.ai/#ide</a>, links the same files and lists each one's
-SHA-256.</p>
-<p>Download <code>checksums.txt</code> and one file for your system:</p>
+<p>The latest release's files are at <code>https://dl.flockdeck.ai/latest/</code>, under the
+names below. The install section of the site, <a href="https://flockdeck.ai/#install">https://flockdeck.ai/#install</a>,
+links them and lists each one's SHA-256. Every release, with its files under
+their versioned names, is on GitHub:
+<a href="https://github.com/Flockdeck/flockdeck/releases">https://github.com/Flockdeck/flockdeck/releases</a>.</p>
+<p>Download one file for your system:</p>
 <table>
 <thead>
 <tr>
@@ -107,65 +108,62 @@ SHA-256.</p>
 <tbody>
 <tr>
 <td>Windows, Intel or AMD</td>
-<td><code>flockdeck_&lt;version&gt;_windows_amd64.zip</code></td>
+<td><code>flockdeck_windows_amd64.zip</code></td>
 </tr>
 <tr>
 <td>Windows on Arm</td>
-<td><code>flockdeck_&lt;version&gt;_windows_arm64.zip</code></td>
+<td><code>flockdeck_windows_arm64.zip</code></td>
 </tr>
 <tr>
 <td>Windows, installer for either</td>
-<td><code>flockdeck_&lt;version&gt;_windows-installer.exe</code></td>
+<td><code>flockdeck_windows-installer.exe</code></td>
 </tr>
 <tr>
 <td>macOS, Apple silicon</td>
-<td><code>flockdeck_&lt;version&gt;_darwin_arm64.tar.gz</code> (or <code>.zip</code>)</td>
+<td><code>flockdeck_darwin_arm64.zip</code> (or <code>.tar.gz</code>)</td>
 </tr>
 <tr>
 <td>macOS, Intel</td>
-<td><code>flockdeck_&lt;version&gt;_darwin_amd64.tar.gz</code> (or <code>.zip</code>)</td>
+<td><code>flockdeck_darwin_amd64.zip</code> (or <code>.tar.gz</code>)</td>
 </tr>
 <tr>
 <td>Debian, Ubuntu</td>
-<td><code>flockdeck_&lt;version&gt;_linux_amd64.deb</code> (<code>arm64</code> for Arm)</td>
+<td><code>flockdeck_linux_amd64.deb</code> (<code>arm64</code> for Arm)</td>
 </tr>
 <tr>
 <td>Fedora, RHEL</td>
-<td><code>flockdeck_&lt;version&gt;_linux_amd64.rpm</code> (<code>arm64</code> for Arm)</td>
+<td><code>flockdeck_linux_amd64.rpm</code> (<code>arm64</code> for Arm)</td>
 </tr>
 <tr>
 <td>Other Linux</td>
-<td><code>flockdeck_&lt;version&gt;_linux_amd64.tar.gz</code> (<code>arm64</code> for Arm)</td>
+<td><code>flockdeck_linux_amd64.tar.gz</code> (<code>arm64</code> for Arm)</td>
 </tr>
 </tbody>
 </table>
 <p>Each holds two programs, <code>flockdeck</code>, the host, and <code>flockdeck-app</code>, a desktop
 window onto it, with the licence files. The Linux archive also holds the
 headless install script and systemd unit, and the macOS archive a launch agent
-file. You can use the host alone with any browser. You don't need the <code>_web</code>
-files here.</p>
+file. You can use the host alone with any browser.</p>
 <h2 id="check-the-download">Check the download</h2>
-<p>Run these in the folder you downloaded to. Each compares the file's SHA-256
-with its line in <code>checksums.txt</code>.</p>
+<p>Print the file's SHA-256 and compare it with the one the site's install
+section lists for that file, under &quot;SHA-256 of each file&quot;.</p>
 <p>Windows, in PowerShell:</p>
-<pre><code class="language-powershell">$v = 'v1.0.3'   # the version you downloaded
-$f = &quot;flockdeck_${v}_windows_amd64.zip&quot;
-$want = ((Select-String -SimpleMatch $f checksums.txt).Line -split '\s+')[0]
-(Get-FileHash $f -Algorithm SHA256).Hash -eq $want
+<pre><code class="language-powershell">(Get-FileHash flockdeck_windows_amd64.zip -Algorithm SHA256).Hash
 </code></pre>
-<p>It prints <code>True</code>. Put the name of the file you downloaded in <code>$f</code>.</p>
 <p>macOS:</p>
-<pre><code class="language-sh">shasum -a 256 --ignore-missing -c checksums.txt
+<pre><code class="language-sh">shasum -a 256 flockdeck_darwin_arm64.zip
 </code></pre>
 <p>Linux:</p>
-<pre><code class="language-sh">sha256sum --ignore-missing -c checksums.txt
+<pre><code class="language-sh">sha256sum flockdeck_linux_amd64.tar.gz
 </code></pre>
-<p>Both print the file's name and <code>OK</code>.</p>
+<p>Put the name of the file you downloaded in the command. The release's
+<code>checksums.txt</code>, which <code>checksums.txt.sig</code> beside it signs with the release
+key, lists the same hashes under the versioned names.</p>
 <h2 id="install">Install</h2>
 <p>Windows and macOS warn the first time you open the programs.</p>
 <h3 id="windows">Windows</h3>
 <p>The zip has no folder inside it, so unpack it into one:</p>
-<pre><code class="language-powershell">Expand-Archive &quot;flockdeck_${v}_windows_amd64.zip&quot; -DestinationPath flockdeck
+<pre><code class="language-powershell">Expand-Archive flockdeck_windows_amd64.zip -DestinationPath flockdeck
 cd flockdeck
 .\flockdeck.exe version
 </code></pre>
@@ -183,30 +181,25 @@ window and quit the host (Settings, Updates, &quot;Stop every session and quit&q
 <p>If Windows shows &quot;Windows protected your PC&quot; when you open the installer or
 one of the programs, click More info, then Run anyway.</p>
 <h3 id="macos">macOS</h3>
-<pre><code class="language-sh">v=v1.0.6   # the version you downloaded
-mkdir flockdeck
-tar -xzf flockdeck_${v}_darwin_arm64.tar.gz -C flockdeck
+<pre><code class="language-sh">mkdir flockdeck
+unzip flockdeck_darwin_arm64.zip -d flockdeck
 cd flockdeck
 ./flockdeck version
 </code></pre>
 <p>If macOS will not open <code>flockdeck</code> because it cannot check the developer,
-Control-click it in Finder, choose Open, then Open again. If there is no Open
-button, open System Settings, then Privacy &amp; Security, click Open Anyway beside
-the message about <code>flockdeck</code>, and run it again. Do the same for
-<code>flockdeck-app</code> if you use the window.</p>
+open System Settings, then Privacy &amp; Security, click Open Anyway beside the
+message about <code>flockdeck</code>, and run it again. Do the same for <code>flockdeck-app</code> if
+you use the window.</p>
 <h3 id="linux">Linux</h3>
 <p>The packages install <code>/usr/bin/flockdeck</code>, <code>/usr/bin/flockdeck-app</code> and a
 systemd user unit, and start nothing.</p>
-<pre><code class="language-sh">v=v1.0.6   # the version you downloaded
-sudo apt install ./flockdeck_${v}_linux_amd64.deb
+<pre><code class="language-sh">sudo apt install ./flockdeck_linux_amd64.deb
 </code></pre>
-<pre><code class="language-sh">v=v1.0.6   # the version you downloaded
-sudo dnf install ./flockdeck_${v}_linux_amd64.rpm
+<pre><code class="language-sh">sudo dnf install ./flockdeck_linux_amd64.rpm
 </code></pre>
 <p>From the tar.gz:</p>
-<pre><code class="language-sh">v=v1.0.6   # the version you downloaded
-mkdir flockdeck
-tar -xzf flockdeck_${v}_linux_amd64.tar.gz -C flockdeck
+<pre><code class="language-sh">mkdir flockdeck
+tar -xzf flockdeck_linux_amd64.tar.gz -C flockdeck
 cd flockdeck
 ./install.sh --no-service ./flockdeck
 </code></pre>
@@ -289,6 +282,24 @@ under &quot;Blocked:&quot;, that there is nothing to merge, because the branch h
 commits main lacks. A commit made outside the IDE, in any of the project's
 folders, shows in Worktrees within a few seconds: a merged branch with a new
 commit says &quot;clean&quot; again, not &quot;merged&quot;.</p>
+<p>Worktrees also forecasts conflicts: when git predicts that a worktree's
+work will not merge cleanly with another's, or with the project folder's
+branch, its row says which and in how many files. So does the row of each
+session working there, in Sessions, as &quot;Predicted to conflict with main in
+2 files.&quot; Click that line, or choose Show the conflict forecast in the
+session's menu, to open Worktrees. The status bar counts the predicted
+conflicts, as &quot;1 predicted conflict&quot;, and clicking it opens Worktrees too.</p>
+<p>Each row's State says how many commits its branch is behind main, and
+marks it stale at 20 or more. &quot;Rebase onto main&quot; replays the branch's
+commits on top of main. With a session running in the worktree it asks a
+second time, since the files change under the session. The Merge column
+says whether the branch merges into main cleanly now (&quot;merges cleanly
+now&quot;, or &quot;conflicts with main: rebase it first&quot;), and which other branches
+would need a rebase once it lands. Above the table, Worktrees names the
+branches that can land first without breaking another. Remove deletes a
+worktree's folder and names the ignored files, which git does not keep,
+that go with it. For a merged branch it offers &quot;Remove with branch&quot;, or
+&quot;Remove, keep branch&quot;.</p>
 </li>
 <li>
 <p>Usage. Click Usage at the top right. It lists each session's context,
@@ -394,6 +405,10 @@ says so.</p>
 </code></pre>
 <p>A local build prints <code>dev</code>. Start it as in <a href="#start">start</a>.</p>
 
+    <nav class="docs-pager" aria-label="Previous and next pages">
+      <a class="prev" href="/ide/install.html"><span class="eyebrow">Previous</span> Install</a>
+      <a class="next" href="/ide/sessions.html"><span class="eyebrow">Next</span> Sessions and worktrees</a>
+    </nav>
   </article>
 </main>
 

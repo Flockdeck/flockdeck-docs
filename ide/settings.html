@@ -16,8 +16,8 @@
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/settings.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/settings.html">
-<link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.css">
+<link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.65cf5b0229.css">
 
 </head>
 <body>
@@ -44,6 +44,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
       <li><a href="/ide/phone.html">Phone</a></li>
@@ -54,7 +55,7 @@
       <li><a href="/ide/settings.html" aria-current="page">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.10</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.11</a></li>
       
     </ol>
   </div>
@@ -132,12 +133,17 @@ read them.</p>
 </table>
 <h2 id="updates-and-restart">Updates and restart</h2>
 <p>Nothing installs by itself. &quot;Install and restart&quot; downloads the update, checks
-its signature and restarts. A restart stops every session, and you can resume
-the conversations afterwards. &quot;Wait until idle&quot; restarts once no session is
-working.</p>
+its signature and restarts. A restart ends any turn in progress. When
+Flockdeck is back, it starts the sessions and helpers that were running again,
+one at a time, each resuming its conversation. &quot;Wait until idle&quot; restarts once
+no session is working.</p>
 <p>&quot;Detach&quot; closes the window and leaves sessions running. &quot;Stop every session and
 quit&quot;, then &quot;Quit&quot;, stops the host and every session.</p>
 
+    <nav class="docs-pager" aria-label="Previous and next pages">
+      <a class="prev" href="/ide/keys.html"><span class="eyebrow">Previous</span> Keys</a>
+      <a class="next" href="/ide/security.html"><span class="eyebrow">Next</span> Security and encryption</a>
+    </nav>
   </article>
 </main>
 

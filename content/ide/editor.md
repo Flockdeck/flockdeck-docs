@@ -153,7 +153,7 @@ opens the file at the one you pick. It is the Symbols filter of the search box.
 
 ## Reformat code
 
-Ctrl+Alt+L, or "Reformat code" in the editor's menu, formats the selection, or
+Ctrl+Alt+L (Ctrl+Shift+L on a Mac), or "Reformat code" in the editor's menu, formats the selection, or
 the whole file when nothing is selected. The language server does the
 formatting, so a file with no server has no "Reformat code". Some servers
 format only whole files: clear the selection first. The changes are one edit,
@@ -185,6 +185,15 @@ search, which takes the search with it.
    those, then preview again.
 3. Untick the matches, or whole files, to leave as they are.
 4. Press Replace. It says how many matches it replaced in how many files.
+
+File mask limits which files are searched, here and in a "Text in files"
+search. List globs separated by commas, and start one with `!` to leave those
+files out: `*.go, !*_test.go, !vendor/`. A glob without a `/` matches file
+names in any folder. One with a `/` matches the path from the checkout's root,
+and one that ends in `/` takes everything in that folder. `*` and `?` stay
+within one folder, and `**` crosses folders, as in `cmd/**/*.go`. Letter case
+does not matter. With only `!` globs, every other file is searched. Each
+project keeps its mask in the window.
 
 A file that changed after the preview is left as it is and listed with the
 reason. So is a file open in the editor with unsaved edits: save or close it,

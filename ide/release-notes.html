@@ -4,20 +4,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.10 | Flockdeck docs</title>
-<meta name="description" content="This release adds comparisons of files and folders, the history of selected lines, tags, bisect, patches, more git tools, coverage, tests and scripts for JavaScript, and file tree moves that update imports. It also closes a security gap in pulling, fixes several ways a file could lose content, and makes the full IDE work by touch on tablets. Update from v1.0.9 as usual.">
+<title>Release notes for v1.0.11 | Flockdeck docs</title>
+<meta name="description" content="This release forecasts conflicts between worktrees, gives each branch its place in the merge order, shows where a merge would conflict before you make it, and lets you rebase a worktree or remove it with its branch, from the computer or the phone. Reviewing an agent&#39;s branch gains viewed marks, undoing one change, and comments that stay once sent, and a session&#39;s menu shows what it did on its branch. Search and Replace in files take a file mask. It also fixes git in SHA-256 repositories and on long Windows paths, and keeps settings saved by a newer version. Update from v1.0.10 as usual.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.10 | Flockdeck docs">
-<meta property="og:description" content="This release adds comparisons of files and folders, the history of selected lines, tags, bisect, patches, more git tools, coverage, tests and scripts for JavaScript, and file tree moves that update imports. It also closes a security gap in pulling, fixes several ways a file could lose content, and makes the full IDE work by touch on tablets. Update from v1.0.9 as usual.">
+<meta property="og:title" content="Release notes for v1.0.11 | Flockdeck docs">
+<meta property="og:description" content="This release forecasts conflicts between worktrees, gives each branch its place in the merge order, shows where a merge would conflict before you make it, and lets you rebase a worktree or remove it with its branch, from the computer or the phone. Reviewing an agent&#39;s branch gains viewed marks, undoing one change, and comments that stay once sent, and a session&#39;s menu shows what it did on its branch. Search and Replace in files take a file mask. It also fixes git in SHA-256 repositories and on long Windows paths, and keeps settings saved by a newer version. Update from v1.0.10 as usual.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/release-notes.html">
-<link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.css">
+<link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.65cf5b0229.css">
 
 </head>
 <body>
@@ -44,6 +44,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
       <li><a href="/ide/phone.html">Phone</a></li>
@@ -54,7 +55,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.10</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.11</a></li>
       
     </ol>
   </div>
@@ -80,129 +81,187 @@
 
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
-<h1 id="release-notes-for-v1010">Release notes for v1.0.10</h1>
-<p class="doc-lede">This release adds comparisons of files and folders, the history of
-selected lines, tags, bisect, patches, more git tools, coverage, tests and
-scripts for JavaScript, and file tree moves that update imports. It also
-closes a security gap in pulling, fixes several ways a file could lose
-content, and makes the full IDE work by touch on tablets. Update from
-v1.0.9 as usual.</p>
-<h2 id="security">Security</h2>
+<h1 id="release-notes-for-v1011">Release notes for v1.0.11</h1>
+<p class="doc-lede">This release forecasts conflicts between worktrees, gives each branch its
+place in the merge order, shows where a merge would conflict before you make
+it, and lets you rebase a worktree or remove it with its branch, from the
+computer or the phone. Reviewing an agent's branch gains viewed marks, undoing
+one change, and comments that stay once sent, and a session's menu shows what
+it did on its branch. Search and Replace in files take a file mask. It also
+fixes git in SHA-256 repositories and on long Windows paths, and keeps
+settings saved by a newer version. Update from v1.0.10 as usual.</p>
+<h2 id="worktrees">Worktrees</h2>
 <ul>
-<li>A pull that only fast-forwards no longer runs a checkout filter that the
-repository's own git configuration names. It is refused, as a merge or
-rebase pull is.</li>
+<li><a href="first-run.html">Worktrees</a> forecasts conflicts. When git predicts that a
+worktree's work will not merge cleanly with another's, or with the project
+folder's branch, its row says which and in how many files. So does each
+session working there, and the status bar counts the predicted conflicts.</li>
+<li>Each worktree says how many commits its branch is behind the project's,
+and is marked stale at 20 or more. Rebase onto the project's branch
+replays its commits on top. With a session running in the worktree, it
+asks a second time.</li>
+<li>The Merge column says whether each branch merges cleanly now, and which
+other branches would need a rebase once it lands. Worktrees names the
+branches that can land first without breaking another.</li>
+<li>Removing a merged worktree deletes its branch in the same step, and the
+dialog still names the ignored files that go with it. &quot;Remove, keep
+branch&quot; leaves the branch.</li>
+<li>Before a merge, the merge card lists where it would conflict: each
+region's file and line, with what each branch has there.</li>
+<li>The merge card, on the computer and the phone, counts the checks that
+passed, failed, are running and have not run, and says when they ran on
+an earlier commit than the one to merge.</li>
 </ul>
-<p><a href="security.html">Security and encryption</a> has more.</p>
-<h2 id="comparing-and-history">Comparing and history</h2>
+<h2 id="review">Review</h2>
 <ul>
-<li><a href="editor.html#comparing-files-and-folders">Compare two files</a> side by side:
-Select for compare in the file tree's menu, then Compare with it on
-another file. The left file can be changed and saved there. Compare with
-clipboard puts a file beside the text on the clipboard, and two folders
-compare as a list of the files added, removed and changed.</li>
-<li><a href="review.html#history-of-selected-lines">Show history for the selected lines</a>,
-in the editor's menu, lists each commit that changed them, newest first,
-with what it did to those lines.</li>
+<li>In <a href="review.html#review-an-agents-branch">an agent's branch diff</a>, tick Viewed
+on a file once you have read it. It folds away, the diff counts the files
+viewed, and the mark lasts on this device until the agent changes the file
+again.</li>
+<li>&quot;Undo this change...&quot; on a change in the branch diff puts those lines back
+in the agent's worktree as an uncommitted change the agent sees. With a
+session running there, it asks a second time.</li>
+<li><a href="review.html#comments-for-a-session">Review comments</a> sent to a session stay
+on their lines, saying which session they went to and when, and can be
+resolved or reopened. Only drafts are sent.</li>
+<li><a href="review.html#what-a-session-did-on-its-branch">&quot;What it did on its branch&quot;</a>,
+in a session's menu, shows the session's commits, each file it changed with
+the lines added and removed, and how the checks went, with the branch diff
+and the merge a step away. A Watch device can see it too.</li>
+<li>The branch diff shows the agent's work not committed yet in its own group,
+for reading. A large diff lists every file with its counts, and a file too
+large to show opens in Compare.</li>
 </ul>
-<h2 id="git">Git</h2>
+<h2 id="search">Search</h2>
 <ul>
-<li><a href="review.html#tags">Tags</a> show beside their commits in the git log. Make a
-lightweight or annotated tag from a commit's menu, and push or delete
-tags from Branches.</li>
-<li><a href="review.html#pull">Pull</a> asks whether to merge or rebase when your branch
-and the remote have both moved on. The answer is kept for the project on
-the computer, so every device pulls the same way, and Ask again forgets
-it.</li>
-<li><a href="review.html#git-log">Filter the git log</a> by author, message and path, and
-show the git history of a folder from the file tree.</li>
-<li><a href="review.html#git-log">Undo last commit</a> takes it off the branch and leaves
-its changes staged, with its message back in the commit box.</li>
-<li><a href="review.html#git-log">Compare the working tree</a> with a branch or commit, as
-a list of the files that differ.</li>
-<li><a href="review.html#stash">Stash</a> only some files, and apply a stash to a new
-branch made where it was stashed.</li>
-<li><a href="review.html#ignore-files">Add to .gitignore</a> from the file tree or Changes.</li>
-<li><a href="review.html#patches">Copy changes as a patch</a>, and apply a patch from the
-clipboard or a .patch file after seeing which files it changes.</li>
-<li><a href="review.html#bisect">Bisect</a> finds the commit that brought in a fault, with
-each commit marked by hand.</li>
+<li><a href="editor.html#replace-in-files">Search and Replace in files</a> take a file
+mask: globs separated by commas, such as <code>*.go, !vendor/</code>, where <code>!</code>
+leaves files out. So does the search in the phone's Files. Each project
+keeps its mask.</li>
 </ul>
-<h2 id="files">Files</h2>
+<h2 id="phone">Phone</h2>
 <ul>
-<li><a href="editor.html#the-file-tree">Moving or renaming</a> a file or folder shows the
-language servers' edits, such as imports, first, then saves them and
-makes the move. Drag a row onto a folder, use Move to..., or use Rename
-file... on an editor tab.</li>
-<li>The file tree has Copy, Paste and Duplicate (Ctrl+C, Ctrl+V and Ctrl+D,
-Cmd on a Mac), and New file from a template.</li>
+<li>The <a href="phone.html">phone's</a> Review shows each worktree's state, how far it is
+behind, how it merges, and which branches can land first. It can rebase a
+worktree, remove it, make a new one and prune stale entries, with the same
+confirmations as the computer.</li>
+<li>A session row on the phone says when its worktree is predicted to
+conflict, and Branch beside it shows what the session did on its branch.</li>
+<li>Show the diff, under a merge card on Review, opens the branch's diff as the
+computer has it, with viewed marks, comments and undo. Its Viewed and Undo
+buttons are a finger's size, and long names wrap.</li>
+<li>A conflicted file on Review has Resolve conflict, to keep yours, theirs or
+both for each block. A merge, cherry-pick, revert or rebase under way shows
+with Abort and, for a rebase, Continue.</li>
+<li>A file in Files has Compare with branch..., beside its local and git
+history.</li>
+<li>With no project open, the phone's Start opens a folder.</li>
 </ul>
-<h2 id="tests-and-running">Tests and running</h2>
+<h2 id="sessions-and-helpers">Sessions and helpers</h2>
 <ul>
-<li><a href="editor.html#run-configurations">Run configurations</a> lists the checkout's
-package.json scripts, each added with one click.</li>
-<li>The <a href="editor.html#running-tests">test runner</a> runs node --test and vitest as
-well as go test.</li>
-<li>Coverage, for go test and vitest, marks each line the tests ran, partly
-ran or missed, and lists each package's and file's share of statements
-covered.</li>
+<li>Sessions and helpers that were running when Flockdeck updated or restarted
+start again once it is back, one at a time and in the permission mode they
+were last in. This works from the next restart after installing v1.0.11.
+Stop every session and quit still stops them for good.</li>
+<li>Helpers no longer stop at Claude Code's question about trusting a folder.
+Attached images are kept in the project's own checkout, under
+<code>.flockdeck/attachments</code>, which git ignores.</li>
+<li>A session held at a question from Claude before it starts says it is
+waiting on a startup prompt, not starting.</li>
 </ul>
-<h2 id="editor">Editor</h2>
+<h2 id="keys">Keys</h2>
 <ul>
-<li><a href="editor.html#optimize-imports">Optimize imports</a> (Ctrl+Alt+O, or
-Ctrl+Shift+O on a Mac) sorts the file's imports and removes unused ones.</li>
-<li><a href="editor.html#reformat-code">Format on save</a>, set for each project.</li>
-<li><a href="editor.html#lines-and-selections">Extend selection</a> (Alt+Shift+Right, or
-Option+Up on a Mac) steps through the pieces of code the language server
-names.</li>
-<li><a href="editor.html#bookmarks">Bookmarks</a> take a mnemonic, a digit or letter
-(Alt+Shift+F2, or Cmd+Option+F2 on a Mac), and a Bookmarks view in the
-dock lists them.</li>
+<li><a href="keys.html">Shortcut changes</a> are kept separately for a Mac and for Windows
+and Linux. Reformat code on a Mac is Ctrl+Shift+L.</li>
 </ul>
-<h2 id="phone-and-touch-screens">Phone and touch screens</h2>
+<h2 id="faster">Faster</h2>
 <ul>
-<li>The <a href="phone.html">phone's</a> Review has Push... and Branches..., and says how
-Pull goes in the project.</li>
-<li>On a tablet or other touch screen, everything you tap in the full IDE is
-44 pixels, and a <a href="keys.html#menus">long press</a> opens the menus on an iPhone
-or iPad too.</li>
+<li>The phone downloads a third less when it starts.</li>
+<li>A burst of file changes, a session's state change or a keystroke redraws
+only what changed, and typing a commit message stays quick with thousands
+of changed files.</li>
+<li>A minimised window stops polling.</li>
 </ul>
 <h2 id="fixes">Fixes</h2>
 <ul>
-<li>Pasting more than about 1 MB into a terminal no longer drops the
-connection. The terminal says the paste is too large.</li>
-<li>A terminal no longer shows some of its output twice after the connection
-is replaced, and two windows resizing one terminal at once both end with
-its real size.</li>
-<li>Typing in the merge editor's result keeps the file's line endings.</li>
-<li>Merging a session's branch is held back when the project folder has an
-untracked file the branch adds, so an ignored file such as a .env is not
-replaced.</li>
-<li>Replace in files keeps each file it changes in local history.</li>
-<li>A file whose read ends short is not opened for editing, so it cannot be
-saved over the whole file.</li>
-<li>When local history is full, a file saved again and again no longer
-pushes out the two newest versions of other files.</li>
-<li>Removing a worktree names the ignored files it deletes, and deleting a
-branch says how to restore it.</li>
-<li>A full disk is reported as such, and a local history version or audit
-entry written while it was full no longer hides the next one.</li>
-<li>The notice that a session is waiting goes when the session ends, and on
-the phone, what you type while a prompt is being sent stays in the field.</li>
-<li>A window watching a folder of more than 20,000 files, such as
-node_modules, no longer rereads it every second.</li>
+<li>A rebase started from Flockdeck moves only the branch rebased, even where
+the repository sets rebase.updateRefs. It is refused while the checkout
+has uncommitted changes, even where rebase.autoStash is set.</li>
+<li>In a repository of SHA-256 objects, blame shows its commits, and the first
+commit and diffs before it open.</li>
+<li>On Windows, a file whose path is longer than 260 characters shows in
+Changes and can be committed. A rename that changes only the case of a
+name can be committed on Windows and macOS.</li>
+<li>A submodule that both sides of a merge moved to different commits can be
+<a href="review.html#when-git-stops-for-conflicts">resolved in the window</a>, by
+keeping your commit or theirs.</li>
+<li>A file whose name is not UTF-8 is refused with a message, instead of an
+action reaching a different file.</li>
+<li>A commit made during a bisect takes only the files chosen.</li>
+<li>Staging, unstaging or reverting tens of thousands of files at once no
+longer keeps the host busy for seconds.</li>
+<li>A key typed in a file's tab just after an edit to the file in another
+view is kept, and a file moved or renamed while open keeps its caret and
+undo history.</li>
+<li>Replace in files with a pattern such as <code>\bx*</code> replaces every match the
+preview listed.</li>
+<li>Settings saved by a newer version are kept when an older one opens them.</li>
+<li><a href="keys.html">Settings refuses</a> an app shortcut that an editor key already
+has, since inside a file the editor's key comes first.</li>
+<li>TODO keeps up while a session writes files without pause.</li>
+<li>With several sessions waiting, answering the one the notice names brings
+back a notice for one still waiting.</li>
+<li>File, folder, branch, remote and worktree names, commit subjects and
+authors, and each side of a conflict region show control and direction
+characters spelled out everywhere in the window, so a name cannot read as
+another.</li>
+<li>With the project folder on no branch, Worktrees says a worktree is behind,
+or conflicts with, &quot;the project folder's commit&quot;.</li>
+<li>The bisect card's buttons wait for a mark to finish, so a second press of
+Good or Bad on a slow connection no longer marks the next commit too.</li>
+<li>The git log keeps to its filter when Load more was pressed just before the
+filter changed.</li>
+<li>Stash this file... names the file in its dialog.</li>
+<li>A comparison with a branch is read again when a commit moves that branch.</li>
+<li>The branch pick in the git log and the comparisons lists a branch made or
+deleted while it is open.</li>
+<li>A name that git could read as two things, such as a branch named like a
+commit's short id, or a tag and a branch with one name, is refused with
+both readings named, instead of acting on whichever git takes first.</li>
+<li>Merging or rebasing onto a branch takes the branch even where a tag has
+its name, and a remote branch can be checked out when a tag shares its
+name.</li>
+<li>Copy refuses a folder that holds Flockdeck's state folder, also when a
+link leads to it, as Rename does.</li>
+<li>Continuing a rebase whose todo list is larger than 16 MB is refused, with
+a message to finish it in a terminal, so the whole list is always
+checked.</li>
+<li>A window with many busy sessions asks the host for less: views of the
+same merge or checks share one read, a burst of git changes is read again
+once rather than once per change, and a merge card scrolled out of view
+waits until it is shown.</li>
+<li>The dialog for pruning stale worktrees spells out control and direction
+characters in the folder names it lists.</li>
+<li>A commit's short id has the same length everywhere, so the merge card and
+its checks name a commit as the git log does.</li>
+<li>The phone's Review counts the project's checks as the computer does, by
+check rather than by run.</li>
 </ul>
-<h2 id="also">Also</h2>
+<h2 id="accessibility">Accessibility</h2>
 <ul>
-<li>The Bookmarks view and a folder comparison's file list are each one Tab
-stop, with the arrow keys inside. A line the tests missed has a dashed
-coverage bar, so it isn't told apart by colour alone. Screen readers
-hear each bisect step, the coverage when a run ends, and how many
-commits a git log filter matches.</li>
+<li>When a confirmation's action removes the button that opened it, as
+removing a worktree or pruning does, the focus goes to the nearest control
+still there instead of the top of the page.</li>
+<li>Removing, making and pruning worktrees, and resolving or reopening a
+comment, say so when done, which a screen reader reads out.</li>
 </ul>
 <p>The full list is in
 <a href="https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md">the changes file</a>.</p>
 
+    <nav class="docs-pager" aria-label="Previous and next pages">
+      <a class="prev" href="/ide/troubleshooting.html"><span class="eyebrow">Previous</span> Troubleshooting</a>
+      
+    </nav>
   </article>
 </main>
 
