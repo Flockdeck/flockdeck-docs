@@ -15,6 +15,10 @@ undone, and closed projects reopened. Update from v1.0.11 as usual.
   computer's folders, starting at your home folder.
 - [Pair a device](pairing.md) by scanning: Settings shows a new pairing link
   with its QR code.
+- [Pair by email](pairing.md#pairing-by-email): a phone or browser asks for a
+  link sent to the account's address, and pairs as Watch with each desktop
+  that allows it. "Allow pairing by email" is on by default; turn it off in
+  Settings, under "Devices", or with `flockdeck remote email-pairing off`.
 - A [new session](sessions.md#start-a-session) in a new worktree starts with
   its branch named `session-1`, or the next number no branch has, so Start
   session works straight away. Change the name if you like. The phone's

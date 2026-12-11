@@ -5,8 +5,14 @@ token. It opens no port to the network.
 
 Remote devices connect through a relay. Terminal, file and git traffic is
 encrypted end to end between the device and the host. The relay sees which
-devices connect and when. A device can do nothing until its safety code has
+devices connect and when. A device paired with a link can do nothing until its safety code has
 been compared and it has been verified; see [pairing and roles](pairing.md).
+A device paired by an emailed link joins as Watch, which can look but not
+change anything. Compare its safety code with the one in Settings to confirm
+it, and make it an Owner at the computer to give it full control. Pairing by
+email is on by default; `flockdeck remote email-pairing off`, or the switch in
+Settings under "Devices", turns it off. See
+[pairing by email](pairing.md#pairing-by-email).
 
 An update is installed only when the release's checksum list carries a
 signature the program already trusts.

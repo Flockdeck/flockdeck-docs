@@ -39,6 +39,36 @@ devices did under "Audit log".
 Some things work only at the computer itself, among them turning remote access
 on, changing the relay and quitting the host.
 
+## Pairing by email
+
+A phone or browser can also pair without a link from the computer. On the
+remote page, enter your account's email address under "Or pair by email" and
+press "Email me a link". The link works once, for 10 minutes, and only on the
+device that asked for it. Open it there and name the device. It pairs with
+every desktop on the account that allows pairing by email, and shows the
+safety code for each one.
+
+"Allow pairing by email" is on for every desktop by default. With it on, the
+relay can add a device to that desktop from an emailed link. A device paired by
+email joins as Watch. To confirm it, compare the safety code shown on the
+device with the one in Settings, under "Devices", where it is listed as added
+by email. To give it full control, make it an Owner at the computer:
+
+```sh
+flockdeck remote role <device> owner
+```
+
+To turn pairing by email off, use the switch in Settings, under "Devices", or
+run:
+
+```sh
+flockdeck remote email-pairing off
+```
+
+An Owner device can turn it off too. Turning it back on happens only at the
+computer, with the switch or `flockdeck remote email-pairing on`.
+`flockdeck remote email-pairing` on its own says whether it is on.
+
 ## Desktops on your account
 
 Each computer that runs Flockdeck with remote access on is a desktop on your
