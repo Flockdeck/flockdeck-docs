@@ -3,7 +3,8 @@
 Open the pairing link on the phone and follow [pairing and roles](pairing.md).
 On a narrow screen Flockdeck has its own layout, with tabs for Sessions, Start,
 Review, Files and More. Sessions lists what needs you and opens each session's
-terminal. On Review, tap a line's number in a diff to leave a comment for the
+terminal. A session whose worktree git predicts will conflict with another's,
+or with the project folder's branch, says so under its name. On Review, tap a line's number in a diff to leave a comment for the
 session, as described in [git and review](review.md#comments-for-a-session).
 Review also has Commit, Push..., Pull and Branches..., where you switch
 branches and push or delete tags. Once a pull has asked whether to merge or

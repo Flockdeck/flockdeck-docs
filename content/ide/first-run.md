@@ -229,6 +229,14 @@ It refuses an address other machines could reach.
    folders, shows in Worktrees within a few seconds: a merged branch with a new
    commit says "clean" again, not "merged".
 
+   Worktrees also forecasts conflicts: when git predicts that a worktree's
+   work will not merge cleanly with another's, or with the project folder's
+   branch, its row says which and in how many files. So does the row of each
+   session working there, in Sessions, as "Predicted to conflict with main in
+   2 files." Click that line, or choose Show the conflict forecast in the
+   session's menu, to open Worktrees. The status bar counts the predicted
+   conflicts, as "1 predicted conflict", and clicking it opens Worktrees too.
+
 7. Usage. Click Usage at the top right. It lists each session's context,
    cost, CPU and memory, and has one switch, "Read limits from the status
    line". Limits show for Pro and Max sign-ins and cost only with an API key,
