@@ -311,6 +311,10 @@ Settings, General, "Start Flockdeck when you sign in", or with
 `flockdeck autostart status` says which it is. Only the computer itself can
 turn it on; a paired device can turn it off.
 
+On Linux with the systemd user unit enabled (see [headless.md](headless.md)),
+the unit starts the host at sign-in and no autostart entry is written. Turn it
+off with `systemctl --user disable flockdeck`.
+
 ## Stop
 
 Settings, Updates, "Quit Flockdeck", then Quit. The dialog says how many
