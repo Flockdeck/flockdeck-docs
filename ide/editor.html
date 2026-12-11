@@ -166,6 +166,19 @@ larger piece of code, as the file's language server sees it. Without a
 server, or with several carets, it is the word, then what the brackets
 around it hold, then the brackets too, and on out to the whole file.
 Alt+Shift+Left (Option+Down) goes back a step.</li>
+<li>Ctrl+/ (Cmd+/ on a Mac) comments the caret's line, or the selected lines,
+with the language's line comment, and uncomments them when they all are
+comments. Ctrl+Shift+/ (Cmd+Option+/ on a Mac) puts a block comment, such
+as <code>/* */</code>, round the selection, or takes it away.</li>
+<li>Ctrl+Shift+J (Ctrl+Shift+J on a Mac too) joins the next line onto the
+caret's line, or makes the selected lines one. The spaces at the join become
+one space, or none after an opening bracket and before a closing bracket, a
+dot, a comma or a semicolon. When both lines are line comments, the second
+one's <code>//</code> or <code>#</code> goes.</li>
+<li>Ctrl+Shift+U (Cmd+Shift+U on a Mac) puts the selection in upper case, or in
+lower case when it is all upper case already. With nothing selected, it
+takes the word at the caret and leaves it selected, so a second press turns
+it back.</li>
 </ul>
 <h2 id="back-forward-and-recent-places">Back, Forward and recent places</h2>
 <p>Going to a definition, a search result, a symbol, a TODO item or any other
@@ -217,6 +230,16 @@ file is saved as it is, and Flockdeck says why.</p>
 <p>Ctrl+Alt+O (Ctrl+Shift+O on a Mac), or &quot;Optimize imports&quot; in the editor's
 menu, sorts the file's imports and removes those it does not use, as the
 language server does it. The file is left unsaved, as with a quick fix.</p>
+<h2 id="find-in-files">Find in files</h2>
+<p>Ctrl+Shift+F (Cmd+Shift+F on a Mac) opens Search on &quot;Text in files&quot;. When the
+editor has text selected on one line, the search starts with it.</p>
+<p>Choose Match case, Whole word or Regex beside the field. The file mask chooses
+which files are read: globs split by commas, such as <code>*.go, !vendor/</code>. A glob
+that starts with <code>!</code> leaves files out. One with a <code>/</code> is matched against the
+path from the top of the project, and one that ends in <code>/</code>, such as
+<code>internal/api/</code>, takes the whole folder. A glob without a <code>/</code> is matched
+against the file name. Search keeps the mask for each project. It lists up to
+500 matches, and Enter on one opens the file at that line.</p>
 <h2 id="replace-in-files">Replace in files</h2>
 <p>Ctrl+Shift+H opens &quot;Replace in files&quot;. It is also in Search (Ctrl+P), as the
 &quot;Replace in files&quot; action, and as &quot;Replace...&quot; beside a &quot;Text in files&quot;

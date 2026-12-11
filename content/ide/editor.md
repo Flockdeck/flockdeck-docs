@@ -104,6 +104,19 @@ types the caret is in. Click one to go to its name.
   server, or with several carets, it is the word, then what the brackets
   around it hold, then the brackets too, and on out to the whole file.
   Alt+Shift+Left (Option+Down) goes back a step.
+- Ctrl+/ (Cmd+/ on a Mac) comments the caret's line, or the selected lines,
+  with the language's line comment, and uncomments them when they all are
+  comments. Ctrl+Shift+/ (Cmd+Option+/ on a Mac) puts a block comment, such
+  as `/* */`, round the selection, or takes it away.
+- Ctrl+Shift+J (Ctrl+Shift+J on a Mac too) joins the next line onto the
+  caret's line, or makes the selected lines one. The spaces at the join become
+  one space, or none after an opening bracket and before a closing bracket, a
+  dot, a comma or a semicolon. When both lines are line comments, the second
+  one's `//` or `#` goes.
+- Ctrl+Shift+U (Cmd+Shift+U on a Mac) puts the selection in upper case, or in
+  lower case when it is all upper case already. With nothing selected, it
+  takes the word at the caret and leaves it selected, so a second press turns
+  it back.
 
 ## Back, Forward and recent places
 
@@ -170,6 +183,19 @@ file is saved as it is, and Flockdeck says why.
 Ctrl+Alt+O (Ctrl+Shift+O on a Mac), or "Optimize imports" in the editor's
 menu, sorts the file's imports and removes those it does not use, as the
 language server does it. The file is left unsaved, as with a quick fix.
+
+## Find in files
+
+Ctrl+Shift+F (Cmd+Shift+F on a Mac) opens Search on "Text in files". When the
+editor has text selected on one line, the search starts with it.
+
+Choose Match case, Whole word or Regex beside the field. The file mask chooses
+which files are read: globs split by commas, such as `*.go, !vendor/`. A glob
+that starts with `!` leaves files out. One with a `/` is matched against the
+path from the top of the project, and one that ends in `/`, such as
+`internal/api/`, takes the whole folder. A glob without a `/` is matched
+against the file name. Search keeps the mask for each project. It lists up to
+500 matches, and Enter on one opens the file at that line.
 
 ## Replace in files
 

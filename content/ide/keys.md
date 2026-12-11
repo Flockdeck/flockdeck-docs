@@ -19,6 +19,7 @@ Macs, and one made on Windows or Linux applies there.
 | Next session that needs you | Alt+J | Cmd+Option+] |
 | Previous session that needs you | Alt+K | Cmd+Option+[ |
 | Save the open file | Ctrl+S | Cmd+S |
+| Find in files | Ctrl+Shift+F | Cmd+Shift+F |
 | Replace in files | Ctrl+Shift+H | Cmd+Shift+H |
 | Run the last configuration again | Alt+F10 | Cmd+F10 |
 | Run to cursor, while debugging | Alt+F9 | Cmd+F9 |
@@ -75,6 +76,10 @@ These keys work while the editor has the focus, and cannot be changed.
 | Show the parameters of the call | Ctrl+Shift+Space | Cmd+Shift+Space |
 | Duplicate the selection, or the line | Ctrl+D | Cmd+D |
 | Move the line up or down | Alt+Shift+Up or Down | Option+Shift+Up or Down |
+| Comment or uncomment the lines | Ctrl+/ | Cmd+/ |
+| Put a block comment round the selection, or take it away | Ctrl+Shift+/ | Cmd+Option+/ |
+| Join the next line onto the caret's, or the selected lines into one | Ctrl+Shift+J | Ctrl+Shift+J |
+| Toggle the case of the word at the caret, or of the selection | Ctrl+Shift+U | Cmd+Shift+U |
 | Extend the selection | Alt+Shift+Right | Option+Up |
 | Shrink the selection | Alt+Shift+Left | Option+Down |
 | Next or previous problem in the file | F2 or Shift+F2 | F2 or Shift+F2 |
