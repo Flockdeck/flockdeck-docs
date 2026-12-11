@@ -104,6 +104,12 @@ imports. Only the ones that edit existing files in the project are listed;
 none runs a command on the machine. A quick fix is made in the editor and left
 unsaved.
 
+Refactor This, Ctrl+Alt+Shift+T (Ctrl+T on a Mac), lists only the server's
+refactorings, such as extracting the selection to a variable or a function,
+or inlining one. Select the code first; at a caret, the server offers what it
+can do there. "No refactorings here" means the server has none for that
+place.
+
 Typing ( or , in a call shows the call's signature above it, with the argument
 being typed in bold. Ctrl+Shift+Space (Cmd+Shift+Space on a Mac) shows it
 without typing, and Esc hides it.

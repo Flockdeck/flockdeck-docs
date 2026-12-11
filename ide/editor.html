@@ -166,6 +166,27 @@ larger piece of code, as the file's language server sees it. Without a
 server, or with several carets, it is the word, then what the brackets
 around it hold, then the brackets too, and on out to the whole file.
 Alt+Shift+Left (Option+Down) goes back a step.</li>
+<li>Ctrl+/ (Cmd+/ on a Mac) comments the caret's line, or the selected lines,
+with the language's line comment, and uncomments them when they all are
+comments. Ctrl+Shift+/ (Cmd+Option+/ on a Mac) puts a block comment, such
+as <code>/* */</code>, round the selection, or takes it away.</li>
+<li>Ctrl+Shift+J (Ctrl+Shift+J on a Mac too) joins the next line onto the
+caret's line, or makes the selected lines one. In a browser tab on Windows
+or Linux, the browser keeps Ctrl+Shift+J for its console, so use Join lines
+in the editor's right-click menu there. The installed app gets the key. The spaces at the join become
+one space, or none after an opening bracket and before a closing bracket, a
+dot, a comma or a semicolon. When both lines are line comments, the second
+one's <code>//</code> or <code>#</code> goes.</li>
+<li>Ctrl+Shift+U (Cmd+Shift+U on a Mac) puts the selection in upper case, or in
+lower case when it is all upper case already. With nothing selected, it
+takes the word at the caret and leaves it selected, so a second press turns
+it back.</li>
+<li>Comment or uncomment, Join lines and Toggle case are also in the editor's
+right-click menu.</li>
+<li>Ctrl+Shift+V (Cmd+Shift+V on a Mac) is Paste from history. It lists the
+last 20 texts you copied or cut in the editor, newest first, and pastes the
+one you choose. Flockdeck keeps them in the window's memory only, never on
+disk, so they are gone when the window closes or reloads.</li>
 </ul>
 <h2 id="back-forward-and-recent-places">Back, Forward and recent places</h2>
 <p>Going to a definition, a search result, a symbol, a TODO item or any other
@@ -217,6 +238,21 @@ file is saved as it is, and Flockdeck says why.</p>
 <p>Ctrl+Alt+O (Ctrl+Shift+O on a Mac), or &quot;Optimize imports&quot; in the editor's
 menu, sorts the file's imports and removes those it does not use, as the
 language server does it. The file is left unsaved, as with a quick fix.</p>
+<h2 id="find-in-files">Find in files</h2>
+<p>Ctrl+Shift+F (Cmd+Shift+F on a Mac) opens Search on &quot;Text in files&quot;. When the
+editor has text selected on one line, the search starts with it. To search
+one folder, right-click it in the file tree and choose &quot;Find in folder...&quot;,
+which starts the search with that folder as the file mask. The project's
+usual mask comes back the next time, unless you change the field.</p>
+<p>Choose Match case, Whole word or Regex beside the field. The file mask chooses
+which files are read: globs split by commas, such as <code>*.go, !vendor/</code>. A glob
+that starts with <code>!</code> leaves files out. One with a <code>/</code> is matched against the
+path from the top of the project, and one that ends in <code>/</code>, such as
+<code>internal/api/</code>, takes the whole folder. A glob without a <code>/</code> is matched
+against the file name. <code>*</code> matches any run of characters within a folder, <code>**</code>
+crosses folders, <code>?</code> matches one character, and <code>[0-9]</code> one of the characters
+in the brackets, with <code>[!0-9]</code> one that is not. Letter case does not matter. Search keeps the mask for each project. It lists up to
+500 matches, and Enter on one opens the file at that line.</p>
 <h2 id="replace-in-files">Replace in files</h2>
 <p>Ctrl+Shift+H opens &quot;Replace in files&quot;. It is also in Search (Ctrl+P), as the
 &quot;Replace in files&quot; action, and as &quot;Replace...&quot; beside a &quot;Text in files&quot;
@@ -328,9 +364,9 @@ a function in the program.</p>
 <p>Debugging needs an Owner device. A Watch device shows no breakpoints and
 offers no Debug.</p>
 <h2 id="running-tests">Running tests</h2>
-<p>A run configuration whose command is <code>go test</code>, <code>node --test</code> or <code>vitest</code> has
-Test beside Run. <code>vitest</code> can also be run through <code>npx</code>, <code>pnpm</code>, <code>yarn</code>,
-<code>bunx</code> or <code>npm exec</code>. Test runs it in the Tests view of the dock, which lists
+<p>A run configuration whose command is <code>go test</code>, <code>node --test</code>, <code>vitest</code> or
+<code>pytest</code> has Test beside Run. <code>vitest</code> can also be run through <code>npx</code>, <code>pnpm</code>,
+<code>yarn</code>, <code>bunx</code> or <code>npm exec</code>, and <code>pytest</code> as <code>python -m pytest</code>. Test runs it in the Tests view of the dock, which lists
 each Go package or test file, its tests and subtests, with a tick, a cross or
 a dash for passed, failed or skipped, and how long each took. Go tests show
 as they finish. JavaScript tests show when the run ends, and vitest needs the
@@ -343,6 +379,26 @@ subtest on its own. Stop ends a run.</p>
 <p>In a <code>_test.go</code> file, each test function has a green mark left of its line.
 Click it to run or debug that test. Ctrl+Shift+F10 runs the test the caret is
 in, and Ctrl+Shift+F9 debugs it (Ctrl+Shift+R and Ctrl+Shift+D on a Mac).</p>
+<p>A JavaScript or TypeScript test file, such as <code>parse.test.ts</code> or a file under
+<code>test/</code>, has the same mark beside each <code>test(...)</code> and <code>it(...)</code> whose name is
+a plain string. Click it, or press Ctrl+Shift+F10, to run that test alone in
+the Tests view, with the project's <code>node --test</code> or <code>vitest</code> configuration.
+When there are several, it uses the one whose folder is nearest the file. If
+the project has none, add one first. A test inside a <code>describe</code> is named by
+the <code>describe</code> and the test, as the Tests view lists it. A name built with
+<code>${}</code> cannot be read from the file, so that test, and every test in a
+<code>describe</code> with such a name, has no mark.</p>
+<p>In a Go program, <code>func main</code> has a mark too. Click it to run or debug the
+folder's <code>go run .</code> configuration. If the folder has none, Run or Debug makes
+one first, named after the folder, which you can change in Run
+configurations.</p>
+<p>A <code>pytest</code> or <code>python -m pytest</code> configuration runs in the Tests view too,
+listed by file, class and test. In a <code>test_*.py</code> or <code>*_test.py</code> file, each
+<code>test_</code> function, <code>Test</code> class and <code>test_</code> method has a run mark, which runs
+it alone with the project's pytest configuration nearest the file. Rerun and
+the marks name each test by its pytest node id, such as
+<code>tests/test_math.py::TestDiv::test_by_zero</code>. pytest has no Coverage run, and
+its tests are run, not debugged.</p>
 <p>A <code>go test</code> or <code>vitest</code> configuration also has Coverage, which runs its tests
 and records which lines they ran. The editor then shows a bar beside each line
 of code in those files: green where the tests ran it, half green and half red
@@ -405,6 +461,40 @@ language, and the text. In the text, <code>${1:name}</code> is a field that star
 &quot;name&quot;, and <code>${}</code> is where the caret ends. One of yours comes before the
 editor's own with the same abbreviation. The host keeps them for you; a
 project's files never add one.</p>
+<h3 id="surround-with">Surround with</h3>
+<p>Alt+Shift+T (Cmd+Option+T on a Mac) puts a template round the selection.
+Choose one from the menu at the caret:</p>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Templates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Go</td>
+<td><code>if</code>, <code>for ... range</code> and a <code>{ }</code> block</td>
+</tr>
+<tr>
+<td>TypeScript and JavaScript</td>
+<td><code>if</code>, <code>for ... of</code>, <code>try / catch</code> and a <code>{ }</code> block</td>
+</tr>
+<tr>
+<td>Python</td>
+<td><code>if</code>, <code>for ... in</code>, <code>try / except</code> and <code>with</code></td>
+</tr>
+<tr>
+<td>Any file</td>
+<td><code>( )</code>, <code>[ ]</code> and the three kinds of quotes</td>
+</tr>
+</tbody>
+</table>
+<p><code>if</code>, <code>for</code>, <code>try</code>, <code>with</code> and a block take every line the selection touches,
+or the caret's line, and indent them one step further. Brackets and quotes
+go round exactly the text selected, or the line's text when nothing is. The
+template's fields, such as the condition of an <code>if</code>, are then filled in as a
+live template's are, with Tab.</p>
 <h2 id="local-history">Local history</h2>
 <p>The host keeps earlier versions of the text files in your open projects, on
 the computer it runs on. It keeps a version when a file is opened, saved,

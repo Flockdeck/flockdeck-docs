@@ -22,6 +22,7 @@ uses it.
 | Next session that needs you | Alt+J | Cmd+Option+] |
 | Previous session that needs you | Alt+K | Cmd+Option+[ |
 | Save the open file | Ctrl+S | Cmd+S |
+| Find in files | Ctrl+Shift+F | Cmd+Shift+F |
 | Replace in files | Ctrl+Shift+H | Cmd+Shift+H |
 | Run the last configuration again | Alt+F10 | Cmd+F10 |
 | Run to cursor, while debugging | Alt+F9 | Cmd+F9 |
@@ -33,6 +34,7 @@ uses it.
 | Bookmark the line | Ctrl+F2 | Cmd+F2 |
 | Bookmark the line with a mnemonic | Alt+Shift+F2 | Cmd+Option+F2 |
 | Bookmarks | Ctrl+Shift+F2 | Cmd+Shift+F2 |
+| Settings | Ctrl+, | Cmd+, |
 | Commit, from the message box | Ctrl+Enter | Cmd+Enter |
 | Start, from New session | Ctrl+Enter | Cmd+Enter |
 
@@ -75,9 +77,16 @@ These keys work while the editor has the focus, and cannot be changed.
 | Quick documentation | Ctrl+Alt+Q | Ctrl+J |
 | Rename a symbol | Shift+F6 | Shift+F6 |
 | Quick fixes and refactorings | Alt+Enter | Ctrl+Enter or Option+Enter |
+| Refactor this: the server's refactorings only | Ctrl+Alt+Shift+T | Ctrl+T |
+| Surround the selection, or the line, with if, for, try, a block, brackets or quotes | Alt+Shift+T | Cmd+Option+T |
 | Show the parameters of the call | Ctrl+Shift+Space | Cmd+Shift+Space |
 | Duplicate the selection, or the line | Ctrl+D | Cmd+D |
 | Move the line up or down | Alt+Shift+Up or Down | Option+Shift+Up or Down |
+| Comment or uncomment the lines | Ctrl+/ | Cmd+/ |
+| Put a block comment round the selection, or take it away | Ctrl+Shift+/ | Cmd+Option+/ |
+| Join the next line onto the caret's, or the selected lines into one | Ctrl+Shift+J, in the installed app | Ctrl+Shift+J |
+| Toggle the case of the word at the caret, or of the selection | Ctrl+Shift+U | Cmd+Shift+U |
+| Paste one of the last 20 texts copied or cut in the editor | Ctrl+Shift+V | Cmd+Shift+V |
 | Extend the selection | Alt+Shift+Right | Option+Up |
 | Shrink the selection | Alt+Shift+Left | Option+Down |
 | Next or previous problem in the file | F2 or Shift+F2 | F2 or Shift+F2 |
@@ -86,6 +95,10 @@ These keys work while the editor has the focus, and cannot be changed.
 | Edit the line's breakpoint: condition, hit count or log message | Ctrl+Shift+F8 | Cmd+Shift+F8 |
 | Run or debug the test the caret is in | Ctrl+Shift+F10 or Ctrl+Shift+F9 | Ctrl+Shift+R or Ctrl+Shift+D |
 | Next or previous conflict, in the merge editor | Ctrl+F7 or Ctrl+Shift+F7 | Cmd+F7 or Cmd+Shift+F7 |
+
+In a browser tab on Windows and Linux, the browser keeps Ctrl+Shift+J for its
+console, so Join lines is in the editor's right-click menu instead. The
+installed app, and a Mac, get the key.
 
 On Windows and Linux, Alt+J is the editor's while the editor has the focus.
 Anywhere else it goes to the next session that needs you. If you move that

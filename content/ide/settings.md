@@ -1,7 +1,7 @@
 # Settings
 
 Settings is the top one of the icons at the bottom left, above Problems, TODO,
-Bookmarks, Tests, Debug and the terminal. Changes save at once and the host keeps them. A Watch device can only
+Bookmarks, Tests, Debug and the terminal. Ctrl+, (Cmd+, on a Mac) opens it too. Changes save at once and the host keeps them. A Watch device can only
 read them.
 
 | Section | What is there |
