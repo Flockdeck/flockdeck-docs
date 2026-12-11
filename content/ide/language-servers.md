@@ -97,7 +97,7 @@ move or delete a file, is refused whole.
 
 ## Quick fixes, signatures and inlay hints
 
-Alt+Enter (Cmd+. or Option+Enter on a Mac) lists the server's quick fixes for
+Alt+Enter (Ctrl+Enter or Option+Enter on a Mac) lists the server's quick fixes for
 the problem at the caret, its refactorings for the selection, and Organize
 imports. Only the ones that edit existing files in the project are listed;
 none runs a command on the machine. A quick fix is made in the editor and left
