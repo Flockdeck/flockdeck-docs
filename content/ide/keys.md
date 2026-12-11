@@ -111,11 +111,12 @@ link, Open link and Copy link address; on selected text, Copy. A long press on
 text that is not selected is left to the browser, which selects the word and
 shows its handles. Long-press the selection again for Copy.
 
-Safari on iPhone and iPad does not pass a long press on to the page, so there a
-long press opens no Flockdeck menu. In text and fields you get iOS's own edit
-menu, and on buttons, tabs and rows nothing appears. Use the item's own buttons
-instead. On an iPad with a mouse or trackpad, a secondary click opens the menu
-as it does on a computer.
+A menu opens once the finger has been held still for a moment. Moving the
+finger scrolls instead, and lifting it early is a tap. On an iPad with a mouse
+or trackpad, a secondary click opens the menu as it does on a computer.
+
+On a touch screen, such as a tablet, everything you tap is at least 44 pixels
+tall, and the tab bars, tool window bar and status bar are taller to fit.
 
 Items that change something are greyed out on a Watch device. When the browser
 does not let Flockdeck read the clipboard, Paste says to press Ctrl+V (Cmd+V)
