@@ -323,11 +323,16 @@ on macOS, and an entry in `~/.config/autostart` on Linux. Each later start
 points the entry at the program that is running, so moving Flockdeck, such as
 from Downloads or out of a disk image, keeps it starting at sign-in. On Linux,
 turning Flockdeck off in the desktop's own startup settings turns this setting
-off too. Turn it off in
-Settings, General, "Start Flockdeck when you sign in", or with
+off too, and on Windows so does turning it off in Task Manager's Startup apps.
+Turn it off in Settings, General, "Start Flockdeck when you sign in", or with
 `flockdeck autostart off`. `flockdeck autostart on` turns it back on, and
 `flockdeck autostart status` says which it is. Only the computer itself can
-turn it on; a paired device can turn it off.
+turn it on; a paired device can turn it off. Reinstalling on Windows keeps
+the setting as it was.
+
+On a Mac, a LaunchAgent you installed yourself under Flockdeck's name, such as
+the one for a Mac with no screen, is left as you wrote it. The setting shows
+as on, and turning it off says how to remove the LaunchAgent.
 
 With the desktop app installed, sign-in starts the app in the tray with no
 window, and the app starts the host. With only the host installed, sign-in

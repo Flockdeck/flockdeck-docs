@@ -50,7 +50,9 @@ not stop the first link working. For an address the relay will not send to,
 such as one with no dot in its domain, the page says "Flockdeck cannot use
 that email address". Open the link on the device that asked and name the device. It pairs with
 every desktop on the account that allows pairing by email, and shows the
-safety code for each one.
+safety code for each one. A device removed from a desktop can pair with it
+again this way. A desktop that already has as many devices as it can hold
+says so: remove one in Settings, under "Devices", and ask for a new link.
 
 "Allow pairing by email" is on for every desktop by default. With it on, the
 relay can add a device to that desktop from an emailed link. A device paired by

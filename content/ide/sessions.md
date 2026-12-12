@@ -87,6 +87,14 @@ stopped it: an update, Quit Flockdeck in Settings, Ctrl+C where
 computer or a crash. They start one at a time, each resuming its conversation
 in the permission mode it was last in, so a session can still reach its
 helpers. A session you ended, or whose Claude exited by itself, stays stopped.
+One waiting at a question, such as Claude's question about trusting a folder,
+does not hold up the others.
+
+A session that was not started again says why on its row and tab, and on the
+phone: Claude Code missing or too old, its folder gone, its project closed, or
+a start that failed. A session whose conversation Claude no longer has starts
+a new one and says it started fresh. The notice goes at the next start or the
+next prompt.
 Flockdeck starts when you sign in, so after a restart of the computer the
 sessions come back on their own; see [Settings](settings.md#startup).
 
