@@ -369,6 +369,7 @@ has:
 - each session that needs you, which opens that session
 - Pair a device, which opens Settings at "Remote and account"
 - Start at sign-in, the same setting as in Settings, General
+- Restart to update, after an update, until the app has restarted
 - Quit Flockdeck, which asks first and says what quitting stops
 
 Closing the window leaves the app in the tray, and the host and its sessions
@@ -390,6 +391,13 @@ On a Mac the app has a menu bar. The Flockdeck menu has Settings (Cmd+,) and
 Pair a device, View has the tool windows, and Go has the rest of the
 [shortcuts](keys.md), each with the keys Settings gives it. Edit and Window
 are the usual ones, and Cmd+W closes the window.
+
+An update replaces the desktop app along with the host. An app left open
+through it restarts into the new version by itself: at once when its window
+is closed to the tray, or once the window has been out of focus for two
+minutes, so nothing you are typing is lost. Restart to update, in the tray
+menu, restarts it straight away. On Windows the previous version's program is
+removed the next time the app starts.
 
 ## Stop
 
