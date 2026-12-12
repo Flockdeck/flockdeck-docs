@@ -93,7 +93,8 @@ To comment, click a line's number, or click the first and Shift-click the
 last for several lines. Type the comment and press **Comment**, or
 Ctrl+Enter. The bar above the diff counts your drafts: press **Send to** with
 the session's name, and the session gets every draft as one prompt, with each
-file, line and quoted code. Press **Resolve** on a comment once the session
+file, line and quoted code. If Claude is busy, the prompt waits in the
+session's queue until Claude is back at its prompt. Press **Resolve** on a comment once the session
 has dealt with it. **Ask for changes...**, on the merge card, sends a
 free-form request the same way.
 
@@ -104,13 +105,14 @@ free-form request the same way.
 The merge card says whether the branch can merge into the project's branch.
 Before you merge, it lists where the merge would conflict, with each file and
 line and what each branch has there. To keep the project's branch clean, you
-can avoid the conflict first: **Rebase onto *branch*...**, in the
-worktree's row menu in Worktrees, replays the branch on the project's branch,
-and the conflicts are resolved in the worktree instead. **Ask for
+can avoid the conflict first: **Rebase onto *branch*...**, on the merge card
+or in the worktree's row menu in Worktrees, replays the branch on the
+project's branch, and the conflicts are resolved in the worktree instead. **Ask for
 changes...** can have the session do it.
 
-Press **Merge...**. The dialog shows the exact commit and the commit it goes
-into, and **Merge** does it. If git stops on a conflict:
+Confirm merge, beside the diff, lists the commits the merge takes in. Press
+**Merge...**. The dialog shows the exact commit and the commit it goes into,
+and **Merge** does it. If git stops on a conflict:
 
 1. The first conflicting file opens in the merge editor: yours on the left,
    the result in the middle, theirs on the right.
@@ -121,7 +123,8 @@ into, and **Merge** does it. If git stops on a conflict:
    conflicting file opens in its place, and Flockdeck says when none are
    left. The card in Changes (Alt+3) counts the files still in conflict, and
    **Resolve next conflict** opens the next.
-4. Commit in Changes, as usual, to finish the merge.
+4. Press **Commit merge**, on the notice after the last file or on the card,
+   to commit the merge and finish it.
 
 **Abort merge**, on the card, puts the project's branch back as it was.
 

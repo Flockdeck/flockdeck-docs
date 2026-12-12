@@ -28,6 +28,23 @@ answer on a question card. It is a normal update from v1.0.14.
 - In the Team tool window, a helper that has ended opens the Team page with it
   picked and what it returned.
 
+## Review and merge
+
+- [Confirm merge](review.md#review-an-agents-branch) lists the commits the
+  merge takes in, newest first.
+- A merge that would conflict has Rebase onto the branch on its merge card,
+  such as "Rebase onto main...", so the conflicts are resolved in the
+  worktree, not the project folder.
+- Once no conflicting file is left, the merge's card in Changes has [Commit
+  merge](review.md#when-git-stops-for-conflicts), which commits it with git's
+  message, and the notice after the last resolved file offers it too.
+- [Review comments](review.md#comments-for-a-session) can be sent while
+  Claude works or asks a question: they go to the session's queue, after any
+  prompt queued there, and Flockdeck types them once Claude waits at its
+  prompt.
+- In a review diff, a binary file and a rename with nothing else changed say
+  so in place of lines.
+
 ## Sessions
 
 - When starting a session would leave less than 1.5 GB of memory free,

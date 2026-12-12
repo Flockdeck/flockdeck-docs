@@ -285,7 +285,9 @@ in its worktree as an uncommitted change the agent sees.
 The merge card says whether the branch can merge into the project's branch,
 and what blocks it, such as uncommitted changes in the project folder. Before
 a merge it lists where it would conflict: each region's file and line, with
-what each branch has there. It runs the project's own checks once you have
+what each branch has there. Then "Rebase onto *branch*..." on the card replays
+the branch on the project's branch first, so the conflicts are resolved in
+the worktree. It runs the project's own checks once you have
 allowed them, and counts those that passed, failed, are running and have not
 run. Merge... shows the exact
 commit and the commit it goes into before anything is merged.

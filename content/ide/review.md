@@ -250,7 +250,10 @@ while a conflict marker is left. "Take yours whole..." and "Take theirs
 whole..." resolve the file with one side as it was before; the other side's
 changes to the file are dropped, including those git merged without a
 conflict. Once a file is resolved, the next conflicting file opens in its
-place, and with none left Flockdeck says so.
+place. With none left Flockdeck says so, and for a merge the notice has
+Commit merge. The card in Changes has Commit merge too once no conflicting
+file is left: it commits the merge with git's message, or with the message
+you typed in Changes.
 
 A file that has no text to merge shows buttons in place of the panes. That is
 a file one side deleted and the other changed, a file that is not text or is
@@ -519,7 +522,9 @@ into, file by file, in a tab named "Review: " and the worktree's folder. A
 session's "What it did on its branch" links to it.
 
 Each file shows its name, with the old one for a rename, and the lines added
-and removed. Every file is listed, up to 1000. When the whole diff is larger
+and removed. A binary file says "A binary file, whose contents are not
+shown." in place of lines, and a rename with nothing else changed says
+"Renamed, with no other changes." Every file is listed, up to 1000. When the whole diff is larger
 than the window reads at once, about 256 KB, the files past that point show
 "Too large to show here." with Open it in Compare, which opens the file as the
 branch it merges into has it beside the worktree's copy. On the phone it opens
@@ -532,8 +537,12 @@ shown." with Open it in Compare, and its lines do not count towards the
 256 KB, so the files after it show their changes.
 
 Confirm merge, beside the diff, says how many commits and files the merge
-takes, and has the branch's merge card with Merge..., Ask for changes and,
-once merged, Remove worktree. A session's Merge... opens it too, and
+takes, lists those commits under "Commits to merge", newest first, and has
+the branch's merge card with Merge..., Ask for changes and, once merged,
+Remove worktree. When the merge would conflict, the merge card also has
+"Rebase onto *branch*...", which replays the branch on the branch it merges
+into, so the conflicts are resolved in the worktree and the project folder is
+not left mid-merge. A session's Merge... opens it too, and
 Ctrl+Enter (Cmd+Enter on a Mac) there opens the merge confirmation.
 
 To remove the worktree once it is merged, tick "Remove the worktree and its
@@ -622,8 +631,10 @@ under Review, in a file's diff from Changes, and on the phone's Review screen.
    one first.
 
 The session gets every draft of the worktree as one prompt: each file and line,
-the lines quoted, then your comment. Sending waits while the session is
-starting, or asking you something: answer it first.
+the lines quoted, then your comment. While Claude is starting, working or
+asking you something, the comments go to the session's queue, after any
+prompt queued there, and Flockdeck types them once Claude waits at its
+prompt. It says "Queued for" and the session's name.
 
 Only drafts are sent. A sent comment stays on its lines, marked "Sent to" the
 session with the time, and can no longer be edited. Press Resolve once the
