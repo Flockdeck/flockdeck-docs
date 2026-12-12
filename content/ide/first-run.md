@@ -2,6 +2,8 @@
 
 How to install a release of Flockdeck, start it and try each part once. To
 build it yourself, see [build from source](#build-from-source) at the end.
+[Your first hour](first-hour.md) follows one piece of work from a folder to a
+merged branch, with a helper, a review and a phone.
 
 ## What you need
 
