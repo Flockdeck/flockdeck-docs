@@ -9,10 +9,13 @@ Flockdeck has its own layout, with tabs for Sessions, Start, Review, Files and M
 how many sessions are waiting for an answer, whichever tab is open. Notices
 appear just above the tabs, and More lists the recent ones, where one about a
 session opens it. More has What's new, the release notes of the version the
-computer runs, and Open the desktop layout;
+computer runs, with its Back button at the bottom, and Open the desktop layout;
 Phone layout, in its status bar, comes back. The line at the very top says "encrypted" through the
-relay, "this computer" for a page opened on the host's own computer, and
-"offline" while the connection is down. Sessions lists what needs you and opens
+relay, "this computer" for a page opened on the host's own computer, "this
+network" when the phone reaches the computer over your local network, and
+"offline" while the connection is down. A first connection that takes more
+than 10 seconds says to check that Flockdeck is running on the computer and
+that it is online, with Retry to try again straight away. Sessions lists what needs you and opens
 each session's terminal, with pinned sessions first in each group. A session whose worktree git predicts will conflict with another's, or
 with the project folder's branch, says so under its name. Branch, beside a
 session, shows what it did on its branch, as described in [git and
@@ -30,7 +33,8 @@ Next opens the session that has waited longest for an answer, so several
 sessions are answered one after another.
 
 While sessions have helpers, Team sits above the list, with how many helpers
-there are and how many have finished. It lists each project's sessions that
+there are and how many have finished. Its Back button is at the bottom, within
+reach of your thumb. It lists each project's sessions that
 started helpers, with their helpers under them, each with what it is doing
 and how many files it has edited. Tap one for Open session, Branch and merge,
 which opens its Branch screen, and the answers its helpers returned. A

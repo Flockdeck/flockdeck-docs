@@ -8,7 +8,7 @@ runs on. In a folder of repositories, a helper can work on [one branch in
 several of them](sessions.md#roles-and-helpers). Scratch files keep notes
 outside the project, and shelves put changes aside. Node.js and TypeScript
 programs can be debugged, and a branch goes from review to merged to removed
-from its merge card. Update from v1.0.13 as usual.
+from its merge card. It is a normal update from v1.0.13.
 
 ## Desktop app
 
@@ -385,6 +385,17 @@ from its merge card. Update from v1.0.13 as usual.
   instead of at the top of the terminal.
 - Send and Queue say why they are off: nothing typed, or no connection.
 - The check boxes in Review are a finger's size from the start.
+- Team and What's new have their Back button at the bottom, within reach of
+  your thumb.
+- A tap on a session row just after the list regroups is ignored, so it can't
+  open a session that moved under your finger.
+- A first connection that takes more than 10 seconds says what to check and
+  offers Retry.
+- Review answers sooner over a remote connection: it reads a file's diff again
+  only when the file changed.
+- The status line says "this network" when the phone reaches the computer over
+  your local network.
+- With a session's cards answered, Next and Back to sessions come first.
 
 ## Command line
 
