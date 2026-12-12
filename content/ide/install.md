@@ -12,9 +12,10 @@ it. To build it yourself, see the end of that page, or
 [a machine with no screen](headless.md).
 
 The install scripts download the latest release, check it against its
-checksums and install it in your user folder: `~/.local/bin` on Linux and
-macOS, `%LOCALAPPDATA%\Programs\flockdeck` on Windows, which the script adds to
-your PATH.
+checksums and install it in your user folder: `~/.local/bin` on Linux,
+`~/Applications/Flockdeck.app` on macOS with a link to its host in
+`~/.local/bin`, and `%LOCALAPPDATA%\Programs\flockdeck` on Windows, which the
+script adds to your PATH.
 
 ```sh
 curl -fsSL https://flockdeck.ai/install.sh | sh
@@ -46,6 +47,8 @@ copy installed from a package with the package manager.
 
 ## macOS
 
-Unpack the `.tar.gz` or `.zip`. The first time you open `flockdeck`, macOS
-blocks it until you allow it in System Settings, under Privacy & Security.
-[First run](first-run.md#macos) has the steps.
+Unpack the `.zip` and move `Flockdeck.app` to Applications. The first time you
+open it, macOS blocks it until you allow it in System Settings, under Privacy &
+Security. [First run](first-run.md#macos) has the steps, and how to run the
+host inside it from a terminal. The app has to run from its bundle for
+notifications, the dock badge and the menu-bar icon.

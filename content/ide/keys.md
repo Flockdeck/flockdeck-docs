@@ -5,7 +5,8 @@ under Settings, General. A change made on a Mac applies to
 Macs, and one made on Windows or Linux applies there. Settings refuses a key
 the browser keeps for itself, one terminals use, and one the editor already
 has, since inside a file the editor's key comes first. It says what already
-uses it.
+uses it. On a Mac the desktop app's menu bar lists these actions with their
+keys.
 
 | Action | Windows and Linux | macOS |
 | --- | --- | --- |
