@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.54c8c46aea.json" hidden>
+  <div class="search" role="search" data-index="/search.8de10f13da.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -64,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.12</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.13</a></li>
       
     </ol>
   </div>
@@ -370,7 +370,11 @@ a missing desktop window. &quot;Check now&quot;, &quot;Install and restart&quot;
 window, and the sessions that were running start again. The first start of the
 host sets this up for your user, with no administrator rights: an entry in the
 current user's Run key on Windows, a LaunchAgent in <code>~/Library/LaunchAgents</code>
-on macOS, and an entry in <code>~/.config/autostart</code> on Linux. Turn it off in
+on macOS, and an entry in <code>~/.config/autostart</code> on Linux. Each later start
+points the entry at the program that is running, so moving Flockdeck, such as
+from Downloads or out of a disk image, keeps it starting at sign-in. On Linux,
+turning Flockdeck off in the desktop's own startup settings turns this setting
+off too. Turn it off in
 Settings, General, &quot;Start Flockdeck when you sign in&quot;, or with
 <code>flockdeck autostart off</code>. <code>flockdeck autostart on</code> turns it back on, and
 <code>flockdeck autostart status</code> says which it is. Only the computer itself can
