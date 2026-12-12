@@ -280,6 +280,16 @@ from its merge card. Update from v1.0.13 as usual.
 - The commit message box names the key that commits, and Amend last commit
   says why it is off.
 - Compare branches has Swap, which turns the two branches round.
+- In one file's diff, Shift and a click on a line's sign picks every line from
+  the last one picked. Down and Up go between the lines that can be picked,
+  Space picks one, and Shift+Space picks the range.
+- After staging, unstaging or reverting a hunk, Flockdeck says what it did and
+  how many hunks are left.
+- In Compare branches, the second branch's picker takes the focus once the
+  first is picked.
+- When Continue applies the last commit of a rebase or cherry-pick, the notice
+  offers Edit its message, which opens that commit's message with Amend.
+- Recent messages has a filter, and Enter in it takes the first message left.
 
 ## Settings and keys
 
@@ -368,6 +378,13 @@ from its merge card. Update from v1.0.13 as usual.
   and keeps trying. After two minutes it tries every 30 seconds, and offers to
   forget it too. A desktop that signs in again later gets its phones back by
   itself.
+- When the connection drops, the phone keeps the screen it was on, with a band
+  above it that says the computer can't be reached and offers Retry. It says
+  when the connection is back.
+- "Claude is asking. Show the card" sits above the keys, where your thumb is,
+  instead of at the top of the terminal.
+- Send and Queue say why they are off: nothing typed, or no connection.
+- The check boxes in Review are a finger's size from the start.
 
 ## Command line
 
@@ -408,6 +425,8 @@ from its merge card. Update from v1.0.13 as usual.
   the desktop.
 - A file's tab, the editor, the file tree and a row of Changes offer the same
   file items.
+- Flockdeck doesn't run git in a folder whose .git file points to a network
+  location, and says so.
 - Skip commit, during a rebase, cherry-pick or revert, asks with a red button,
   as other confirmations that drop changes do.
 

@@ -52,4 +52,5 @@ it.
 | "this copy cannot be replaced" on update | Flockdeck cannot write to its own folder, as with a copy a package manager installed. Update it the way it was installed. |
 | The file tree says "... is not there any more" | The project's folder was moved or deleted. Put it back, or close the project from Projects and open it where it is now. |
 | "Update failed" | Nothing was changed. Press "Check now" and try again. |
+| "this folder's .git file points to a network location, so Flockdeck does not run git here" | Flockdeck doesn't run git in a folder whose .git file points to a network location. Work in a checkout whose repository is on this computer. |
 | "Claude Code was not found on PATH" | Install Claude Code, or add its directory to the PATH of whatever starts the host, then restart the host. The host reads PATH once, when it starts. |

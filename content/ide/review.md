@@ -105,7 +105,8 @@ differ from that commit or branch. Click one to open it beside the working
 copy. Files not yet in git are not listed.
 
 "Compare branches...", under the commit box, opens a tab with two branch
-picks, the branch checked out already picked in the first. It lists the
+picks, the branch checked out already picked in the first. Once you pick the
+first, the second takes the focus. It lists the
 commits in the second branch that the first does not have, and those in the
 first that the second does not have, newest first. Swap turns the two
 branches round. Click a commit to open it. "Compare with" in [Branches](#branches) opens the same tab for the
@@ -276,7 +277,10 @@ opens the first of them. Resolve each file, then:
 - for a merge, commit as usual: every staged file goes into the commit;
 - for a rebase, a cherry-pick or a revert, press Continue on the card. With
   more commits to go, git goes on with them and may stop again at a later
-  one. Continue waits until no file conflicts, and says why. A cherry-pick or revert of one commit can also be committed as usual.
+  one. Continue waits until no file conflicts, and says why. When Continue
+  applies the last commit, its notice offers Edit its message, which opens
+  that commit's message with Amend ticked. A cherry-pick or revert of one
+  commit can also be committed as usual.
 
 "Skip commit", on the card of a rebase, cherry-pick or revert, asks first,
 then leaves out the commit git stopped at, with its changes, and goes on with
@@ -431,7 +435,11 @@ has both, "Not staged" and "Staged" above the diff switch between them.
 To act on some lines of a hunk, click the + or - beside each changed line
 you want. The hunk's buttons then say how many lines they act on, such as
 "Stage 2 lines", and the rest of the hunk stays as it is. Click a line again
-to leave it out. A changed diff clears the lines picked.
+to leave it out. Shift and a click picks every line from the last one picked.
+From the keyboard, Down and Up go between the lines that can be picked, Space
+picks one and Shift+Space picks every line from the last one picked. A
+changed diff clears the lines picked. After each Stage, Unstage or Revert,
+Flockdeck says what it did and how many hunks are left.
 
 Revert asks first, then throws away the unstaged changes of the hunk, or of
 the lines picked. If the file changed after the diff was shown, the hunk is
@@ -501,7 +509,8 @@ replaced. While amending is not possible, such as during a merge or before
 the first commit, "Amend last commit" is off and says why.
 
 "Recent messages" lists the last 20 messages committed in the project, by
-their first line. Pick one to put it back in the box.
+their first line. Pick one to put it back in the box. Type in its filter to
+narrow the list; Enter takes the first message left.
 
 ## Review an agent's branch
 

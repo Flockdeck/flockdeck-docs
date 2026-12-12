@@ -158,9 +158,11 @@ deletes after 7 days without a visit, and is where notifications work.
 
 When you come back to the page after a while, it checks that the computer
 still answers. If the connection was lost while the phone slept, it
-connects again at once and shows what changed. While it is offline, the top
-line says so, and the page says when it last heard from the computer, with
-Retry to try again straight away.
+connects again at once and shows what changed. When the connection drops,
+the phone keeps the screen it was on, with a band above it that says the
+computer cannot be reached, when the page last heard from it, and Retry to try
+again straight away. It says when the connection is back. Send and Queue say
+why they are off: nothing typed, or no connection.
 
 The phone layout works either way up. On its side, the top line moves into
 the header and the tab bar takes less height.
