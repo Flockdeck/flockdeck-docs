@@ -215,7 +215,11 @@ search. Update from v1.0.11 as usual.
   its Sessions tab counts the sessions waiting for an answer.
 - On an iPhone, the field you type in stays above the screen keyboard, and the
   tab bar and terminal tools make room while you type.
-- Notices on the phone are as wide as the screen, just above the tab bar.
+- Notices on the phone are as wide as the screen, just above the tab bar, and
+  More lists the recent ones.
+- On the phone, and on any touch screen, a tap opens a web address or a file
+  path in a terminal. On the phone the file opens on Files, at its line. The
+  phone terminal's tools have Interrupt.
 - Open the full IDE on the phone has a way back: Phone layout, in the status
   bar.
 - The phone's status line says "this computer" for a page opened on the host's

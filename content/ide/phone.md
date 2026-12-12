@@ -7,7 +7,8 @@ paired says the same.
 On a phone, either way up, and on a touch screen under 700 pixels wide,
 Flockdeck has its own layout, with tabs for Sessions, Start, Review, Files and More. Sessions shows
 how many sessions are waiting for an answer, whichever tab is open. Notices
-appear just above the tabs. More has Open the full IDE, the computer's layout;
+appear just above the tabs, and More lists the recent ones, where one about a
+session opens it. More has Open the full IDE, the computer's layout;
 Phone layout, in its status bar, comes back. The line at the very top says "encrypted" through the
 relay, "this computer" for a page opened on the host's own computer, and
 "offline" while the connection is down. Sessions lists what needs you and opens
@@ -84,6 +85,9 @@ keyboard. Ctrl applies to the next letter typed in the field, so Ctrl then R
 sends Ctrl+R. After you send, the terminal scrolls to the newest output. When
 you have scrolled back, Latest takes you there.
 
+Tap a web address in the terminal to open it in a new tab. Tap a file path,
+such as src/app.ts:12, to open the file on Files at that line.
+
 Below the terminal:
 
 - Find searches the terminal's output, shows "2 of 5" for the match you are
@@ -91,6 +95,8 @@ Below the terminal:
 - Select makes a drag select text instead of scrolling. Copy then copies it.
 - Text size steps through the sizes, and the phone keeps your choice.
 - Attach photo sends a picture to Claude.
+- Interrupt sends Esc to Claude, which stops its turn, as the session header's
+  Interrupt does on the computer.
 - Rename and End session act on the session, as they do on the computer.
 
 While you type, the tab bar and these tools make room for the screen
