@@ -6,6 +6,39 @@ in the state directory: `%APPDATA%\flockdeck-ide` on Windows,
 `~/Library/Application Support/flockdeck-ide` on macOS.
 [First run](first-run.md#troubleshooting) has more on starting the host.
 
+## Check this computer
+
+`flockdeck doctor` checks the computer Flockdeck runs on and prints a line for
+each check, marked `ok`, `warn` or `fail`. Under each warn and fail is what to
+do. It exits 1 when a check fails. It looks at:
+
+- Claude Code: that it is installed, that it is 2.1.269 or later, and that it
+  is signed in, when Claude Code says.
+- git, and its version.
+- The host: whether it is running, and on which port.
+- The data folder: that the host can write to it, that other users cannot open
+  it on macOS and Linux, and the free space on its drive. Less than 5 GB is a
+  warn and less than 1 GB a fail.
+- Start at sign-in: whether it is on.
+- The relay, when remote access is on: how long it takes to answer, and this
+  computer's clock against the relay's. A clock more than a minute off is a
+  warn, and more than five minutes a fail.
+- Updates: the version, and whether an update is downloaded and waiting to be
+  installed.
+- Each project: whether its folder is there, whether it is a git repository or
+  a folder of repositories, and the language server for each language it
+  holds.
+
+`flockdeck doctor --json` prints the same report as JSON, to send to support.
+The relay is the only computer it asks over the network, and only when remote
+access is on. The report has folder paths and project names, and no token,
+credential or account email.
+
+"Check this computer", in Settings, General, shows the same report for the
+host's computer on any owner device.
+
+## Common problems
+
 | Problem | What to do |
 | --- | --- |
 | "Open the address Flockdeck printed" | The page has no access token. Use the address `flockdeck serve` printed, or run `flockdeck` with no command, which opens the page with its token. |

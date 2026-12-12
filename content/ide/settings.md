@@ -10,7 +10,7 @@ settings under each section. Enter opens the first.
 
 | Section | What is there |
 | --- | --- |
-| General | Whether Flockdeck starts when you sign in, accent colour, shortcuts, the editor's fold markers, format on save for the project, terminal font size, scrollback, cursor and screen reader mode, how long [local history](editor.md#local-history) keeps versions and how much space it takes, and the [TODO](editor.md#todo) words. |
+| General | Whether Flockdeck starts when you sign in, a check of the host's computer, accent colour, shortcuts, the editor's fold markers, format on save for the project, terminal font size, scrollback, cursor and screen reader mode, how long [local history](editor.md#local-history) keeps versions and how much space it takes, and the [TODO](editor.md#todo) words. |
 | Live templates | Your [live templates](editor.md#live-templates), and the editor's own. |
 | Claude and API keys | The model for each project, whether to ask before a session starts a helper, the Claude Code sign-in and update, and API keys. |
 | Notifications | Notices in the page and from the browser when a session waits or finishes its turn, and push to paired devices. "Notifications" in the status bar also lists the last 30 notices the window showed. |
@@ -40,3 +40,12 @@ the computer, and the sessions that were running start again. Turning it off
 removes the entry the system starts; `flockdeck autostart on|off|status` does
 the same from a terminal. A paired device can turn it off, and only the
 computer itself can turn it on.
+
+## Check this computer
+
+"Check this computer", in General, checks the host's computer as
+`flockdeck doctor` does: Claude Code, git, the host, start at sign-in, the
+relay, disk space, updates, and each project's folder and language servers.
+Each line says OK, Warning or Problem, and what to do about each warning and
+problem. [Troubleshooting](troubleshooting.md#check-this-computer) lists the
+checks. A Watch device does not show it.
