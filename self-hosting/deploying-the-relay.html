@@ -16,8 +16,9 @@
 <meta property="og:url" content="https://docs.flockdeck.ai/self-hosting/deploying-the-relay.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/self-hosting/deploying-the-relay.html">
-<link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.css">
+<link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.fa8a9b858d.css">
+<script src="/docs.7fb55b7510.js" defer></script>
 
 </head>
 <body>
@@ -32,6 +33,14 @@
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
+  
+  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
 </header>
 
 
@@ -44,6 +53,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
       <li><a href="/ide/phone.html">Phone</a></li>
@@ -54,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.10</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
       
     </ol>
   </div>
@@ -85,13 +95,15 @@
 <a href="configuration.html">Configuration</a>). Every deployment needs <code>-public-url</code>,
 the address desktops and devices use, and <code>-ide-client-origin</code>, the origin of
 your browser client (see <a href="connecting-desktops.html">Connecting desktops</a>).</p>
+
+    
 <h2 id="as-a-binary">As a binary</h2>
 <p>The relay's source is in a private repository, so there is no public download
 or <code>go install</code> for it. A licensed company is given a kit for running it: the
 image, a Helm chart, and the upgrade and security guides. With a checkout and
 a Go toolchain of the version in <code>go.mod</code>, one command builds it:</p>
-<pre><code>go build -trimpath -o flockdeck-relay ./cmd/flockdeck-relay
-</code></pre>
+<div class="code"><pre><code>go build -trimpath -o flockdeck-relay ./cmd/flockdeck-relay
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>Run the binary under whatever process supervisor your platform uses (systemd,
 a container orchestrator's restart policy). The relay doesn't daemonize.</p>
 <h2 id="as-a-container">As a container</h2>
@@ -101,7 +113,7 @@ licence. With a checkout, <code>docker build -t flockdeck-relay .</code> builds 
 image.</p>
 <p>The image's command is <code>serve -data /data -addr :8080</code>. <code>-public-url</code> and
 <code>-ide-client-origin</code> have no default, so give them at run time:</p>
-<pre><code>docker run \
+<div class="code"><pre><code>docker run \
   -p 127.0.0.1:8080:8080 \
   -v relay-data:/data \
   flockdeck-relay serve \
@@ -110,7 +122,7 @@ image.</p>
     -addr :8080 \
     -trust-proxy \
     -data /data
-</code></pre>
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p><code>-v relay-data:/data</code> is the volume that has to survive restarts; see
 <a href="storage-and-data.html">Storage and data</a>. The image runs as a non-root user
 that owns <code>/data</code>, so a fresh named volume works as is. The port is published
@@ -128,33 +140,33 @@ licence. The chart's README covers installing it.</p>
 <h3 id="1-the-relays-own-acme-client">1. The relay's own ACME client</h3>
 <p>If DNS for the relay's hostname points straight at the machine running it,
 the relay can get and renew its own certificate from Let's Encrypt:</p>
-<pre><code>flockdeck-relay serve -acme-domain relay.example.com -acme-email ops@example.com -ide-client-origin https://app.relay.example.com -data /data
-</code></pre>
+<div class="code"><pre><code>flockdeck-relay serve -acme-domain relay.example.com -acme-email ops@example.com -ide-client-origin https://app.relay.example.com -data /data
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>It listens on <code>:443</code> unless you give <code>-addr</code>, and on <code>:80</code> for the challenges
 and a redirect to https. <code>-public-url</code> defaults to <code>https://</code> and the first
 domain. A comma-separated list of domains gets a certificate for each, and one
 of them has to be the host of <code>-public-url</code>. The certificates are kept in
 <code>acme</code> under <code>-data</code>. It can't be combined with <code>-tls-cert</code>.</p>
 <h3 id="2-your-own-certificate">2. Your own certificate</h3>
-<pre><code>flockdeck-relay serve -public-url https://relay.example.com -ide-client-origin https://app.relay.example.com -addr :443 -tls-cert /etc/relay/fullchain.pem -tls-key /etc/relay/privkey.pem -data /data
-</code></pre>
+<div class="code"><pre><code>flockdeck-relay serve -public-url https://relay.example.com -ide-client-origin https://app.relay.example.com -addr :443 -tls-cert /etc/relay/fullchain.pem -tls-key /etc/relay/privkey.pem -data /data
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p><code>-tls-cert</code> and <code>-tls-key</code> go together, and <code>-public-url</code> has to be
 <code>https://</code>. Renewed files are picked up within a minute, without a restart.</p>
 <h3 id="3-behind-a-reverse-proxy-or-load-balancer">3. Behind a reverse proxy or load balancer</h3>
 <p>If something else (an ingress controller, a load balancer, another proxy)
 terminates TLS, run the relay on plain HTTP behind it:</p>
-<pre><code>flockdeck-relay serve -public-url https://relay.example.com -ide-client-origin https://app.relay.example.com -addr 127.0.0.1:8080 -trust-proxy -data /data
-</code></pre>
+<div class="code"><pre><code>flockdeck-relay serve -public-url https://relay.example.com -ide-client-origin https://app.relay.example.com -addr 127.0.0.1:8080 -trust-proxy -data /data
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p><code>-public-url</code> is the address the relay gives desktops and devices, even
 though it listens on plain HTTP. <code>-trust-proxy</code> makes it take the client
 address from <code>X-Forwarded-For</code> instead of the TCP connection, which is the
 proxy's.</p>
 <p>The proxy has to pass WebSocket upgrades through without buffering. With
 Caddy that is:</p>
-<pre><code>relay.example.com {
+<div class="code"><pre><code>relay.example.com {
 	reverse_proxy 127.0.0.1:8080
 }
-</code></pre>
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <h2 id="confirm-its-up">Confirm it's up</h2>
 <ul>
 <li><code>/healthz</code> answers as soon as the process is up.</li>
@@ -162,6 +174,11 @@ Caddy that is:</p>
 answers. Point a readiness probe at this one.</li>
 </ul>
 
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
+    <nav class="docs-pager" aria-label="Previous and next pages">
+      <a class="prev" href="/self-hosting/requirements.html"><span class="eyebrow">Previous</span> Requirements</a>
+      <a class="next" href="/self-hosting/configuration.html"><span class="eyebrow">Next</span> Configuration</a>
+    </nav>
   </article>
 </main>
 

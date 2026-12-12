@@ -5,19 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Upgrading | Flockdeck docs</title>
-<meta name="description" content="The relay is one process, and you don&#39;t migrate its database by hand: a newer release updates its own tables when it starts. Changes to the schema only add tables and columns, so the release before runs on the database a newer one left behind, unless a release&#39;s notes say otherwise.">
+<meta name="description" content="The relay is one process, and you don&#39;t migrate its database by hand: a newer release updates its own tables when it starts. The release before runs on the database a newer one left behind, unless a release&#39;s notes say otherwise.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Upgrading | Flockdeck docs">
-<meta property="og:description" content="The relay is one process, and you don&#39;t migrate its database by hand: a newer release updates its own tables when it starts. Changes to the schema only add tables and columns, so the release before runs on the database a newer one left behind, unless a release&#39;s notes say otherwise.">
+<meta property="og:description" content="The relay is one process, and you don&#39;t migrate its database by hand: a newer release updates its own tables when it starts. The release before runs on the database a newer one left behind, unless a release&#39;s notes say otherwise.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/self-hosting/upgrading.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/self-hosting/upgrading.html">
-<link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.css">
+<link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.fa8a9b858d.css">
+<script src="/docs.7fb55b7510.js" defer></script>
 
 </head>
 <body>
@@ -32,6 +33,14 @@
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
+  
+  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
 </header>
 
 
@@ -44,6 +53,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
       <li><a href="/ide/phone.html">Phone</a></li>
@@ -54,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.10</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
       
     </ol>
   </div>
@@ -82,15 +92,17 @@
     <p class="eyebrow">Self-hosting</p>
 <h1 id="upgrading">Upgrading</h1>
 <p class="doc-lede">The relay is one process, and you don't migrate its database by hand: a newer
-release updates its own tables when it starts. Changes to the schema only add
-tables and columns, so the release before runs on the database a newer one
-left behind, unless a release's notes say otherwise.</p>
+release updates its own tables when it starts. The release before runs on the
+database a newer one left behind, unless a release's notes say otherwise.</p>
+
+    
 <h2 id="before-an-upgrade">Before an upgrade</h2>
 <p>Read the release notes of every release between the one you run and the one
 you are moving to; each says whether it changes the database and anything you
-have to do. Back up the state: a snapshot of the volume, or a copy of
-<code>relay.db</code> taken while the relay is stopped; with MySQL, a dump of the
-database. Check the relay is healthy now (<code>/readyz</code>, and <code>flockdeck-relay stats -data /data</code>, noting how many desktops are connected), so anything wrong
+have to do. Back up the state: with the embedded database, a copy from
+<code>flockdeck-relay backup</code> (see <a href="storage-and-data.html#backing-it-up">Storage and
+data</a>) or a snapshot of the volume; with
+MySQL, a dump of the database. Check the relay is healthy now (<code>/readyz</code>, and <code>flockdeck-relay stats -data /data</code>, noting how many desktops are connected), so anything wrong
 afterwards is known to be new. The kit's upgrade guide, <code>docs/UPGRADING.md</code>,
 has the steps for the Helm chart and for rolling back.</p>
 <p>A value of <code>-account-retention</code> above 0 and under 24 hours is refused at
@@ -102,9 +114,13 @@ the binary and start it again. Never run two relays against the same data.</p>
 <h2 id="container-deployments">Container deployments</h2>
 <p>Pin the image tag, so the relay is upgraded when you say so. Stop the old
 relay before starting the new one (a recreate, not a rolling restart). A
-restart drops every desktop's connection; desktops reconnect by themselves,
-usually within a minute, and paired devices stay paired. A pairing link open
-during the upgrade stops working, so make a new one. Agents on the computers
+restart drops every desktop's connection. Desktops, phones and browsers
+reconnect by themselves within a few seconds of the new relay being ready, and
+paired devices stay paired. For two minutes after the relay starts, a phone or
+browser whose desktop hasn't reconnected yet is told the desktop is offline
+and keeps retrying, so it gets back in as soon as its desktop does. A pairing
+link or QR code shown during the upgrade keeps working for the rest of its 10
+minutes once the desktop that made it has reconnected. Agents on the computers
 keep running.</p>
 <h2 id="going-back">Going back</h2>
 <p>Put the previous image or binary back: it ignores what it doesn't know. A
@@ -114,6 +130,11 @@ release whose notes say otherwise says what to do instead.</p>
 <code>version=</code> field in the relay's &quot;relay listening&quot; log line at startup all
 give the version. <code>/healthz</code> and <code>/readyz</code> don't.</p>
 
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
+    <nav class="docs-pager" aria-label="Previous and next pages">
+      <a class="prev" href="/self-hosting/security-and-privacy.html"><span class="eyebrow">Previous</span> Security and privacy</a>
+      <a class="next" href="/self-hosting/troubleshooting.html"><span class="eyebrow">Next</span> Troubleshooting</a>
+    </nav>
   </article>
 </main>
 

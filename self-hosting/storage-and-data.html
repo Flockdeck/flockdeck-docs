@@ -16,8 +16,9 @@
 <meta property="og:url" content="https://docs.flockdeck.ai/self-hosting/storage-and-data.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/self-hosting/storage-and-data.html">
-<link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.css">
+<link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.fa8a9b858d.css">
+<script src="/docs.7fb55b7510.js" defer></script>
 
 </head>
 <body>
@@ -32,6 +33,14 @@
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
+  
+  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
 </header>
 
 
@@ -44,6 +53,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
       <li><a href="/ide/phone.html">Phone</a></li>
@@ -54,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.10</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
       
     </ol>
   </div>
@@ -87,6 +97,20 @@ admin's note on an invite), and hashes of every credential. Some settings add
 more: with <code>-audit</code>, the audit log (with addresses under <code>-audit-ip</code>); with
 verified registration, each account's verified email. Nothing that passes
 through the relay is stored.</p>
+
+    <nav class="page-toc" aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <ol>
+        <li><a href="#how-long-accounts-are-kept">How long accounts are kept</a></li>
+        <li><a href="#the-embedded-database">The embedded database</a></li>
+        <li><a href="#mysql">MySQL</a></li>
+        <li><a href="#backing-it-up">Backing it up</a></li>
+        <li><a href="#restoring-a-backup">Restoring a backup</a></li>
+        <li><a href="#moving-between-them">Moving between them</a></li>
+        
+      </ol>
+    </nav>
+
 <p>Each account also has one stored time, when anything on it was last used. The
 relay uses it to decide when to delete an account nobody uses.</p>
 <h2 id="how-long-accounts-are-kept">How long accounts are kept</h2>
@@ -104,6 +128,12 @@ an <code>account.deleted</code> event for each.</li>
 <li>You, with <code>flockdeck-relay account delete</code>, described in <a href="admin-and-invites.html#deleting-accounts">Admin and
 invites</a>.</li>
 </ul>
+<p>Its owner can also delete it from a desktop on it. On a relay with
+<code>-require-verified-registration</code>, every deletion, whichever way it happens,
+is followed by one email to the account's address: why it was deleted, the
+names of the desktops that went with it, and that turning remote access on
+makes a new account. It has no links, it goes out once the deletion has
+committed, and the relay keeps no copy of the address afterwards.</p>
 <p>A desktop that registered and never connected is removed after 7 days, and only
 the desktop. A desktop that has connected is never removed for being quiet.</p>
 <h2 id="the-embedded-database">The embedded database</h2>
@@ -120,14 +150,64 @@ own tables on start, so its database user needs to be able to create and
 alter tables.</p>
 <p><code>/readyz</code> answers only while the database does.</p>
 <h2 id="backing-it-up">Backing it up</h2>
-<p>Back up the volume, or the MySQL database with your usual process. Losing it
-means every desktop enrols again and every device pairs again. Agents and
-conversations are unaffected: none of that is kept by the relay.</p>
+<p>With the embedded database, <code>backup</code> copies it while the relay runs, as one
+moment saw it, and says what the copy holds:</p>
+<div class="code"><pre><code>flockdeck-relay backup -data /data -o /backups/relay-2026-12-11.db
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
+<div class="code"><pre><code>wrote /backups/relay-2026-12-11.db: 1.2 MB, 40 accounts, 52 desktops, 1180 audit events
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
+<p>The copy holds the records the relay has at that moment, and nothing of an
+account deleted before it. The relay builds it in the data directory first
+and removes it once it has gone out, so the directory needs room for a second
+copy of the data while a backup runs.</p>
+<p><code>-o -</code> writes the copy to standard output, for <code>docker exec</code> or
+<code>kubectl exec</code>. Each backup is recorded in the audit log. Keep the copies as
+safe as the data directory: they hold the hashes of every desktop's token.
+Run it on a schedule, for example from cron or a Kubernetes CronJob that can
+reach <code>-data</code>.</p>
+<p>With MySQL, back the database up with its own tools, such as <code>mysqldump</code>.</p>
+<p>Losing the database means every desktop enrols again and every device pairs
+again. Agents and conversations are unaffected: none of that is kept by the
+relay.</p>
+<h2 id="restoring-a-backup">Restoring a backup</h2>
+<p>Stop the relay, then:</p>
+<div class="code"><pre><code>flockdeck-relay restore -data /data /backups/relay-2026-12-11.db
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
+<p><code>restore</code> checks that the file is a relay database, refuses while a relay
+has the directory's database open, and keeps the database it replaces as
+<code>relay.db.before-restore-&lt;time&gt;</code>. Start the relay again afterwards. A desktop
+that enrolled after the backup was taken enrols again.</p>
+<h3 id="desktop-tokens">Desktop tokens</h3>
+<p>By default <code>restore</code> revokes every desktop's token in the copy, since the
+backup may hold the token of a desktop removed after it was taken, and says
+how many it revoked:</p>
+<div class="code"><pre><code>revoked 52 desktop tokens: each desktop signs in again when remote access is turned on there
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
+<p>Accounts, plans and email addresses stay. A desktop on Flockdeck v1.0.14 or
+later signs in again by itself when the relay refuses its token. On a relay
+with <code>-require-verified-registration</code> it shows &quot;Sign in again to reach
+<em>name</em> from your devices&quot;, with a Sign in again button that opens the email
+step in Settings; once its owner confirms the address, it is back on the same
+account. Its paired phones and browsers keep retrying, every 30 seconds after
+the first two minutes, and reconnect by themselves once it is back, without
+pairing again.</p>
+<p>Restore with <code>-keep-desktop-tokens</code> to keep the tokens, and every desktop
+reconnects by itself:</p>
+<div class="code"><pre><code>flockdeck-relay restore -data /data -keep-desktop-tokens /backups/relay-2026-12-11.db
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
+<p>Use it when the backup was taken after the last desktop was removed, and on a
+relay without <code>-require-verified-registration</code>, where a desktop that signs in
+again can't be matched to its account and gets a new one.</p>
 <h2 id="moving-between-them">Moving between them</h2>
 <p>There's no tool to copy the state between the embedded database and MySQL.
 Moving from one to the other starts an empty relay, and every desktop enrols
 again.</p>
 
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
+    <nav class="docs-pager" aria-label="Previous and next pages">
+      <a class="prev" href="/self-hosting/configuration.html"><span class="eyebrow">Previous</span> Configuration</a>
+      <a class="next" href="/self-hosting/admin-and-invites.html"><span class="eyebrow">Next</span> Admin and invites</a>
+    </nav>
   </article>
 </main>
 

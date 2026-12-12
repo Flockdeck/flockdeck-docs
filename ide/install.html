@@ -5,19 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install | Flockdeck docs</title>
-<meta name="description" content="Flockdeck runs as one host per user, flockdeck serve, which you open in a browser or in the desktop window, flockdeck-app. It needs git and Claude Code 2.1.269 or later.">
+<meta name="description" content="Flockdeck runs as one host per user, flockdeck serve, which you open in a browser or in the desktop app, flockdeck-app. It needs git and Claude Code 2.1.269 or later.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Install | Flockdeck docs">
-<meta property="og:description" content="Flockdeck runs as one host per user, flockdeck serve, which you open in a browser or in the desktop window, flockdeck-app. It needs git and Claude Code 2.1.269 or later.">
+<meta property="og:description" content="Flockdeck runs as one host per user, flockdeck serve, which you open in a browser or in the desktop app, flockdeck-app. It needs git and Claude Code 2.1.269 or later.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/install.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/install.html">
-<link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.css">
+<link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.fa8a9b858d.css">
+<script src="/docs.7fb55b7510.js" defer></script>
 
 </head>
 <body>
@@ -32,6 +33,14 @@
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
+  
+  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
 </header>
 
 
@@ -44,6 +53,7 @@
     <ol>
       <li><a href="/ide/install.html" aria-current="page">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
       <li><a href="/ide/phone.html">Phone</a></li>
@@ -54,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.10</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
       
     </ol>
   </div>
@@ -82,8 +92,10 @@
     <p class="eyebrow">Using Flockdeck</p>
 <h1 id="install">Install</h1>
 <p class="doc-lede">Flockdeck runs as one host per user, <code>flockdeck serve</code>, which you open in a
-browser or in the desktop window, <code>flockdeck-app</code>. It needs git and Claude Code
+browser or in the desktop app, <code>flockdeck-app</code>. It needs git and Claude Code
 2.1.269 or later.</p>
+
+    
 <p>The latest release's files are linked from the install section of
 <a href="https://flockdeck.ai/#install">https://flockdeck.ai/#install</a>, and every release is on the
 <a href="https://github.com/Flockdeck/flockdeck/releases">GitHub releases page</a>.
@@ -91,13 +103,14 @@ browser or in the desktop window, <code>flockdeck-app</code>. It needs git and C
 it. To build it yourself, see the end of that page, or
 <a href="headless.html">a machine with no screen</a>.</p>
 <p>The install scripts download the latest release, check it against its
-checksums and install it in your user folder: <code>~/.local/bin</code> on Linux and
-macOS, <code>%LOCALAPPDATA%\Programs\flockdeck</code> on Windows, which the script adds to
-your PATH.</p>
-<pre><code class="language-sh">curl -fsSL https://flockdeck.ai/install.sh | sh
-</code></pre>
-<pre><code class="language-powershell">irm https://flockdeck.ai/install.ps1 | iex
-</code></pre>
+checksums and install it in your user folder: <code>~/.local/bin</code> on Linux,
+<code>~/Applications/Flockdeck.app</code> on macOS with a link to its host in
+<code>~/.local/bin</code>, and <code>%LOCALAPPDATA%\Programs\flockdeck</code> on Windows, which the
+script adds to your PATH.</p>
+<div class="code"><pre><code class="language-sh">curl -fsSL https://flockdeck.ai/install.sh | sh
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
+<div class="code"><pre><code class="language-powershell">irm https://flockdeck.ai/install.ps1 | iex
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <h2 id="windows">Windows</h2>
 <p>Run <code>flockdeck_windows-installer.exe</code>. It installs for you only, in
 <code>%LOCALAPPDATA%\Programs\Flockdeck IDE</code>, and adds Flockdeck to the Start menu.
@@ -106,16 +119,23 @@ can also unpack the zip for your processor (amd64 or arm64) into any folder.</p>
 <h2 id="linux">Linux</h2>
 <p>Install the <code>.deb</code> or <code>.rpm</code>. The package is <code>flockdeck-ide</code>. To keep the host
 running:</p>
-<pre><code class="language-sh">systemctl --user enable --now flockdeck
+<div class="code"><pre><code class="language-sh">systemctl --user enable --now flockdeck
 loginctl enable-linger &quot;$USER&quot;
-</code></pre>
-<p>The desktop window needs GTK 4 and WebKitGTK 6.0. The host does not. Update a
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
+<p>The desktop app needs GTK 4 and WebKitGTK 6.0. The host does not. Update a
 copy installed from a package with the package manager.</p>
 <h2 id="macos">macOS</h2>
-<p>Unpack the <code>.tar.gz</code> or <code>.zip</code>. The first time you open <code>flockdeck</code>, macOS
-blocks it until you allow it in System Settings, under Privacy &amp; Security.
-<a href="first-run.html#macos">First run</a> has the steps.</p>
+<p>Unpack the <code>.zip</code> and move <code>Flockdeck.app</code> to Applications. The first time you
+open it, macOS blocks it until you allow it in System Settings, under Privacy &amp;
+Security. <a href="first-run.html#macos">First run</a> has the steps, and how to run the
+host inside it from a terminal. The app has to run from its bundle for
+notifications, the dock badge and the menu-bar icon.</p>
 
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
+    <nav class="docs-pager" aria-label="Previous and next pages">
+      
+      <a class="next" href="/ide/first-run.html"><span class="eyebrow">Next</span> First run</a>
+    </nav>
   </article>
 </main>
 

@@ -5,19 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keys | Flockdeck docs</title>
-<meta name="description" content="F1 lists the keys, with any you have changed. Change the ones in the first table under Settings, &#34;Appearance, keys, terminal&#34;. A change made on a Mac applies to Macs, and one made on Windows or Linux applies there.">
+<meta name="description" content="F1 lists the keys, with any you have changed. Change the ones in the first table under Settings, General. A change made on a Mac applies to Macs, and one made on Windows or Linux applies there. Settings refuses a key the browser keeps for itself, one terminals use, and one the editor already has, since inside a file the editor&#39;s key comes first. It says what already uses it. On a Mac the desktop app&#39;s menu bar lists these actions with their keys.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Keys | Flockdeck docs">
-<meta property="og:description" content="F1 lists the keys, with any you have changed. Change the ones in the first table under Settings, &#34;Appearance, keys, terminal&#34;. A change made on a Mac applies to Macs, and one made on Windows or Linux applies there.">
+<meta property="og:description" content="F1 lists the keys, with any you have changed. Change the ones in the first table under Settings, General. A change made on a Mac applies to Macs, and one made on Windows or Linux applies there. Settings refuses a key the browser keeps for itself, one terminals use, and one the editor already has, since inside a file the editor&#39;s key comes first. It says what already uses it. On a Mac the desktop app&#39;s menu bar lists these actions with their keys.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/keys.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/keys.html">
-<link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.css">
+<link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.fa8a9b858d.css">
+<script src="/docs.7fb55b7510.js" defer></script>
 
 </head>
 <body>
@@ -32,6 +33,14 @@
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
+  
+  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
 </header>
 
 
@@ -44,6 +53,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
       <li><a href="/ide/phone.html">Phone</a></li>
@@ -54,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.10</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
       
     </ol>
   </div>
@@ -82,8 +92,24 @@
     <p class="eyebrow">Using Flockdeck</p>
 <h1 id="keys">Keys</h1>
 <p class="doc-lede">F1 lists the keys, with any you have changed. Change the ones in the first table
-under Settings, &quot;Appearance, keys, terminal&quot;. A change made on a Mac applies to
-Macs, and one made on Windows or Linux applies there.</p>
+under Settings, General. A change made on a Mac applies to
+Macs, and one made on Windows or Linux applies there. Settings refuses a key
+the browser keeps for itself, one terminals use, and one the editor already
+has, since inside a file the editor's key comes first. It says what already
+uses it. On a Mac the desktop app's menu bar lists these actions with their
+keys.</p>
+
+    <nav class="page-toc" aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <ol>
+        <li><a href="#in-the-editor">In the editor</a></li>
+        <li><a href="#menus">Menus</a></li>
+        <li><a href="#keys-the-system-may-take-first">Keys the system may take first</a></li>
+        <li><a href="#keyboard-and-screen-readers">Keyboard and screen readers</a></li>
+        
+      </ol>
+    </nav>
+
 <table>
 <thead>
 <tr>
@@ -152,6 +178,16 @@ Macs, and one made on Windows or Linux applies there.</p>
 <td>Previous session that needs you</td>
 <td>Alt+K</td>
 <td>Cmd+Option+[</td>
+</tr>
+<tr>
+<td>Next session</td>
+<td>Alt+Shift+J</td>
+<td>Cmd+Option+9</td>
+</tr>
+<tr>
+<td>Previous session</td>
+<td>Alt+Shift+K</td>
+<td>Cmd+Option+8</td>
 </tr>
 <tr>
 <td>Save the open file</td>
@@ -224,6 +260,26 @@ Macs, and one made on Windows or Linux applies there.</p>
 <td>Cmd+,</td>
 </tr>
 <tr>
+<td>Select the file on screen in Files</td>
+<td>Alt+F1</td>
+<td>Cmd+Option+F1</td>
+</tr>
+<tr>
+<td>Split right</td>
+<td>Ctrl+\</td>
+<td>Cmd+\</td>
+</tr>
+<tr>
+<td>Go to line, in the desktop app</td>
+<td>Ctrl+G</td>
+<td>Cmd+L</td>
+</tr>
+<tr>
+<td>Next or previous region: toolbar, stripes, panes, editor, status bar</td>
+<td>F6 or Shift+F6</td>
+<td>F6 or Shift+F6</td>
+</tr>
+<tr>
 <td>Commit, from the message box</td>
 <td>Ctrl+Enter</td>
 <td>Cmd+Enter</td>
@@ -233,20 +289,34 @@ Macs, and one made on Windows or Linux applies there.</p>
 <td>Ctrl+Enter</td>
 <td>Cmd+Enter</td>
 </tr>
+<tr>
+<td>Merge, from Confirm merge</td>
+<td>Ctrl+Enter</td>
+<td>Cmd+Enter</td>
+</tr>
 </tbody>
 </table>
+<p>Search lists every action in this table, among them each tool window, Go to
+symbol, and the session menu's items, such as Interrupt, with its keys beside
+it. Settings in Search use the words their pages show.</p>
 <p>On macOS the app writes Option as Alt. No Mac default uses Option with a letter,
 digit or punctuation key, so Option keeps typing characters such as the en
 dash. While a terminal has the focus, it gets
 every key except Files to Problems, Structure, Show or hide terminal, the next and
-previous session that needs you, and Run the last configuration again, which
-work from a terminal too.</p>
+previous session and the next and previous session that needs you, and Run the
+last configuration again, which work from a terminal too.</p>
 <p>The keys for Files to Problems and Structure move the focus into the window they
 show. Pressed again while the focus is there, they hide it and put the focus
 back where it was. Worktrees is a tab, so its key puts the focus back and
-leaves the tab open. In the file tree, Structure and the session and team
-lists, the arrow keys move and Tab leaves the list; coming back lands on the
-row you left. Type the start of a name to go to it.</p>
+leaves the tab open. In the file tree, Changes, Structure and the session and
+team lists, the arrow keys move, Home and End go to the first and last row,
+and Tab leaves the list; coming back lands on the row you left. Type the start
+of a name to go to it, even when its row is scrolled out of sight.</p>
+<p>Esc in a pane outside the editor puts the focus back in the editor, unless
+the focus is in a field or a menu is open. F6 and Shift+F6 move between the
+regions of the window, back to where the focus was in each, from a terminal
+too. In the editor, Shift+F6 is Rename. A window with a mouse keeps this
+layout however narrow it is, such as a small screen at 200% zoom.</p>
 <h2 id="in-the-editor">In the editor</h2>
 <p>These keys work while the editor has the focus, and cannot be changed.</p>
 <table>
@@ -270,17 +340,17 @@ row you left. Type the start of a name to go to it.</p>
 </tr>
 <tr>
 <td>Select the word, then add each next occurrence</td>
-<td>Alt+J</td>
+<td>Alt+G</td>
 <td>Ctrl+G</td>
 </tr>
 <tr>
 <td>Take the newest occurrence out again</td>
-<td>Alt+Shift+J</td>
+<td>Alt+Shift+G</td>
 <td>Ctrl+Shift+G</td>
 </tr>
 <tr>
 <td>Select every occurrence</td>
-<td>Ctrl+Alt+Shift+J</td>
+<td>Ctrl+Alt+Shift+G</td>
 <td>Ctrl+Cmd+G</td>
 </tr>
 <tr>
@@ -390,7 +460,7 @@ row you left. Type the start of a name to go to it.</p>
 </tr>
 <tr>
 <td>Join the next line onto the caret's, or the selected lines into one</td>
-<td>Ctrl+Shift+J, in the installed app</td>
+<td>Ctrl+Shift+J, in the desktop app</td>
 <td>Ctrl+Shift+J</td>
 </tr>
 <tr>
@@ -443,21 +513,46 @@ row you left. Type the start of a name to go to it.</p>
 <td>Ctrl+F7 or Ctrl+Shift+F7</td>
 <td>Cmd+F7 or Cmd+Shift+F7</td>
 </tr>
+<tr>
+<td>Next or previous change, in a diff</td>
+<td>Ctrl+F7 or Ctrl+Shift+F7</td>
+<td>Cmd+F7 or Cmd+Shift+F7</td>
+</tr>
+<tr>
+<td>Next or previous changed file, in a diff</td>
+<td>Alt+Down or Alt+Up</td>
+<td>Option+Down or Option+Up</td>
+</tr>
+<tr>
+<td>Next or previous line that can be picked, in one file's diff</td>
+<td>Down or Up</td>
+<td>Down or Up</td>
+</tr>
+<tr>
+<td>Pick a line, or every line from the last one picked, in one file's diff</td>
+<td>Space or Shift+Space</td>
+<td>Space or Shift+Space</td>
+</tr>
 </tbody>
 </table>
 <p>In a browser tab on Windows and Linux, the browser keeps Ctrl+Shift+J for its
 console, so Join lines is in the editor's right-click menu instead. The
-installed app, and a Mac, get the key.</p>
-<p>On Windows and Linux, Alt+J is the editor's while the editor has the focus.
-Anywhere else it goes to the next session that needs you. If you move that
-shortcut to other keys, the editor keeps Alt+J. On a Mac, where Option with a
-letter types a character, the editor uses Ctrl+G instead. Where Flockdeck has a window of its own, as an
-installed app, Ctrl+W and Ctrl+Shift+W (Cmd+W and Cmd+Shift+W on a Mac) also
+desktop app, and a Mac, get the key.</p>
+<p>Alt+J and Alt+Shift+J go to the next session that needs you and the next
+session from anywhere, the editor included. On a Mac, where Option with a
+letter types a character, the editor's occurrence keys are Ctrl+G and its
+kin. In the desktop app, Ctrl+W and Ctrl+Shift+W (Cmd+W and Cmd+Shift+W on a Mac) also
 extend and shrink the selection. In a browser tab, that key closes the tab. <a href="editor.html">Editing</a> has more on carets,
 folding and formatting.</p>
 <p>While a program being debugged is stopped, F9 continues, F8 steps over, F7
-steps into and Shift+F8 steps out, from anywhere in the window. <a href="editor.html#debugging-go">Debugging
-Go</a> has more.</p>
+steps into and Shift+F8 steps out, from anywhere in the window but a
+terminal, which keeps those keys for its program. <a href="editor.html#debugging-go">Debugging
+Go</a> and <a href="editor.html#debugging-nodejs-and-typescript">Debugging Node.js and
+TypeScript</a> have more.</p>
+<p>In a diff, a branch's or one file's from Changes, Ctrl+F7 and Ctrl+Shift+F7
+(Cmd on a Mac) go to the next and previous change, and Alt+Down and Alt+Up
+(Option on a Mac) to the next and previous file.
+<a href="review.html#keys-in-the-diff">Keys in the diff</a> has the rest.</p>
 <h2 id="menus">Menus</h2>
 <p>Right-click opens Flockdeck's own menu, not the browser's: in the editor, on
 tabs, files, Changes rows, worktrees, sessions, projects, terminals and text
@@ -478,10 +573,67 @@ tall, and the tab bars, tool window bar and status bar are taller to fit.</p>
 <p>A Watch device's menus leave out the items that change something. When the browser
 does not let Flockdeck read the clipboard, Paste says to press Ctrl+V (Cmd+V)
 instead, or on a touch screen to paste from the keyboard.</p>
+<p>In a terminal, Ctrl+Shift+C copies the selection and Ctrl+Shift+V pastes, and
+Ctrl+C copies when text is selected. Ctrl+C and Ctrl+V otherwise go to the
+program. On a Mac, Cmd+C and Cmd+V copy and paste. Ctrl and the mouse wheel
+(Cmd and the wheel on a Mac) make the terminal's text bigger or smaller in
+this window; Reset text size, in the terminal's menu, goes back to the size
+in Settings.</p>
 <p>Paste in a terminal, from the menu or the keys, keeps tabs and line breaks and
 drops every other control character. Copied text cannot end the paste early and
 press keys in the shell or in Claude.</p>
+<p>A web address in a terminal opens in a new browser tab with Ctrl+click
+(Cmd+click on a Mac), and so does a link a program writes as a link. A
+path of a file in the project, such as <code>src/app.ts:12:5</code>, opens in the
+editor at that line and column the same way. A session's terminal looks
+for the file in the session's checkout first, which in a folder of several
+repositories is its repository. A plain click selects text, as in other
+terminals.</p>
+<h2 id="keys-the-system-may-take-first">Keys the system may take first</h2>
+<p>Some Linux desktops use Alt with a function key for the window: Alt+F7 (Find
+usages) moves it, Alt+F8 (Evaluate expression) resizes it, Alt+F9 (Run to
+cursor) minimises it and Alt+F10 (Run the last configuration again)
+maximises it. KDE and some GNOME versions open their launcher with Alt+F1
+(Select in Files). Where the desktop takes one of these, change the
+desktop's key, or change Flockdeck's in Settings &gt; General.</p>
+<p>On a Mac, Cmd+[ and Cmd+] are Back and Forward, so the editor indents with
+Tab and Shift+Tab.</p>
+<h2 id="keyboard-and-screen-readers">Keyboard and screen readers</h2>
+<p>Every control can be reached and used from the keyboard. Tab moves between
+controls, and a blue ring marks the one with the focus. F6 and Shift+F6 move
+between the toolbar, the tool window bar, the panes, the editor, the status
+bar and a notice on screen.</p>
+<p>Each tab strip, the tool window bar, the file tree and Structure is one Tab
+stop. The arrow keys move inside it, Home and End go to the first and last
+item, and in a tree, Right and Left open and close a folder and typing
+letters goes to the next name that starts with them. Delete closes the tab in focus. The arrow keys
+move a splitter between panes, and Enter puts it back. A floating pane's
+Options has Move and Resize, which move or size it with the arrow keys
+(see <a href="editor.html#arranging-panes">Arranging panes</a>).</p>
+<p>A dialog keeps Tab inside it, Esc closes it, and the focus goes back to the
+control that opened it. Menus work the same way.</p>
+<p>A screen reader hears the name of every button, including those drawn as an
+icon, and finds the toolbar, the tool windows, each editor group and the
+status bar as regions. Each view has a heading, and the view under a tab strip
+is the selected tab's panel. It reads a session's state as it changes, the
+number of sessions waiting, notices, tests as they start and when they end, a
+shell or run that ends, and short confirmations such as &quot;Copied.&quot;. A tab or file with
+edits not saved reads &quot;unsaved&quot;. A notice with an action, such as Undo, stays
+until you dismiss it. To have a terminal's output read, turn on screen reader
+mode under Settings &gt; General.</p>
+<p>Flockdeck has no animations. When the system asks for less motion, the
+caret in the editor and the terminal stops blinking. Text meets the WCAG AA
+contrast ratio of 4.5 to 1, and control edges and the focus ring 3 to 1.</p>
+<p>On the phone, everything you tap is at least 44 pixels. A screen that opens
+moves the focus to its title, and Back returns it to the row you opened it
+from. Each session row reads its state, such as waiting or working, and a
+card that arrives on the session you are looking at is read out.</p>
 
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
+    <nav class="docs-pager" aria-label="Previous and next pages">
+      <a class="prev" href="/ide/language-servers.html"><span class="eyebrow">Previous</span> Language servers</a>
+      <a class="next" href="/ide/settings.html"><span class="eyebrow">Next</span> Settings</a>
+    </nav>
   </article>
 </main>
 

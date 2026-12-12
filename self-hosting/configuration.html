@@ -16,8 +16,9 @@
 <meta property="og:url" content="https://docs.flockdeck.ai/self-hosting/configuration.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/self-hosting/configuration.html">
-<link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.css">
+<link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.fa8a9b858d.css">
+<script src="/docs.7fb55b7510.js" defer></script>
 
 </head>
 <body>
@@ -32,6 +33,14 @@
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
+  
+  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
 </header>
 
 
@@ -44,6 +53,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
       <li><a href="/ide/phone.html">Phone</a></li>
@@ -54,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.10</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
       
     </ol>
   </div>
@@ -84,6 +94,23 @@
 <p class="doc-lede">Every flag <code>flockdeck-relay serve</code> takes, with the environment variable that
 does the same thing where one exists. A flag wins over its environment
 variable if both are set. <code>flockdeck-relay serve -h</code> prints the same list.</p>
+
+    <nav class="page-toc" aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <ol>
+        <li><a href="#network-and-tls">Network and TLS</a></li>
+        <li><a href="#storage">Storage</a></li>
+        <li><a href="#accounts-and-registration">Accounts and registration</a></li>
+        <li><a href="#limits">Limits</a></li>
+        <li><a href="#logging-and-memory">Logging and memory</a></li>
+        <li><a href="#verified-registration">Verified registration</a></li>
+        <li><a href="#push-notifications">Push notifications</a></li>
+        <li><a href="#audit-log">Audit log</a></li>
+        <li><a href="#an-example">An example</a></li>
+        
+      </ol>
+    </nav>
+
 <h2 id="network-and-tls">Network and TLS</h2>
 <table>
 <thead>
@@ -354,6 +381,12 @@ variable if both are set. <code>flockdeck-relay serve -h</code> prints the same 
 <td><code>debug</code>, <code>info</code>, <code>warn</code> or <code>error</code>.</td>
 </tr>
 <tr>
+<td><code>-log-format</code></td>
+<td></td>
+<td><code>text</code></td>
+<td><code>text</code>, as <code>key=value</code> pairs, or <code>json</code>, one object a line, for a log collector.</td>
+</tr>
+<tr>
 <td><code>-memory-limit</code></td>
 <td></td>
 <td></td>
@@ -430,8 +463,8 @@ the person enrolling sees.</p>
 </tbody>
 </table>
 <p>Make a pair once with:</p>
-<pre><code>flockdeck-relay vapid-keys
-</code></pre>
+<div class="code"><pre><code>flockdeck-relay vapid-keys
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>It prints <code>FLOCKDECK_RELAY_VAPID_PUBLIC_KEY=...</code> and
 <code>FLOCKDECK_RELAY_VAPID_PRIVATE_KEY=...</code> lines. Keep the pair: a device
 subscribed under one pair is sent nothing signed with another. Give the
@@ -475,7 +508,7 @@ for exporting it.</p>
 <p>Behind a reverse proxy, with MySQL, registration by invite only, and push
 notifications on. The database address and the VAPID private key are in the
 environment, so neither appears in a process listing.</p>
-<pre><code>export FLOCKDECK_RELAY_DATABASE_URL=&quot;flockdeck:$MYSQL_PASSWORD@tcp(db.internal:3306)/flockdeck_relay?tls=true&quot;
+<div class="code"><pre><code>export FLOCKDECK_RELAY_DATABASE_URL=&quot;flockdeck:$MYSQL_PASSWORD@tcp(db.internal:3306)/flockdeck_relay?tls=true&quot;
 export FLOCKDECK_RELAY_VAPID_PRIVATE_KEY=&quot;$VAPID_PRIVATE_KEY&quot;
 flockdeck-relay serve \
   -public-url https://relay.example.com \
@@ -483,8 +516,13 @@ flockdeck-relay serve \
   -addr 127.0.0.1:8080 \
   -trust-proxy \
   -registration invite
-</code></pre>
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
+    <nav class="docs-pager" aria-label="Previous and next pages">
+      <a class="prev" href="/self-hosting/deploying-the-relay.html"><span class="eyebrow">Previous</span> Deploying the relay</a>
+      <a class="next" href="/self-hosting/storage-and-data.html"><span class="eyebrow">Next</span> Storage and data</a>
+    </nav>
   </article>
 </main>
 

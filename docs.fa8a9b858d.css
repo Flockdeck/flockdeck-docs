@@ -9,23 +9,44 @@
  */
 @font-face {
   font-family: "IBM Plex Sans";
-  src: url("/fonts/ibm-plex-sans.woff2") format("woff2");
+  src: url("/fonts/ibm-plex-sans.7cccda0238.woff2") format("woff2");
   font-weight: 100 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+  src: url("/fonts/jetbrains-mono.10448419a9.woff2") format("woff2");
   font-weight: 100 800;
   font-style: normal;
   font-display: swap;
 }
 
 /* The design's tokens (design/tokens.css), which flockdeck.ai and the docs
-   share: internal/brand puts this block into both style sheets. --exited is
+   share: internal/brand puts these rules into both style sheets. --exited is
    the failure red, the name it has on every surface; an agent that has
    merely exited is --ended. */
+/* The faces shown until the site's own fonts arrive: a font already on the
+   reader's machine, sized and spaced to match, so the text does not move
+   when the site's font takes its place. The figures are measured from the
+   two fonts: Arial (or its metric twins) for IBM Plex Sans, and Courier New
+   (or Liberation Mono) for JetBrains Mono, whose widths it already shares. */
+@font-face {
+  font-family: "IBM Plex Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  size-adjust: 101.6%;
+  ascent-override: 100.9%;
+  descent-override: 27.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono"), local("Cousine");
+  size-adjust: 100%;
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
 :root {
   color-scheme: dark;
 
@@ -68,9 +89,9 @@
   --radius-xs: 4px;
   --shadow: 0 20px 56px -16px rgb(0 0 0 / .75);
 
-  --display: "IBM Plex Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, Ubuntu, "Helvetica Neue", sans-serif;
-  --body:    "IBM Plex Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, Ubuntu, "Helvetica Neue", sans-serif;
-  --mono:    "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, "SF Mono", monospace;
+  --display: "IBM Plex Sans", "IBM Plex Sans Fallback", "Segoe UI", -apple-system, BlinkMacSystemFont, Ubuntu, "Helvetica Neue", sans-serif;
+  --body:    "IBM Plex Sans", "IBM Plex Sans Fallback", "Segoe UI", -apple-system, BlinkMacSystemFont, Ubuntu, "Helvetica Neue", sans-serif;
+  --mono:    "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, "Cascadia Mono", Consolas, "SF Mono", monospace;
 
   --dur-1: 80ms;
   --dur-4: 400ms;
@@ -187,12 +208,12 @@ h2 {
 a.card { transition: border-color var(--dur-1) linear, transform 100ms ease-out; }
 a.card:active { transform: scale(.985); }
 a.card:hover { border-color: var(--edge-hard); }
-.card h3 {
+.card :is(h2, h3) {
   font-family: var(--display); font-size: 1.0625rem; font-weight: 600; line-height: 1.3;
   letter-spacing: -.01em; margin: 0 0 0.5rem; color: var(--text);
 }
 /* A card that is only its title keeps no space under it. */
-.card h3:last-child { margin-bottom: 0; }
+.card :is(h2, h3):last-child { margin-bottom: 0; }
 .card p { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.6; }
 .card .g { font-family: var(--mono); font-size: .75rem; font-weight: 500; color: var(--muted); display: block; margin-bottom: 0.75rem; }
 
@@ -207,6 +228,11 @@ a.card:hover { border-color: var(--edge-hard); }
 }
 
 .docs-nav { display: flex; flex-direction: column; gap: 1.5rem; }
+/* On a narrow screen the sidebar would stand a screen high above the page, so
+   the page comes first and the sidebar follows it. */
+@media (max-width: 899px) {
+  .docs-nav { order: 2; }
+}
 @media (min-width: 900px) {
   .docs-nav { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; }
 }
@@ -230,6 +256,35 @@ a.card:hover { border-color: var(--edge-hard); }
 /* The sidebar scrolls in a box of its own, which would cut a ring drawn
    outside the link; this one is drawn inside it. */
 .docs-nav-group a:focus-visible { outline-offset: -2px; }
+
+/* The previous and next pages, at the foot of each page. */
+/* A long page's sections, listed under its lede. */
+.page-toc {
+  margin: 0 0 2rem; padding: 1rem 1.25rem;
+  background: var(--raised); border: 1px solid var(--edge-soft); border-radius: var(--radius);
+}
+.prose .page-toc ol { list-style: none; margin: 0; padding: 0; columns: 2 16rem; column-gap: 2rem; }
+.prose .page-toc li { margin: 0; break-inside: avoid; }
+.prose .page-toc a {
+  display: flex; align-items: center; min-height: 2.75rem;
+  color: var(--muted); text-decoration: none; line-height: 1.3;
+}
+.prose .page-toc a:hover { color: var(--text); }
+
+/* The release a page was last updated with, under its text. */
+.prose .page-version { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); }
+
+.docs-pager {
+  display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;
+  margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--edge-soft);
+}
+.prose .docs-pager a {
+  display: flex; flex-direction: column; gap: 0.25rem; min-height: 2.75rem;
+  color: var(--text); text-decoration: none; font-weight: 600;
+}
+.prose .docs-pager a:hover { color: var(--accent-strong); }
+.prose .docs-pager .next { margin-left: auto; text-align: right; }
+.prose .docs-pager .eyebrow { margin: 0; font-weight: 400; }
 
 /* -------------------------------------------------------------- prose */
 
@@ -285,6 +340,17 @@ pre {
   border-radius: var(--radius);
 }
 pre code { font-family: var(--mono); font-size: .8125rem; line-height: 1.6; font-variant-ligatures: none; color: var(--text); }
+/* A code block's Copy button sits over its top right corner, outside the
+   block's scrolling box so it stays put when a long line is scrolled. */
+.code { position: relative; }
+.code > .copy {
+  position: absolute; top: 0; right: 0;
+  min-height: 2.75rem; min-width: 2.75rem; padding: 0 0.75rem;
+  font: 500 .75rem/1 var(--body); color: var(--muted);
+  background: var(--sunken); border: 1px solid var(--edge-soft);
+  border-radius: 0 var(--radius) 0 var(--radius-sm); cursor: pointer;
+}
+.code > .copy:hover { color: var(--text); border-color: var(--edge); }
 p code, li code, td code, th code {
   font-family: var(--mono); font-size: .88em; font-variant-ligatures: none;
   background: var(--sunken); border: 1px solid var(--edge-soft);
@@ -316,6 +382,37 @@ kbd {
   padding-top: 0.5rem; border-top: 1px solid var(--edge-soft);
 }
 
+/* --------------------------------------------------------------- search */
+
+/* The box sits at the end of the header; its results open under it, over the
+   page. docs.js shows it, so with scripting off there is no dead box. */
+.search { position: relative; flex: 0 1 15rem; margin-left: 0.5rem; }
+.search input {
+  width: 100%; min-height: 2.75rem; padding: 0 0.75rem;
+  font: inherit; font-size: .9375rem; color: var(--text);
+  background: var(--sunken); border: 1px solid var(--edge); border-radius: var(--radius-sm);
+}
+.search input::placeholder { color: var(--muted); }
+.search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.search-panel {
+  position: absolute; right: 0; top: calc(100% + 0.375rem); z-index: 20;
+  width: min(32rem, calc(100vw - 2.5rem)); max-height: min(70vh, 34rem); overflow-y: auto;
+  background: var(--raised); border: 1px solid var(--edge-hard); border-radius: var(--radius);
+}
+.search-panel ul { list-style: none; margin: 0; padding: 0.375rem; }
+.search-panel a {
+  display: flex; flex-direction: column; gap: 0.125rem;
+  padding: 0.625rem 0.75rem; border-radius: var(--radius-sm);
+  color: var(--text); text-decoration: none;
+}
+.search-panel [aria-selected="true"] a, .search-panel a:hover { background: var(--sunken); }
+.search-panel [aria-selected="true"] a { box-shadow: inset 2px 0 0 var(--accent); }
+.search-where { font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.search-title { font-weight: 600; }
+.search-snippet { font-size: .875rem; line-height: 1.5; color: var(--muted); }
+.search-snippet mark { background: none; color: var(--text); font-weight: 600; }
+.search-none { margin: 0; padding: 0.75rem 1rem; color: var(--muted); font-size: .9375rem; }
+
 /* Sidebar links are touch targets on a phone: 44px high wherever the sidebar
    sits above the page or the pointer is a finger. */
 @media (max-width: 899px), (pointer: coarse) {
@@ -336,6 +433,8 @@ kbd {
             mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   }
   .top nav::-webkit-scrollbar { display: none; }
+  .search { flex: 1 0 100%; margin: 0 0 0.75rem; }
+  .search-panel { left: 0; right: auto; width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -361,11 +460,12 @@ kbd {
 
 @media (forced-colors: active) {
   :focus-visible { outline: 2px solid Highlight !important; }
+  .search-panel [aria-selected="true"] a { outline: 2px solid Highlight; }
 }
 
 /* Tracking is set by size: the larger the type, the tighter; body is at zero
    and the small mono labels are a little open. Same values as site.css. */
 body { letter-spacing: 0; font-optical-sizing: auto; }
 .docs-hero h1, h2, .prose h1 { letter-spacing: -.02em; }
-.card h3, .prose h3 { letter-spacing: -.01em; }
+.card :is(h2, h3), .prose h3 { letter-spacing: -.01em; }
 .kicker, .eyebrow, .card .g, .wordmark .tag, kbd { letter-spacing: .01em; }

@@ -16,8 +16,9 @@
 <meta property="og:url" content="https://docs.flockdeck.ai/self-hosting/admin-and-invites.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/self-hosting/admin-and-invites.html">
-<link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.css">
+<link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.fa8a9b858d.css">
+<script src="/docs.7fb55b7510.js" defer></script>
 
 </head>
 <body>
@@ -32,6 +33,14 @@
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
+  
+  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
 </header>
 
 
@@ -44,6 +53,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
       <li><a href="/ide/phone.html">Phone</a></li>
@@ -54,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.10</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
       
     </ol>
   </div>
@@ -83,6 +93,21 @@
 <h1 id="admin-and-invites">Admin and invites</h1>
 <p class="doc-lede">The relay has a small admin API, separate from the public one that computers
 and devices use.</p>
+
+    <nav class="page-toc" aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <ol>
+        <li><a href="#the-admin-api">The admin API</a></li>
+        <li><a href="#inviting-a-computer">Inviting a computer</a></li>
+        <li><a href="#usage-stats">Usage stats</a></li>
+        <li><a href="#metrics">Metrics</a></li>
+        <li><a href="#desktops">Desktops</a></li>
+        <li><a href="#deleting-accounts">Deleting accounts</a></li>
+        <li><a href="#exporting-the-audit-log">Exporting the audit log</a></li>
+        
+      </ol>
+    </nav>
+
 <h2 id="the-admin-api">The admin API</h2>
 <p>The admin API listens on <code>-admin-addr</code>, which defaults to loopback
 (<code>127.0.0.1:8081</code>). Keep it there. Reach it from the same machine, over SSH
@@ -91,33 +116,113 @@ public reverse proxy. The relay logs a warning if it is listening beyond
 loopback.</p>
 <p>It's authenticated with a token the relay writes to <code>admin.json</code> in the data
 directory (<code>-data</code>) when it starts, and removes when it stops. Run the admin
-commands (<code>invite</code>, <code>stats</code>, <code>plan</code>, <code>account</code>, <code>desktop</code> and <code>audit export</code>)
+commands (<code>invite</code>, <code>stats</code>, <code>plan</code>, <code>account</code>, <code>desktop</code>, <code>audit export</code> and
+<code>backup</code>)
 where they can read <code>-data</code>, for example <code>docker exec &lt;container&gt; /flockdeck-relay invite -data /data</code>. Anyone who can read that file has full
 admin access, so hold it as tightly as a root credential.</p>
 <h2 id="inviting-a-computer">Inviting a computer</h2>
 <p>If <code>-registration</code> is <code>invite</code> (see <a href="configuration.html">Configuration</a>), a
 new computer can't create an account until an admin issues an invite code:</p>
-<pre><code>flockdeck-relay invite -data /data -note &quot;jane's laptop&quot;
-</code></pre>
+<div class="code"><pre><code>flockdeck-relay invite -data /data -note &quot;jane's laptop&quot;
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>The command prints the code and the command that enrols a computer with it:</p>
-<pre><code>FLOCKDECK_REMOTE_INVITE=&lt;code&gt; flockdeck remote enable --relay https://relay.example.com --client-origin https://app.relay.example.com
-</code></pre>
+<div class="code"><pre><code>FLOCKDECK_REMOTE_INVITE=&lt;code&gt; flockdeck remote enable --relay https://relay.example.com --client-origin https://app.relay.example.com
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>Run that on the computer, or have the person enter the code under &quot;Invite
 (optional)&quot; in Settings, &quot;Remote and account&quot;. The code works once.</p>
 <p>The <code>-note</code> is kept with the invite for your own records. The computer that
 redeems the code doesn't see it.</p>
 <h2 id="usage-stats">Usage stats</h2>
-<pre><code>flockdeck-relay stats -data /data
-</code></pre>
+<div class="code"><pre><code>flockdeck-relay stats -data /data
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>prints the relay's version and uptime, then what it holds: accounts, desktops
 and how many are connected, join codes waiting and invites unused, and how
 many requests each limit has refused since it started. Refusals piling up on
 every limit at once usually mean a proxy is making every client look like one
 address; see <a href="troubleshooting.html#rate-limiting">Troubleshooting</a>.</p>
+<h2 id="metrics">Metrics</h2>
+<p><code>GET /metrics</code> on the admin API gives the same figures, and more, in the
+Prometheus text format, for your monitoring to scrape. It takes the admin
+token as a bearer token. The metrics are counts and sizes, with no account,
+desktop or address in them, so a scrape needs no <code>X-Admin-Actor</code> header and
+is not recorded in the audit log.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>flockdeck_relay_build_info{version}</code></td>
+<td>1, labelled with the running version</td>
+</tr>
+<tr>
+<td><code>flockdeck_relay_start_time_seconds</code></td>
+<td>When the relay started</td>
+</tr>
+<tr>
+<td><code>flockdeck_relay_store_up</code></td>
+<td>1 while the database answers the scrape's ping, 0 when it does not</td>
+</tr>
+<tr>
+<td><code>flockdeck_relay_store_ping_seconds</code></td>
+<td>How long that ping took</td>
+</tr>
+<tr>
+<td><code>flockdeck_relay_accounts</code>, <code>_desktops</code>, <code>_join_codes</code>, <code>_invites</code></td>
+<td>What the database holds. Left out while it does not answer.</td>
+</tr>
+<tr>
+<td><code>flockdeck_relay_accounts_by_plan{plan}</code></td>
+<td>Accounts by plan, with <code>-enforce-plans</code></td>
+</tr>
+<tr>
+<td><code>flockdeck_relay_desktops_connected</code></td>
+<td>Desktops connected now</td>
+</tr>
+<tr>
+<td><code>flockdeck_relay_tunnels{state}</code></td>
+<td>Device connections now: <code>waiting</code> for their desktop, or <code>open</code></td>
+</tr>
+<tr>
+<td><code>flockdeck_relay_tunnels_opened_total</code></td>
+<td>Device connections opened since the relay started</td>
+</tr>
+<tr>
+<td><code>flockdeck_relay_tunnel_messages_total{to}</code>, <code>_tunnel_bytes_total{to}</code></td>
+<td>Messages and encrypted bytes carried, <code>to</code> the <code>desktop</code> or the <code>device</code></td>
+</tr>
+<tr>
+<td><code>flockdeck_relay_refused_total{limit}</code></td>
+<td>Requests each limit refused</td>
+</tr>
+<tr>
+<td><code>flockdeck_relay_mail_total{result}</code></td>
+<td>Emails handed to the mail service, <code>sent</code> or <code>failed</code></td>
+</tr>
+<tr>
+<td><code>flockdeck_relay_goroutines</code>, <code>flockdeck_relay_heap_bytes</code></td>
+<td>The process's goroutines and heap in use</td>
+</tr>
+</tbody>
+</table>
+<p>A Prometheus scrape job for it, with the token in a file:</p>
+<div class="code"><pre><code class="language-yaml">scrape_configs:
+  - job_name: flockdeck-relay
+    authorization:
+      credentials_file: /etc/prometheus/flockdeck-relay-admin-token
+    static_configs:
+      - targets: [&quot;127.0.0.1:8081&quot;]
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
+<p>Alerts worth having: <code>flockdeck_relay_store_up == 0</code>, a rise in
+<code>flockdeck_relay_mail_total{result=&quot;failed&quot;}</code> on a relay that verifies email,
+and <code>flockdeck_relay_refused_total</code> climbing on every limit at once.</p>
 <h2 id="desktops">Desktops</h2>
-<pre><code>flockdeck-relay desktop list -data /data -email sam@example.com
+<div class="code"><pre><code>flockdeck-relay desktop list -data /data -email sam@example.com
 flockdeck-relay desktop remove -data /data DESKTOP
-</code></pre>
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p><code>desktop list</code> takes an account id or <code>-email</code>, and prints each desktop's id,
 name, when it was last seen and what enrolled it. <code>desktop remove</code> removes one
 desktop and closes its connection; <code>-cascade</code> also removes the desktops it
@@ -130,28 +235,35 @@ enrolled, keeps its paired devices, and shows as offline.</p>
 <code>-account-retention</code> (see <a href="storage-and-data.html#how-long-accounts-are-kept">Storage and
 data</a>). To delete one
 yourself:</p>
-<pre><code>flockdeck-relay account delete -data /data -email sam@example.com
+<div class="code"><pre><code>flockdeck-relay account delete -data /data -email sam@example.com
 flockdeck-relay account delete -data /data -email sam@example.com -apply -export sam.json
-</code></pre>
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>Without <code>-apply</code> it is a dry run that says what would go. <code>-apply</code> needs
 <code>-export</code>, which writes the account's rows out first; the account is deleted
 only after that. An account with a subscription is refused unless you give
-<code>-force</code>, since deleting does not cancel a subscription.</p>
+<code>-force</code>, since deleting does not cancel a subscription. On a relay with
+<code>-require-verified-registration</code>, the account's address is then emailed that
+the account was deleted, with the names of its desktops.</p>
 <p>Inside a container, a file named with <code>-export FILE</code> is written inside the
 container, and a restart loses it. Give <code>-export - -confirm-exported</code> instead,
 which writes the export to standard output, and redirect that to a file on
 your own machine:</p>
-<pre><code>kubectl exec deploy/relay -- /flockdeck-relay account delete ACCOUNT -apply -export - -confirm-exported &gt; rows.json
-</code></pre>
+<div class="code"><pre><code>kubectl exec deploy/relay -- /flockdeck-relay account delete ACCOUNT -apply -export - -confirm-exported &gt; rows.json
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>Check that <code>rows.json</code> is not empty and parses as JSON before you rely on it.</p>
 <h2 id="exporting-the-audit-log">Exporting the audit log</h2>
-<pre><code>flockdeck-relay audit export -data /data -format csv -o audit.csv
-</code></pre>
+<div class="code"><pre><code>flockdeck-relay audit export -data /data -format csv -o audit.csv
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p><code>-format</code> is <code>csv</code> (the default) or <code>json</code>. <code>-since</code> and <code>-until</code> bound it by
 a date (<code>2026-09-01</code>) or a time (<code>2026-09-01T09:00:00Z</code>). Without <code>-o</code> it
 writes to standard output. It works on a relay running without <code>-audit</code> too,
 and writes what was kept before.</p>
 
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
+    <nav class="docs-pager" aria-label="Previous and next pages">
+      <a class="prev" href="/self-hosting/storage-and-data.html"><span class="eyebrow">Previous</span> Storage and data</a>
+      <a class="next" href="/self-hosting/connecting-desktops.html"><span class="eyebrow">Next</span> Connecting desktops</a>
+    </nav>
   </article>
 </main>
 
