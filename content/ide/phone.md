@@ -8,7 +8,7 @@ On a phone, either way up, and on a touch screen under 700 pixels wide,
 Flockdeck has its own layout, with tabs for Sessions, Start, Review, Files and More. Sessions shows
 how many sessions are waiting for an answer, whichever tab is open. Notices
 appear just above the tabs, and More lists the recent ones, where one about a
-session opens it. More has Open the full IDE, the computer's layout;
+session opens it. More has Open the desktop layout;
 Phone layout, in its status bar, comes back. The line at the very top says "encrypted" through the
 relay, "this computer" for a page opened on the host's own computer, and
 "offline" while the connection is down. Sessions lists what needs you and opens
@@ -17,7 +17,9 @@ with the project folder's branch, says so under its name. Branch, beside a
 session, shows what it did on its branch, as described in [git and
 review](review.md#what-a-session-did-on-its-branch), and Review there opens that
 worktree's review. For a session in a worktree of its own, the Branch screen
-also has the branch's merge card, with Merge and Ask for changes.
+also has the branch's merge card, with Merge and Ask for changes. Show diff,
+beside a file it edited, opens Review with that file's diff. A session's
+screen has Rename..., Pin to top and End session....
 
 While sessions have helpers, Team sits above the list, with how many helpers
 there are and how many have finished. It lists each project's sessions that
@@ -73,7 +75,7 @@ is still committed: write the message and press Commit. "Compare branches...",
 under the branch name, lists the commits each of two branches has that the
 other does not, and Back to Review returns.
 
-Resume, on Start, lists the project's earlier conversations to resume or
+Earlier, on Start, lists the project's earlier conversations to resume or
 fork. Search conversations finds words in what you or Claude said in them,
 and Export saves one as a Markdown file.
 

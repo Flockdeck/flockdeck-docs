@@ -108,8 +108,8 @@ The breadcrumb shows a scratch file under Scratches.
 A scratch file opens in the full editor, with syntax colouring, live
 templates and the rest. Language servers that read single files, such as
 the TypeScript and Python servers, give errors, completion and hover there
-too. Scratch files are kept for Owner devices; a Watch device does not list
-them.
+too. Scratch files are kept for Owner devices; a Watch device can neither list
+nor read them.
 
 ## Comparing files and folders
 
@@ -145,9 +145,9 @@ its own tab.
 
 - Alt+click adds a caret.
 - Alt+Shift+drag, or a drag with the middle mouse button, selects a column.
-- Alt+J selects the word at the caret, then adds each next occurrence of it.
-  Alt+Shift+J takes the newest one out again.
-- Ctrl+Alt+Shift+J selects every occurrence.
+- Alt+G selects the word at the caret, then adds each next occurrence of it.
+  Alt+Shift+G takes the newest one out again.
+- Ctrl+Alt+Shift+G selects every occurrence.
 
 While the editor has the focus, Alt+J is the editor's. Anywhere else it still
 goes to the next session that needs you.
@@ -231,7 +231,7 @@ each line in a file the editor has open. Type in either list to filter it.
 
 Ctrl+F2 bookmarks the line the caret is on, and pressed again on that line,
 takes the bookmark off. Bookmarks (Ctrl+Shift+F2) lists them, with a filter;
-pick one to go to its line. "Remove all bookmarks" is in Search (Ctrl+P).
+pick one to go to its line. "Delete all bookmarks" is in Search (Ctrl+P).
 
 Alt+Shift+F2 (Cmd+Option+F2 on a Mac) bookmarks the line with a mnemonic: a
 digit or letter of your choice, which only that bookmark has. In Bookmarks,
@@ -360,7 +360,7 @@ press New run configuration to add one: a name, the command, and optionally a
 folder of the checkout to run it in. The command is one line, as you would type
 it in the terminal.
 
-A configuration can also set its environment. "Env file in the checkout"
+A configuration can also set its environment. "Env file in this folder"
 names a file of `NAME=value` lines, such as `.env`, which is read each time
 the configuration runs, tests or debugs. Blank lines and `#` comments are
 passed over, a line may start with `export`, and a value may be quoted.
@@ -510,7 +510,8 @@ failure, with all its subtests. When only one subtest failed, it runs that
 subtest on its own. Stop ends a run.
 
 Tick "Rerun on save" to run the latest run again each time you save a file
-of the project. Saves made close together run it once, and nothing runs
+of the project. The host keeps it for the project, so it stays on after a
+reload and on every device; Settings > This project has it too. Saves made close together run it once, and nothing runs
 while the tests are still running.
 
 History lists the latest 20 test runs of the project, newest first: when each

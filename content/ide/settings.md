@@ -10,15 +10,16 @@ settings under each section. Enter opens the first.
 
 | Section | What is there |
 | --- | --- |
-| General | Whether Flockdeck starts when you sign in, a check of the host's computer, accent colour, shortcuts, the editor's fold markers, format on save for the project, terminal font size, scrollback, cursor and screen reader mode, how long [local history](editor.md#local-history) keeps versions and how much space it takes, and the [TODO](editor.md#todo) words. |
+| General | Whether Flockdeck starts when you sign in, accent colour, shortcuts, the editor's fold markers, terminal font size, scrollback, cursor and screen reader mode, how long [local history](editor.md#local-history) keeps versions and how much space it takes, and the [TODO](editor.md#todo) words. |
+| This project | For the open project, kept by the host for every device: the model for new sessions, whether to ask before a session starts a helper, format on save, and whether saving a file runs the latest tests again. |
 | Live templates | Your [live templates](editor.md#live-templates), and the editor's own. |
-| Claude and API keys | The model for each project, whether to ask before a session starts a helper, the Claude Code sign-in and update, and API keys. |
+| Claude and API keys | The Claude Code sign-in and update, and API keys. |
 | Notifications | Notices in the page and from the browser, or in the desktop app from the system, when a session waits or finishes its turn or a helper finishes, and push to paired devices. "Notifications" in the status bar also lists the last 30 notices the window showed. |
 | Remote and account | Remote access, the relay, an optional join code or invite, a join code for another desktop, pairing, your relay account and billing, the [desktops on the account](pairing.md#desktops-on-your-account), and [deleting the account](pairing.md#deleting-the-account). |
 | Devices | Paired devices and their roles. |
 | Audit log | Changes to paired devices, and who made them. |
 | Updates | The version, "Check now", "Install a version", "Check once a day" and "Restart Flockdeck". At the computer only: "Detach" and "Quit Flockdeck". |
-| Help and logs | This documentation, the version and the host's log. |
+| Help and logs | This documentation, the version, the host's log and a check of the host's computer. |
 
 ## Updates and restart
 
@@ -43,7 +44,7 @@ computer itself can turn it on.
 
 ## Check this computer
 
-"Check this computer", in General, checks the host's computer as
+"Check this computer", in Help and logs, checks the host's computer as
 `flockdeck doctor` does: Claude Code, git, the host, start at sign-in, the
 relay, disk space, updates, and each project's folder and language servers.
 Each line says OK, Warning or Problem, and what to do about each warning and

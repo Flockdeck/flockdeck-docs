@@ -77,9 +77,9 @@ These keys work while the editor has the focus, and cannot be changed.
 | --- | --- | --- |
 | Add a caret | Alt+click | Option+click |
 | Select a column | Alt+Shift+drag, or drag with the middle button | Option+Shift+drag, or drag with the middle button |
-| Select the word, then add each next occurrence | Alt+J | Ctrl+G |
-| Take the newest occurrence out again | Alt+Shift+J | Ctrl+Shift+G |
-| Select every occurrence | Ctrl+Alt+Shift+J | Ctrl+Cmd+G |
+| Select the word, then add each next occurrence | Alt+G | Ctrl+G |
+| Take the newest occurrence out again | Alt+Shift+G | Ctrl+Shift+G |
+| Select every occurrence | Ctrl+Alt+Shift+G | Ctrl+Cmd+G |
 | Fold the block at the caret | Ctrl+- | Cmd+- |
 | Unfold the block at the caret | Ctrl+= | Cmd+= |
 | Fold or unfold every block | Ctrl+Shift+- or Ctrl+Shift+= | Cmd+Shift+- or Cmd+Shift+= |
@@ -117,11 +117,10 @@ In a browser tab on Windows and Linux, the browser keeps Ctrl+Shift+J for its
 console, so Join lines is in the editor's right-click menu instead. The
 installed app, and a Mac, get the key.
 
-On Windows and Linux, Alt+J and Alt+Shift+J are the editor's while the editor
-has the focus. Anywhere else they go to the next session that needs you and
-the next session. If you move that
-shortcut to other keys, the editor keeps Alt+J. On a Mac, where Option with a
-letter types a character, the editor uses Ctrl+G instead. Where Flockdeck has a window of its own, as an
+Alt+J and Alt+Shift+J go to the next session that needs you and the next
+session from anywhere, the editor included. On a Mac, where Option with a
+letter types a character, the editor's occurrence keys are Ctrl+G and its
+kin. Where Flockdeck has a window of its own, as an
 installed app, Ctrl+W and Ctrl+Shift+W (Cmd+W and Cmd+Shift+W on a Mac) also
 extend and shrink the selection. In a browser tab, that key closes the tab. [Editing](editor.md) has more on carets,
 folding and formatting.
@@ -169,3 +168,15 @@ editor at that line and column the same way. A session's terminal looks
 for the file in the session's checkout first, which in a folder of several
 repositories is its repository. A plain click selects text, as in other
 terminals.
+
+## Keys the system may take first
+
+Some Linux desktops use Alt with a function key for the window: Alt+F7 (Find
+usages) moves it, Alt+F8 (Evaluate expression) resizes it, Alt+F9 (Run to
+cursor) minimises it and Alt+F10 (Run the last configuration again)
+maximises it. KDE and some GNOME versions open their launcher with Alt+F1
+(Select in Files). Where the desktop takes one of these, change the
+desktop's key, or change Flockdeck's in Settings > General.
+
+On a Mac, Cmd+[ and Cmd+] are Back and Forward, so the editor indents with
+Tab and Shift+Tab.

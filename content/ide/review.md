@@ -68,7 +68,7 @@ commits. For one file, "Show git history" is in the editor's menu,
 the file's tab menu, the file tree and the menu of a row in Changes. A file's
 log follows it through renames.
 
-Branch, above the commits, picks whose commits to list: "This checkout", or
+Branch, above the commits, picks whose commits to list: "This folder", or
 one of the project's local branches, the one with the newest commit first. A branch's log
 opens as its own tab, named after the branch. A file's log keeps to that
 file on the branch you pick. A Watch device can pick a branch too. A branch

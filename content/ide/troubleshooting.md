@@ -34,8 +34,8 @@ The relay is the only computer it asks over the network, and only when remote
 access is on. The report has folder paths and project names, and no token,
 credential or account email.
 
-"Check this computer", in Settings, General, shows the same report for the
-host's computer on any owner device.
+"Check this computer", in Settings > Help and logs, shows the same report for
+the host's computer on any Owner device.
 
 ## Common problems
 
