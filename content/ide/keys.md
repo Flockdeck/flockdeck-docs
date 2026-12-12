@@ -39,6 +39,7 @@ keys.
 | Bookmarks | Ctrl+Shift+F2 | Cmd+Shift+F2 |
 | Settings | Ctrl+, | Cmd+, |
 | Select the file on screen in Files | Alt+F1 | Cmd+Option+F1 |
+| Split right | Ctrl+\ | Cmd+\ |
 | Go to line, in the installed app | Ctrl+G | Cmd+L |
 | Next or previous region: toolbar, stripes, panes, editor, status bar | F6 or Shift+F6 | F6 or Shift+F6 |
 | Commit, from the message box | Ctrl+Enter | Cmd+Enter |

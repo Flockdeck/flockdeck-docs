@@ -145,7 +145,8 @@ from v1.0.13 as usual.
   how many files, and keeps Match case, Whole word and Regex as you left them.
   In the Replace in files preview, a match's line number opens the file there.
 - A long tab strip scrolls with the mouse wheel and lists every tab behind a
-  button at its end. A tab can move to the group beside it.
+  button at its end. A tab can move to the group beside it, and Ctrl+\
+  splits the tab on screen to the right.
 - In a terminal, Ctrl+Shift+C and Ctrl+Shift+V copy and paste, and Ctrl with
   the mouse wheel zooms the text. A terminal's colours match the editor's and
   follow the accent colour.

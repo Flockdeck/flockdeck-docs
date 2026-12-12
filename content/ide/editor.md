@@ -83,7 +83,7 @@ unsaved changes. Pin tab keeps a tab at the front of its group, without a
 close button, and the Close items leave it open; Unpin tab undoes it. New
 tabs open after the pinned ones, and pins are kept with the layout.
 
-Split right moves a tab into a new group beside its own. Move to the group
+Split right, or Ctrl+\ (Cmd+\ on a Mac), moves a tab into a new group beside its own. Move to the group
 on the left, or on the right, moves it into the group beside it. Unsplit puts
 the tabs of a group into the group beside it, and Unsplit all, with three
 groups, makes one. Search lists the same items for the tab on screen.
