@@ -28,6 +28,13 @@ phone's back gesture or button, closes the screen that is open. On the
 remote page it also returns from a desktop, or a pairing, to the list of
 desktops.
 
+Under Needs you, each session says how long it has waited, such as "5 min
+ago". Until this phone gets notifications from the computer, the list offers
+them under "Know when Claude needs you", with Turn on notifications and Not
+now. Not now puts the offer away on this phone; you can still turn
+notifications on in More, under Settings. In Safari on an iPhone or iPad, the
+offer says to add Flockdeck to the Home Screen first, and open it from there.
+
 A session that is asking opens on its cards. Once you have answered them,
 Next opens the session that has waited longest for an answer, so several
 sessions are answered one after another.
@@ -128,9 +135,10 @@ Under a session's terminal is a field to type to Claude and a row of keys:
 Esc, Tab, Shift Tab, the arrows, Enter, New line, Backspace and Ctrl+C. Enter
 sends the prompt. New line starts a new line in it, as Ctrl+J does on a
 keyboard. Ctrl applies to the next letter typed in the field, so Ctrl then R
-sends Ctrl+R. While Claude works, Queue, next to Send, keeps what you typed
-and Flockdeck sends it once Claude waits at its prompt; it shows under the
-field, with Clear, until then. After you send, the terminal scrolls to the
+sends Ctrl+R. While Claude is starting, working or asking, Queue, next to
+Send, keeps what you typed and Flockdeck sends it once Claude waits at its
+prompt; it shows under the field, with Clear, until then. One prompt is
+queued at a time: with one queued, the button reads Replace queued. After you send, the terminal scrolls to the
 newest output. When
 you have scrolled back, Latest takes you there.
 
@@ -165,7 +173,9 @@ deletes after 7 days without a visit, and is where notifications work.
 When you come back to the page after a while, it checks that the computer
 still answers. If the connection was lost while the phone slept, it
 connects again at once and shows what changed. When the connection drops,
-the phone keeps the screen it was on, with a band above it that says the
+the phone keeps the screen it was on, and the line at the top says
+"offline". A drop that lasts more than 4 seconds also shows a band above it
+that says the
 computer cannot be reached, when the page last heard from it, and Retry to try
 again straight away. It says when the connection is back. Send and Queue say
 why they are off: nothing typed, or no connection.
@@ -181,15 +191,18 @@ the computer and type there, it takes the computer's again.
 
 A window that has not typed shows the terminal at its current size. If it is
 too wide, the window uses smaller text, down to 10 px, then scrolls sideways.
-It says "Sized by another window" until you type there. A Watch device never sets
-the size.
+It says "Sized by another window" until you type there, with Fit to this
+window, which sizes the terminal to this window without typing into it, so a
+long answer can be read there. The desktop has it too. A Watch device never
+sets the size.
 
 ## Notifications
 
 Settings, Notifications, has "Push to this device", which sends a notification
 to the phone when a session waits for you, finishes its turn, a helper
 finishes, or a session stops with an error, even while the page is closed.
-Choose which of the four each device gets, and send a test to check it works.
+Choose which of the four each device gets, and send a test to check it works. The sessions list offers to turn it on too, under "Know when Claude needs
+you".
 Helper done is on unless you turn it off, also for a device that had push on
 before, and a helper finishing is also sent to a device with Finished on. On an iPhone, add Flockdeck to the
 home screen first: Safari sends notifications only to a web app opened from
