@@ -123,7 +123,8 @@ extend and shrink the selection. In a browser tab, that key closes the tab. [Edi
 folding and formatting.
 
 While a program being debugged is stopped, F9 continues, F8 steps over, F7
-steps into and Shift+F8 steps out, from anywhere in the window. [Debugging
+steps into and Shift+F8 steps out, from anywhere in the window but a
+terminal, which keeps those keys for its program. [Debugging
 Go](editor.md#debugging-go) and [Debugging Node.js and
 TypeScript](editor.md#debugging-nodejs-and-typescript) have more.
 

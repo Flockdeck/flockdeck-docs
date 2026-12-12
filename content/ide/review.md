@@ -63,8 +63,8 @@ works as it always has.
 ## Git log
 
 Git log, next to Review under the commit box in Changes, lists the commits of
-the open checkout. "Show git history" in a worktree's menu lists that
-worktree's commits. For one file, "Show git history" is in the editor's menu,
+the open checkout. Git log in a worktree's menu lists that worktree's
+commits. For one file, "Show git history" is in the editor's menu,
 the file's tab menu, the file tree and the menu of a row in Changes. A file's
 log follows it through renames.
 
@@ -558,10 +558,10 @@ the session's branch that the project folder's branch does not have yet:
 - how the checks went on the branch's latest commit, or which commit they ran on
   when it is an earlier one.
 
-Branch diff opens the whole diff under Review, and Merge... opens the merge
-beside it. A session in another project switches the window to that project
-first. A Watch device sees the summary, but not Branch diff or Merge..., which
-need an Owner device.
+Review opens the whole diff under Review, and Merge... opens the merge beside
+it. A session in another project switches the window to that project first. A
+Watch device sees the summary, but not Review or Merge..., which need an Owner
+device.
 
 ## Comments for a session
 

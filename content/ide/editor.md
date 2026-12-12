@@ -429,7 +429,7 @@ the Debug view in the dock shows:
 
 - the step bar: Continue (F9), Step over (F8), Step into (F7), Step out
   (Shift+F8), Run to cursor, Pause and Stop. The step keys work anywhere in
-  the window while the program is stopped. Run to cursor (Alt+F9) runs to the
+  the window but a terminal while the program is stopped. Run to cursor (Alt+F9) runs to the
   caret's line, stopping sooner at a breakpoint on the way.
 - the call stack. Click a frame to see its line and its variables. When the
   program has more than one goroutine, pick one from the Thread list to see its

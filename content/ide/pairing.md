@@ -29,7 +29,7 @@ other desktop with your phone.
 A verified device has one of two roles. Watch can look. Owner can also type,
 change files and commit. A Watch device has no buttons or menu items that
 change something. Checkboxes and switches still show their setting, greyed
-out, and a screen only an Owner can use says "Only an owner device can do
+out, and a screen only an Owner can use says "Only an Owner device can do
 this". Change the role with
 `flockdeck remote role <device> <owner|watch>`. `flockdeck remote list` shows
 the devices, and `flockdeck remote revoke <device>` removes one along with any

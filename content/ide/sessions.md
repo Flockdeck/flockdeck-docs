@@ -58,9 +58,10 @@ with or without a window open. Until then it shows under the header, with
 Clear. A permission request or a question is never answered with it, and a
 queued prompt is kept if the host restarts.
 
-A row's menu has Rename, Pin to top, Restart (Resume once it has exited),
-Session info, "What it did on its branch", Attach image, Export transcript,
-Find in terminal and End session. A pinned session is listed first in its
+A row's menu has Rename, Pin session to top, Restart (Resume once Claude has
+exited), Session info, "What it did on its branch", Interrupt, Attach image,
+Export transcript, Find in terminal and End session. Search (Ctrl+P) lists the
+same items for the session on screen. A pinned session is listed first in its
 project, here and on the phone, until you unpin it. Export transcript saves
 the conversation as a Markdown file: what you and Claude said, turn by turn,
 and the tools Claude used.
@@ -196,15 +197,15 @@ table and press Create worktree, or Enter. Each row has:
 - Open session, for a worktree a session runs in.
 - Review, to read the branch and merge it. See [review a branch](#review-a-branch).
 - Changes, the worktree's uncommitted files.
-- Show git history, the branch's log.
+- Git log, the branch's log.
 - Remove, which deletes the folder. For a branch that is merged, "Remove with
   branch" deletes the branch too, since its commits are in the project's
   branch, and "Remove, keep branch" leaves it. The dialog names any ignored
   files that go with the folder, since git keeps no copy of them. A worktree a
   session is using says why it is kept.
 
-When a worktree's folder has been deleted by hand, "Prune N stale", under the
-table, drops git's record of it.
+When a worktree's folder has been deleted by hand, "Prune N stale...", under
+the table, drops git's record of it.
 
 "Remove N merged...", under the table, removes every worktree whose branch is
 merged and that has no uncommitted work and no session running in it,
@@ -236,7 +237,7 @@ The History line of that dialog says whether the project's branch has moved
 since the branch started. If it has not, Fast-forward sits next to Merge: it
 moves the project's branch to the branch's last commit, so the history stays
 a line with no merge commit. Merge always adds a merge commit. Once the
-branch is merged, the card offers Remove worktree, which removes the
+branch is merged, the card offers Remove worktree..., which removes the
 worktree and its branch after the usual confirmation.
 
 Ask for changes..., on the merge card, sends what to change to the session
