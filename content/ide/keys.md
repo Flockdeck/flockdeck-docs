@@ -188,20 +188,23 @@ controls, and a blue ring marks the one with the focus. F6 and Shift+F6 move
 between the toolbar, the tool window bar, the panes, the editor, the status
 bar and a notice on screen.
 
-Each tab strip, the file tree and Structure is one Tab stop. The arrow keys
-move inside it, Home and End go to the first and last item, and in a tree,
-Right and Left open and close a folder and typing letters goes to the next
-name that starts with them. Delete closes the tab in focus. The arrow keys
-move a splitter between panes, and Enter puts it back.
+Each tab strip, the tool window bar, the file tree and Structure is one Tab
+stop. The arrow keys move inside it, Home and End go to the first and last
+item, and in a tree, Right and Left open and close a folder and typing
+letters goes to the next name that starts with them. Delete closes the tab in focus. The arrow keys
+move a splitter between panes, and Enter puts it back. A floating pane's
+Options has Move and Resize, which move or size it with the arrow keys
+(see [Arranging panes](editor.md#arranging-panes)).
 
 A dialog keeps Tab inside it, Esc closes it, and the focus goes back to the
 control that opened it. Menus work the same way.
 
 A screen reader hears the name of every button, including those drawn as an
 icon, and finds the toolbar, the tool windows, each editor group and the
-status bar as regions. Each view has a heading. It reads a session's state as
-it changes, the number of sessions waiting, notices, tests as they start and
-when they end, and short confirmations such as "Copied.". A tab or file with
+status bar as regions. Each view has a heading, and the view under a tab strip
+is the selected tab's panel. It reads a session's state as it changes, the
+number of sessions waiting, notices, tests as they start and when they end, a
+shell or run that ends, and short confirmations such as "Copied.". A tab or file with
 edits not saved reads "unsaved". A notice with an action, such as Undo, stays
 until you dismiss it. To have a terminal's output read, turn on screen reader
 mode under Settings > General.

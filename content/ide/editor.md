@@ -22,7 +22,10 @@ bottom of the window, in the editor as a tab, or float over the window.
   Float, then Hide and Reset layout. The same moves are in Search, such as
   "Move Terminal to Bottom right".
 - A floating pane moves by its head and resizes from its lower right
-  corner.
+  corner. From the keyboard, choose Move or Resize in its Options: the
+  arrow keys move or size it 10 pixels at a time, 50 with Shift, Enter
+  keeps the new place and Esc puts it back. A screen reader hears the
+  place or size at each step.
 
 A pane keeps what it shows when it moves: a terminal keeps its output, and
 lists keep their scroll position. Its stripe button and key open it
