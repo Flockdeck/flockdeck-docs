@@ -12,7 +12,7 @@ session opens it. More has Open the full IDE, the computer's layout;
 Phone layout, in its status bar, comes back. The line at the very top says "encrypted" through the
 relay, "this computer" for a page opened on the host's own computer, and
 "offline" while the connection is down. Sessions lists what needs you and opens
-each session's terminal. A session whose worktree git predicts will conflict with another's, or
+each session's terminal, with pinned sessions first in each group. A session whose worktree git predicts will conflict with another's, or
 with the project folder's branch, says so under its name. Branch, beside a
 session, shows what it did on its branch, as described in [git and
 review](review.md#what-a-session-did-on-its-branch), and Review there opens that
@@ -52,6 +52,10 @@ with Abort, and for a rebase Continue rebase, as Changes does on the
 computer. A merge whose conflicts you resolved to your side lists no file and
 is still committed: write the message and press Commit.
 
+Resume, on Start, lists the project's earlier conversations to resume or
+fork. Search conversations finds words in what you or Claude said in them,
+and Export saves one as a Markdown file.
+
 With no project open on the computer, Start has a field for a folder: type
 its full path and press Open, or press Choose folder... to pick it from the
 computer's folders, starting at your home folder. Until then, Review and Files point you there. A
@@ -82,7 +86,10 @@ Under a session's terminal is a field to type to Claude and a row of keys:
 Esc, Tab, Shift Tab, the arrows, Enter, New line, Backspace and Ctrl+C. Enter
 sends the prompt. New line starts a new line in it, as Ctrl+J does on a
 keyboard. Ctrl applies to the next letter typed in the field, so Ctrl then R
-sends Ctrl+R. After you send, the terminal scrolls to the newest output. When
+sends Ctrl+R. While Claude works, Queue, next to Send, keeps what you typed
+and Flockdeck sends it once Claude waits at its prompt; it shows under the
+field, with Clear, until then. After you send, the terminal scrolls to the
+newest output. When
 you have scrolled back, Latest takes you there.
 
 Tap a web address in the terminal to open it in a new tab. Tap a file path,

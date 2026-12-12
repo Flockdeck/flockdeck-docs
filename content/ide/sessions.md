@@ -41,19 +41,40 @@ state:
 
 The status bar counts the sessions waiting, and Alt+J and Alt+K (Cmd+Option+]
 and Cmd+Option+[ on a Mac) go to the next and previous one that needs you.
+Alt+Shift+J and Alt+Shift+K (Cmd+Option+9 and Cmd+Option+8 on a Mac) go to
+the next and previous session in the order Sessions lists them, from a
+terminal too.
 Under Notifications in Settings you can have the browser tell you when a
 session waits or finishes.
 
 Interrupt, in a session's header, sends Esc to Claude, which stops its
 turn.
 
-A row's menu has Rename, Restart (Resume once it has exited), Session info,
-"What it did on its branch", Attach image, Find in terminal and End session.
+Queue prompt, in a session's header, takes your next instruction while Claude
+works. Flockdeck types it into the session once Claude waits at its prompt,
+with or without a window open. Until then it shows under the header, with
+Clear. A permission request or a question is never answered with it, and a
+queued prompt is kept if the host restarts.
+
+A row's menu has Rename, Pin to top, Restart (Resume once it has exited),
+Session info, "What it did on its branch", Attach image, Export transcript,
+Find in terminal and End session. A pinned session is listed first in its
+project, here and on the phone, until you unpin it. Export transcript saves
+the conversation as a Markdown file: what you and Claude said, turn by turn,
+and the tools Claude used.
+
 "What it did on its branch" shows the branch's newest commits, each file it
 changed with the lines added and removed, and how the checks went on its head,
-with the branch diff and the merge a step away. Earlier, at the top of
-Sessions, lists this project's earlier Claude Code conversations, including
-ones you had outside Flockdeck, and resumes any of them as a session.
+with the branch diff and the merge a step away. Below them it lists the files
+the session edited, newest first, each with Show diff. The session's header
+links to this list once the session has edited more than one file.
+
+Earlier, at the top of Sessions, lists this project's earlier Claude Code
+conversations, including ones you had outside Flockdeck, and resumes any of
+them as a session. Search conversations, above the list, finds words in what
+you or Claude said in them, with a few lines around each match. A
+conversation a session holds opens that session. Export saves a conversation
+as a Markdown file.
 
 Closing the window leaves the sessions running. The sessions and helpers
 running when the host stops start again the next time it starts, whatever
