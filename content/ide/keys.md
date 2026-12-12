@@ -178,10 +178,16 @@ Paste in a terminal, from the menu or the keys, keeps tabs and line breaks and
 drops every other control character. Copied text cannot end the paste early and
 press keys in the shell or in Claude.
 
+A terminal scrolled up from its newest output shows Latest, which goes back
+to it. Shells of the same name are told apart in the terminal's tabs, as
+"bash (2)", and a shell tab's menu has Close other shells.
+
 A web address in a terminal opens in a new browser tab with Ctrl+click
 (Cmd+click on a Mac), and so does a link a program writes as a link. A
-path of a file in the project, such as `src/app.ts:12:5`, opens in the
-editor at that line and column the same way. A session's terminal looks
+path of a file in the project opens in the editor at its line and column the
+same way, in the forms tools print them: `src/app.ts:12:5`,
+`src/app.ts(12,5)` from tsc and MSBuild, `File "tool.py", line 40` from
+Python, and Windows paths with backslashes or a drive letter. A session's terminal looks
 for the file in the session's checkout first, which in a folder of several
 repositories is its repository. A plain click selects text, as in other
 terminals.

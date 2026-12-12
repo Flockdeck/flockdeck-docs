@@ -10,8 +10,14 @@ device's own, and a Watch device changes them too.
 "Search settings", above the list of sections, narrows the list to the
 sections with a setting whose name has what you type, and names those
 settings under each section. It finds the names and headings each page
-shows. Enter opens the first. Within a page, the settings most people change
-come first.
+shows, and other words for a setting: theme finds Accent, keybindings finds
+Keyboard shortcuts, and format on save finds the project's reformat setting.
+Pick a setting, or press Enter for the first, and the page opens on it, marks
+it a moment and puts the focus on it. Within a page, the settings most people
+change come first.
+
+General and Live templates say at the top that they are kept for every
+project, and This project that it is kept for that project alone.
 
 | Section | What is there |
 | --- | --- |
