@@ -180,3 +180,40 @@ desktop's key, or change Flockdeck's in Settings > General.
 
 On a Mac, Cmd+[ and Cmd+] are Back and Forward, so the editor indents with
 Tab and Shift+Tab.
+
+## Keyboard and screen readers
+
+Every control can be reached and used from the keyboard. Tab moves between
+controls, and a blue ring marks the one with the focus. F6 and Shift+F6 move
+between the toolbar, the tool window bar, the panes, the editor, the status
+bar and a notice on screen.
+
+Each tab strip, the tool window bar, the file tree and Structure is one Tab
+stop. The arrow keys move inside it, Home and End go to the first and last
+item, and in a tree, Right and Left open and close a folder and typing
+letters goes to the next name that starts with them. Delete closes the tab in focus. The arrow keys
+move a splitter between panes, and Enter puts it back. A floating pane's
+Options has Move and Resize, which move or size it with the arrow keys
+(see [Arranging panes](editor.md#arranging-panes)).
+
+A dialog keeps Tab inside it, Esc closes it, and the focus goes back to the
+control that opened it. Menus work the same way.
+
+A screen reader hears the name of every button, including those drawn as an
+icon, and finds the toolbar, the tool windows, each editor group and the
+status bar as regions. Each view has a heading, and the view under a tab strip
+is the selected tab's panel. It reads a session's state as it changes, the
+number of sessions waiting, notices, tests as they start and when they end, a
+shell or run that ends, and short confirmations such as "Copied.". A tab or file with
+edits not saved reads "unsaved". A notice with an action, such as Undo, stays
+until you dismiss it. To have a terminal's output read, turn on screen reader
+mode under Settings > General.
+
+Flockdeck has no animations. When the system asks for less motion, the
+caret in the editor and the terminal stops blinking. Text meets the WCAG AA
+contrast ratio of 4.5 to 1, and control edges and the focus ring 3 to 1.
+
+On the phone, everything you tap is at least 44 pixels. A screen that opens
+moves the focus to its title, and Back returns it to the row you opened it
+from. Each session row reads its state, such as waiting or working, and a
+card that arrives on the session you are looking at is read out.
