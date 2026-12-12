@@ -132,7 +132,23 @@ from v1.0.13 as usual.
   shows. A long diff draws only the files in sight.
 - In a branch's diff, Ctrl+F7 and Ctrl+Shift+F7 go from change to change and
   Alt+Down and Alt+Up from file to file. Tab stops once per change.
-- Confirm merge, which a session's Merge... opens, has Merge... itself.
+- Confirm merge, which a session's Merge... opens, has Merge... itself, and
+  Ctrl+Enter there opens the merge confirmation. The confirmation can remove
+  the worktree and its branch once the merge is done, and each project
+  remembers the choice.
+
+## Editor and terminal
+
+- [Search](editor.md) ranks files by the letters in their names and the starts
+  of their words, and puts the files you opened last first.
+- [Find in files](editor.md#find-in-files) says how many matches it found in
+  how many files, and keeps Match case, Whole word and Regex as you left them.
+  In the Replace in files preview, a match's line number opens the file there.
+- A long tab strip scrolls with the mouse wheel and lists every tab behind a
+  button at its end. A tab can move to the group beside it.
+- In a terminal, Ctrl+Shift+C and Ctrl+Shift+V copy and paste, and Ctrl with
+  the mouse wheel zooms the text. A terminal's colours match the editor's and
+  follow the accent colour.
 
 ## Sessions
 

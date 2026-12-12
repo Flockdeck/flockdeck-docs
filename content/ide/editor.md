@@ -4,6 +4,12 @@ Click a file in the tree, or find it with Ctrl+P, to open it in a tab. Errors,
 hover, go to definition and the other code features come from
 [language servers](language-servers.md). [Keys](keys.md) lists every key.
 
+Search ranks a file whose name has the letters you type first, then one whose
+words start with them, so `ctrl` finds `controller.ts` and `fb` finds
+`FooBar.ts`. Among files that match as well, those you opened last in the
+checkout come first. With nothing typed, Search lists those files before the
+other open tabs.
+
 ## Arranging panes
 
 Files, Sessions, Changes, Review, Structure, Team, the terminal, Problems,
@@ -77,9 +83,13 @@ unsaved changes. Pin tab keeps a tab at the front of its group, without a
 close button, and the Close items leave it open; Unpin tab undoes it. New
 tabs open after the pinned ones, and pins are kept with the layout.
 
-Split right moves a tab into a new group beside its own. Unsplit puts the
-tabs of a group into the group beside it, and Unsplit all, with three
+Split right moves a tab into a new group beside its own. Move to the group
+on the left, or on the right, moves it into the group beside it. Unsplit puts
+the tabs of a group into the group beside it, and Unsplit all, with three
 groups, makes one. Search lists the same items for the tab on screen.
+
+When a group has more tabs than fit, the mouse wheel scrolls its tab strip,
+and the button at the end of the strip lists every tab in the group.
 
 Copy reference, in the editor's menu and in Search, copies the file's path
 and the caret's line, such as `src/app.ts:12`, or the lines selected, such
@@ -291,7 +301,9 @@ one folder, right-click it in the file tree and choose "Find in folder...",
 which starts the search with that folder as the file mask. The project's
 usual mask comes back the next time, unless you change the field.
 
-Choose Match case, Whole word or Regex beside the field. The file mask chooses
+Choose Match case, Whole word or Regex beside the field. They stay as you
+left them, here and in Replace in files. Above the results, Search says how
+many matches it found, in how many files. The file mask chooses
 which files are read: globs split by commas, such as `*.go, !vendor/`. A glob
 that starts with `!` leaves files out. One with a `/` is matched against the
 path from the top of the project, and one that ends in `/`, such as
@@ -311,7 +323,8 @@ search, which takes the search with it.
    word or Regex. With Regex on, `$1` in the replacement is the first group,
    `${name}` a named group, and `$$` a dollar sign.
 2. Press Preview. It lists every match, file by file, with the line around it
-   and what the match becomes. It lists up to 1,000 matches. For more, replace
+   and what the match becomes. Click a match's line number to open the file
+   at that line. It lists up to 1,000 matches. For more, replace
    those, then preview again.
 3. Untick the matches, or whole files, to leave as they are.
 4. Press Replace. It says how many matches it replaced in how many files.

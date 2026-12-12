@@ -43,6 +43,7 @@ keys.
 | Next or previous region: toolbar, stripes, panes, editor, status bar | F6 or Shift+F6 | F6 or Shift+F6 |
 | Commit, from the message box | Ctrl+Enter | Cmd+Enter |
 | Start, from New session | Ctrl+Enter | Cmd+Enter |
+| Merge, from Confirm merge | Ctrl+Enter | Cmd+Enter |
 
 Search lists every action in this table, among them each tool window, Go to
 symbol, and the session menu's items, such as Interrupt, with its keys beside
@@ -156,6 +157,13 @@ tall, and the tab bars, tool window bar and status bar are taller to fit.
 A Watch device's menus leave out the items that change something. When the browser
 does not let Flockdeck read the clipboard, Paste says to press Ctrl+V (Cmd+V)
 instead, or on a touch screen to paste from the keyboard.
+
+In a terminal, Ctrl+Shift+C copies the selection and Ctrl+Shift+V pastes, and
+Ctrl+C copies when text is selected. Ctrl+C and Ctrl+V otherwise go to the
+program. On a Mac, Cmd+C and Cmd+V copy and paste. Ctrl and the mouse wheel
+(Cmd and the wheel on a Mac) make the terminal's text bigger or smaller in
+this window; Reset text size, in the terminal's menu, goes back to the size
+in Settings.
 
 Paste in a terminal, from the menu or the keys, keeps tabs and line breaks and
 drops every other control character. Copied text cannot end the paste early and

@@ -521,7 +521,13 @@ shown." with Open it in Compare, and its lines do not count towards the
 
 Confirm merge, beside the diff, says how many commits and files the merge
 takes, and has the branch's merge card with Merge..., Ask for changes and,
-once merged, Remove worktree. A session's Merge... opens it too.
+once merged, Remove worktree. A session's Merge... opens it too, and
+Ctrl+Enter (Cmd+Enter on a Mac) there opens the merge confirmation.
+
+To remove the worktree once it is merged, tick "Remove the worktree and its
+branch after merging" in the confirmation. Each project remembers the choice.
+A worktree with a session running in it, or with unsaved edits, stays, and
+Flockdeck says why.
 
 ### Keys in the diff
 
