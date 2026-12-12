@@ -32,9 +32,10 @@ Download one file for your system:
 | Other Linux | `flockdeck_linux_amd64.tar.gz` (`arm64` for Arm) |
 
 Each holds two programs, `flockdeck`, the host, and `flockdeck-app`, a desktop
-window onto it, with the licence files. The Linux archive also holds the
-headless install script and systemd unit, and the macOS archive a launch agent
-file. You can use the host alone with any browser.
+window onto it, with the licence files. In the macOS archives both programs are
+inside `Flockdeck.app`, beside a launch agent file. The Linux archive also
+holds the headless install script and systemd unit. You can use the host alone
+with any browser.
 
 ## Check the download
 
@@ -100,17 +101,28 @@ one of the programs, click More info, then Run anyway.
 
 ### macOS
 
+Open the zip in Finder and drag `Flockdeck.app` to Applications. From a
+terminal:
+
 ```sh
-mkdir flockdeck
 unzip flockdeck_darwin_arm64.zip -d flockdeck
-cd flockdeck
-./flockdeck version
+mv flockdeck/Flockdeck.app ~/Applications/
 ```
 
-If macOS will not open `flockdeck` because it cannot check the developer,
-open System Settings, then Privacy & Security, click Open Anyway beside the
-message about `flockdeck`, and run it again. Do the same for `flockdeck-app` if
-you use the window.
+Open Flockdeck from Applications or Launchpad. If macOS will not open it
+because it cannot check the developer, open System Settings, then Privacy &
+Security, click Open Anyway beside the message about Flockdeck, and open it
+again.
+
+The host is inside the app. To run it from a terminal, link it onto your PATH:
+
+```sh
+mkdir -p ~/.local/bin
+ln -s ~/Applications/Flockdeck.app/Contents/MacOS/flockdeck ~/.local/bin/flockdeck
+```
+
+The install script does both: it puts `Flockdeck.app` in `~/Applications` and
+the link in `~/.local/bin`.
 
 ### Linux
 
@@ -148,7 +160,7 @@ Start the host from a terminal. On Windows, in the folder you unpacked:
 .\flockdeck.exe serve
 ```
 
-On macOS, `./flockdeck serve` in its folder; on Linux, `flockdeck serve`.
+On macOS and Linux, `flockdeck serve`.
 
 It prints one line in that terminal:
 
@@ -160,7 +172,7 @@ Open that whole address in your browser. The port and the token change each
 time the host starts.
 
 The desktop window, `flockdeck-app` (Flockdeck in the Start menu after the
-installer), starts the host if none is running and shows the page itself, so
+installer, and in Applications on a Mac), starts the host if none is running and shows the page itself, so
 no address is printed. Closing the window leaves the host running, and the
 app in the tray (see [The desktop app](#the-desktop-app)).
 
