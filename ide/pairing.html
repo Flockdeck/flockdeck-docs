@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.54c8c46aea.json" hidden>
+  <div class="search" role="search" data-index="/search.8de10f13da.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -64,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.12</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.13</a></li>
       
     </ol>
   </div>
@@ -130,14 +130,19 @@ on, changing the relay and quitting the host.</p>
 <p>A phone or browser can also pair without a link from the computer. On the
 remote page, enter your account's email address under &quot;Or pair by email&quot; and
 press &quot;Email me a link&quot;. The link works once, for 10 minutes, and only on the
-device that asked for it. Open it there and name the device. It pairs with
+device that asked for it. Asking again, because the first email is slow, does
+not stop the first link working. For an address the relay will not send to,
+such as one with no dot in its domain, the page says &quot;Flockdeck cannot use
+that email address&quot;. Open the link on the device that asked and name the device. It pairs with
 every desktop on the account that allows pairing by email, and shows the
 safety code for each one.</p>
 <p>&quot;Allow pairing by email&quot; is on for every desktop by default. With it on, the
 relay can add a device to that desktop from an emailed link. A device paired by
 email joins as Watch. To confirm it, compare the safety code shown on the
 device with the one in Settings, under &quot;Devices&quot;, where it is listed as added
-by email. To give it full control, make it an Owner at the computer:</p>
+by email. To give it full control, make it an Owner at the computer. The
+command shows the device's safety code and asks you to compare it, so run it in
+a terminal; it will not take its answer from a pipe:</p>
 <pre><code class="language-sh">flockdeck remote role &lt;device&gt; owner
 </code></pre>
 <p>To turn pairing by email off, use the switch in Settings, under &quot;Devices&quot;, or

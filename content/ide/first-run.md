@@ -305,7 +305,11 @@ Flockdeck starts in the background when you sign in to the computer, with no
 window, and the sessions that were running start again. The first start of the
 host sets this up for your user, with no administrator rights: an entry in the
 current user's Run key on Windows, a LaunchAgent in `~/Library/LaunchAgents`
-on macOS, and an entry in `~/.config/autostart` on Linux. Turn it off in
+on macOS, and an entry in `~/.config/autostart` on Linux. Each later start
+points the entry at the program that is running, so moving Flockdeck, such as
+from Downloads or out of a disk image, keeps it starting at sign-in. On Linux,
+turning Flockdeck off in the desktop's own startup settings turns this setting
+off too. Turn it off in
 Settings, General, "Start Flockdeck when you sign in", or with
 `flockdeck autostart off`. `flockdeck autostart on` turns it back on, and
 `flockdeck autostart status` says which it is. Only the computer itself can
