@@ -4,20 +4,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.10 | Flockdeck docs</title>
-<meta name="description" content="This release adds comparisons of files and folders, the history of selected lines, tags, bisect, patches, more git tools, coverage, tests and scripts for JavaScript, and file tree moves that update imports. It also closes a security gap in pulling, fixes several ways a file could lose content, and makes the full IDE work by touch on tablets. Update from v1.0.9 as usual.">
+<title>Release notes for v1.0.12 | Flockdeck docs</title>
+<meta name="description" content="A project folder can now hold several git repositories, and each works as a repository of its own. Sessions start again after any stop, and Flockdeck starts when you sign in, so your sessions are back after a restart of the computer. Panes move to any side, into the editor or into a floating window. Pair a phone by scanning a QR code or by an emailed link, and open your first project from a folder dialog. Everything over the relay is faster, and the terminal, the editor and Settings gain links, Go to line, pinned tabs and a search. Update from v1.0.11 as usual.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.10 | Flockdeck docs">
-<meta property="og:description" content="This release adds comparisons of files and folders, the history of selected lines, tags, bisect, patches, more git tools, coverage, tests and scripts for JavaScript, and file tree moves that update imports. It also closes a security gap in pulling, fixes several ways a file could lose content, and makes the full IDE work by touch on tablets. Update from v1.0.9 as usual.">
+<meta property="og:title" content="Release notes for v1.0.12 | Flockdeck docs">
+<meta property="og:description" content="A project folder can now hold several git repositories, and each works as a repository of its own. Sessions start again after any stop, and Flockdeck starts when you sign in, so your sessions are back after a restart of the computer. Panes move to any side, into the editor or into a floating window. Pair a phone by scanning a QR code or by an emailed link, and open your first project from a folder dialog. Everything over the relay is faster, and the terminal, the editor and Settings gain links, Go to line, pinned tabs and a search. Update from v1.0.11 as usual.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/release-notes.html">
-<link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.css">
+<link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.48befb5e5f.css">
+<script src="/search.b65337ffbc.js" defer></script>
 
 </head>
 <body>
@@ -32,6 +33,14 @@
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
+  
+  <div class="search" role="search" data-index="/search.54c8c46aea.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
 </header>
 
 
@@ -44,6 +53,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
       <li><a href="/ide/phone.html">Phone</a></li>
@@ -54,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.10</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.12</a></li>
       
     </ol>
   </div>
@@ -80,129 +90,282 @@
 
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
-<h1 id="release-notes-for-v1010">Release notes for v1.0.10</h1>
-<p class="doc-lede">This release adds comparisons of files and folders, the history of
-selected lines, tags, bisect, patches, more git tools, coverage, tests and
-scripts for JavaScript, and file tree moves that update imports. It also
-closes a security gap in pulling, fixes several ways a file could lose
-content, and makes the full IDE work by touch on tablets. Update from
-v1.0.9 as usual.</p>
-<h2 id="security">Security</h2>
+<h1 id="release-notes-for-v1012">Release notes for v1.0.12</h1>
+<p class="doc-lede">A project folder can now hold several git repositories, and each works as a
+repository of its own. Sessions start again after any stop, and Flockdeck
+starts when you sign in, so your sessions are back after a restart of the
+computer. Panes move to any side, into the editor or into a floating window.
+Pair a phone by scanning a QR code or by an emailed link, and open your first
+project from a folder dialog. Everything over the relay is faster, and the
+terminal, the editor and Settings gain links, Go to line, pinned tabs and a
+search. Update from v1.0.11 as usual.</p>
+<h2 id="projects-with-several-repositories">Projects with several repositories</h2>
 <ul>
-<li>A pull that only fast-forwards no longer runs a checkout filter that the
-repository's own git configuration names. It is refused, as a merge or
-rebase pull is.</li>
+<li>A <a href="review.html#projects-with-several-repositories">project folder can hold several git
+repositories</a>, such as a
+folder of related clones. Flockdeck finds each one up to three folders down.
+A project that is one repository works as before.</li>
+<li>Changes shows every repository in a group of its own, the repository of the
+file open first. Commit makes one commit in each repository with checked
+files, with the same message, and Pull and Push act on each repository with
+something to pull or push. The Repository list picks one repository instead.</li>
+<li>Git features work on the repository of the file open, or the one picked in
+Changes: branches, stashes, the git log, blame, Compare, Review and the
+merge card.</li>
+<li>New worktree and New session ask which repository a worktree is of. The
+Worktrees page and the conflict forecast cover every repository.</li>
+<li>Search and local history follow each repository's ignore rules, language
+servers get each repository as a workspace folder, and Run configurations
+offer each repository's package.json scripts.</li>
+<li>A session in such a folder can start helpers in worktrees. The question
+before a helper starts names the repository.</li>
+<li>The phone's Changes, Review and Start work the same way.</li>
 </ul>
-<p><a href="security.html">Security and encryption</a> has more.</p>
-<h2 id="comparing-and-history">Comparing and history</h2>
+<h2 id="sessions-come-back">Sessions come back</h2>
 <ul>
-<li><a href="editor.html#comparing-files-and-folders">Compare two files</a> side by side:
-Select for compare in the file tree's menu, then Compare with it on
-another file. The left file can be changed and saved there. Compare with
-clipboard puts a file beside the text on the clipboard, and two folders
-compare as a list of the files added, removed and changed.</li>
-<li><a href="review.html#history-of-selected-lines">Show history for the selected lines</a>,
-in the editor's menu, lists each commit that changed them, newest first,
-with what it did to those lines.</li>
+<li>The <a href="sessions.html">sessions</a> that were running start again the next time
+Flockdeck starts, each in its conversation, however it stopped: Quit
+Flockdeck, Ctrl+C, signing out, shutting down the computer, an update or a
+crash. A session you ended stays ended.</li>
+<li>Flockdeck <a href="settings.html#startup">starts in the background when you sign in</a>,
+with no window. The first start sets this up for your user, with no
+administrator rights. Turn it off in Settings, General, &quot;Start Flockdeck
+when you sign in&quot;, or with <code>flockdeck autostart off</code>. On Linux with the
+systemd user unit enabled, the unit starts it.</li>
+<li><code>flockdeck start</code> starts the host in the background when none is running.</li>
+<li>Settings, Updates has &quot;Quit Flockdeck&quot; in place of &quot;Stop every session and
+quit&quot;. The settings page &quot;Appearance, keys, terminal&quot; is now General.</li>
 </ul>
-<h2 id="git">Git</h2>
+<h2 id="panes-move">Panes move</h2>
 <ul>
-<li><a href="review.html#tags">Tags</a> show beside their commits in the git log. Make a
-lightweight or annotated tag from a commit's menu, and push or delete
-tags from Branches.</li>
-<li><a href="review.html#pull">Pull</a> asks whether to merge or rebase when your branch
-and the remote have both moved on. The answer is kept for the project on
-the computer, so every device pulls the same way, and Ask again forgets
-it.</li>
-<li><a href="review.html#git-log">Filter the git log</a> by author, message and path, and
-show the git history of a folder from the file tree.</li>
-<li><a href="review.html#git-log">Undo last commit</a> takes it off the branch and leaves
-its changes staged, with its message back in the commit box.</li>
-<li><a href="review.html#git-log">Compare the working tree</a> with a branch or commit, as
-a list of the files that differ.</li>
-<li><a href="review.html#stash">Stash</a> only some files, and apply a stash to a new
-branch made where it was stashed.</li>
-<li><a href="review.html#ignore-files">Add to .gitignore</a> from the file tree or Changes.</li>
-<li><a href="review.html#patches">Copy changes as a patch</a>, and apply a patch from the
-clipboard or a .patch file after seeing which files it changes.</li>
-<li><a href="review.html#bisect">Bisect</a> finds the commit that brought in a fault, with
-each commit marked by hand.</li>
+<li><a href="editor.html#arranging-panes">Files, Sessions, Changes, Review, Structure, Team, the terminal, Problems,
+Tests, Debug, Search, Replace in files, Settings, Worktrees and Run
+configurations can each sit at the left, right or bottom, in the editor as a
+tab, or in a floating window</a>.</li>
+<li>Drag a pane by its head, with the place it would land highlighted, or use
+Move to in its Options menu, or the &quot;Move ... to ...&quot; commands in Search.</li>
+<li>Two panes share a side or the bottom, split by a line that resizes them. A
+moved pane keeps its state, such as a terminal's output.</li>
+<li>A pane's stripe button follows it to the side it is on.</li>
+<li>Each device keeps its layout. Reset layout, in a pane's Options, Search and
+Settings, puts the panes back.</li>
+<li>Search as a pane stays open after a result is picked and keeps its query.
+Ctrl+P and Shift twice still open it as a popup.</li>
 </ul>
-<h2 id="files">Files</h2>
+<h2 id="getting-started">Getting started</h2>
 <ul>
-<li><a href="editor.html#the-file-tree">Moving or renaming</a> a file or folder shows the
-language servers' edits, such as imports, first, then saves them and
-makes the move. Drag a row onto a folder, use Move to..., or use Rename
-file... on an editor tab.</li>
-<li>The file tree has Copy, Paste and Duplicate (Ctrl+C, Ctrl+V and Ctrl+D,
-Cmd on a Mac), and New file from a template.</li>
+<li><a href="first-run.html#try-it">Choose folder...</a>, beside the folder path, picks a
+project folder instead of typing it. The desktop app opens the system's
+folder dialog. A browser, a remote window and the phone list the computer's
+folders, starting at your home folder.</li>
+<li><a href="pairing.html">Pair a device</a> by scanning: Settings shows a new pairing link
+with its QR code and a countdown of its 10 minutes. While remote access is
+on, Settings, Remote and account shows the remote page's address as a QR
+code.</li>
+<li><a href="pairing.html#pairing-by-email">Pair by email</a>: a phone or browser asks for a
+link sent to the account's address, and pairs as Watch with each desktop
+that allows it. Compare the safety codes to make it an Owner at the
+computer. &quot;Allow pairing by email&quot; is on by default; turn it off in
+Settings, Devices, or with <code>flockdeck remote email-pairing off</code>.</li>
+<li><code>flockdeck remote join-code</code> makes a <a href="pairing.html#desktops-on-your-account">join
+code</a> for another desktop, with its QR
+code, from the command line.</li>
+<li>A <a href="sessions.html#start-a-session">new session</a> in a new worktree starts with
+its branch named <code>session-1</code>, or the next number no branch has, so Start
+session works straight away. The phone's Start does the same.</li>
+<li>The first screen takes <code>~</code> for your home folder in a typed path, lists the
+projects closed most recently, and shows Sign in to Claude until Claude Code
+on the computer is signed in.</li>
+<li>Clearer messages when <a href="first-run.html#claude-was-not-found">Claude Code is
+missing</a>, when <a href="first-run.html#a-host-is-already-running">a host is already
+running</a>, and when <a href="first-run.html#the-port-is-taken">the port is
+taken</a>, each with what to do next.</li>
 </ul>
-<h2 id="tests-and-running">Tests and running</h2>
+<h2 id="terminal-navigation-and-settings">Terminal, navigation and Settings</h2>
 <ul>
-<li><a href="editor.html#run-configurations">Run configurations</a> lists the checkout's
-package.json scripts, each added with one click.</li>
-<li>The <a href="editor.html#running-tests">test runner</a> runs node --test and vitest as
-well as go test.</li>
-<li>Coverage, for go test and vitest, marks each line the tests ran, partly
-ran or missed, and lists each package's and file's share of statements
-covered.</li>
+<li><a href="keys.html#menus">Ctrl+click</a> (Cmd+click on a Mac) in a terminal opens a web
+address in a new browser tab, and a file path such as <code>src/app.ts:12:5</code> in
+the editor at that line and column. A session's terminal looks in the
+session's checkout first. An address or path the terminal wrapped over rows
+opens whole.</li>
+<li><a href="editor.html#go-to-line">Go to line</a>: Ctrl+G (Cmd+L on a Mac) in the desktop
+app, the line and column in the status bar, or &quot;Go to line&quot; in Search open
+Search ready for a line number.</li>
+<li><a href="settings.html">Settings</a> has a search, which narrows its sections to those
+with a matching setting and names the settings that match.</li>
+<li><a href="keys.html">F6 and Shift+F6</a> move the focus between the toolbar, the stripes,
+the panes, the editor, floating panes and the status bar, and back to where
+it was in each.</li>
+<li>Esc in a pane outside the editor puts the focus back in the editor.</li>
+<li>The Notifications dialog, from the status bar, lists the last 30 notices
+with their times. One about a session opens that session.</li>
+<li>The session header's &quot;Press Esc&quot; is now Interrupt, and its tooltip says it
+stops Claude's turn.</li>
+<li>Two open files with the same name show their folders in their tabs, and a
+file tab shows its path on hover.</li>
+<li>A window with a mouse keeps the desk layout however narrow it is, such as a
+1280 by 720 screen at 200% zoom.</li>
 </ul>
 <h2 id="editor">Editor</h2>
 <ul>
-<li><a href="editor.html#optimize-imports">Optimize imports</a> (Ctrl+Alt+O, or
-Ctrl+Shift+O on a Mac) sorts the file's imports and removes unused ones.</li>
-<li><a href="editor.html#reformat-code">Format on save</a>, set for each project.</li>
-<li><a href="editor.html#lines-and-selections">Extend selection</a> (Alt+Shift+Right, or
-Option+Up on a Mac) steps through the pieces of code the language server
-names.</li>
-<li><a href="editor.html#bookmarks">Bookmarks</a> take a mnemonic, a digit or letter
-(Alt+Shift+F2, or Cmd+Option+F2 on a Mac), and a Bookmarks view in the
-dock lists them.</li>
+<li><a href="editor.html#tabs-and-splits">Tabs can be pinned</a>. A pinned tab comes first in
+its group, has no close button, and stays when the others close. A tab's
+menu also has Close all, Close tabs to the right and Close unmodified tabs.</li>
+<li>Unsplit puts a group's tabs into the group beside it, and Unsplit all makes
+one group of them all.</li>
+<li>Select in Files, Alt+F1 (Cmd+Option+F1 on a Mac), shows the file in Files
+with its folders opened.</li>
+<li>Copy reference copies the file's path and the caret's line, such as
+<code>src/app.ts:12</code>, or the lines selected. Copy path is in the editor's and a
+file tab's menus.</li>
+<li>Completion shows the chosen item's documentation beside the list.</li>
+<li>The <a href="editor.html#todo">TODO view</a> lists the items of the whole project, the
+current file or the changed files.</li>
+<li><a href="language-servers.html#quick-fixes-signatures-and-inlay-hints">Refactor This</a>,
+Ctrl+Alt+Shift+T (Ctrl+T on a Mac), lists the language server's refactorings
+of the selection or at the caret, such as extract or inline.</li>
+<li><a href="editor.html#surround-with">Surround with</a>, Alt+Shift+T (Cmd+Option+T), wraps
+the selection or the caret's line in if, for, try, with or a block,
+depending on the language, or in brackets or quotes.</li>
+<li>Ctrl+/ (Cmd+/) comments or uncomments lines, and Ctrl+Shift+/ (Cmd+Option+/)
+puts a block comment round the selection or takes it away.</li>
+<li>Ctrl+Shift+J <a href="editor.html#lines-and-selections">joins lines</a>, and Ctrl+Shift+U
+(Cmd+Shift+U) toggles the case of a word or the selection. Both are in the
+editor's menu too.</li>
+<li>Paste from history, Ctrl+Shift+V (Cmd+Shift+V), lists the last 20 texts
+copied or cut in the editor and pastes the one you pick.</li>
+<li><a href="editor.html#find-in-files">Find in files</a> has a key, Ctrl+Shift+F
+(Cmd+Shift+F on a Mac), and searches for the selected text when that is on
+one line. Find in folder..., on a folder in the file tree, searches only
+that folder.</li>
+<li><a href="editor.html#replace-in-files">Replace in files</a> has Undo replace, which puts
+each file back as it was just before. A file written since is left alone,
+and the notice says which.</li>
+<li>The file mask of Find and Replace in files reads character classes such as
+<code>[0-9]</code> and <code>[!0-9]</code>.</li>
+<li>Settings opens with Ctrl+, (Cmd+, on a Mac).</li>
 </ul>
-<h2 id="phone-and-touch-screens">Phone and touch screens</h2>
+<h2 id="running-and-testing">Running and testing</h2>
 <ul>
-<li>The <a href="phone.html">phone's</a> Review has Push... and Branches..., and says how
-Pull goes in the project.</li>
-<li>On a tablet or other touch screen, everything you tap in the full IDE is
-44 pixels, and a <a href="keys.html#menus">long press</a> opens the menus on an iPhone
-or iPad too.</li>
+<li>The <a href="editor.html#running-tests">test runner</a> runs pytest. A pytest or <code>python -m pytest</code> configuration lists its tests by file, class and test, with each
+failure's output, and Rerun and Rerun failed run tests by their node ids.</li>
+<li>Run marks in the gutter: <code>func main</code> in a Go program runs or debugs it,
+making a run configuration on the first click if there is none. Each test in
+a node --test, vitest or pytest file runs alone. Ctrl+Shift+F10
+(Ctrl+Shift+R on a Mac) runs the test the caret is in.</li>
+</ul>
+<h2 id="projects">Projects</h2>
+<ul>
+<li>The Projects tab lists the ten projects closed most recently, with Reopen,
+and the notice after Close has Undo. Reopening a folder brings back its
+sessions.</li>
+</ul>
+<h2 id="faster-over-the-relay">Faster over the relay</h2>
+<ul>
+<li>The phone and the remote client send their first reads together. On a link
+with 150 ms round trips, a project's changes show 0.5 s after opening
+instead of 2.2 s.</li>
+<li>A reconnect sends only what changed. With 10,000 changed files it takes 1.6
+KB instead of 680 KB, and with 20 open files of 50 KB, 8 KB instead of 1 MB.
+One more change to a large status takes 238 bytes.</li>
+<li>Review on the phone reads eight diffs at a time: 20 changed files take 0.3 s
+instead of 3.1 s on the same link. Its merge cards read counts only, 367
+bytes instead of 560 KB.</li>
+<li>The remote client starts loading its channel code as the page opens, two
+round trips sooner, and the phone fetches 62 KB before its first screen
+instead of 86 KB.</li>
+<li>After a relay restart, the host tries again every 0.5 to 1.5 s for about a
+minute. Phones and browsers spread their first tries and wait less between
+them: after a 3 second outage a device is back 0.8 s after the relay on
+average, instead of 2.3 s.</li>
+</ul>
+<h2 id="faster-on-the-computer">Faster on the computer</h2>
+<ul>
+<li>The file tree and Changes draw only the rows in sight, so a folder of 10,000
+files opens in about a tenth of a second instead of nearly two. Typing a
+name still reaches every row.</li>
+<li>Listing a large checkout is eight times faster: 20,000 files take 0.33 s on
+Windows instead of 2.6 s. The command box, search and status gain from it.</li>
+<li>The host answers sooner after it starts: it reads a long local history and
+clears old image uploads once it can answer, and the desktop window finds
+the host it started about 80 ms sooner.</li>
+<li>With Structure open, typing no longer redraws it for each key.</li>
+<li>The host does less for each chunk of a session's output and for its check of
+branches every 2 seconds.</li>
+</ul>
+<h2 id="phone-and-watch-devices">Phone and Watch devices</h2>
+<ul>
+<li>A Watch device no longer sees buttons and menu items it can't use. Where it
+is told what it can't do, it reads &quot;Only an owner device can do this&quot;.</li>
+<li>The <a href="phone.html">phone</a> uses the desk's words: Start session, New session when
+there are none, &quot;No changes in&quot; a branch, and Commit with the number of
+files.</li>
+<li>The phone keeps its layout and the open screen when turned on its side, and
+its Sessions tab counts the sessions waiting for an answer.</li>
+<li>On an iPhone, the field you type in stays above the screen keyboard, and the
+tab bar and terminal tools make room while you type.</li>
+<li>Notices on the phone are as wide as the screen, just above the tab bar, and
+More lists the recent ones.</li>
+<li>On the phone, and on any touch screen, a tap opens a web address or a file
+path in a terminal. On the phone the file opens on Files, at its line. The
+phone terminal's tools have Interrupt.</li>
+<li>Open the full IDE on the phone has a way back: Phone layout, in the status
+bar.</li>
+<li>The phone's status line says &quot;this computer&quot; for a page opened on the host's
+own computer.</li>
+<li>A phone or browser paired with a desktop whose Flockdeck Remote trial or
+subscription has ended <a href="pairing.html#when-the-trial-or-subscription-ends">says
+so</a>, and to subscribe in
+Flockdeck on the desktop under Settings &gt; Remote and account. It connects by
+itself once you have.</li>
+<li>The remote page says what it is for, calls each machine a desktop, and says
+how to pair one from Settings. Settings and <code>flockdeck remote</code> call each
+machine on the Remote account a desktop too.</li>
+<li>After the host starts again, a phone page with the old access token asks for
+the new address, as the desk's window does.</li>
+</ul>
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+<li>A screen reader hears a session's state as it changes, and the toolbar's
+project and branch pickers say what they are and that they open a menu.</li>
+<li>The editor's menus are named for what they list, and every menu takes Home
+and End.</li>
+<li>A disabled button stays in the Tab order, and a screen reader reads why it
+is disabled.</li>
+<li>Close and Reopen in Projects leave the focus on the nearest control, and
+each row's buttons name the project.</li>
+<li>The file tree's note on a folder listed only in part is a tree item, and
+says Search finds the other entries. A conflict's buttons say &quot;for conflict
+N&quot;, as the page counts them.</li>
 </ul>
 <h2 id="fixes">Fixes</h2>
 <ul>
-<li>Pasting more than about 1 MB into a terminal no longer drops the
-connection. The terminal says the paste is too large.</li>
-<li>A terminal no longer shows some of its output twice after the connection
-is replaced, and two windows resizing one terminal at once both end with
-its real size.</li>
-<li>Typing in the merge editor's result keeps the file's line endings.</li>
-<li>Merging a session's branch is held back when the project folder has an
-untracked file the branch adds, so an ignored file such as a .env is not
-replaced.</li>
-<li>Replace in files keeps each file it changes in local history.</li>
-<li>A file whose read ends short is not opened for editing, so it cannot be
-saved over the whole file.</li>
-<li>When local history is full, a file saved again and again no longer
-pushes out the two newest versions of other files.</li>
-<li>Removing a worktree names the ignored files it deletes, and deleting a
-branch says how to restore it.</li>
-<li>A full disk is reported as such, and a local history version or audit
-entry written while it was full no longer hides the next one.</li>
-<li>The notice that a session is waiting goes when the session ends, and on
-the phone, what you type while a prompt is being sent stays in the field.</li>
-<li>A window watching a folder of more than 20,000 files, such as
-node_modules, no longer rereads it every second.</li>
-</ul>
-<h2 id="also">Also</h2>
-<ul>
-<li>The Bookmarks view and a folder comparison's file list are each one Tab
-stop, with the arrow keys inside. A line the tests missed has a dashed
-coverage bar, so it isn't told apart by colour alone. Screen readers
-hear each bisect step, the coverage when a run ends, and how many
-commits a git log filter matches.</li>
+<li>Replace in files no longer sends its replace, or its undo, to another
+project or worktree when the window moves there with the preview open.</li>
+<li>A run mark in a file opened from another worktree runs there, not in the
+window's worktree. A renamed file's run marks follow its new name straight
+away.</li>
+<li>A dialog or Search opened while a pane floats shows above that pane.</li>
+<li>An action in Search that opens Search again, such as Find in files, shows
+its own filter and query.</li>
+<li>A session that ended with no terminal offers Resume once.</li>
+<li>A project whose folder was moved or deleted <a href="troubleshooting.html">says so</a> in
+the file tree, with what to do.</li>
+<li>The desktop app in a release has no developer tools and no webview
+right-click menu, and ignores a development server's address.</li>
+<li>A test file or pytest id picked to run again is refused when it could read
+as an option.</li>
+<li>Start a team no longer shows &quot;No role can start helpers&quot; for a moment while
+the roles load.</li>
+<li>The Windows uninstaller removes the sign-in start.</li>
 </ul>
 <p>The full list is in
 <a href="https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md">the changes file</a>.</p>
 
+    <nav class="docs-pager" aria-label="Previous and next pages">
+      <a class="prev" href="/ide/troubleshooting.html"><span class="eyebrow">Previous</span> Troubleshooting</a>
+      
+    </nav>
   </article>
 </main>
 

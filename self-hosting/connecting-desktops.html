@@ -16,8 +16,9 @@
 <meta property="og:url" content="https://docs.flockdeck.ai/self-hosting/connecting-desktops.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/self-hosting/connecting-desktops.html">
-<link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.css">
+<link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.48befb5e5f.css">
+<script src="/search.b65337ffbc.js" defer></script>
 
 </head>
 <body>
@@ -32,6 +33,14 @@
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
+  
+  <div class="search" role="search" data-index="/search.54c8c46aea.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
 </header>
 
 
@@ -44,6 +53,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
       <li><a href="/ide/phone.html">Phone</a></li>
@@ -54,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.10</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.12</a></li>
       
     </ol>
   </div>
@@ -121,9 +131,10 @@ in the command's environment, or under &quot;Invite (optional)&quot; in Settings
 <h2 id="a-second-computer-on-the-same-account">A second computer on the same account</h2>
 <p>A plain <code>flockdeck remote enable</code> on a second computer creates a separate
 account. To add it to an existing account, make a join code on the first
-computer: Settings, &quot;Remote and account&quot;, &quot;Join code for another computer&quot;,
-Create code. On the second computer, enter the code under &quot;Join code from
-another computer&quot;, or set <code>FLOCKDECK_REMOTE_JOIN</code> for the <code>enable</code> command.
+computer: Settings, &quot;Remote and account&quot;, &quot;Join code for another desktop&quot;,
+Create code, or run <code>flockdeck remote join-code</code>. On the second computer,
+enter the code under &quot;Join code from another desktop&quot;, or set
+<code>FLOCKDECK_REMOTE_JOIN</code> for the <code>enable</code> command.
 Joining needs no invite and works with <code>-registration closed</code>. A join fails
 once the account has <code>-max-hosts</code> computers.</p>
 <p><code>flockdeck remote desktops</code> lists the computers on the account, and
@@ -145,6 +156,10 @@ again. To go back to the shared relay:</p>
 <p>Settings, &quot;Remote and account&quot; shows the relay, and <code>flockdeck remote status</code>
 prints it.</p>
 
+    <nav class="docs-pager" aria-label="Previous and next pages">
+      <a class="prev" href="/self-hosting/admin-and-invites.html"><span class="eyebrow">Previous</span> Admin and invites</a>
+      <a class="next" href="/self-hosting/security-and-privacy.html"><span class="eyebrow">Next</span> Security and privacy</a>
+    </nav>
   </article>
 </main>
 

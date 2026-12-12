@@ -16,8 +16,9 @@
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/review.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/review.html">
-<link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.css">
+<link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.48befb5e5f.css">
+<script src="/search.b65337ffbc.js" defer></script>
 
 </head>
 <body>
@@ -32,6 +33,14 @@
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
+  
+  <div class="search" role="search" data-index="/search.54c8c46aea.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
 </header>
 
 
@@ -44,6 +53,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
       <li><a href="/ide/phone.html">Phone</a></li>
@@ -54,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.10</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.12</a></li>
       
     </ol>
   </div>
@@ -86,6 +96,54 @@ commit box and Fetch, Pull and Push. Review shows a worktree's checks, its
 diff against the branch it merges into, and the merge. This page covers
 reading history, branches, comparing, committing, stashing, reverting, and
 sending review comments to a session.</p>
+<h2 id="projects-with-several-repositories">Projects with several repositories</h2>
+<p>A project folder can be one git repository or hold several, such as a folder
+of related clones opened as one project. Flockdeck looks for repositories up to
+three folders down. It skips hidden folders, package and build folders such as
+<code>node_modules</code>, <code>vendor</code> and <code>dist</code>, linked worktrees and submodules, and
+notices a repository cloned in or removed within 15 seconds. Files, search and
+the editor cover the whole folder, and files outside every repository are
+there too.</p>
+<p>Changes shows every repository at once, each in a group with its branch and
+how far it is ahead or behind. The repository of the file open comes first,
+then those changed most recently, and each group appears as soon as its
+status is read. After that, a group is read again only when something changes
+in its repository. Click a repository's name to close its group; a closed
+group is not read until it is opened again. Its menu has &quot;Show only this
+repository&quot;, Git log and Review.</p>
+<p>One commit message serves them all: Commit takes the checked files of each
+repository and makes one commit in each, with the same message, and says how
+many it commits to, as &quot;Commit to 2 repositories&quot;. Fetch fetches every
+repository, and Pull and Push act on each repository with commits to pull or
+push, naming how many.</p>
+<p>The Repository list in the header of Changes picks one repository instead.
+Changes then works as in a project of one, with Amend, Stash, Branches and the
+Push dialog, for that repository.</p>
+<p>Elsewhere git works on one repository at a time:</p>
+<ul>
+<li>Branches, the Push dialog and Stashes act on the repository picked, or the
+one that holds the file open.</li>
+<li>The git log, blame, the changed-line marks, Compare with a branch or commit,
+and the history of selected lines read the file's own repository. A file in
+no repository has local history only.</li>
+<li>New worktree, on the Worktrees page, and New session, for a session in a new
+worktree, have a Repository field, which starts at the repository of the
+file open. The worktree is made next to that repository, inside the project
+folder.</li>
+<li>Worktrees lists every repository's worktrees. Review, the merge card, the
+merge order, rebasing and the conflict forecast compare each branch with its
+own repository's checkout.</li>
+<li>Search, Replace in files and local history follow each repository's
+<code>.gitignore</code>.</li>
+<li>Language servers get each repository as a workspace folder, so each Go
+module or package is its own. Run configurations offer the <code>package.json</code>
+scripts of every repository, each to run in its folder.</li>
+<li>On the phone, Review groups the changes of every repository in the same
+way, with the same Repository list, and Start asks which repository a new
+worktree is of.</li>
+</ul>
+<p>A project folder that is itself a repository has no Repository list, and
+works as it always has.</p>
 <h2 id="git-log">Git log</h2>
 <p>Git log, next to Review under the commit box in Changes, lists the commits of
 the open checkout. &quot;Show git history&quot; in a worktree's menu lists that
@@ -95,7 +153,13 @@ log follows it through renames.</p>
 <p>Branch, above the commits, picks whose commits to list: &quot;This checkout&quot;, or
 one of the project's local branches, the one with the newest commit first. A branch's log
 opens as its own tab, named after the branch. A file's log keeps to that
-file on the branch you pick. A Watch device can pick a branch too.</p>
+file on the branch you pick. A Watch device can pick a branch too. A branch
+made or deleted while the log is open shows in the list straight away.</p>
+<p>Git reads a short name by its own order, so a branch named like a commit's
+short id, or a tag and a branch with one name, could mean two things. When a
+name the window sends could, Flockdeck refuses it and names both readings,
+instead of acting on whichever git takes first. Pick it from a list, or name it
+in full, such as refs/heads/fix.</p>
 <p>Each row has the commit's subject, author, date and short id. When the host saw
 a session make the commit, &quot;by&quot; and the session's name follow the author. Load
 more shows the next 100 commits. The menu on a row has Show commit, Copy
@@ -215,6 +279,18 @@ while a conflict marker is left. &quot;Take yours whole...&quot; and &quot;Take 
 whole...&quot; resolve the file with one side as it was before; the other side's
 changes to the file are dropped, including those git merged without a
 conflict.</p>
+<p>A file that has no text to merge shows buttons in place of the panes. That is
+a file one side deleted and the other changed, a file that is not text or is
+too large to show, or a submodule that both sides moved to different commits.
+Keep yours keeps your side, or your commit for a submodule, and Keep theirs
+keeps theirs. Each shows only where that side still has the file. For a file,
+Delete the file is there too.</p>
+<p>On the <a href="phone.html">phone</a>, Resolve conflict on a conflicted file in Review opens
+it, and so does a merge that stops on a conflict. In place of the merge editor,
+each block shows its sides one under another, each with Keep, and Keep both
+below them. Take whole and Apply work as on the computer, and so do the
+buttons for a file with no text to merge. To edit the result by hand, or to
+resolve a block whose sides git wrote unclearly, use a computer.</p>
 <p>Resolve each file, then:</p>
 <ul>
 <li>for a merge, a cherry-pick or a revert, commit as usual: every staged file
@@ -370,6 +446,58 @@ commit lands first, the amend is refused, so the wrong commit is never
 replaced.</p>
 <p>&quot;Recent messages&quot; lists the last 20 messages committed in the project, by
 their first line. Pick one to put it back in the box.</p>
+<h2 id="review-an-agents-branch">Review an agent's branch</h2>
+<p>Review shows the diff of a worktree's branch against the branch it merges
+into, file by file.</p>
+<p>Each file shows its name, with the old one for a rename, and the lines added
+and removed. Every file is listed, up to 1000. When the whole diff is larger
+than the window reads at once, about 256 KB, the files past that point show
+&quot;Too large to show here.&quot; with Open it in Compare, which opens the file as the
+branch it merges into has it beside the worktree's copy. On the phone it opens
+in one column, as Compare with branch... does there.</p>
+<p>Under the branch's commits, &quot;Not committed yet&quot; shows the agent's changes to
+tracked files that it has not committed, against the branch's last commit.
+They show for reading only: they may change at any moment, so they cannot be
+marked viewed, commented on or undone. If the worktree's git settings would
+run a program to read its files, such as a filter's clean command, the group
+names the setting instead of showing the changes.</p>
+<h3 id="viewed-files">Viewed files</h3>
+<p>Tick Viewed on a file once you have read it. The file folds away, and the top
+of the diff counts &quot;3 of 8 files viewed&quot;. The mark lasts until the agent
+changes that file again, so a file that comes back unfolded has new changes.
+Marks are kept on this device, at most 500 for a worktree, and go when the
+worktree is removed.</p>
+<h3 id="undo-one-change">Undo one change</h3>
+<p>Each change in the branch diff has &quot;Undo this change...&quot;. Confirmed, it puts
+those lines back as the branch it merges into has them, in the file in the
+agent's worktree. The result is an uncommitted change there, which the agent
+sees in git status, and local history keeps the file as it was. Commit it in
+the worktree or tell the session. While a session is running in the worktree,
+Flockdeck asks a second time: the session may still hold the old text and
+write it back on its next save, so pausing it first is safer.</p>
+<p>The change is refused, and the dialog says why, when:</p>
+<ul>
+<li>the branch has moved on, or the file differs from the diff shown: look at
+the diff again;</li>
+<li>the file has uncommitted changes in the worktree: commit or revert them
+first;</li>
+<li>the lines no longer come out of the file cleanly;</li>
+<li>the change is to a symbolic link or a submodule.</li>
+</ul>
+<p>Undoing a change needs an Owner device.</p>
+<h2 id="what-a-session-did-on-its-branch">What a session did on its branch</h2>
+<p>&quot;What it did on its branch&quot;, in a session's menu, opens a tab with the work on
+the session's branch that the project folder's branch does not have yet:</p>
+<ul>
+<li>its commits, newest first, the last 20 of them;</li>
+<li>each file it changed, with the lines added and removed;</li>
+<li>how the checks went on the branch's latest commit, or which commit they ran on
+when it is an earlier one.</li>
+</ul>
+<p>Branch diff opens the whole diff under Review, and Merge... opens the merge
+beside it. A session in another project switches the window to that project
+first. A Watch device sees the summary, but not Branch diff or Merge..., which
+need an Owner device.</p>
 <h2 id="comments-for-a-session">Comments for a session</h2>
 <p>Review the diff the way you would review a colleague's, then hand the comments
 to the Claude session working in that worktree. This works in the branch diff
@@ -385,14 +513,24 @@ session's name. When more than one session works in the worktree, choose
 one first.</li>
 </ol>
 <p>The session gets every draft of the worktree as one prompt: each file and line,
-the lines quoted, then your comment. The drafts are then deleted. Sending waits
-while the session is starting, or asking you something: answer it first.</p>
-<p>Drafts are kept by the host, so the desk and the phone show the same ones, and
-closing the window loses none. When lines change after you comment on them,
-the comment is listed above the diff as outdated, and the prompt says those
-lines have changed. Removing the worktree deletes its drafts. Comments need an
-Owner device.</p>
+the lines quoted, then your comment. Sending waits while the session is
+starting, or asking you something: answer it first.</p>
+<p>Only drafts are sent. A sent comment stays on its lines, marked &quot;Sent to&quot; the
+session with the time, and can no longer be edited. Press Resolve once the
+session has dealt with it, or Reopen to open it again. The bar above the diff
+counts the sent comments still open beside the drafts. When a worktree has as
+many comments as the host keeps, a new draft takes the place of the oldest
+resolved one.</p>
+<p>Comments are kept by the host, so the desk and the phone show the same ones, and
+closing the window loses none. When lines change after you comment on them, the
+comment is listed above the diff as outdated, and the prompt says those lines
+have changed. Removing the worktree deletes its comments. Comments need an Owner
+device.</p>
 
+    <nav class="docs-pager" aria-label="Previous and next pages">
+      <a class="prev" href="/ide/editor.html"><span class="eyebrow">Previous</span> Editing</a>
+      <a class="next" href="/ide/language-servers.html"><span class="eyebrow">Next</span> Language servers</a>
+    </nav>
   </article>
 </main>
 

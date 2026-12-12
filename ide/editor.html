@@ -16,8 +16,9 @@
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/editor.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/editor.html">
-<link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.css">
+<link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.48befb5e5f.css">
+<script src="/search.b65337ffbc.js" defer></script>
 
 </head>
 <body>
@@ -32,6 +33,14 @@
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
+  
+  <div class="search" role="search" data-index="/search.54c8c46aea.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
 </header>
 
 
@@ -44,6 +53,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
       <li><a href="/ide/phone.html">Phone</a></li>
@@ -54,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.10</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.12</a></li>
       
     </ol>
   </div>
@@ -84,6 +94,39 @@
 <p class="doc-lede">Click a file in the tree, or find it with Ctrl+P, to open it in a tab. Errors,
 hover, go to definition and the other code features come from
 <a href="language-servers.html">language servers</a>. <a href="keys.html">Keys</a> lists every key.</p>
+<h2 id="arranging-panes">Arranging panes</h2>
+<p>Files, Sessions, Changes, Review, Structure, Team, the terminal, Problems,
+Tests, Debug, Search, Replace in files, Settings, Worktrees and Run
+configurations are panes. Each can sit at the left, the right or the
+bottom of the window, in the editor as a tab, or float over the window.</p>
+<ul>
+<li>Drag a pane by its head. While you drag, the place it would land is
+highlighted: the top or bottom half of the left or right side, the left
+or right half of the bottom, or the editor. Esc cancels the drag.</li>
+<li>Two panes in the same side or the bottom share it, one above the other
+at a side and side by side at the bottom. Drag the line between them to
+change their shares, and the area's edge to change its size.
+Double-click either to go back to the default.</li>
+<li>Each pane's head has Options (⋮), with Move to for each place, including
+Float, then Hide and Reset layout. The same moves are in Search, such as
+&quot;Move Terminal to Bottom right&quot;.</li>
+<li>A floating pane moves by its head and resizes from its lower right
+corner.</li>
+</ul>
+<p>A pane keeps what it shows when it moves: a terminal keeps its output, and
+lists keep their scroll position. Its stripe button and key open it
+wherever it is, with the focus in it. The button follows the pane: a pane
+at the right has its button in a stripe at the right edge of the window,
+and one at the bottom has its button at the foot of the stripe on that
+side.</p>
+<p>Search opens as a popup with Ctrl+P or Shift twice. As a pane, from its
+stripe button or Move to, it stays open after you pick a result and keeps
+what you typed. Replace in files opens in its pane wherever that is, with
+the search it was opened from.</p>
+<p>Each device keeps its own layout, which is there the next time Flockdeck
+opens. Reset layout, in a pane's Options, in Search, and in Settings under
+General, puts every pane back where it started. The phone keeps its own
+layout.</p>
 <h2 id="the-file-tree">The file tree</h2>
 <p>The menu on a file or folder in the tree has New file, New file from a
 template, New folder, Copy, Paste, Duplicate, Rename and Delete. On a row,
@@ -101,6 +144,22 @@ Those files are saved first, then the move is made. A file with unsaved
 edits cannot be moved until they are saved.</p>
 <p>&quot;Rename file...&quot; on an editor tab's menu renames that file in its folder the
 same way, and the tab follows it.</p>
+<p>Select in Files (Alt+F1, or Cmd+Option+F1 on a Mac) shows the file on screen
+in the tree, with its folders opened and its row selected. It is also in the
+editor's menu, the file tab's menu and Search.</p>
+<h2 id="tabs-and-splits">Tabs and splits</h2>
+<p>A tab's menu has Close, Close others, Close all, Close tabs to the right and
+Close unmodified tabs. Closing several tabs asks once about those with
+unsaved changes. Pin tab keeps a tab at the front of its group, without a
+close button, and the Close items leave it open; Unpin tab undoes it. New
+tabs open after the pinned ones, and pins are kept with the layout.</p>
+<p>Split right moves a tab into a new group beside its own. Unsplit puts the
+tabs of a group into the group beside it, and Unsplit all, with three
+groups, makes one. Search lists the same items for the tab on screen.</p>
+<p>Copy reference, in the editor's menu and in Search, copies the file's path
+and the caret's line, such as <code>src/app.ts:12</code>, or the lines selected, such
+as <code>src/app.ts:3-5</code>. Copy path, in the editor's menu, the file tab's menu
+and Search, copies the path.</p>
 <p>New file from a template starts a Go file with its package named for the
 folder, a Go test file, a TypeScript module, or one of your
 <a href="#live-templates">live templates</a>.</p>
@@ -147,12 +206,11 @@ keyboard, Ctrl+- folds the block the caret is in and Ctrl+= unfolds it. With
 Shift they fold and unfold every block. Where the language server says which
 lines fold, its blocks are used, and the syntax gives the rest.</p>
 <p>To hide the markers, turn off &quot;Fold markers beside the line numbers&quot; in
-Settings, &quot;Appearance, keys, terminal&quot;, under Editor.</p>
+Settings, General, under Editor.</p>
 <h2 id="sticky-lines-and-the-breadcrumb">Sticky lines and the breadcrumb</h2>
 <p>While you scroll through a function, class or other block, its first line
 stays at the top of the editor, up to the three innermost. Click one to go to
-it. Turn them off with &quot;Sticky lines&quot; in Settings, &quot;Appearance, keys,
-terminal&quot;, under Editor.</p>
+it. Turn them off with &quot;Sticky lines&quot; in Settings, General, under Editor.</p>
 <p>Above the editor, the breadcrumb shows the file's path, then the functions and
 types the caret is in. Click one to go to its name.</p>
 <h2 id="lines-and-selections">Lines and selections</h2>
@@ -188,6 +246,13 @@ last 20 texts you copied or cut in the editor, newest first, and pastes the
 one you choose. Flockdeck keeps them in the window's memory only, never on
 disk, so they are gone when the window closes or reloads.</li>
 </ul>
+<h2 id="go-to-line">Go to line</h2>
+<p>Type a colon and a line number in Search, such as <code>:120</code>, then Enter, to go
+to that line of the file on screen. Clicking the line and column in the
+status bar, or &quot;Go to line&quot; in Search, opens Search with the colon typed.
+In the installed app, Ctrl+G (Cmd+L on a Mac) does the same.</p>
+<p>Two open files with the same name show their folders in their tabs, and
+every file tab shows its path on hover.</p>
 <h2 id="back-forward-and-recent-places">Back, Forward and recent places</h2>
 <p>Going to a definition, a search result, a symbol, a TODO item or any other
 place in a file is a jump. Back (Alt+-, or Cmd+[ on a Mac) returns the caret
@@ -224,13 +289,13 @@ names contain the text.</p>
 <p>Go to symbol (Alt+Shift+N) searches every symbol in the checkout by name and
 opens the file at the one you pick. It is the Symbols filter of the search box.</p>
 <h2 id="reformat-code">Reformat code</h2>
-<p>Ctrl+Alt+L, or &quot;Reformat code&quot; in the editor's menu, formats the selection, or
+<p>Ctrl+Alt+L (Ctrl+Shift+L on a Mac), or &quot;Reformat code&quot; in the editor's menu, formats the selection, or
 the whole file when nothing is selected. The language server does the
 formatting, so a file with no server has no &quot;Reformat code&quot;. Some servers
 format only whole files: clear the selection first. The changes are one edit,
 which one undo takes back, and the file is left unsaved.</p>
 <p>To format every file as you save it, turn on &quot;Reformat files in ... with
-the language server when they are saved&quot; under Editor in Settings, Appearance, keys, terminal. It is kept
+the language server when they are saved&quot; under Editor in Settings, General. It is kept
 for each project, on the host, so every device saves the same way. Saving a
 changed file then formats it first. When its server cannot format it, the
 file is saved as it is, and Flockdeck says why.</p>
@@ -271,6 +336,14 @@ to the version <a href="#local-history">local history</a> kept just before the
 replace. A file written since the replace is left as it is and listed with
 the reason.</li>
 </ol>
+<p>File mask limits which files are searched, here and in a &quot;Text in files&quot;
+search. List globs separated by commas, and start one with <code>!</code> to leave those
+files out: <code>*.go, !*_test.go, !vendor/</code>. A glob without a <code>/</code> matches file
+names in any folder. One with a <code>/</code> matches the path from the checkout's root,
+and one that ends in <code>/</code> takes everything in that folder. <code>*</code> and <code>?</code> stay
+within one folder, and <code>**</code> crosses folders, as in <code>cmd/**/*.go</code>. Letter case
+does not matter. With only <code>!</code> globs, every other file is searched. Each
+project keeps its mask in the window.</p>
 <p>A file that changed after the preview is left as it is and listed with the
 reason. So is a file open in the editor with unsaved edits: save or close it,
 then preview again. If you change the search or the replacement after a
@@ -280,14 +353,16 @@ preview, preview again before replacing. Replace needs an Owner device.</p>
 XXX, grouped by file, with each line's text. Open it with the TODO button in
 the side bar, the TODO tab beside Problems, or &quot;TODO&quot; in Search (Ctrl+P). Click
 a line to open the file there. While the view is open, it updates when files
-change on disk.</p>
+change on disk. Above the list, choose Project, Current file or Changed
+files to list the items of every file, the file on screen, or the files git
+reports as changed.</p>
 <p>A word counts when it is a whole word in the same letter case, after the start
 of a comment on its line: <code>//</code>, <code>/*</code>, <code>#</code>, <code>--</code> or <code>&lt;!--</code>, or a line of a block
 comment that starts with <code>*</code>. So <code>// TODO: rename</code> is listed, while a <code>todo</code>
 in lower case, and a TODO with no comment start before it on its line, are
 not. Files that git ignores are left
 out, as they are in a text search. The view lists up to 500 items.</p>
-<p>Change the words in Settings, &quot;Appearance, keys, terminal&quot;, under TODO. Type
+<p>Change the words in Settings, General, under TODO. Type
 them separated by spaces or commas, then press Save words. Each is letters,
 digits or <code>_</code>.</p>
 <h2 id="run-configurations">Run configurations</h2>
@@ -517,11 +592,15 @@ history but cannot restore.</p>
 empty space below the files, lists the files under the folder that have
 versions kept, newest change first. A deleted file is marked &quot;(deleted)&quot;.
 Open it and restore a version to bring it back.</p>
-<p>Settings, &quot;Appearance, keys, terminal&quot;, under Local history, sets how long
+<p>Settings, General, under Local history, sets how long
 versions are kept (7 to 365 days, 30 by default) and how much space they may
 take (64 MB to 4 GB, 256 MB by default). The oldest versions go first when
 either limit is reached.</p>
 
+    <nav class="docs-pager" aria-label="Previous and next pages">
+      <a class="prev" href="/ide/phone.html"><span class="eyebrow">Previous</span> Phone</a>
+      <a class="next" href="/ide/review.html"><span class="eyebrow">Next</span> Git and review</a>
+    </nav>
   </article>
 </main>
 

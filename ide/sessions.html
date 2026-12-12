@@ -1,0 +1,286 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sessions and worktrees | Flockdeck docs</title>
+<meta name="description" content="A session is one Claude Code process, with its terminal in a tab. Flockdeck runs as many as you start, each in its own git worktree and branch unless you choose otherwise, so they don&#39;t edit each other&#39;s files. This page covers starting and following sessions, the helpers a session can start, and the Worktrees page where you review, merge and remove their branches.">
+<link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0F1418">
+<meta property="og:title" content="Sessions and worktrees | Flockdeck docs">
+<meta property="og:description" content="A session is one Claude Code process, with its terminal in a tab. Flockdeck runs as many as you start, each in its own git worktree and branch unless you choose otherwise, so they don&#39;t edit each other&#39;s files. This page covers starting and following sessions, the helpers a session can start, and the Worktrees page where you review, merge and remove their branches.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://docs.flockdeck.ai/ide/sessions.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://docs.flockdeck.ai/ide/sessions.html">
+<link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.48befb5e5f.css">
+<script src="/search.b65337ffbc.js" defer></script>
+
+</head>
+<body>
+
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="wordmark" href="/"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><circle fill="#93A1A9" cx="9" cy="5.5" r="3.3"/><circle fill="#93A1A9" cx="16" cy="10.75" r="3.3"/><circle fill="#93A1A9" cx="16" cy="21.25" r="3.3"/><circle fill="#93A1A9" cx="9" cy="26.5" r="3.3"/><circle fill="#4FD1DB" cx="23" cy="16" r="3.3"/></svg>Flockdeck <span class="tag">docs</span></a>
+  <nav aria-label="Site">
+    <a href="/ide/install.html">Using Flockdeck</a>
+    <a href="/self-hosting/overview.html">Self-hosting</a>
+    <a href="https://flockdeck.ai/">flockdeck.ai</a>
+    <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
+  </nav>
+  
+  <div class="search" role="search" data-index="/search.54c8c46aea.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
+</header>
+
+
+<main class="wrap docs-shell" id="main">
+  
+<nav class="docs-nav" aria-label="Documentation">
+  
+  <div class="docs-nav-group">
+    <p class="eyebrow">Using Flockdeck</p>
+    <ol>
+      <li><a href="/ide/install.html">Install</a></li>
+      <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/sessions.html" aria-current="page">Sessions and worktrees</a></li>
+      <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
+      <li><a href="/ide/pairing.html">Pairing and roles</a></li>
+      <li><a href="/ide/phone.html">Phone</a></li>
+      <li><a href="/ide/editor.html">Editing</a></li>
+      <li><a href="/ide/review.html">Git and review</a></li>
+      <li><a href="/ide/language-servers.html">Language servers</a></li>
+      <li><a href="/ide/keys.html">Keys</a></li>
+      <li><a href="/ide/settings.html">Settings</a></li>
+      <li><a href="/ide/security.html">Security and encryption</a></li>
+      <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.12</a></li>
+      
+    </ol>
+  </div>
+  
+  <div class="docs-nav-group">
+    <p class="eyebrow">Self-hosting</p>
+    <ol>
+      <li><a href="/self-hosting/overview.html">Self-hosting the Flockdeck relay</a></li>
+      <li><a href="/self-hosting/requirements.html">Requirements</a></li>
+      <li><a href="/self-hosting/deploying-the-relay.html">Deploying the relay</a></li>
+      <li><a href="/self-hosting/configuration.html">Configuration</a></li>
+      <li><a href="/self-hosting/storage-and-data.html">Storage and data</a></li>
+      <li><a href="/self-hosting/admin-and-invites.html">Admin and invites</a></li>
+      <li><a href="/self-hosting/connecting-desktops.html">Connecting desktops</a></li>
+      <li><a href="/self-hosting/security-and-privacy.html">Security and privacy</a></li>
+      <li><a href="/self-hosting/upgrading.html">Upgrading</a></li>
+      <li><a href="/self-hosting/troubleshooting.html">Troubleshooting</a></li>
+      
+    </ol>
+  </div>
+  
+</nav>
+
+  <article class="prose">
+    <p class="eyebrow">Using Flockdeck</p>
+<h1 id="sessions-and-worktrees">Sessions and worktrees</h1>
+<p class="doc-lede">A session is one Claude Code process, with its terminal in a tab. Flockdeck
+runs as many as you start, each in its own git worktree and branch unless you
+choose otherwise, so they don't edit each other's files. This page covers
+starting and following sessions, the helpers a session can start, and the
+Worktrees page where you review, merge and remove their branches.</p>
+<h2 id="start-a-session">Start a session</h2>
+<p>&quot;+ New session&quot;, at the top right, opens the form.</p>
+<ul>
+<li>Folder. &quot;New worktree&quot; is selected first: the session gets a new branch, in
+a folder of its own next to the project named <code>&lt;project&gt;-&lt;branch&gt;</code>. Branch
+starts as <code>session-1</code>, or the next number no branch has yet; type over it
+to use another name. The phone's Start does the same. The other choice, the project's name with
+&quot;(shared)&quot;, runs the session in the project folder itself.</li>
+<li>Name, shown on the session's tab and in the lists. Left empty, the session
+takes the start of its first message, or else its branch.</li>
+<li>Role. See <a href="#roles-and-helpers">roles and helpers</a>.</li>
+<li>Model, Permission mode and Effort. &quot;Claude's own default&quot; and &quot;Your
+setting&quot; leave them to your Claude Code settings.</li>
+<li>First message, sent to Claude as the session starts, with any images you
+attach.</li>
+</ul>
+<p>The form shows the exact <code>claude</code> command it will run. Start session, or
+Ctrl+Enter (Cmd+Enter on a Mac), starts it. Start session stays grey, and says
+why, while the branch name is empty, taken or not one git allows.</p>
+<h2 id="follow-your-sessions">Follow your sessions</h2>
+<p>Alt+2 (Cmd+Option+2 on a Mac) opens Sessions. Each row shows the session's
+state:</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>working</td>
+<td>Claude is running.</td>
+</tr>
+<tr>
+<td>waiting</td>
+<td>Claude needs your answer, to a permission request or a question. The row says what for. A question Claude asks before the session starts, such as whether to trust the folder, shows as &quot;waiting on a startup prompt&quot;.</td>
+</tr>
+<tr>
+<td>finished</td>
+<td>Claude ended its turn.</td>
+</tr>
+<tr>
+<td>exited</td>
+<td>The process has stopped.</td>
+</tr>
+</tbody>
+</table>
+<p>The status bar counts the sessions waiting, and Alt+J and Alt+K (Cmd+Option+]
+and Cmd+Option+[ on a Mac) go to the next and previous one that needs you.
+Under Notifications in Settings you can have the browser tell you when a
+session waits or finishes.</p>
+<p>Interrupt, in a session's header, sends Esc to Claude, which stops its
+turn.</p>
+<p>A row's menu has Rename, Restart (Resume once it has exited), Session info,
+&quot;What it did on its branch&quot;, Attach image, Find in terminal and End session.
+&quot;What it did on its branch&quot; shows the branch's newest commits, each file it
+changed with the lines added and removed, and how the checks went on its head,
+with the branch diff and the merge a step away. Earlier, at the top of
+Sessions, lists this project's earlier Claude Code conversations, including
+ones you had outside Flockdeck, and resumes any of them as a session.</p>
+<p>Closing the window leaves the sessions running. The sessions and helpers
+running when the host stops start again the next time it starts, whatever
+stopped it: an update, Quit Flockdeck in Settings, Ctrl+C where
+<code>flockdeck serve</code> runs, stopping its service, signing out, shutting down the
+computer or a crash. They start one at a time, each resuming its conversation
+in the permission mode it was last in, so a session can still reach its
+helpers. A session you ended, or whose Claude exited by itself, stays stopped.
+Flockdeck starts when you sign in, so after a restart of the computer the
+sessions come back on their own; see <a href="settings.html#startup">Settings</a>.</p>
+<h3 id="the-conflict-forecast">The conflict forecast</h3>
+<p>Flockdeck asks git, for each session's working tree, whether its changes would
+conflict with another session's or with the project folder's branch. A
+session that would says so on its row, here and on the phone: &quot;Predicted to
+conflict with&quot; each other session and how many files. Clicking it, or &quot;Show
+the conflict forecast&quot; in the row's menu, opens Worktrees, and the status bar
+counts the predicted conflicts. The forecast is read again after a git change,
+and at most every 10 seconds while files change.</p>
+<h2 id="roles-and-helpers">Roles and helpers</h2>
+<p>A role is a name, a model, a briefing given to each session that has the role,
+and whether it &quot;Can start helpers&quot;. Flockdeck comes with three: manager, which
+can start helpers, worker and reviewer. Change them, or add your own, under
+Roles on the Team page (Alt+5, or Cmd+Option+5 on a Mac).</p>
+<p>A session whose role can start helpers gets three tools from Flockdeck:</p>
+<ul>
+<li><code>spawn</code> starts a helper session on a task, in a worktree of its own if the
+session asks for one. Flockdeck asks you first, showing the task, worktree,
+model, role and permission mode, with Start helper and Refuse. &quot;Ask before a
+session starts a helper&quot;, in Settings, &quot;Claude and API keys&quot;, turns the
+question off. In a project folder that holds several repositories, the
+worktree is of the repository <code>spawn</code>'s <code>repo</code> names, such as <code>api</code> or
+<code>libs/shared</code>. A session in one repository's checkout gets a worktree of
+that repository. A session working in the project folder itself, when it
+names none, gets the repository of the file it changed last, and is asked
+to name one when it has changed none. The question shows the repository.</li>
+<li><code>wait</code> waits until one of its helpers finishes, needs you or exits.</li>
+<li><code>result</code> reads a helper's state, final answer, branch, commits and changed
+files.</li>
+</ul>
+<p>When a helper finishes, its final answer goes back to the session that
+started it. There is no other messaging between sessions.</p>
+<p>The Team page shows who started whom, and each finished helper's answer. To
+hand a larger piece of work to a manager, describe it under &quot;Start a team&quot; and
+press &quot;Start manager session&quot;. If no role can start helpers, the button says
+to tick &quot;Can start helpers&quot; on one under Roles.</p>
+<h2 id="usage">Usage</h2>
+<p>Usage, at the top right, lists each session's CPU and memory. Its one switch,
+&quot;Read limits from the status line&quot;, also shows each session's context, and
+either the limits of a Pro or Max sign-in or the cost on an API key, for
+sessions started after you turn it on. The cost is what Claude Code reports,
+not your bill.</p>
+<h2 id="worktrees">Worktrees</h2>
+<p>Alt+4 (Cmd+Option+4 on a Mac) opens Worktrees, a table of the project's
+folders: the project folder itself and every worktree, with its branch, the
+sessions running in it and its state, &quot;clean&quot;, &quot;merged&quot; or the number of
+changed files.</p>
+<p>Overlap names files changed in more than one worktree, and sessions sharing a
+folder, and says which of those git predicts will conflict.</p>
+<p>State also says how many commits a worktree's branch is behind the project's
+branch. At 20 or more it is marked stale. &quot;Rebase onto <branch>...&quot;, in the
+row's menu, replays the branch on top of the project's branch. It is refused
+while the worktree has uncommitted changes, and asks a second time when a
+session is running there, since its files change under the session. A rebase
+that stops on conflicts leaves them in the worktree's Changes.</p>
+<p>Merge gives each branch's place in the merge order: &quot;merges cleanly now&quot;,
+&quot;conflicts with <branch>: rebase it first&quot;, or that it merges cleanly but the
+named branches would need a rebase once it lands, with their files. Above the
+table, &quot;Can land first, breaking no other branch&quot; names the branches to merge
+first.</p>
+<p>To make a worktree without starting a session, type a branch name under the
+table and press Create worktree, or Enter. Each row has:</p>
+<ul>
+<li>Open session, for a worktree a session runs in.</li>
+<li>Review, to read the branch and merge it. See <a href="#review-a-branch">review a branch</a>.</li>
+<li>Changes, the worktree's uncommitted files.</li>
+<li>Show git history, the branch's log.</li>
+<li>Remove, which deletes the folder. For a branch that is merged, &quot;Remove with
+branch&quot; deletes the branch too, since its commits are in the project's
+branch, and &quot;Remove, keep branch&quot; leaves it. The dialog names any ignored
+files that go with the folder, since git keeps no copy of them. A worktree a
+session is using says why it is kept.</li>
+</ul>
+<p>When a worktree's folder has been deleted by hand, &quot;Prune N stale&quot;, under the
+table, drops git's record of it.</p>
+<h2 id="review-a-branch">Review a branch</h2>
+<p>Review on a worktree's row opens its branch: the commits the project's branch
+lacks and each changed file, side by side. Leave a comment on a line to send it
+to the session, as <a href="review.html#comments-for-a-session">git and review</a>
+describes.</p>
+<p>Mark a file viewed to fold it away; the mark goes once the agent changes the
+file again. The agent's uncommitted work shows in a group of its own, and a
+hunk of its committed work can be undone, which takes it back out of the file
+in its worktree as an uncommitted change the agent sees.</p>
+<p>The merge card says whether the branch can merge into the project's branch,
+and what blocks it, such as uncommitted changes in the project folder. Before
+a merge it lists where it would conflict: each region's file and line, with
+what each branch has there. It runs the project's own checks once you have
+allowed them, and counts those that passed, failed, are running and have not
+run. Merge... shows the exact
+commit and the commit it goes into before anything is merged.
+<a href="first-run.html#try-it">First run</a> walks through one merge.</p>
+
+    <nav class="docs-pager" aria-label="Previous and next pages">
+      <a class="prev" href="/ide/first-run.html"><span class="eyebrow">Previous</span> First run</a>
+      <a class="next" href="/ide/headless.html"><span class="eyebrow">Next</span> Running on a machine with no screen</a>
+    </nav>
+  </article>
+</main>
+
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Flockdeck documentation.<br>
+       <span class="foot-note">Flockdeck is free, with its source available for noncommercial use.</span></p>
+    <nav aria-label="Footer">
+      <a href="https://flockdeck.ai/">flockdeck.ai</a>
+      <a href="https://flockdeck.ai/privacy.html">Privacy</a>
+      <a href="https://flockdeck.ai/terms.html">Terms</a>
+      <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
+    </nav>
+    <div class="foot-legal">
+      <p>© 2026 Jim Wright</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

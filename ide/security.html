@@ -16,8 +16,9 @@
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/security.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/security.html">
-<link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.css">
+<link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.48befb5e5f.css">
+<script src="/search.b65337ffbc.js" defer></script>
 
 </head>
 <body>
@@ -32,6 +33,14 @@
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
+  
+  <div class="search" role="search" data-index="/search.54c8c46aea.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
 </header>
 
 
@@ -44,6 +53,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
       <li><a href="/ide/phone.html">Phone</a></li>
@@ -54,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html" aria-current="page">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.10</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.12</a></li>
       
     </ol>
   </div>
@@ -85,8 +95,14 @@
 token. It opens no port to the network.</p>
 <p>Remote devices connect through a relay. Terminal, file and git traffic is
 encrypted end to end between the device and the host. The relay sees which
-devices connect and when. A device can do nothing until its safety code has
-been compared and it has been verified; see <a href="pairing.html">pairing and roles</a>.</p>
+devices connect and when. A device paired with a link can do nothing until its safety code has
+been compared and it has been verified; see <a href="pairing.html">pairing and roles</a>.
+A device paired by an emailed link joins as Watch, which can look but not
+change anything. Compare its safety code with the one in Settings to confirm
+it, and make it an Owner at the computer to give it full control. Pairing by
+email is on by default; <code>flockdeck remote email-pairing off</code>, or the switch in
+Settings under &quot;Devices&quot;, turns it off. See
+<a href="pairing.html#pairing-by-email">pairing by email</a>.</p>
 <p>An update is installed only when the release's checksum list carries a
 signature the program already trusts.</p>
 <p>Text pasted into a terminal keeps tabs and line breaks and drops every other
@@ -99,13 +115,17 @@ under Usage, runs only the status line from your own Claude Code user
 settings, never one a project's <code>.claude</code> settings name. Blame, comparing a
 file with a branch, and listing what a helper changed run none of the
 repository's own text conversion or filter programs.</p>
-<p>Only a computer on the relay account can make a join code, remove another
+<p>Only a desktop on the relay account can make a join code, remove another
 desktop or <a href="pairing.html#deleting-the-account">delete the account</a>. A paired
 device cannot.</p>
 <p>The host removes tokens and keys from its log before writing it.</p>
 <p>If you run your own relay, <a href="/self-hosting/security-and-privacy.html">its security page</a>
 says what the relay holds and stores.</p>
 
+    <nav class="docs-pager" aria-label="Previous and next pages">
+      <a class="prev" href="/ide/settings.html"><span class="eyebrow">Previous</span> Settings</a>
+      <a class="next" href="/ide/troubleshooting.html"><span class="eyebrow">Next</span> Troubleshooting</a>
+    </nav>
   </article>
 </main>
 
