@@ -4,8 +4,8 @@ Settings is the top one of the icons at the bottom left, above Problems, TODO,
 Bookmarks, Tests, Debug, Search and the terminal. Ctrl+, (Cmd+, on a Mac) opens it too. Changes save at once. Most settings
 are the host's, the same on every device. On a Watch device those pages
 start with "You can see these settings for *computer*. Only an Owner device
-can change them." Notifications, and screen reader mode in Terminal, are each
-device's own, and a Watch device changes them too.
+can change them." Notifications, the layout, and screen reader mode in
+Terminal, are each device's own, and a Watch device changes them too.
 
 "Search settings", above the list of sections, narrows the list to the
 sections with a setting whose name has what you type, and lists each
@@ -20,6 +20,8 @@ change come first.
 
 General, Editor, Terminal, Keys and Live templates say at the top that they
 are kept for every project, and This project that it is kept for that project alone.
+On General and Terminal, Layout and Screen reader mode say they are kept on
+this device, so each device has its own.
 
 | Section | What is there |
 | --- | --- |
@@ -27,7 +29,7 @@ are kept for every project, and This project that it is kept for that project al
 | Editor | Fold markers, sticky lines and inlay hints; the [TODO](editor.md#todo) words; and where js-debug is. |
 | Terminal | The terminal's font size, cursor, scrollback and screen reader mode. |
 | Keys | The [keyboard shortcuts](keys.md). |
-| This project | For the open project, kept by the host for every device: the model for new sessions, whether to ask before a session starts a helper, whether saving a file reformats it with the language server, and whether saving a file runs the latest tests again. With no project open, it has Open a project. |
+| This project | For the open project, kept by the host for every device: the model for new sessions (Claude's own default is the model Claude Code picks for your account, or the one its own settings name, and sessions already running keep theirs), whether to ask before a session starts a helper, whether saving a file reformats it with the language server, and whether saving a file runs the latest tests again. With no project open, it has Open a project. |
 | Live templates | Your [live templates](editor.md#live-templates), and the editor's own. |
 | Claude and API keys | The Claude Code sign-in and update, and API keys. |
 | Notifications | Notices in the page and from the browser, or in the desktop app from the system, when a session waits or finishes its turn or a helper finishes, and push to paired devices. "Notifications" in the status bar also lists the last 30 notices the window showed. |
@@ -35,7 +37,7 @@ are kept for every project, and This project that it is kept for that project al
 | Devices | "Pair a device", paired devices and their roles, and whether a device can pair by email. |
 | Audit log | Changes to paired devices, and who made them. |
 | Updates | The version, "Check now", "Check once a day", "Install a version" and "Restart Flockdeck". At the computer only, under "This computer": "Detach" and "Quit Flockdeck". |
-| Help and logs | This documentation, the version, What's new, the host's log, "Check this computer" and a link to install Flockdeck on another machine. |
+| Help and logs | This documentation, the version, What's new, the host's log, with its last lines folded under "Last lines of the host log", "Check this computer" and a link to install Flockdeck on another machine. |
 
 ## Screen reader mode
 

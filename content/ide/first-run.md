@@ -198,6 +198,8 @@ It refuses an address other machines could reach.
    You can also type the full path in the box (screen readers call it
    "Folder path") and press Enter. `~` stands for your home folder, as in
    `~/code/app`. Projects you closed are listed below the box, with Reopen.
+   Connect to another machine, on the same screen, opens app.flockdeck.ai in
+   your browser.
 
    When Claude Code is not installed on the computer, or not signed in, the
    first screen says so above the box, with the fix: Install Claude Code,
@@ -206,7 +208,8 @@ It refuses an address other machines could reach.
 
    The file tree shows on the left, and files with uncommitted changes say
    "changed". The middle says "No sessions in demo" (your folder's name) with
-   New session and Resume, and what a new session gets in this folder: its
+   New session, Resume when the folder has an earlier Claude conversation,
+   and what a new session gets in this folder: its
    own branch and worktree in a git repository, a branch of the repository
    you pick in a folder of several, or the folder itself when it is not a
    repository. Until a project is open, the tool window buttons that need

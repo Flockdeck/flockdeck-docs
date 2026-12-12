@@ -86,6 +86,10 @@ answer on a question card. It is a normal update from v1.0.14.
 - A project with no sessions says what would stop the first one, such as
   Claude Code not installed or not signed in, with the fix and Check again,
   before New session is pressed.
+- A project with no sessions offers Resume only when it has an earlier
+  conversation to resume.
+- On the first screen, Connect to another machine says it opens
+  app.flockdeck.ai in your browser.
 
 ## Phone
 
@@ -191,7 +195,13 @@ answer on a question card. It is a normal update from v1.0.14.
   under its page.
 - General, Editor, Terminal, Keys and Live templates say they are kept for
   every project, and This project says it is kept for that project alone.
-  With no project open, This project has Open a project.
+  Layout and Screen reader mode say they are kept on this device, so each
+  device has its own, and General and Terminal point to them. With no
+  project open, This project has Open a project.
+- [Model for new sessions](settings.md) says what Claude's own default is,
+  and that sessions already running keep the model they started with.
+- Help and logs folds the last lines of the host log under "Last lines of
+  the host log", and reads them only once opened.
 - Updates says why when it cannot read the version, with Try again, instead of
   loading until the page is closed.
 
