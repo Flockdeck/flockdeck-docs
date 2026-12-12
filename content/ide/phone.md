@@ -16,7 +16,21 @@ each session's terminal, with pinned sessions first in each group. A session who
 with the project folder's branch, says so under its name. Branch, beside a
 session, shows what it did on its branch, as described in [git and
 review](review.md#what-a-session-did-on-its-branch), and Review there opens that
-worktree's review. Review lists the changed files by name, adding the folder when two share
+worktree's review. For a session in a worktree of its own, the Branch screen
+also has the branch's merge card, with Merge and Ask for changes.
+
+While sessions have helpers, Team sits above the list, with how many helpers
+there are and how many have finished. It lists each project's sessions that
+started helpers, with their helpers under them, each with what it is doing
+and how many files it has edited. Tap one for Open session, Branch and merge,
+which opens its Branch screen, and the answers its helpers returned. A
+helper in a worktree set has Branch and merge for each repository, such as
+Branch and merge api, each with that repository's merge card. Such a
+helper's Branch in the session list opens its first repository's branch,
+with Branch of web and so on for the others; Review there opens the
+repository shown.
+
+Review lists the changed files by name, adding the folder when two share
 a name. On Review, tap a line's number in a diff to leave a comment
 for the session, as described in [git and
 review](review.md#comments-for-a-session). Review also has Commit, Push..., Pull
@@ -133,15 +147,19 @@ the size.
 ## Notifications
 
 Settings, Notifications, has "Push to this device", which sends a notification
-to the phone when a session waits for you, finishes its turn or stops with an
-error, even while the page is closed. Choose which of the three each device
-gets, and send a test to check it works. On an iPhone, add Flockdeck to the
+to the phone when a session waits for you, finishes its turn, a helper
+finishes, or a session stops with an error, even while the page is closed.
+Choose which of the four each device gets, and send a test to check it works.
+Helper done is on unless you turn it off, also for a device that had push on
+before, and a helper finishing is also sent to a device with Finished on. On an iPhone, add Flockdeck to the
 home screen first: Safari sends notifications only to a web app opened from
 there.
 
 Each paired computer sends its own notifications, so a phone paired with
 several can have push on for some and off for others. Tapping a notification
-opens the computer that sent it. Its notifications go once you open that
+opens the computer that sent it, on the one session waiting there. With none
+waiting, it opens the Branch screen of the helper that finished in the last
+15 minutes, or Team when several did. Its notifications go once you open that
 computer and nothing there is waiting for you. Forgetting a computer on the
 phone stops its notifications.
 
