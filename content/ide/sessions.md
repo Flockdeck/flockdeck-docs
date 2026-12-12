@@ -85,9 +85,11 @@ with it, and a queued prompt is kept if the host restarts. It is dropped if the
 session starts another conversation, as after /clear. On the phone, Queue next
 to Send does the same.
 
-A row's menu has Rename, Pin session to top, Restart (Resume once Claude has
-exited), Session info, "What it did on its branch", Queue prompt, Interrupt,
-Attach image, Export transcript, Find in terminal and End session. Search
+A row's menu has Rename..., Pin session to top, Restart (Resume once Claude
+has exited), Session info, "What it did on its branch", Review its branch and
+Merge its branch... for a session in a worktree of its own, Queue prompt...,
+Interrupt, Attach image..., Export transcript, Find in terminal, "Show the
+conflict forecast" when git predicts a conflict, and End session.... Search
 (Ctrl+P) lists the same items for the session on screen. A pinned session is
 listed first in its project, here and on the phone, until you unpin it. Export transcript saves
 the conversation as a Markdown file: what you and Claude said, turn by turn,

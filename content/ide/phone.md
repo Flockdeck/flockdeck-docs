@@ -73,9 +73,9 @@ Remove... deletes the worktree's folder and says which ignored files, which git
 does not keep, go with it. For a merged branch it offers Remove with branch, or
 Remove, keep branch. These are the same confirmations as on the computer, and
 need an Owner device. Below the list, name a new branch and press Create
-worktree to make one, Prune drops git's record of worktrees whose folders
-are gone, and Remove merged removes every merged worktree nothing keeps,
-with its branch.
+worktree to make one, "Prune *N* stale..." drops git's record of worktrees
+whose folders are gone, and "Remove *N* merged..." removes every merged
+worktree nothing keeps, with its branch.
 
 Each worktree with commits to merge has a merge card on Review, and the top
 of Review says how many, such as "2 branches to merge": tap it to go to the

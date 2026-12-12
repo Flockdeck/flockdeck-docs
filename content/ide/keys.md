@@ -43,7 +43,7 @@ keys.
 | Go to line, in the desktop app | Ctrl+G | Cmd+L |
 | Next or previous region: toolbar, stripes, panes, editor, status bar | F6 or Shift+F6 | F6 or Shift+F6 |
 | Commit, from the message box | Ctrl+Enter | Cmd+Enter |
-| Start, from New session | Ctrl+Enter | Cmd+Enter |
+| Start session, from New session | Ctrl+Enter | Cmd+Enter |
 | Merge, from Confirm merge | Ctrl+Enter | Cmd+Enter |
 
 Search lists every action in this table, among them each tool window, Go to
