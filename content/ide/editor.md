@@ -83,6 +83,10 @@ unsaved changes. Pin tab keeps a tab at the front of its group, without a
 close button, and the Close items leave it open; Unpin tab undoes it. New
 tabs open after the pinned ones, and pins are kept with the layout.
 
+Reopen closed tab, on a tab's menu, brings back the tab closed last and names
+it. Search lists the last five closed tabs as Reopen and the tab's name, also
+with no tab open.
+
 Split right, or Ctrl+\\ (Cmd+\\ on a Mac), moves a tab into a new group
 beside its own. Move to the group on the left, or on the right, moves it into
 the group beside it. Unsplit puts the tabs of a group into the group beside

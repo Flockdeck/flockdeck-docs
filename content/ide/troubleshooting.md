@@ -51,6 +51,18 @@ it.
 | A phone or browser says "Flockdeck Remote's trial or subscription has ended for this account" | Subscribe in Flockdeck on the desktop, under Settings > Remote and account. The device connects again by itself. |
 | "this copy cannot be replaced" on update | Flockdeck cannot write to its own folder, as with a copy a package manager installed. Update it the way it was installed. |
 | The file tree says "... is not there any more" | The project's folder was moved or deleted. Put it back, or close the project from Projects and open it where it is now. |
+| A pairing link says "Too many tries. Wait a few minutes, then open the pairing link again." | Flockdeck Remote met a limit. Wait, then open the same link again: it may still work. |
+| A pairing link says "Could not reach Flockdeck Remote. Check that this device is online, then open the pairing link again." | Check the phone or browser's connection, then open the same link again. |
+| "This link no longer works. Check that Flockdeck is running on your desktop, then make a new link there with Pair a device or flockdeck remote pair." | The link has been used or has expired. Make a new one on the desktop. |
+| "*name* did not accept this device. To pair it, make a new link on *name* with Pair a device or flockdeck remote pair." | The desktop answered no to this device's safety code. Make a new link, and compare the codes again. |
+| "The pairing expired before *name* verified this device." | Nobody confirmed the safety code on the desktop in time. Make a new link, and confirm the code there while the device shows it. |
+| "Could not reach *name* before the pairing expired. Check that Flockdeck is running there, then go back and choose Continue pairing with *name*." | Start Flockdeck on that desktop, go back, and choose Continue pairing with *name*. |
+| "This is not the machine you paired with" | The link leads to a different computer from the one this device paired with. Nothing was sent. Make a new link on your desktop and open that one. |
+| Pairing by email says "Too many tries. Wait a few minutes, then try again." | Wait a few minutes before asking for a link or opening one. |
+| Pairing by email says "Flockdeck Remote could not do that. Try again in a few minutes." | Try again in a few minutes. |
+| Pairing by email says "Pairing by email is not available. Scan the code that Pair a device shows on your desktop instead." | Pair with the QR code from Settings, Devices, Pair a device on the desktop. |
+| Pairing by email says "This desktop did not pair. Check that Flockdeck is running on it, then ask for a new link." | Start Flockdeck on that desktop, then ask for a new link. |
+| "Flockdeck was updated since this page opened. Reload the page to open this view." | Press Reload. The page loads the new version. |
 | "Update failed" | Nothing was changed. Press "Check now" and try again. |
 | "this folder's .git file points to a network location, so Flockdeck does not run git here" | Flockdeck doesn't run git in a folder whose .git file points to a network location. Work in a checkout whose repository is on this computer. |
 | "This computer has *X* GB free. Each Claude Code session uses about *Y* MB." | Starting another session would leave less than 1.5 GB of memory free. End a session you no longer need, or close other programs, and start it again. Start anyway starts it now. "Ask before starting a session when memory is low", in Settings, General, turns the question off. |

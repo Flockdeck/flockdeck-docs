@@ -151,8 +151,10 @@ A session whose role can start helpers gets three tools from Flockdeck:
 
 - `spawn` starts a helper session on a task, in a worktree of its own if the
   session asks for one. Flockdeck asks you first, showing the task, worktree,
-  model, role and permission mode, with Start helper and Refuse. With more
-  than one waiting, it says how many more wait for an answer. "Ask before a
+  model, role and permission mode, with Start helper, Refuse and Later. With
+  more than one waiting, it says how many more wait for an answer, and has
+  Start all and Refuse all, which list the helpers and ask once. Later, or
+  Esc, leaves the helper waiting in Team; only Refuse refuses it. "Ask before a
   session starts a helper", in Settings, "This project", turns the question
   off for that project, and the question says so. In a project folder that holds several repositories,
   the worktree is of the repository `spawn`'s `repos` names, such as `api` or
@@ -185,7 +187,19 @@ for the helper's folder. "When a helper finishes", under Notifications in
 Settings, turns these notices off.
 
 The Team page shows who started whom, and each finished helper's answer.
-Its first line counts the helpers waiting, working and finished. Under each
+Its first line counts the helpers waiting, working, finished and stopped. Each
+helper waiting for an answer is listed with Start helper and Refuse, so
+several can be answered in any order, and with two or more, Start all and
+Refuse all. A helper that ended without an answer reads "stopped without an
+answer". Each answer, under the session that started the helper, has Open
+session and Review branch. When answers are waiting to be read, Send to
+*name* now gives them to that session as soon as it waits at its prompt,
+rather than at its next turn. Review finished opens the review of a finished
+helper's branch, and then Next finished opens the next, with "Reviewing 1 of
+3 finished" and the branch's name beside it. Right-click a session in Team
+for its menu: Rename, Session info, Review its branch, Merge its branch and
+the rest. In the Team tool window, a helper that has ended opens the Team
+page with it picked and what it returned. Under each
 session, three or more helpers that have ended fold into one row, such as
 "4 ended helpers"; click it to show them, and "Fold 4 ended helpers" to fold
 them again.

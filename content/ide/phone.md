@@ -36,7 +36,9 @@ While sessions have helpers, Team sits above the list, with how many helpers
 there are and how many have finished. Its Back button is at the bottom, within
 reach of your thumb. It lists each project's sessions that
 started helpers, with their helpers under them, each with what it is doing
-and how many files it has edited. Tap one for Open session, Branch and merge,
+and how many files it has edited. Each helper waiting for an answer is listed
+with Start helper and Refuse, and with two or more, Start all and Refuse all.
+Tap one for Open session, Branch and merge,
 which opens its Branch screen, and the answers its helpers returned. A
 helper in a worktree set has Branch and merge for each repository, such as
 Branch and merge api, each with that repository's merge card. Such a

@@ -69,8 +69,9 @@ with parts that can be done at once.
 
 When the session calls `spawn`, Flockdeck asks you first. The question shows
 the task, the worktree, the model, the role and the permission mode, with
-**Start helper** and **Refuse**, and says how many more helpers wait for an
-answer. "Ask before a session starts a helper", in Settings, **This project**,
+**Start helper**, **Refuse** and **Later**, and says how many more helpers
+wait for an answer. **Later**, or Esc, leaves the helper waiting in **Team**,
+where you can answer it with the others. "Ask before a session starts a helper", in Settings, **This project**,
 turns the question off for that project.
 
 Each helper works in a worktree of its own. Alt+5 (Cmd+Option+5) opens
