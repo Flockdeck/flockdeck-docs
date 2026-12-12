@@ -1,4 +1,44 @@
-# Release notes for v1.0.12
+# Release notes for v1.0.13
+
+This release fixes sessions coming back after a restart, starting at sign-in
+and pairing by email in v1.0.12. Update from v1.0.12 as usual.
+
+## Sessions
+
+- [Sessions come back](sessions.md#follow-your-sessions) once Claude Code can
+  run again. If Claude Code is missing, being updated or slow to start when
+  Flockdeck starts, the sessions wait for the next start, so after you install
+  or update it and start Flockdeck again, they all return.
+- A session that stops while Flockdeck is starting it, because you quit, sign
+  out or update, comes back the next time.
+- A helper that had not taken its first prompt yet, such as one still at
+  Claude's question about trusting a folder, gets that prompt when it starts
+  again. The session that started it hears back as it should.
+
+## Starting at sign-in
+
+- Flockdeck [starts at sign-in](first-run.md#start-at-sign-in) from wherever it
+  now is. If you move or rename its folder, the next start updates what runs
+  at sign-in.
+- On Windows, once the desktop window is installed, signing in starts
+  Flockdeck without a console window.
+- On Linux, if you turn Flockdeck off in your desktop's startup settings,
+  Settings shows "Start Flockdeck when you sign in" as off, and Flockdeck
+  leaves it off.
+- Only installed releases add themselves to what starts at sign-in. A build
+  made from the source code leaves that choice to the release you install.
+
+## Pairing
+
+- Ask for another [email link](pairing.md#pairing-by-email) and every link you
+  asked for on that phone or browser still works. Open whichever arrives
+  first.
+- If the relay can't use the email address you typed, the phone says so and
+  asks you to check it.
+- `flockdeck remote role <device> owner`, for a device paired by email, asks
+  for the answer at the terminal, where you compare its safety code.
+
+## v1.0.12
 
 A project folder can now hold several git repositories, and each works as a
 repository of its own. Sessions start again after any stop, and Flockdeck
@@ -9,7 +49,7 @@ project from a folder dialog. Everything over the relay is faster, and the
 terminal, the editor and Settings gain links, Go to line, pinned tabs and a
 search. Update from v1.0.11 as usual.
 
-## Projects with several repositories
+### Projects with several repositories
 
 - A [project folder can hold several git
   repositories](review.md#projects-with-several-repositories), such as a
@@ -31,7 +71,7 @@ search. Update from v1.0.11 as usual.
   before a helper starts names the repository.
 - The phone's Changes, Review and Start work the same way.
 
-## Sessions come back
+### Sessions come back
 
 - The [sessions](sessions.md) that were running start again the next time
   Flockdeck starts, each in its conversation, however it stopped: Quit
@@ -46,7 +86,7 @@ search. Update from v1.0.11 as usual.
 - Settings, Updates has "Quit Flockdeck" in place of "Stop every session and
   quit". The settings page "Appearance, keys, terminal" is now General.
 
-## Panes move
+### Panes move
 
 - [Files, Sessions, Changes, Review, Structure, Team, the terminal, Problems,
   Tests, Debug, Search, Replace in files, Settings, Worktrees and Run
@@ -62,7 +102,7 @@ search. Update from v1.0.11 as usual.
 - Search as a pane stays open after a result is picked and keeps its query.
   Ctrl+P and Shift twice still open it as a popup.
 
-## Getting started
+### Getting started
 
 - [Choose folder...](first-run.md#try-it), beside the folder path, picks a
   project folder instead of typing it. The desktop app opens the system's
@@ -91,7 +131,7 @@ search. Update from v1.0.11 as usual.
   running](first-run.md#a-host-is-already-running), and when [the port is
   taken](first-run.md#the-port-is-taken), each with what to do next.
 
-## Terminal, navigation and Settings
+### Terminal, navigation and Settings
 
 - [Ctrl+click](keys.md#menus) (Cmd+click on a Mac) in a terminal opens a web
   address in a new browser tab, and a file path such as `src/app.ts:12:5` in
@@ -116,7 +156,7 @@ search. Update from v1.0.11 as usual.
 - A window with a mouse keeps the desk layout however narrow it is, such as a
   1280 by 720 screen at 200% zoom.
 
-## Editor
+### Editor
 
 - [Tabs can be pinned](editor.md#tabs-and-splits). A pinned tab comes first in
   its group, has no close button, and stays when the others close. A tab's
@@ -155,7 +195,7 @@ search. Update from v1.0.11 as usual.
   `[0-9]` and `[!0-9]`.
 - Settings opens with Ctrl+, (Cmd+, on a Mac).
 
-## Running and testing
+### Running and testing
 
 - The [test runner](editor.md#running-tests) runs pytest. A pytest or `python
   -m pytest` configuration lists its tests by file, class and test, with each
@@ -165,13 +205,13 @@ search. Update from v1.0.11 as usual.
   a node --test, vitest or pytest file runs alone. Ctrl+Shift+F10
   (Ctrl+Shift+R on a Mac) runs the test the caret is in.
 
-## Projects
+### Projects
 
 - The Projects tab lists the ten projects closed most recently, with Reopen,
   and the notice after Close has Undo. Reopening a folder brings back its
   sessions.
 
-## Faster over the relay
+### Faster over the relay
 
 - The phone and the remote client send their first reads together. On a link
   with 150 ms round trips, a project's changes show 0.5 s after opening
@@ -190,7 +230,7 @@ search. Update from v1.0.11 as usual.
   them: after a 3 second outage a device is back 0.8 s after the relay on
   average, instead of 2.3 s.
 
-## Faster on the computer
+### Faster on the computer
 
 - The file tree and Changes draw only the rows in sight, so a folder of 10,000
   files opens in about a tenth of a second instead of nearly two. Typing a
@@ -204,7 +244,7 @@ search. Update from v1.0.11 as usual.
 - The host does less for each chunk of a session's output and for its check of
   branches every 2 seconds.
 
-## Phone and Watch devices
+### Phone and Watch devices
 
 - A Watch device no longer sees buttons and menu items it can't use. Where it
   is told what it can't do, it reads "Only an owner device can do this".
@@ -235,7 +275,7 @@ search. Update from v1.0.11 as usual.
 - After the host starts again, a phone page with the old access token asks for
   the new address, as the desk's window does.
 
-## Accessibility
+### Accessibility
 
 - A screen reader hears a session's state as it changes, and the toolbar's
   project and branch pickers say what they are and that they open a menu.
@@ -249,7 +289,7 @@ search. Update from v1.0.11 as usual.
   says Search finds the other entries. A conflict's buttons say "for conflict
   N", as the page counts them.
 
-## Fixes
+### Fixes
 
 - Replace in files no longer sends its replace, or its undo, to another
   project or worktree when the window moves there with the preview open.
