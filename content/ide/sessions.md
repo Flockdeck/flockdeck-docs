@@ -87,7 +87,8 @@ to Send does the same.
 
 A row's menu has Rename..., Pin session to top, Restart (Resume once Claude
 has exited), Session info, "What it did on its branch", Review its branch and
-Merge its branch... for a session in a worktree of its own, Queue prompt...,
+Merge its branch... for a session in a worktree of its own, or Review its
+changes for one in the project folder, Queue prompt...,
 Interrupt, Attach image..., Export transcript, Find in terminal, "Show the
 conflict forecast" when git predicts a conflict, and End session.... Search
 (Ctrl+P) lists the same items for the session on screen. A pinned session is

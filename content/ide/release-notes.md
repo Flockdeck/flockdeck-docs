@@ -44,6 +44,16 @@ answer on a question card. It is a normal update from v1.0.14.
   prompt.
 - In a review diff, a binary file and a rename with nothing else changed say
   so in place of lines.
+- A session in the project folder has [Review its
+  changes](review.md#review-an-agents-branch) in its menu, as one in its own
+  worktree has Review its branch, and a review opens with the focus on its
+  first change.
+- A file marked viewed that has changed since reads "Changed since viewed",
+  and the count of files viewed says how many have.
+- The merge card of a worktree in a worktree set names the set's other
+  repositories, each merged on its own card.
+- A file too large to show that is outside the checkout, in a project folder
+  inside a larger repository, opens in Compare at the two commits.
 
 ## Sessions
 
@@ -55,6 +65,8 @@ answer on a question card. It is a normal update from v1.0.14.
   is low", turns it off.
 - On a computer short of memory, a git command that could not start is tried
   once more a moment later, so a listing or a status is complete.
+- The desktop window opens faster: tool windows and tabs load their code when
+  they are first opened.
 - A window that has shown many sessions over a long day uses far less memory.
   The terminals shown most recently keep their scrollback, and one shown
   before them opens again with its recent output.
@@ -101,6 +113,10 @@ answer on a question card. It is a normal update from v1.0.14.
 - In a private window, where browser storage is closed, Email me a link shows
   only "Could not open browser storage. Pair from a normal window, not a
   private one.", without a connection error under it.
+- A phone or browser on a newer Flockdeck than its desktop leaves out what the
+  desktop's version lacks, such as Rename shell and the low-memory setting,
+  and a typed answer or a file outside the project [says to
+  update](troubleshooting.md#common-problems) Flockdeck on the desktop.
 
 ## Editor and terminal
 

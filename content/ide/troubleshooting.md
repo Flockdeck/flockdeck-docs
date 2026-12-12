@@ -63,6 +63,7 @@ it.
 | Pairing by email says "Pairing by email is not available. Scan the code that Pair a device shows on your desktop instead." | Pair with the QR code from Settings, Devices, Pair a device on the desktop. |
 | Pairing by email says "This desktop did not pair. Check that Flockdeck is running on it, then ask for a new link." | Start Flockdeck on that desktop, then ask for a new link. |
 | "Flockdeck was updated since this page opened. Reload the page to open this view." | Press Reload. The page loads the new version. |
+| A phone or browser says "Update Flockdeck on *name* to answer in your own words." or "Update Flockdeck on *name* to read files outside the project." | The device runs a newer Flockdeck than that desktop, and the desktop's version lacks the feature. Update Flockdeck on the desktop. Until then the device hides or turns off what the desktop cannot do. |
 | "Update failed" | Nothing was changed. Press "Check now" and try again. |
 | "this folder's .git file points to a network location, so Flockdeck does not run git here" | Flockdeck doesn't run git in a folder whose .git file points to a network location. Work in a checkout whose repository is on this computer. |
 | "This computer has *X* GB free. Each Claude Code session uses about *Y* MB." | Starting another session would leave less than 1.5 GB of memory free. End a session you no longer need, or close other programs, and start it again. Start anyway starts it now. "Ask before starting a session when memory is low", in Settings, General, turns the question off. |
