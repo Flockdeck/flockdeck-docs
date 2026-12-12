@@ -44,7 +44,10 @@ on, changing the relay and quitting the host.
 A phone or browser can also pair without a link from the computer. On the
 remote page, enter your account's email address under "Or pair by email" and
 press "Email me a link". The link works once, for 10 minutes, and only on the
-device that asked for it. Open it there and name the device. It pairs with
+device that asked for it. Asking again, because the first email is slow, does
+not stop the first link working. For an address the relay will not send to,
+such as one with no dot in its domain, the page says "Flockdeck cannot use
+that email address". Open the link on the device that asked and name the device. It pairs with
 every desktop on the account that allows pairing by email, and shows the
 safety code for each one.
 
@@ -52,7 +55,9 @@ safety code for each one.
 relay can add a device to that desktop from an emailed link. A device paired by
 email joins as Watch. To confirm it, compare the safety code shown on the
 device with the one in Settings, under "Devices", where it is listed as added
-by email. To give it full control, make it an Owner at the computer:
+by email. To give it full control, make it an Owner at the computer. The
+command shows the device's safety code and asks you to compare it, so run it in
+a terminal; it will not take its answer from a pipe:
 
 ```sh
 flockdeck remote role <device> owner
