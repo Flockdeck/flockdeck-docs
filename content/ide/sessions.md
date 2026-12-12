@@ -245,7 +245,7 @@ commit and the commit it goes into before anything is merged.
 The History line of that dialog says whether the project's branch has moved
 since the branch started. If it has not, Fast-forward sits next to Merge: it
 moves the project's branch to the branch's last commit, so the history stays
-a line with no merge commit. Merge always adds a merge commit. Once the
+a line with no merge commit. Merge always adds a merge commit. Whenever the
 branch is merged, the card offers Remove worktree..., which removes the
 worktree and its branch after the usual confirmation.
 
