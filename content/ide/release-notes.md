@@ -118,10 +118,10 @@ from v1.0.13 as usual.
   History line says which of the two the merge can be.
 - Once a branch is merged, its merge card offers Remove worktree..., which
   removes the worktree and its branch after the usual confirmation. Remove
-  merged, next to Create worktree on the desk and the phone, removes every
+  merged, next to Create worktree on the desktop and the phone, removes every
   merged worktree with no uncommitted work and no session in it, with its
   branch, and names any it could not remove.
-- Ask for changes..., on a branch's merge card on the desk and the phone,
+- Ask for changes..., on a branch's merge card on the desktop and the phone,
   sends what to change to the session working in that worktree, a helper
   first. Claude gets it at once if it waits at its prompt, or when its turn
   ends.

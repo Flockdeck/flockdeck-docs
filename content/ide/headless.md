@@ -55,7 +55,7 @@ cd flockdeck
 sh install.sh --no-app flockdeck
 ```
 
-The archive holds `flockdeck`, `flockdeck-app` (the desktop window, not needed
+The archive holds `flockdeck`, `flockdeck-app` (the desktop app, not needed
 here), `install.sh`, `flockdeck.service`, `LICENSE` and `THIRD-PARTY-NOTICES.md`.
 `install.sh` copies the program to `~/.local/bin/flockdeck`. Without
 `--no-app` it also copies `flockdeck-app` from beside it, which a machine with

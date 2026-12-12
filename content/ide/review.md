@@ -590,7 +590,7 @@ counts the sent comments still open beside the drafts. When a worktree has as
 many comments as the host keeps, a new draft takes the place of the oldest
 resolved one.
 
-Comments are kept by the host, so the desk and the phone show the same ones, and
+Comments are kept by the host, so the desktop and the phone show the same ones, and
 closing the window loses none. When lines change after you comment on them, the
 comment is listed above the diff as outdated, and the prompt says those lines
 have changed. Removing the worktree deletes its comments. Comments need an Owner

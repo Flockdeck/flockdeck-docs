@@ -1,7 +1,7 @@
 # Install
 
 Flockdeck runs as one host per user, `flockdeck serve`, which you open in a
-browser or in the desktop window, `flockdeck-app`. It needs git and Claude Code
+browser or in the desktop app, `flockdeck-app`. It needs git and Claude Code
 2.1.269 or later.
 
 The latest release's files are linked from the install section of
@@ -42,7 +42,7 @@ systemctl --user enable --now flockdeck
 loginctl enable-linger "$USER"
 ```
 
-The desktop window needs GTK 4 and WebKitGTK 6.0. The host does not. Update a
+The desktop app needs GTK 4 and WebKitGTK 6.0. The host does not. Update a
 copy installed from a package with the package manager.
 
 ## macOS

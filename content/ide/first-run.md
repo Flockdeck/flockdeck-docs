@@ -31,8 +31,8 @@ Download one file for your system:
 | Fedora, RHEL | `flockdeck_linux_amd64.rpm` (`arm64` for Arm) |
 | Other Linux | `flockdeck_linux_amd64.tar.gz` (`arm64` for Arm) |
 
-Each holds two programs, `flockdeck`, the host, and `flockdeck-app`, a desktop
-window onto it, with the licence files. In the macOS archives both programs are
+Each holds two programs, `flockdeck`, the host, and `flockdeck-app`, the
+desktop app, a window onto it, with the licence files. In the macOS archives both programs are
 inside `Flockdeck.app`, beside a launch agent file. The Linux archive also
 holds the headless install script and systemd unit. You can use the host alone
 with any browser.
@@ -82,7 +82,7 @@ It prints the version.
 
 The installer puts both programs in `%LOCALAPPDATA%\Programs\Flockdeck IDE`,
 for you only, and adds Flockdeck to the Start menu, which opens the desktop
-window. It does not add that folder to your PATH, so give a command such as
+app. It does not add that folder to your PATH, so give a command such as
 `flockdeck serve` or `flockdeck remote` with its full path:
 
 ```powershell
@@ -149,7 +149,7 @@ cd flockdeck
 `install.sh` copies the host to `~/.local/bin/flockdeck`, and `flockdeck-app`
 beside it when the archive holds one; `--no-app` skips the window. Without
 `--no-service` it also installs and starts the systemd user unit. For that, see
-[a machine with no screen](headless.md). The desktop window needs GTK 4 and
+[a machine with no screen](headless.md). The desktop app needs GTK 4 and
 WebKitGTK 6.0; the host does not.
 
 ## Start
@@ -171,7 +171,7 @@ Flockdeck is at http://127.0.0.1:63942/#token=7a898b06...
 Open that whole address in your browser. The port and the token change each
 time the host starts.
 
-The desktop window, `flockdeck-app` (Flockdeck in the Start menu after the
+The desktop app, `flockdeck-app` (Flockdeck in the Start menu after the
 installer, and in Applications on a Mac), starts the host if none is running and shows the page itself, so
 no address is printed. Closing the window leaves the host running, and the
 app in the tray (see [The desktop app](#the-desktop-app)).
@@ -192,7 +192,7 @@ It refuses an address other machines could reach.
    full path of a folder. Click the box under that line (screen readers call
    it "Folder path"), type the full path of a git folder and press Enter. `~`
    stands for your home folder, as in `~/code/app`. Choose folder... beside
-   the box picks the folder instead: the desktop window opens your system's
+   the box picks the folder instead: the desktop app opens your system's
    folder dialog, and a browser or the phone lists the computer's folders,
    starting at your home folder. Projects you closed are
    listed below the box, with Reopen. The file tree
@@ -310,7 +310,7 @@ Flockdeck, and the open sessions start again once it is back.
 
 To stop the daily check, turn it off in Settings, Updates, or set
 `FLOCKDECK_UPDATE=off` for the host. The variable also stops the host fetching
-a missing desktop window. "Check now", "Install and restart" and
+a missing desktop app. "Check now", "Install and restart" and
 `flockdeck update` still work.
 
 ## Start at sign-in
