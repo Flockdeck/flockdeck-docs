@@ -4,25 +4,30 @@ Settings is the top one of the icons at the bottom left, above Problems, TODO,
 Bookmarks, Tests, Debug, Search and the terminal. Ctrl+, (Cmd+, on a Mac) opens it too. Changes save at once. Most settings
 are the host's, the same on every device. On a Watch device those pages
 start with "You can see these settings for *computer*. Only an Owner device
-can change them." Notifications, and screen reader mode in General, are each
+can change them." Notifications, and screen reader mode in Terminal, are each
 device's own, and a Watch device changes them too.
 
 "Search settings", above the list of sections, narrows the list to the
-sections with a setting whose name has what you type, and names those
-settings under each section. It finds the names and headings each page
+sections with a setting whose name has what you type, and lists each
+setting found under its section as a link of its own, up to four, then how
+many more. It finds a keyboard shortcut by its action too, such as Go to
+symbol, and opens Keys on its row. It finds the names and headings each page
 shows, and other words for a setting: theme finds Accent, keybindings finds
 Keyboard shortcuts, and format on save finds the project's reformat setting.
 Pick a setting, or press Enter for the first, and the page opens on it, marks
 it a moment and puts the focus on it. Within a page, the settings most people
 change come first.
 
-General and Live templates say at the top that they are kept for every
-project, and This project that it is kept for that project alone.
+General, Editor, Terminal, Keys and Live templates say at the top that they
+are kept for every project, and This project that it is kept for that project alone.
 
 | Section | What is there |
 | --- | --- |
-| General | The accent colour; the editor's fold markers, sticky lines and inlay hints; the terminal's font size, cursor, scrollback and screen reader mode; keyboard shortcuts; resetting the layout; whether Flockdeck starts when you sign in; whether to ask before starting a session when memory is low; how long [local history](editor.md#local-history) keeps versions and how much space it takes; the [TODO](editor.md#todo) words; and where js-debug is. |
-| This project | For the open project, kept by the host for every device: the model for new sessions, whether to ask before a session starts a helper, whether saving a file reformats it with the language server, and whether saving a file runs the latest tests again. |
+| General | The accent colour; resetting the layout; whether Flockdeck starts when you sign in; whether to ask before starting a session when memory is low; and how long [local history](editor.md#local-history) keeps versions and how much space it takes. |
+| Editor | Fold markers, sticky lines and inlay hints; the [TODO](editor.md#todo) words; and where js-debug is. |
+| Terminal | The terminal's font size, cursor, scrollback and screen reader mode. |
+| Keys | The [keyboard shortcuts](keys.md). |
+| This project | For the open project, kept by the host for every device: the model for new sessions, whether to ask before a session starts a helper, whether saving a file reformats it with the language server, and whether saving a file runs the latest tests again. With no project open, it has Open a project. |
 | Live templates | Your [live templates](editor.md#live-templates), and the editor's own. |
 | Claude and API keys | The Claude Code sign-in and update, and API keys. |
 | Notifications | Notices in the page and from the browser, or in the desktop app from the system, when a session waits or finishes its turn or a helper finishes, and push to paired devices. "Notifications" in the status bar also lists the last 30 notices the window showed. |
@@ -34,13 +39,16 @@ project, and This project that it is kept for that project alone.
 
 ## Screen reader mode
 
-"Screen reader mode", under Terminal in General, gives a screen reader the
+"Screen reader mode", in Settings, Terminal, gives a screen reader the
 terminals' text as lines it can read. Each device keeps its own, so turning
 it on for your screen reader changes nothing on another device. Before
 v1.0.14 it was one setting for every device; the host drops the old setting
 from its settings file the first time it starts.
 
 ## Updates and restart
+
+When Updates cannot read the version, it says "Could not read the version and
+updates", with the reason and Try again.
 
 Nothing installs by itself. "Install and restart" downloads the update, checks
 its signature and restarts. A restart ends any turn in progress. When

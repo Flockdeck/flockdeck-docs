@@ -67,7 +67,7 @@ it.
 | "Update failed" | Nothing was changed. Press "Check now" and try again. |
 | "this folder's .git file points to a network location, so Flockdeck does not run git here" | Flockdeck doesn't run git in a folder whose .git file points to a network location. Work in a checkout whose repository is on this computer. |
 | "This computer has *X* GB free. Each Claude Code session uses about *Y* MB." | Starting another session would leave less than 1.5 GB of memory free. End a session you no longer need, or close other programs, and start it again. Start anyway starts it now. "Ask before starting a session when memory is low", in Settings, General, turns the question off. |
-| "Claude Code was not found on PATH" | Install Claude Code, or add its directory to the PATH of whatever starts the host, then restart the host. The host reads PATH once, when it starts. |
+| "Claude Code was not found" | Install Claude Code and choose Check again. Flockdeck looks in `~/.local/bin`, where Claude Code's installer puts it, as well as on its PATH. For an install elsewhere, add its directory to the PATH of whatever starts the host, then restart the host, which reads PATH when it starts. |
 
 ## Common questions
 

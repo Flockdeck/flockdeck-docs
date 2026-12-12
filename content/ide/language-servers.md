@@ -121,7 +121,7 @@ without typing, and Esc hides it.
 
 Inlay hints show what the server knows between the code, such as the type of a
 variable or the name of a parameter. Turn them on with "Inlay hints" in
-Settings, General, under Editor. They are off by default.
+Settings, Editor. They are off by default.
 
 ## Problems
 

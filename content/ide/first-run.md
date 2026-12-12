@@ -290,7 +290,8 @@ It refuses an address other machines could reach.
 
 8. Settings. Settings is the top one of the icons at the bottom left, above
    Problems, TODO, Bookmarks, Tests, Debug, Search and the terminal. Its
-   sections are General, This project, Live templates, Claude and API keys,
+   sections are General, Editor, Terminal, Keys, This project, Live templates,
+   Claude and API keys,
    Notifications, Remote and account, Devices, Audit log, Updates, and Help
    and logs. You can change the shortcuts here.
 
@@ -478,13 +479,15 @@ folder in that window so it has its own state folder.
 
 ### Claude was not found
 
-If `claude` is not on the PATH the host started with, New session shows
-"Claude did not start: Claude Code was not found on PATH. Install it from
-https://code.claude.com/docs/en/setup, then restart Flockdeck.", with links
-to install and sign in. The first screen says "Claude Code isn't installed on
-*computer*" before you get that far. Install Claude Code, check `claude --version` in a new
-window, and start the host from a window where that works. The host reads PATH
-once, when it starts.
+The first screen, and a project with no sessions, say "Claude Code isn't
+installed on *computer*" before you start one. Install Claude Code, then
+choose Check again. Flockdeck looks on the PATH it started with and in
+`~/.local/bin`, where Claude Code's installer puts it, so an install there is
+found without a restart. If Claude Code is somewhere else, New session shows
+"Claude did not start: Claude Code was not found. Install Claude Code from
+https://code.claude.com/docs/en/setup. If Flockdeck still does not find it,
+restart Flockdeck so that it reads the new PATH." Check `claude --version` in
+a new window, and start the host from a window where that works.
 
 ### Signing in
 

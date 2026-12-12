@@ -1,7 +1,7 @@
 # Keys
 
 F1 lists the keys, with any you have changed. Change the ones in the first table
-under Settings, General. A change made on a Mac applies to
+under Settings, Keys. A change made on a Mac applies to
 Macs, and one made on Windows or Linux applies there. Settings refuses a key
 the browser keeps for itself, one terminals use, and one the editor already
 has, since inside a file the editor's key comes first. It says what already
@@ -201,7 +201,7 @@ usages) moves it, Alt+F8 (Evaluate expression) resizes it, Alt+F9 (Run to
 cursor) minimises it and Alt+F10 (Run the last configuration again)
 maximises it. KDE and some GNOME versions open their launcher with Alt+F1
 (Select in Files). Where the desktop takes one of these, change the
-desktop's key, or change Flockdeck's in Settings > General.
+desktop's key, or change Flockdeck's in Settings > Keys.
 
 On a Mac, Cmd+[ and Cmd+] are Back and Forward, so the editor indents with
 Tab and Shift+Tab.
@@ -232,7 +232,7 @@ number of sessions waiting, notices, tests as they start and when they end, a
 shell or run that ends, and short confirmations such as "Copied.". A tab or file with
 edits not saved reads "unsaved". A notice with an action, such as Undo, stays
 until you dismiss it. To have a terminal's output read, turn on screen reader
-mode under Settings > General.
+mode under Settings > Terminal.
 
 Flockdeck has no animations. When the system asks for less motion, the
 caret in the editor and the terminal stops blinking. Text meets the WCAG AA

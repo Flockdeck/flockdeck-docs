@@ -180,13 +180,13 @@ Shift they fold and unfold every block. Where the language server says which
 lines fold, its blocks are used, and the syntax gives the rest.
 
 To hide the markers, turn off "Fold markers beside the line numbers" in
-Settings, General, under Editor.
+Settings, Editor.
 
 ## Sticky lines and the breadcrumb
 
 While you scroll through a function, class or other block, its first line
 stays at the top of the editor, up to the three innermost. Click one to go to
-it. Turn them off with "Sticky lines" in Settings, General, under Editor.
+it. Turn them off with "Sticky lines" in Settings, Editor.
 
 Above the editor, the breadcrumb shows the file's path, then the functions and
 types the caret is in. Click one to go to its name.
@@ -366,7 +366,7 @@ in lower case, and a TODO with no comment start before it on its line, are
 not. Files that git ignores are left
 out, as they are in a text search. The view lists up to 500 items.
 
-Change the words in Settings, General, under TODO. Type
+Change the words in Settings, Editor, under TODO. Type
 them separated by spaces or commas, then press Save words. Each is letters,
 digits or `_`.
 
@@ -486,7 +486,7 @@ adapter from Microsoft's vscode-js-debug. Install it yourself, in either of
 these ways:
 
 - Download `js-debug-dap-v<version>.tar.gz` from the vscode-js-debug
-  releases on GitHub and unpack it. Open Settings, and under Debugging give
+  releases on GitHub and unpack it. Open Settings, Editor, and under Debugging give
   the whole path to `js-debug/src/dapDebugServer.js` in the folder you
   unpacked it to, then press Save path. Flockdeck runs it with `node`, so
   Node.js has to be on the PATH.

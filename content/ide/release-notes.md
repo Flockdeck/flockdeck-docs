@@ -71,6 +71,16 @@ answer on a question card. It is a normal update from v1.0.14.
   The terminals shown most recently keep their scrollback, and one shown
   before them opens again with its recent output.
 
+## Getting started
+
+- After installing Claude Code with its installer, [Check
+  again](first-run.md#claude-was-not-found) finds it without restarting
+  Flockdeck: Flockdeck also looks in ~/.local/bin, where the installer puts
+  it.
+- A project with no sessions says what would stop the first one, such as
+  Claude Code not installed or not signed in, with the fix and Check again,
+  before New session is pressed.
+
 ## Phone
 
 - The sessions list offers to notify the phone when a session needs you,
@@ -162,13 +172,22 @@ answer on a question card. It is a normal update from v1.0.14.
 
 ## Settings
 
+- Settings has [Editor, Terminal and Keys](settings.md) pages of their own,
+  taken out of General, which keeps Appearance, Layout, Startup, Sessions and
+  Local history.
 - [Search in Settings](settings.md) opens the page on the setting it found,
   marks it a moment and puts the focus on it.
 - Search in Settings also finds a setting by other words for it: theme finds
   Accent, keybindings finds Keyboard shortcuts, and format on save finds the
   project's reformat setting.
-- General and Live templates say they are kept for every project, and This
-  project says it is kept for that project alone.
+- Search in Settings finds a keyboard shortcut by its action, such as Go to
+  symbol, and opens Keys on its row. Each setting found is a link of its own
+  under its page.
+- General, Editor, Terminal, Keys and Live templates say they are kept for
+  every project, and This project says it is kept for that project alone.
+  With no project open, This project has Open a project.
+- Updates says why when it cannot read the version, with Try again, instead of
+  loading until the page is closed.
 
 ## v1.0.14
 
