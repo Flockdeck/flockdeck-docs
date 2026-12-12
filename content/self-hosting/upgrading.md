@@ -31,9 +31,9 @@ Pin the image tag, so the relay is upgraded when you say so. Stop the old
 relay before starting the new one (a recreate, not a rolling restart). A
 restart drops every desktop's connection. Desktops, phones and browsers
 reconnect by themselves within a few seconds of the new relay being ready, and
-paired devices stay paired. A pairing link open
-during the upgrade stops working, so make a new one. Agents on the computers
-keep running.
+paired devices stay paired. A pairing link or QR code shown during the upgrade
+keeps working for the rest of its 10 minutes once the desktop that made it has
+reconnected. Agents on the computers keep running.
 
 ## Going back
 

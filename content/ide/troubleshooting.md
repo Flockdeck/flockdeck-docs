@@ -13,7 +13,7 @@ each check, marked `ok`, `warn` or `fail`. Under each warn and fail is what to
 do. It exits 1 when a check fails. It looks at:
 
 - Claude Code: that it is installed, that it is 2.1.269 or later, and that it
-  is signed in, when Claude Code says.
+  is signed in or has an API key, when Claude Code says.
 - git, and its version.
 - The host: whether it is running, and on which port.
 - The data folder: that the host can write to it, that other users cannot open
@@ -23,11 +23,11 @@ do. It exits 1 when a check fails. It looks at:
 - The relay, when remote access is on: how long it takes to answer, and this
   computer's clock against the relay's. A clock more than a minute off is a
   warn, and more than five minutes a fail.
-- Updates: the version, and whether an update is downloaded and waiting to be
-  installed.
+- Updates: the version, whether a later release is out, and whether one is
+  downloaded and waiting to be installed.
 - Each project: whether its folder is there, whether it is a git repository or
-  a folder of repositories, and the language server for each language it
-  holds.
+  a folder of repositories, whether an API key is saved for it, and the
+  language server for each language it holds.
 
 `flockdeck doctor --json` prints the same report as JSON, to send to support.
 The relay is the only computer it asks over the network, and only when remote
@@ -35,7 +35,8 @@ access is on. The report has folder paths and project names, and no token,
 credential or account email.
 
 "Check this computer", in Settings > Help and logs, shows the same report for
-the host's computer on any Owner device.
+the host's computer, marked OK, Warning or Problem. Only an Owner device shows
+it.
 
 ## Common problems
 

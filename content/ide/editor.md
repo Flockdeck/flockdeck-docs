@@ -162,8 +162,7 @@ its own tab.
   Alt+Shift+G takes the newest one out again.
 - Ctrl+Alt+Shift+G selects every occurrence.
 
-While the editor has the focus, Alt+J is the editor's. Anywhere else it still
-goes to the next session that needs you.
+Alt+J still goes to the next session that needs you, from the editor too.
 
 ## Folding
 
@@ -202,7 +201,7 @@ types the caret is in. Click one to go to its name.
 - Ctrl+Shift+J (Ctrl+Shift+J on a Mac too) joins the next line onto the
   caret's line, or makes the selected lines one. In a browser tab on Windows
   or Linux, the browser keeps Ctrl+Shift+J for its console, so use Join lines
-  in the editor's right-click menu there. The installed app gets the key. The spaces at the join become
+  in the editor's right-click menu there. The desktop app gets the key. The spaces at the join become
   one space, or none after an opening bracket and before a closing bracket, a
   dot, a comma or a semicolon. When both lines are line comments, the second
   one's `//` or `#` goes.
@@ -222,7 +221,7 @@ types the caret is in. Click one to go to its name.
 Type a colon and a line number in Search, such as `:120`, then Enter, to go
 to that line of the file on screen. Clicking the line and column in the
 status bar, or "Go to line" in Search, opens Search with the colon typed.
-In the installed app, Ctrl+G (Cmd+L on a Mac) does the same.
+In the desktop app, Ctrl+G (Cmd+L on a Mac) does the same.
 
 Two open files with the same name show their folders in their tabs, and
 every file tab shows its path on hover.
@@ -281,9 +280,9 @@ formatting, so a file with no server has no "Reformat code". Some servers
 format only whole files: clear the selection first. The changes are one edit,
 which one undo takes back, and the file is left unsaved.
 
-To format every file as you save it, turn on "Reformat files in ... with
-the language server when they are saved" under Editor in Settings, General. It is kept
-for each project, on the host, so every device saves the same way. Saving a
+To format every file as you save it, turn on "Reformat files with the
+language server when they are saved" in Settings, This project. It is kept for
+each project, on the host, so every device saves the same way. Saving a
 changed file then formats it first. When its server cannot format it, the
 file is saved as it is, and Flockdeck says why.
 
@@ -333,14 +332,8 @@ search, which takes the search with it.
    replace. A file written since the replace is left as it is and listed with
    the reason.
 
-File mask limits which files are searched, here and in a "Text in files"
-search. List globs separated by commas, and start one with `!` to leave those
-files out: `*.go, !*_test.go, !vendor/`. A glob without a `/` matches file
-names in any folder. One with a `/` matches the path from the checkout's root,
-and one that ends in `/` takes everything in that folder. `*` and `?` stay
-within one folder, and `**` crosses folders, as in `cmd/**/*.go`. Letter case
-does not matter. With only `!` globs, every other file is searched. Each
-project keeps its mask in the window.
+The file mask works as in [Find in files](#find-in-files). With only `!`
+globs, every other file is searched.
 
 A file that changed after the preview is left as it is and listed with the
 reason. So is a file open in the editor with unsaved edits: save or close it,
@@ -351,7 +344,7 @@ preview, preview again before replacing. Replace needs an Owner device.
 
 The TODO view lists the comments in the checkout that hold TODO, FIXME, HACK or
 XXX, grouped by file, with each line's text. Open it with the TODO button in
-the side bar, the TODO tab beside Problems, or "TODO" in Search (Ctrl+P). Click
+the tool window bar, the TODO tab beside Problems, or "TODO" in Search (Ctrl+P). Click
 a line to open the file there. While the view is open, it updates when files
 change on disk. Above the list, choose Project, Current file or Changed
 files to list the items of every file, the file on screen, or the files git
@@ -521,7 +514,7 @@ project's packages installed. Untick "Show passed" to hide the tests that passed
 
 Click a test to see its output. In Go output, a file and line such as
 `parse_test.go:42` opens the file at that line. Rerun runs everything again,
-or the test you clicked. Rerun failed runs again each test that had a
+and with a test clicked, Rerun this runs that test. Rerun failed runs again each test that had a
 failure, with all its subtests. When only one subtest failed, it runs that
 subtest on its own. Stop ends a run.
 
@@ -574,7 +567,8 @@ bars. They come back with the next coverage run. For vitest, the project needs
 a coverage provider installed, `@vitest/coverage-v8` or
 `@vitest/coverage-istanbul`.
 
-Running tests needs an Owner device. A Watch device has no Tests view and no coverage.
+Running tests needs an Owner device. On a Watch device the Tests view has no
+Rerun, Rerun failed, Stop or History, and the editor shows no coverage.
 
 ## Live templates
 

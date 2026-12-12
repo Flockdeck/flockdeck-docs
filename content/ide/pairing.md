@@ -35,7 +35,7 @@ change something. Checkboxes and switches still show their setting, greyed
 out, and a screen only an Owner can use says "Only an Owner device can do
 this". Change the role with Make Owner... or Make Watch... on the device's row in
 Settings, under "Devices", or with
-`flockdeck remote role <device> <owner|watch>`. `flockdeck remote list` shows
+`flockdeck remote role <device> owner|watch`. `flockdeck remote list` shows
 the devices, and `flockdeck remote revoke <device>` removes one along with any
 device it added. Settings has the same list under "Devices", and what the
 devices did under "Audit log".
@@ -60,10 +60,11 @@ says so: remove one in Settings, under "Devices", and ask for a new link.
 "Allow pairing by email" is on for every desktop by default. With it on, the
 relay can add a device to that desktop from an emailed link. A device paired by
 email joins as Watch. To confirm it, compare the safety code shown on the
-device with the one in Settings, under "Devices", where it is listed as added
-by email. To give it full control, make it an Owner at the computer. The
-command shows the device's safety code and asks you to compare it, so run it in
-a terminal; it will not take its answer from a pipe:
+device with the one in Settings, under "Devices", where its Added by column
+says email. To give it full control, make it an Owner at the computer, with
+"Compare codes, then make Owner..." on its row or with the command. The
+command shows the device's safety code and asks you to compare it, so run it
+in a terminal; it will not take its answer from a pipe:
 
 ```sh
 flockdeck remote role <device> owner
@@ -114,7 +115,7 @@ the code in Settings, under "Join code from another desktop", before turning
 remote access on. Like a pairing link, a join code is not shown in a terminal
 inside Flockdeck: run the command over SSH or in a console outside it.
 
-To take a desktop off the account, press Remove beside it, or run
+To take a desktop off the account, press Remove... beside it, or run
 `flockdeck remote remove <desktop>` with its name or id. Both ask first. Only
 that desktop goes. The desktops and devices it added stay. With no desktop
 named, `flockdeck remote remove` removes this desktop: remote access turns off

@@ -1,7 +1,7 @@
 # Settings
 
 Settings is the top one of the icons at the bottom left, above Problems, TODO,
-Bookmarks, Tests, Debug and the terminal. Ctrl+, (Cmd+, on a Mac) opens it too. Changes save at once. Most settings
+Bookmarks, Tests, Debug, Search and the terminal. Ctrl+, (Cmd+, on a Mac) opens it too. Changes save at once. Most settings
 are the host's, the same on every device. On a Watch device those pages
 start with "You can see these settings for <computer>. Only an Owner device
 can change them." Notifications, and screen reader mode in General, are each
@@ -16,15 +16,15 @@ come first.
 | Section | What is there |
 | --- | --- |
 | General | The accent colour; the editor's fold markers, sticky lines and inlay hints; the terminal's font size, cursor, scrollback and screen reader mode; keyboard shortcuts; resetting the layout; whether Flockdeck starts when you sign in; how long [local history](editor.md#local-history) keeps versions and how much space it takes; the [TODO](editor.md#todo) words; and where js-debug is. |
-| This project | For the open project, kept by the host for every device: the model for new sessions, whether to ask before a session starts a helper, format on save, and whether saving a file runs the latest tests again. |
+| This project | For the open project, kept by the host for every device: the model for new sessions, whether to ask before a session starts a helper, whether saving a file reformats it with the language server, and whether saving a file runs the latest tests again. |
 | Live templates | Your [live templates](editor.md#live-templates), and the editor's own. |
 | Claude and API keys | The Claude Code sign-in and update, and API keys. |
 | Notifications | Notices in the page and from the browser, or in the desktop app from the system, when a session waits or finishes its turn or a helper finishes, and push to paired devices. "Notifications" in the status bar also lists the last 30 notices the window showed. |
 | Remote and account | Remote access, an optional join code or invite, your relay account and billing, the [desktops on the account](pairing.md#desktops-on-your-account), a join code for another desktop, [deleting the account](pairing.md#deleting-the-account), and at the end the relay, which you change only for one you host. |
 | Devices | "Pair a device", paired devices and their roles, and whether a device can pair by email. |
 | Audit log | Changes to paired devices, and who made them. |
-| Updates | The version, "Check now", "Check once a day", "Install a version" and "Restart Flockdeck". At the computer only: "Detach" and "Quit Flockdeck". |
-| Help and logs | This documentation, the version, What's new, the host's log and a check of the host's computer. |
+| Updates | The version, "Check now", "Check once a day", "Install a version" and "Restart Flockdeck". At the computer only, under "This computer": "Detach" and "Quit Flockdeck". |
+| Help and logs | This documentation, the version, What's new, the host's log, "Check this computer" and a link to install Flockdeck on another machine. |
 
 ## Screen reader mode
 
@@ -61,8 +61,9 @@ new".
 host then starts in the background, with no window, each time you sign in to
 the computer, and the sessions that were running start again. Turning it off
 removes the entry the system starts; `flockdeck autostart on|off|status` does
-the same from a terminal. A paired device can turn it off, and only the
-computer itself can turn it on.
+the same from a terminal. A paired Owner device can turn it off, and only the
+computer itself can turn it on. [First run](first-run.md#start-at-sign-in)
+says where each system keeps the entry.
 
 ## Check this computer
 

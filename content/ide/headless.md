@@ -164,15 +164,17 @@ can type, change files and commit:
 flockdeck remote role "Work laptop" owner
 ```
 
-`pair`, `verify`, `role`, `remove`, `notices --seen` and
-`enable --client-origin` refuse to run inside Claude Code. `flockdeck remote list` shows the devices and
+`pair`, `verify`, `role`, `remove`, `delete-account`, `notices --seen`,
+`email-pairing on` and `enable --client-origin` refuse to run inside Claude
+Code. `flockdeck remote list` shows the devices and
 `flockdeck remote revoke <device>` revokes one. A device is named by its name
 or its id, as `list` shows.
 
 ## 7. Sign in to Claude
 
-In the browser on the paired Owner device, use "Open a folder" and give the
-path of a project on the machine. A terminal needs an open project. Then open a
+In the browser on the paired Owner device, type the path of a project on the
+machine in the first screen's folder box, or press Choose folder... to pick
+it. A terminal needs an open project. Then open a
 terminal in the bottom dock and run `claude`:
 
 1. Open the address it prints in the browser on your own device.

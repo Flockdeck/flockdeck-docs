@@ -35,7 +35,7 @@ state:
 | State | Meaning |
 | --- | --- |
 | working | Claude is running. |
-| waiting | Claude needs your answer, to a permission request or a question. The row says what for. A question Claude asks before the session starts, such as whether to trust the folder, shows as "waiting on a startup prompt". |
+| waiting | Claude needs your answer, to a permission request or a question. The row says what for. A question Claude asks before the session starts, such as whether to trust the folder, shows as "waiting: a startup prompt in its pane". |
 | finished | Claude ended its turn. |
 | exited | The process has stopped. |
 
@@ -51,8 +51,8 @@ confirmation that names them; each conversation can be resumed from Earlier.
 The status bar counts the sessions waiting, and Alt+J and Alt+K (Cmd+Option+]
 and Cmd+Option+[ on a Mac) go to the next and previous one that needs you.
 Alt+Shift+J and Alt+Shift+K (Cmd+Option+9 and Cmd+Option+8 on a Mac) go to
-the next and previous session in the order Sessions lists them, from a
-terminal too.
+the next and previous session in the order Sessions lists them, pinned ones
+first, from a terminal too. Both are in Search and can be changed in Settings.
 Under Notifications in Settings you can have the browser tell you when a
 session waits or finishes. The desktop app does this with the system's
 notifications, also with its window closed, and its tray icon lists the
@@ -64,17 +64,19 @@ the first of them, and one system notification.
 Interrupt, in a session's header, sends Esc to Claude, which stops its
 turn.
 
-Queue prompt, in a session's header, takes your next instruction while Claude
-works. Flockdeck types it into the session once Claude waits at its prompt,
-with or without a window open. Until then it shows under the header, with
-Clear. A permission request or a question is never answered with it, and a
-queued prompt is kept if the host restarts.
+Queue prompt, in a session's header, its menu and Search, takes your next
+instruction while Claude works. Flockdeck types it into the session once Claude
+waits at its prompt, with or without a window open. Until then it shows under
+the header, with Clear. A permission request or a question is never answered
+with it, and a queued prompt is kept if the host restarts. It is dropped if the
+session starts another conversation, as after /clear. On the phone, Queue next
+to Send does the same.
 
 A row's menu has Rename, Pin session to top, Restart (Resume once Claude has
-exited), Session info, "What it did on its branch", Interrupt, Attach image,
-Export transcript, Find in terminal and End session. Search (Ctrl+P) lists the
-same items for the session on screen. A pinned session is listed first in its
-project, here and on the phone, until you unpin it. Export transcript saves
+exited), Session info, "What it did on its branch", Queue prompt, Interrupt,
+Attach image, Export transcript, Find in terminal and End session. Search
+(Ctrl+P) lists the same items for the session on screen. A pinned session is
+listed first in its project, here and on the phone, until you unpin it. Export transcript saves
 the conversation as a Markdown file: what you and Claude said, turn by turn,
 and the tools Claude used.
 
@@ -137,9 +139,9 @@ A session whose role can start helpers gets three tools from Flockdeck:
 - `spawn` starts a helper session on a task, in a worktree of its own if the
   session asks for one. Flockdeck asks you first, showing the task, worktree,
   model, role and permission mode, with Start helper and Refuse. "Ask before a
-  session starts a helper", in Settings, "Claude and API keys", turns the
-  question off. In a project folder that holds several repositories, the
-  worktree is of the repository `spawn`'s `repos` names, such as `api` or
+  session starts a helper", in Settings, "This project", turns the question
+  off for that project. In a project folder that holds several repositories,
+  the worktree is of the repository `spawn`'s `repos` names, such as `api` or
   `libs/shared`. A session in one repository's checkout gets a worktree of
   that repository. A session working in the project folder itself, when it
   names none, gets the repository of the file it changed last, and is asked

@@ -208,9 +208,9 @@ It refuses an address other machines could reach.
    own branch and worktree in a git repository, a branch of the repository
    you pick in a folder of several, or the folder itself when it is not a
    repository. Until a project is open, the tool window buttons that need
-   one say "Open a project first". The project's name at the top left opens a menu, and its "Open
-   folder..." lists your projects with Rename and Close, and the ten closed
-   most recently with Reopen. The notice after Close has Undo. Opening a
+   one say "Open a project first". The project's name at the top left opens a
+   menu, and its Projects lists your projects with Rename... and Close, and
+   the ten closed most recently with Reopen. The notice after Close has Undo. Opening a
    closed project's folder again brings back its sessions.
 
 2. Open a file. Click a file in the tree. It opens in a tab with line
@@ -231,8 +231,8 @@ It refuses an address other machines could reach.
 4. Answer a permission request. When Claude asks to run a tool, the tab shows
    "waiting: Bash" (or the tool's name) and the status bar says "1 session
    waiting". In the desktop layout you answer in the session's terminal as
-   usual. In a window narrower than 700 px, such as a phone, the page switches
-   to the phone layout and "Needs you" lists the session. When the host runs
+   usual. On a phone the page uses the [phone layout](phone.md), and "Needs
+   you" lists the session. When the host runs
    on Windows, opening it shows a card with the command and Allow and Deny.
    Allow sends the answer to Claude straight away. Answer within 10 minutes.
    After that Claude keeps asking in the terminal, and the card says "Timed
@@ -248,13 +248,15 @@ It refuses an address other machines could reach.
    and press Enter, or click Create worktree. The new folder is made next to your project,
    named `<project>-<branch>`. Work in it (start a session there, or make your
    own commits), then click Review on its row. The left column shows "Merge
-   into main" with a Merge... button, and a "Confirm merge" pane shows the
-   commit count and files, with the same card and its checks. Merge... opens a dialog with the exact
-   commit and the commit it goes into; Merge does it. If main has uncommitted
-   changes the card says "Blocked: main has uncommitted changes" until you
-   commit or revert them. After a merge the card says "Merged as <commit>" and,
-   under "Blocked:", that there is nothing to merge, because the branch has no
-   commits main lacks. A commit made outside the IDE, in any of the project's
+   into main" with Merge... and Ask for changes..., and a "Confirm merge" pane
+   shows the commit count and files, with the same card and its checks.
+   Merge... opens a dialog with the exact commit and the commit it goes into;
+   Merge does it, and Fast-forward is there too when the branch can
+   fast-forward. "Remove the worktree and its branch after merging", in the
+   same dialog, is off at first. If main has uncommitted changes the card
+   says "Blocked: main has uncommitted changes" until you commit or revert
+   them. After a merge the card says "Merged as <commit>", and Remove
+   worktree... removes the merged worktree. A commit made outside the IDE, in any of the project's
    folders, shows in Worktrees within a few seconds: a merged branch with a new
    commit says "clean" again, not "merged".
 
@@ -273,25 +275,29 @@ It refuses an address other machines could reach.
    says whether the branch merges into main cleanly now ("merges cleanly
    now", or "conflicts with main: rebase it first"), and which other branches
    would need a rebase once it lands. Above the table, Worktrees names the
-   branches that can land first without breaking another. Remove deletes a
-   worktree's folder and names the ignored files, which git does not keep,
-   that go with it. For a merged branch it offers "Remove with branch", or
-   "Remove, keep branch".
+   branches that can land first without breaking another. Remove... on a
+   row deletes the worktree's folder and names the ignored files, which git
+   does not keep, that go with it. For a merged branch it offers "Remove with
+   branch", or "Remove, keep branch". "Remove N merged...", beside Create
+   worktree, removes every merged worktree at once.
 
 7. Usage. Click Usage at the top right. It lists each session's context,
    cost, CPU and memory, and has one switch, "Read limits from the status
-   line". Limits show for Pro and Max sign-ins and cost only with an API key,
-   both only for sessions started after you turn the switch on.
+   line". Limits show for Pro and Max sign-ins, and with an API key only
+   cost shows, for sessions started or restarted after you turn it on.
 
 8. Settings. Settings is the top one of the icons at the bottom left, above
-   Problems, TODO, Bookmarks, Tests, Debug and the terminal. Its sections are General,
-   Live templates, Claude and API keys, Notifications, Remote and account, Devices, Audit log,
-   Updates, and Help and logs. You can change the shortcuts here.
+   Problems, TODO, Bookmarks, Tests, Debug, Search and the terminal. Its
+   sections are General, This project, Live templates, Claude and API keys,
+   Notifications, Remote and account, Devices, Audit log, Updates, and Help
+   and logs. You can change the shortcuts here.
 
 9. Shortcuts. F1 opens the list of keyboard shortcuts. Shift twice, or
    Ctrl+P, searches files, sessions, actions, settings and symbols. Alt+1 to Alt+5 open Files,
-   Sessions, Changes, Worktrees and Team; Alt+0 shows the terminal; Alt+J and
-   Alt+K jump to the next and previous session that needs you.
+   Sessions, Changes, Worktrees and Team; Alt+0 shows or hides the terminal;
+   Alt+J and Alt+K jump to the next and previous session that needs you, and
+   Alt+Shift+J and Alt+Shift+K to the next and previous session.
+   [Keyboard shortcuts](keys.md) has the Mac keys.
 
 ## Remote access
 
@@ -336,7 +342,8 @@ on macOS, and an entry in `~/.config/autostart` on Linux. Each later start
 points the entry at the program that is running, so moving Flockdeck, such as
 from Downloads or out of a disk image, keeps it starting at sign-in. On Linux,
 turning Flockdeck off in the desktop's own startup settings turns this setting
-off too, and on Windows so does turning it off in Task Manager's Startup apps.
+off too. On Windows so does turning it off in Task Manager's Startup apps, and
+turning the setting on turns it on there again.
 Turn it off in Settings, General, "Start Flockdeck when you sign in", or with
 `flockdeck autostart off`. `flockdeck autostart on` turns it back on, and
 `flockdeck autostart status` says which it is. Only the computer itself can
@@ -366,10 +373,10 @@ it. Click it to open the window (on a Mac, click it for its menu). Its menu
 has:
 
 - Open Flockdeck
-- each session that needs you, which opens that session
+- Restart to update, after an update, until the app has restarted
+- under "Needs you", each session that needs you, which opens that session
 - Pair a device, which opens Settings at "Remote and account"
 - Start at sign-in, the same setting as in Settings, General
-- Restart to update, after an update, until the app has restarted
 - Quit Flockdeck, which asks first and says what quitting stops
 
 Closing the window leaves the app in the tray, and the host and its sessions
@@ -387,10 +394,11 @@ it can show on a locked screen. Turn them off with "System notification" in the
 same place, where Send test sends one. On a Mac, allow them the first time
 macOS asks.
 
-On a Mac the app has a menu bar. The Flockdeck menu has Settings (Cmd+,) and
-Pair a device, View has the tool windows, and Go has the rest of the
-[shortcuts](keys.md), each with the keys Settings gives it. Edit and Window
-are the usual ones, and Cmd+W closes the window.
+On a Mac the app has a menu bar. The Flockdeck menu has Settings (Cmd+,),
+Pair a device... and Quit Flockdeck (Cmd+Q), View has the tool windows and
+Split right, and Go has the rest of the [shortcuts](keys.md), each with the
+keys Settings gives it. File, Edit and Window are the usual ones, and Cmd+W
+closes the window.
 
 An update replaces the desktop app along with the host. An app left open
 through it restarts into the new version by itself: at once when its window
@@ -471,15 +479,15 @@ folder in that window so it has its own state folder.
 If `claude` is not on the PATH the host started with, New session shows
 "Claude did not start: Claude Code was not found on PATH. Install it from
 https://code.claude.com/docs/en/setup, then restart Flockdeck.", with links
-to install and sign in. The first screen says "Claude Code isn't installed"
-before you get that far. Install Claude Code, check `claude --version` in a new
+to install and sign in. The first screen says "Claude Code isn't installed on
+<computer>" before you get that far. Install Claude Code, check `claude --version` in a new
 window, and start the host from a window where that works. The host reads PATH
 once, when it starts.
 
 ### Signing in
 
 When Claude Code is not signed in, the first screen and New session say
-"Claude Code isn't signed in" with Sign in, which opens a terminal that runs
+"Claude Code isn't signed in on <computer>" with Sign in, which opens a terminal that runs
 `claude auth login`, with the steps beside it. Sign in to Claude in the F1
 list does the same. Open the address it prints, sign in, and paste the code
 into the terminal. Done checks the sign-in, and keeps the steps open until
@@ -487,6 +495,12 @@ Claude Code says it is signed in. On the phone, sign in from the computer, or
 run `claude auth login` in a terminal there. Flockdeck never
 asks for your Claude password. An `ANTHROPIC_API_KEY` in the host's
 environment overrides a subscription sign-in.
+
+An API key counts as signed in: one in the computer's environment, an
+`apiKeyHelper` in Claude's settings, or a key saved in Settings, "Claude and
+API keys", for a project, which counts for that project. The first screen,
+New session and `flockdeck doctor` then say "an API key is set" instead of
+asking you to sign in.
 
 ## Build from source
 

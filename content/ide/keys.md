@@ -40,7 +40,7 @@ keys.
 | Settings | Ctrl+, | Cmd+, |
 | Select the file on screen in Files | Alt+F1 | Cmd+Option+F1 |
 | Split right | Ctrl+\\ | Cmd+\\ |
-| Go to line, in the installed app | Ctrl+G | Cmd+L |
+| Go to line, in the desktop app | Ctrl+G | Cmd+L |
 | Next or previous region: toolbar, stripes, panes, editor, status bar | F6 or Shift+F6 | F6 or Shift+F6 |
 | Commit, from the message box | Ctrl+Enter | Cmd+Enter |
 | Start, from New session | Ctrl+Enter | Cmd+Enter |
@@ -103,7 +103,7 @@ These keys work while the editor has the focus, and cannot be changed.
 | Move the line up or down | Alt+Shift+Up or Down | Option+Shift+Up or Down |
 | Comment or uncomment the lines | Ctrl+/ | Cmd+/ |
 | Put a block comment round the selection, or take it away | Ctrl+Shift+/ | Cmd+Option+/ |
-| Join the next line onto the caret's, or the selected lines into one | Ctrl+Shift+J, in the installed app | Ctrl+Shift+J |
+| Join the next line onto the caret's, or the selected lines into one | Ctrl+Shift+J, in the desktop app | Ctrl+Shift+J |
 | Toggle the case of the word at the caret, or of the selection | Ctrl+Shift+U | Cmd+Shift+U |
 | Paste one of the last 20 texts copied or cut in the editor | Ctrl+Shift+V | Cmd+Shift+V |
 | Extend the selection | Alt+Shift+Right | Option+Up |
@@ -117,13 +117,12 @@ These keys work while the editor has the focus, and cannot be changed.
 
 In a browser tab on Windows and Linux, the browser keeps Ctrl+Shift+J for its
 console, so Join lines is in the editor's right-click menu instead. The
-installed app, and a Mac, get the key.
+desktop app, and a Mac, get the key.
 
 Alt+J and Alt+Shift+J go to the next session that needs you and the next
 session from anywhere, the editor included. On a Mac, where Option with a
 letter types a character, the editor's occurrence keys are Ctrl+G and its
-kin. Where Flockdeck has a window of its own, as an
-installed app, Ctrl+W and Ctrl+Shift+W (Cmd+W and Cmd+Shift+W on a Mac) also
+kin. In the desktop app, Ctrl+W and Ctrl+Shift+W (Cmd+W and Cmd+Shift+W on a Mac) also
 extend and shrink the selection. In a browser tab, that key closes the tab. [Editing](editor.md) has more on carets,
 folding and formatting.
 
@@ -132,6 +131,10 @@ steps into and Shift+F8 steps out, from anywhere in the window but a
 terminal, which keeps those keys for its program. [Debugging
 Go](editor.md#debugging-go) and [Debugging Node.js and
 TypeScript](editor.md#debugging-nodejs-and-typescript) have more.
+
+In a branch's diff, Ctrl+F7 and Ctrl+Shift+F7 (Cmd on a Mac) go to the next
+and previous change, and Alt+Down and Alt+Up to the next and previous file.
+[Keys in the diff](review.md#keys-in-the-diff) has the rest.
 
 ## Menus
 
