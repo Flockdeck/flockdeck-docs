@@ -8,7 +8,8 @@ On a phone, either way up, and on a touch screen under 700 pixels wide,
 Flockdeck has its own layout, with tabs for Sessions, Start, Review, Files and More. Sessions shows
 how many sessions are waiting for an answer, whichever tab is open. Notices
 appear just above the tabs, and More lists the recent ones, where one about a
-session opens it. More has Open the desktop layout;
+session opens it. More has What's new, the release notes of the version the
+computer runs, and Open the desktop layout;
 Phone layout, in its status bar, comes back. The line at the very top says "encrypted" through the
 relay, "this computer" for a page opened on the host's own computer, and
 "offline" while the connection is down. Sessions lists what needs you and opens
