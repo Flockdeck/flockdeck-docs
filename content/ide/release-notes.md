@@ -214,6 +214,16 @@ from v1.0.13 as usual.
 - Team explains helpers before the first one, and pairing says what a
   paired device can do.
 
+## Command line
+
+- `flockdeck -h` groups the commands, and every command answers `-h` with its
+  flags and exit codes. `flockdeck remote -h` groups its commands into remote
+  access, devices and account.
+- A mistake in a command says what was wrong and where its help is, and
+  exits 2. Errors say what went wrong, then what to do.
+- The remote commands use the app's words: Owner and Watch, desktop, revoke a
+  device, remove a desktop and delete the account.
+
 ## Names, devices and pairing
 
 - Search lists every tool window that has a key, Go to symbol and Interrupt.

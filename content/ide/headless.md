@@ -139,7 +139,7 @@ sets `XDG_CONFIG_HOME` and the service does not, they will not find each other.
 
 ## 5. Pair a device
 
-In an SSH or console shell, not a terminal inside the IDE:
+In an SSH or console shell, not a terminal inside Flockdeck:
 
 ```sh
 flockdeck remote pair
@@ -157,7 +157,8 @@ flockdeck remote verify
 
 Compare the two codes. `verify` needs a terminal for its input. Answer `y` only
 if every digit matches; anything else refuses the device and removes it. A
-verified device can watch. To let it type, write and commit:
+verified device is Watch: it can see your sessions. To make it an Owner, which
+can type, change files and commit:
 
 ```sh
 flockdeck remote role "Work laptop" owner
@@ -165,7 +166,8 @@ flockdeck remote role "Work laptop" owner
 
 `pair`, `verify`, `role`, `remove`, `notices --seen` and
 `enable --client-origin` refuse to run inside Claude Code. `flockdeck remote list` shows the devices and
-`flockdeck remote revoke <device>` removes one.
+`flockdeck remote revoke <device>` revokes one. A device is named by its name
+or its id, as `list` shows.
 
 ## 7. Sign in to Claude
 

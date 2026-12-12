@@ -425,6 +425,22 @@ Remove-Item -Recurse -Force "$env:APPDATA\flockdeck-ide"
 Worktree folders are not in it; remove them in Worktrees or with
 `git worktree remove`. Claude's own settings and sign-in are not touched.
 
+## Commands
+
+`flockdeck -h` lists the commands in four groups: opening and running the
+host (`start`, `serve`, `autostart`), checking and updating (`doctor`,
+`update`, `version`), remote access (`remote`), and the two that Claude Code
+runs (`hook`, `mcp`). `flockdeck <command> -h` prints a command's flags, and
+`flockdeck remote -h` lists the remote access, device and account commands.
+Help goes to standard output; a mistake in a command goes to standard error
+with where its help is.
+
+Every command exits 0 when it is done, 1 when it failed and 2 when the
+command was not understood. Two say more: `flockdeck doctor` exits 1 when a
+check fails, and `flockdeck serve` exits 3 when a host is already running for
+this user, which the systemd unit counts as a clean stop. An error is one
+line: what went wrong, then what to do.
+
 ## Troubleshooting
 
 ### The port is taken
