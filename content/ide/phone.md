@@ -25,7 +25,10 @@ started helpers, with their helpers under them, each with what it is doing
 and how many files it has edited. Tap one for Open session, Branch and merge,
 which opens its Branch screen, and the answers its helpers returned. A
 helper in a worktree set has Branch and merge for each repository, such as
-Branch and merge api, each with that repository's merge card.
+Branch and merge api, each with that repository's merge card. Such a
+helper's Branch in the session list opens its first repository's branch,
+with Branch of web and so on for the others; Review there opens the
+repository shown.
 
 Review lists the changed files by name, adding the folder when two share
 a name. On Review, tap a line's number in a diff to leave a comment
