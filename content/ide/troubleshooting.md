@@ -53,6 +53,7 @@ it.
 | The file tree says "... is not there any more" | The project's folder was moved or deleted. Put it back, or close the project from Projects and open it where it is now. |
 | "Update failed" | Nothing was changed. Press "Check now" and try again. |
 | "this folder's .git file points to a network location, so Flockdeck does not run git here" | Flockdeck doesn't run git in a folder whose .git file points to a network location. Work in a checkout whose repository is on this computer. |
+| "This computer has *X* GB free. Each Claude Code session uses about *Y* MB." | Starting another session would leave less than 1.5 GB of memory free. End a session you no longer need, or close other programs, and start it again. Start anyway starts it now. "Ask before starting a session when memory is low", in Settings, General, turns the question off. |
 | "Claude Code was not found on PATH" | Install Claude Code, or add its directory to the PATH of whatever starts the host, then restart the host. The host reads PATH once, when it starts. |
 
 ## Common questions
@@ -100,7 +101,8 @@ doesn't collect your code. Claude Code talks to its provider as it does in a
 terminal. Traffic to a paired phone is encrypted end to end, so the relay
 can't read it. See [security and encryption](security.md).
 
-**Is Flockdeck free?** The app is. Flockdeck Remote, for reaching it from
-your phone through the shared relay, has a free trial and then a
-subscription: press Billing in Settings, "Remote and account". See
+**Is Flockdeck free?** The app is, for good: it's free, with its source
+available for noncommercial use. Reaching it from your phone through
+Flockdeck's shared relay is free for a 30-day trial, then £5 a month. To
+subscribe, press Billing in Settings, "Remote and account". See
 [subscribe](first-run.md#subscribe).

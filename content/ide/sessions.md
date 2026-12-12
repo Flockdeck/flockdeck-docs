@@ -27,6 +27,14 @@ The form shows the exact `claude` command it will run. Start session, or
 Ctrl+Enter (Cmd+Enter on a Mac), starts it. Start session stays grey, and says
 why, while the branch name is empty, taken or not one git allows.
 
+When starting a session would leave less than 1.5 GB of memory free,
+Flockdeck asks first, under "Memory is low". It says how much memory is free
+and about how much a Claude Code session uses, measured from the sessions
+running, with Start anyway and Cancel. Resume and Fork in Earlier ask the
+same, on the desktop and the phone. A helper a session starts is not asked
+about. "Ask before starting a session when memory is low", in Settings,
+General, turns the question off.
+
 ## Follow your sessions
 
 Alt+2 (Cmd+Option+2 on a Mac) opens Sessions. Each row shows the session's

@@ -21,7 +21,7 @@ project, and This project that it is kept for that project alone.
 
 | Section | What is there |
 | --- | --- |
-| General | The accent colour; the editor's fold markers, sticky lines and inlay hints; the terminal's font size, cursor, scrollback and screen reader mode; keyboard shortcuts; resetting the layout; whether Flockdeck starts when you sign in; how long [local history](editor.md#local-history) keeps versions and how much space it takes; the [TODO](editor.md#todo) words; and where js-debug is. |
+| General | The accent colour; the editor's fold markers, sticky lines and inlay hints; the terminal's font size, cursor, scrollback and screen reader mode; keyboard shortcuts; resetting the layout; whether Flockdeck starts when you sign in; whether to ask before starting a session when memory is low; how long [local history](editor.md#local-history) keeps versions and how much space it takes; the [TODO](editor.md#todo) words; and where js-debug is. |
 | This project | For the open project, kept by the host for every device: the model for new sessions, whether to ask before a session starts a helper, whether saving a file reformats it with the language server, and whether saving a file runs the latest tests again. |
 | Live templates | Your [live templates](editor.md#live-templates), and the editor's own. |
 | Claude and API keys | The Claude Code sign-in and update, and API keys. |
