@@ -104,6 +104,14 @@ branch...", under the commit box, list the files of the working tree that
 differ from that commit or branch. Click one to open it beside the working
 copy. Files not yet in git are not listed.
 
+"Compare branches...", under the commit box, opens a tab with two branch
+picks, the branch checked out already picked in the first. It lists the
+commits in the second branch that the first does not have, and those in the
+first that the second does not have, newest first. Click a commit to open
+it. "Compare with" in [Branches](#branches) opens the same tab for the
+branch you picked. On the [phone](phone.md), "Compare branches..." is under
+the branch name in Review. A Watch device can compare branches too.
+
 A commit opens in a tab with its author, date, message and the files it
 changed. Click a file for the diff of that commit, or "Compare with working
 copy" beside it for the file at that commit next to the working copy.
@@ -124,6 +132,7 @@ Pick a branch to see what you can do with it:
   it. A branch checked out in another worktree cannot be checked out here.
 - New branch from here, which asks for a name and checks the new branch out.
 - Merge into the branch checked out, or rebase the branch checked out onto it.
+- Compare with the branch checked out (see [Git log](#git-log)).
 - Rename.
 - Delete, which asks first. A branch with commits that are not merged
   anywhere asks a second time, since deleting it can lose them.
@@ -153,14 +162,37 @@ In the git log, the menu on a commit has:
 - Revert commit, to add a commit that undoes that one. A merge commit cannot
   be cherry-picked or reverted;
 - "Reset branch to here...", in the checkout's own log, for any commit but
-  the newest. It asks first, then moves the branch back to that commit. The
-  commits after it leave the branch, and your files are not changed: Reset
-  leaves the changes those commits made unstaged, and "Reset and keep
-  staged" leaves them staged. If a commit was made after the log was shown,
-  the reset is refused;
+  the newest. See [Reset](#reset);
 - "Rebase the commits after this...", in the checkout's own log, when the
   commits above it up to the newest are a straight line with no merge
   commit. See [Interactive rebase](#interactive-rebase).
+
+To cherry-pick or revert several commits at once, Ctrl+click (Cmd+click on
+a Mac) each one, or click one and Shift+click another to take every commit
+between them. "Add to selection" in a commit's menu does the same where
+there is no keyboard. The log says how many are selected. The menu on any of
+them then has "Cherry-pick N commits" and "Revert N commits". A cherry-pick
+applies them oldest first, and a revert undoes them newest first, so each
+applies on top of the one before. A commit whose changes are already on the
+branch is passed over. If one of them conflicts, git stops there, and the
+card on Changes says which commit it stopped at and how many are left (see
+[When git stops for conflicts](#when-git-stops-for-conflicts)).
+
+### Reset
+
+"Reset branch to here..." opens a dialog that says what the reset takes away
+before anything moves: how many commits leave the branch, and how many of
+those are on no other branch or tag. Choose how your files are left:
+
+- Mixed, the default, leaves your files as they are, with the changes those
+  commits made unstaged.
+- Soft leaves your files as they are, with those changes staged.
+- Hard makes your files as they were at that commit. The changes those
+  commits made are dropped, and so are uncommitted changes, which the dialog
+  names file by file. [Local history](editor.md#local-history) keeps a copy
+  of each file it changes.
+
+If a commit was made after the log was shown, the reset is refused.
 
 ### Interactive rebase
 
@@ -232,12 +264,21 @@ below them. Take whole and Apply work as on the computer, and so do the
 buttons for a file with no text to merge. To edit the result by hand, or to
 resolve a block whose sides git wrote unclearly, use a computer.
 
+For a rebase, or a cherry-pick or revert, the card says which commit git
+stopped at, with its subject. For a rebase it gives the step, such as
+"commit 2 of 5"; for a cherry-pick or revert of several commits, how many are
+left to apply.
+
 Resolve each file, then:
 
-- for a merge, a cherry-pick or a revert, commit as usual: every staged file
-  goes into the commit;
-- for a rebase, press "Continue rebase" on the card. The rebase may stop again
-  at a later commit.
+- for a merge, commit as usual: every staged file goes into the commit;
+- for a rebase, a cherry-pick or a revert, press Continue on the card. With
+  more commits to go, git goes on with them and may stop again at a later
+  one. A cherry-pick or revert of one commit can also be committed as usual.
+
+"Skip commit", on the card of a rebase, cherry-pick or revert, asks first,
+then leaves out the commit git stopped at, with its changes, and goes on with
+the rest.
 
 Abort on the card puts the branch back as it was before, and loses the
 resolutions made so far.

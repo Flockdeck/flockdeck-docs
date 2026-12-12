@@ -48,9 +48,11 @@ conflict with Keep for yours and theirs, and Keep both, then Apply, as
 described in [when git stops for
 conflicts](review.md#when-git-stops-for-conflicts). Back to Review returns.
 While a merge, cherry-pick, revert or rebase is under way, Review shows it
-with Abort, and for a rebase Continue rebase, as Changes does on the
-computer. A merge whose conflicts you resolved to your side lists no file and
-is still committed: write the message and press Commit.
+as Changes does on the computer: where it stopped, Abort, and for a rebase,
+cherry-pick or revert, Continue and Skip commit. A merge whose conflicts you resolved to your side lists no file and
+is still committed: write the message and press Commit. "Compare branches...",
+under the branch name, lists the commits each of two branches has that the
+other does not, and Back to Review returns.
 
 Resume, on Start, lists the project's earlier conversations to resume or
 fork. Search conversations finds words in what you or Claude said in them,
