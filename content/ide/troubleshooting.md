@@ -46,6 +46,8 @@ it.
 | `serve` says a host is already running | One host runs per user. Run `flockdeck` with no command to open it, or stop it first. |
 | `flockdeck remote status` says "Remote access is off, or the host is not running" while it is on | The command and the host use different config directories. Set `XDG_CONFIG_HOME` the same for both. |
 | Remote shows "Not connected to the relay" | Read the reason shown with it. If the relay wants a join code or an invite, enter it when you turn remote access on. |
+| The desktop says "Sign in again to reach *name* from your devices" | The relay no longer accepts this desktop's sign-in, as after the relay is restored from a backup. Press Sign in again and confirm your email address. Paired devices connect again by themselves, without pairing again. |
+| A phone or browser says "*name* isn't available right now" | The desktop turned the device away, as while it signs in to the relay again. The device keeps trying, every 30 seconds after the first two minutes, and connects by itself once the desktop is back. From two minutes on it also offers Forget *name*. |
 | A phone or browser says "Flockdeck Remote's trial or subscription has ended for this account" | Subscribe in Flockdeck on the desktop, under Settings > Remote and account. The device connects again by itself. |
 | "this copy cannot be replaced" on update | Flockdeck cannot write to its own folder, as with a copy a package manager installed. Update it the way it was installed. |
 | The file tree says "... is not there any more" | The project's folder was moved or deleted. Put it back, or close the project from Projects and open it where it is now. |

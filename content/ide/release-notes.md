@@ -46,6 +46,8 @@ from its merge card. Update from v1.0.13 as usual.
 - On a Mac the app has a menu bar: Settings and Pair a device in the Flockdeck
   menu, the tool windows in View, and the other shortcuts in Go, each with the
   keys Settings gives it. Cmd+W closes the window.
+- Pair a device, in the tray menu and the Mac's menu bar, opens Settings at
+  Devices.
 
 ## Check this computer
 
@@ -189,6 +191,15 @@ from its merge card. Update from v1.0.13 as usual.
   one system notification.
 - Team counts its helpers by state, and folds a session's ended helpers into
   one row.
+- A session working in a worktree of its own has Review its branch and Merge
+  its branch... in its menu, in Sessions and on its tab.
+- When a session asks to start a helper, the question says how many more
+  helpers wait for an answer, and where to stop being asked: Settings, This
+  project.
+- Next waiting session and Next session say when no session is waiting or
+  open, instead of doing nothing.
+- A session from a closed project that can't be reopened from Sessions says to
+  open its folder from Projects.
 
 ## Running and testing
 
@@ -229,6 +240,9 @@ from its merge card. Update from v1.0.13 as usual.
 - Repositories are named as they are on disk, branch labels follow a branch
   switch, and a folder with no repository is looked through less often.
 - A file's tab shows a conflict from its own repository's status.
+- Opening a folder of many repositories keeps the computer responsive:
+  Flockdeck runs only as many git commands at once as the processor has cores,
+  and what's on screen goes first.
 
 ## Editor and terminal
 
@@ -277,6 +291,8 @@ from its merge card. Update from v1.0.13 as usual.
   to opening one.
 - Team explains helpers before the first one, and pairing says what a paired
   device can do.
+- An empty Sessions list says what a session is and how to start one.
+- The window and the phone open faster.
 
 ## Keyboard and screen readers
 
@@ -294,6 +310,10 @@ from its merge card. Update from v1.0.13 as usual.
   stops blinking when the system asks for less motion.
 - On the phone, a new screen moves the focus to its title and Back returns it,
   cards are read as they arrive, and every control is at least 44 px.
+- A view that is still loading shows the same "Loading..." line after a
+  moment, and screen readers hear it as a status.
+- On a touch screen, the links under a code hint are 44 px tall, as other
+  links are.
 
 ## Settings
 
@@ -321,6 +341,10 @@ from its merge card. Update from v1.0.13 as usual.
 - On its side, the phone gives more of the screen to what you are reading.
 - On the remote page, the back gesture returns from a desktop to the list.
 - When the relay restarts, the phone connects again within seconds.
+- A phone that a desktop turns away says the desktop isn't available right now
+  and keeps trying. After two minutes it tries every 30 seconds, and offers to
+  forget it too. A desktop that signs in again later gets its phones back by
+  itself.
 
 ## Command line
 
@@ -342,6 +366,12 @@ from its merge card. Update from v1.0.13 as usual.
   emailed link.
 - When a desktop has as many devices as it can hold, pairing by email says so,
   and says to remove one in Settings, Devices, then ask for a new link.
+- A pairing link or QR code shown before the relay restarts still works after
+  it.
+- A desktop the relay stops accepting signs in to the relay again by itself,
+  and its phones and browsers reconnect without pairing again. When the relay
+  needs you to confirm your email, the desktop says Sign in again, and its
+  button takes you to that step.
 - A Watch device no longer sees the session menu's Owner items, the Tests
   view's Rerun, Stop and History, Queue, Send, a helper notice's Review or run
   configuration offers.
@@ -355,6 +385,8 @@ from its merge card. Update from v1.0.13 as usual.
   the desktop.
 - A file's tab, the editor, the file tree and a row of Changes offer the same
   file items.
+- Skip commit, during a rebase, cherry-pick or revert, asks with a red button,
+  as other confirmations that drop changes do.
 
 ## v1.0.13
 

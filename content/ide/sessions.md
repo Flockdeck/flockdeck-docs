@@ -138,9 +138,10 @@ A session whose role can start helpers gets three tools from Flockdeck:
 
 - `spawn` starts a helper session on a task, in a worktree of its own if the
   session asks for one. Flockdeck asks you first, showing the task, worktree,
-  model, role and permission mode, with Start helper and Refuse. "Ask before a
+  model, role and permission mode, with Start helper and Refuse. With more
+  than one waiting, it says how many more wait for an answer. "Ask before a
   session starts a helper", in Settings, "This project", turns the question
-  off for that project. In a project folder that holds several repositories,
+  off for that project, and the question says so. In a project folder that holds several repositories,
   the worktree is of the repository `spawn`'s `repos` names, such as `api` or
   `libs/shared`. A session in one repository's checkout gets a worktree of
   that repository. A session working in the project folder itself, when it
@@ -243,7 +244,9 @@ removed, and why.
 ## Review a branch
 
 Review on a worktree's row opens its branch: the commits the project's branch
-lacks and each changed file, side by side. Leave a comment on a line to send it
+lacks and each changed file, side by side. A session working in a worktree of
+its own has Review its branch and Merge its branch... in its menu, in
+Sessions and on its tab. Leave a comment on a line to send it
 to the session, as [git and review](review.md#comments-for-a-session)
 describes.
 
