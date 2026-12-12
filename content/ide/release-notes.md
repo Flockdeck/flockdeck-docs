@@ -226,6 +226,19 @@ from v1.0.13 as usual.
   the relay to the end.
 - Search finds the words each page shows.
 
+## Phone
+
+- With one session's cards answered, Next opens the session that has waited
+  longest for an answer.
+- What you type to Claude, and a new session's first message, are kept until
+  sent, even if the browser reloads the page in the background.
+- A page you come back to checks its connection, and one lost while the phone
+  slept connects again at once.
+- The back gesture closes the open screen instead of leaving the page.
+- On the home screen, the icon shows how many sessions are waiting, fills its
+  square on iPhone and takes the launcher's shape on Android.
+- On its side, the phone gives more of the screen to what you are reading.
+
 ## Command line
 
 - `flockdeck -h` groups the commands, and every command answers `-h` with its

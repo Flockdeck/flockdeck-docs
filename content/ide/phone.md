@@ -20,7 +20,12 @@ review](review.md#what-a-session-did-on-its-branch), and Review there opens that
 worktree's review. For a session in a worktree of its own, the Branch screen
 also has the branch's merge card, with Merge and Ask for changes. Show diff,
 beside a file it edited, opens Review with that file's diff. A session's
-screen has Rename..., Pin to top and End session....
+screen has Rename..., Pin to top and End session.... Back at the top, or the
+phone's back gesture or button, closes the screen that is open.
+
+A session that is asking opens on its cards. Once you have answered them,
+Next opens the session that has waited longest for an answer, so several
+sessions are answered one after another.
 
 While sessions have helpers, Team sits above the list, with how many helpers
 there are and how many have finished. It lists each project's sessions that
@@ -75,6 +80,11 @@ cherry-pick or revert, Continue and Skip commit. A merge whose conflicts you res
 is still committed: write the message and press Commit. "Compare branches...",
 under the branch name, lists the commits each of two branches has that the
 other does not, and Back to Review returns.
+
+A new session's first message, on Start, is kept on the phone until the
+session starts, as is what you type to Claude under a terminal until it is
+sent. Both are still there if the browser reloads the page while you are in
+another app.
 
 Earlier, on Start, lists the project's earlier conversations to resume or
 fork. Search conversations finds words in what you or Claude said in them,
@@ -135,6 +145,23 @@ keyboard, and the field stays in sight above it.
 
 A Watch device can scroll, find and copy, but has no field, keys or session
 buttons.
+
+## Home screen
+
+Add Flockdeck to the home screen from the browser's share or menu button. It
+then opens in a window of its own, under the status bar, and while it is open
+its icon shows how many sessions are waiting for you. On an
+iPhone, the home screen also keeps the pairing keys, which Safari otherwise
+deletes after 7 days without a visit, and is where notifications work.
+
+When you come back to the page after a while, it checks that the computer
+still answers. If the connection was lost while the phone slept, it
+connects again at once and shows what changed. While it is offline, the top
+line says so, and the page says when it last heard from the computer, with
+Retry to try again straight away.
+
+The phone layout works either way up. On its side, the top line moves into
+the header and the tab bar takes less height.
 
 ## One terminal in two windows
 
