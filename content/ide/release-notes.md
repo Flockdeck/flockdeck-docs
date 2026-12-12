@@ -197,6 +197,23 @@ from v1.0.13 as usual.
 - A file's tab shows a conflict from its own repository's status, and the
   phone's Review says why a group could not be read.
 
+## Getting started
+
+- When Claude Code is not installed or not signed in, the first screen, New
+  session and the phone's Start say so, with Install Claude Code or Sign in,
+  and Check again. Done after signing in checks that it worked.
+- The first screen says what a project is, and Choose folder... is its one
+  primary button. Until a project is open, the tool window buttons that
+  need one say so.
+- A new project's empty editor says what a session gets in that folder: its
+  own worktree, a branch of one of several repositories, or the shared
+  folder when it is not a repository.
+- New session needs only Start: its options are folded under Options, and
+  each permission mode says what it does. The phone with no project goes
+  straight to opening one.
+- Team explains helpers before the first one, and pairing says what a
+  paired device can do.
+
 ## Names, devices and pairing
 
 - Search lists every tool window that has a key, Go to symbol and Interrupt.

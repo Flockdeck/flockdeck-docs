@@ -188,17 +188,27 @@ It refuses an address other machines could reach.
 
 ## Try it
 
-1. Open a project. The first screen says "Open a project" and asks for the
-   full path of a folder. Click the box under that line (screen readers call
-   it "Folder path"), type the full path of a git folder and press Enter. `~`
-   stands for your home folder, as in `~/code/app`. Choose folder... beside
-   the box picks the folder instead: the desktop app opens your system's
-   folder dialog, and a browser or the phone lists the computer's folders,
-   starting at your home folder. Projects you closed are
-   listed below the box, with Reopen. The file tree
-   shows on the left, and files with uncommitted changes say "changed". The
-   middle says "No sessions in demo" (your folder's name) with New session and
-   Resume. The project's name at the top left opens a menu, and its "Open
+1. Open a project. The first screen says "Open a project": a project is a
+   folder of code, usually a git repository, that sessions work in. Press
+   Choose folder...: the desktop app opens your system's folder dialog, and
+   a browser or the phone lists the computer's folders, starting at your
+   home folder. Click a folder to go into it, then press Choose this folder.
+   You can also type the full path in the box (screen readers call it
+   "Folder path") and press Enter. `~` stands for your home folder, as in
+   `~/code/app`. Projects you closed are listed below the box, with Reopen.
+
+   When Claude Code is not installed on the computer, or not signed in, the
+   first screen says so above the box, with the fix: Install Claude Code,
+   which opens its install page, or Sign in. Check again asks once more
+   after you fix it. New session and the phone's Start say the same.
+
+   The file tree shows on the left, and files with uncommitted changes say
+   "changed". The middle says "No sessions in demo" (your folder's name) with
+   New session and Resume, and what a new session gets in this folder: its
+   own branch and worktree in a git repository, a branch of the repository
+   you pick in a folder of several, or the folder itself when it is not a
+   repository. Until a project is open, the tool window buttons that need
+   one say "Open a project first". The project's name at the top left opens a menu, and its "Open
    folder..." lists your projects with Rename and Close, and the ten closed
    most recently with Reopen. The notice after Close has Undo. Opening a
    closed project's folder again brings back its sessions.
@@ -209,8 +219,11 @@ It refuses an address other machines could reach.
 3. Start a session. Click "+ New session" at the top right. "New worktree"
    (a new branch in its own folder) is selected first, with the branch name
    `session-1` filled in, or the next number no branch has yet. Change it if
-   you like, then press Start session. To
-   work in the project folder itself, pick the button named after the project
+   you like, then press Start session. First message is optional: left
+   empty, Claude starts and waits for you in its terminal. Options, closed
+   at first, holds the session's name, role, model, permission mode and
+   effort, and says which are set; each permission mode says what it lets
+   Claude do. To work in the project folder itself, pick the button named after the project
    and "(shared)", then Start session. The form shows the exact `claude`
    command it will run. The session opens in a tab with Claude's terminal, and
    its state ("working", "waiting", "finished") shows on the tab.
@@ -432,16 +445,22 @@ folder in that window so it has its own state folder.
 ### Claude was not found
 
 If `claude` is not on the PATH the host started with, New session shows
-"Claude did not start: Claude Code was not found on PATH. Install it, then
-restart Flockdeck.", with links to install and sign in. Install Claude Code, check `claude --version` in a new
+"Claude did not start: Claude Code was not found on PATH. Install it from
+https://code.claude.com/docs/en/setup, then restart Flockdeck.", with links
+to install and sign in. The first screen says "Claude Code isn't installed"
+before you get that far. Install Claude Code, check `claude --version` in a new
 window, and start the host from a window where that works. The host reads PATH
 once, when it starts.
 
 ### Signing in
 
-"Sign in to Claude" on the first screen, or in the F1 list, opens a terminal
-that runs `claude auth login`. The first screen shows it until the computer's
-Claude Code says it is signed in. Follow Claude's prompts there. Flockdeck never
+When Claude Code is not signed in, the first screen and New session say
+"Claude Code isn't signed in" with Sign in, which opens a terminal that runs
+`claude auth login`, with the steps beside it. Sign in to Claude in the F1
+list does the same. Open the address it prints, sign in, and paste the code
+into the terminal. Done checks the sign-in, and keeps the steps open until
+Claude Code says it is signed in. On the phone, sign in from the computer, or
+run `claude auth login` in a terminal there. Flockdeck never
 asks for your Claude password. An `ANTHROPIC_API_KEY` in the host's
 environment overrides a subscription sign-in.
 
