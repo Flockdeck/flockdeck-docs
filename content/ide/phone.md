@@ -23,7 +23,9 @@ While sessions have helpers, Team sits above the list, with how many helpers
 there are and how many have finished. It lists each project's sessions that
 started helpers, with their helpers under them, each with what it is doing
 and how many files it has edited. Tap one for Open session, Branch and merge,
-which opens its Branch screen, and the answers its helpers returned.
+which opens its Branch screen, and the answers its helpers returned. A
+helper in a worktree set has Branch and merge for each repository, such as
+Branch and merge api, each with that repository's merge card.
 
 Review lists the changed files by name, adding the folder when two share
 a name. On Review, tap a line's number in a diff to leave a comment

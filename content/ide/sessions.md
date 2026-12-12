@@ -96,11 +96,20 @@ A session whose role can start helpers gets three tools from Flockdeck:
   model, role and permission mode, with Start helper and Refuse. "Ask before a
   session starts a helper", in Settings, "Claude and API keys", turns the
   question off. In a project folder that holds several repositories, the
-  worktree is of the repository `spawn`'s `repo` names, such as `api` or
+  worktree is of the repository `spawn`'s `repos` names, such as `api` or
   `libs/shared`. A session in one repository's checkout gets a worktree of
   that repository. A session working in the project folder itself, when it
   names none, gets the repository of the file it changed last, and is asked
-  to name one when it has changed none. The question shows the repository.
+  to name one when it has changed none. The question shows the repositories.
+- A task that spans repositories names each of them in `repos`, up to
+  eight. The helper gets one branch in each, in a worktree set: a folder
+  beside the project folder, named like a worktree (`acme-login` for the
+  project folder `acme` and the branch `login`), with each repository's
+  worktree at its own path, such as `acme-login/api` and `acme-login/web`.
+  Paths read as they do in the project folder. If the branch name is taken
+  in any of the repositories, nothing is made. The helper's result names
+  each commit and file by its repository, such as `api: 1a2b3c4 Check the
+  session cookie` and `web/login.ts`.
 - `wait` waits until one of its helpers finishes, needs you or exits.
 - `result` reads a helper's state, final answer, branch, commits and changed
   files.
@@ -120,7 +129,11 @@ The Team page shows who started whom, and each finished helper's answer.
 Each session in it says what it is doing, with the tool it is using, and how
 many files it has edited, such as "worker, working: Edit, 3 files edited".
 A helper with a worktree of its own has Review branch next to Open session,
-which opens its branch's diff and merge card. To
+which opens its branch's diff and merge card. A helper in a worktree set has
+Review for each repository instead, such as Review api and Review web: each
+branch is reviewed and merged into its own repository on its own. Each of
+the set's worktrees is also listed under its repository in Worktrees, and
+removing the last of them removes the set's folder. To
 hand a larger piece of work to a manager, describe it under "Start a team" and
 press "Start manager session". If no role can start helpers, the button says
 to tick "Can start helpers" on one under Roles.
