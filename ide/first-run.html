@@ -17,7 +17,8 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/first-run.html">
 <link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.65cf5b0229.css">
+<link rel="stylesheet" href="/docs.48befb5e5f.css">
+<script src="/search.b65337ffbc.js" defer></script>
 
 </head>
 <body>
@@ -32,6 +33,14 @@
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
+  
+  <div class="search" role="search" data-index="/search.54c8c46aea.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
 </header>
 
 
@@ -55,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.11</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.12</a></li>
       
     </ol>
   </div>
@@ -177,7 +186,7 @@ window. It does not add that folder to your PATH, so give a command such as
 <p><code>install.ps1</code> (<code>irm https://flockdeck.ai/install.ps1 | iex</code>) installs in
 <code>%LOCALAPPDATA%\Programs\flockdeck</code> instead and adds that folder to your PATH.</p>
 <p>To run the installer again over an installed copy, first close the desktop
-window and quit the host (Settings, Updates, &quot;Stop every session and quit&quot;).</p>
+window and quit the host (Settings, Updates, &quot;Quit Flockdeck&quot;).</p>
 <p>If Windows shows &quot;Windows protected your PC&quot; when you open the installer or
 one of the programs, click More info, then Run anyway.</p>
 <h3 id="macos">macOS</h3>
@@ -224,18 +233,28 @@ no address is printed. Closing the window leaves the host running.</p>
 <p>The part after <code>#</code> is the access token. Anyone on this computer who has it can
 use your sessions and terminals, so treat it like a password: don't paste it
 into chats or issues, and don't redirect the host's output to a file other
-people can read.</p>
+people can read. A host started again prints a new token. A window, or the
+phone page, that still has the old one asks for the new address: paste it
+and press Connect.</p>
 <p>The host listens on 127.0.0.1 only. <code>--addr 127.0.0.1:8080</code> picks a fixed port.
 It refuses an address other machines could reach.</p>
 <h2 id="try-it">Try it</h2>
 <ol>
 <li>
-<p>Open a project. The first screen says &quot;Open a project&quot; and &quot;Enter a
-folder path.&quot; Click the box under that line (screen readers call it &quot;Folder
-path&quot;), type the full path of a git folder and press Enter. The file tree
+<p>Open a project. The first screen says &quot;Open a project&quot; and asks for the
+full path of a folder. Click the box under that line (screen readers call
+it &quot;Folder path&quot;), type the full path of a git folder and press Enter. <code>~</code>
+stands for your home folder, as in <code>~/code/app</code>. Choose folder... beside
+the box picks the folder instead: the desktop window opens your system's
+folder dialog, and a browser or the phone lists the computer's folders,
+starting at your home folder. Projects you closed are
+listed below the box, with Reopen. The file tree
 shows on the left, and files with uncommitted changes say &quot;changed&quot;. The
 middle says &quot;No sessions in demo&quot; (your folder's name) with New session and
-Resume.</p>
+Resume. The project's name at the top left opens a menu, and its &quot;Open
+folder...&quot; lists your projects with Rename and Close, and the ten closed
+most recently with Reopen. The notice after Close has Undo. Opening a
+closed project's folder again brings back its sessions.</p>
 </li>
 <li>
 <p>Open a file. Click a file in the tree. It opens in a tab with line
@@ -243,8 +262,9 @@ numbers and syntax colours. Changed lines have a mark in the margin.</p>
 </li>
 <li>
 <p>Start a session. Click &quot;+ New session&quot; at the top right. &quot;New worktree&quot;
-(a new branch in its own folder) is selected first and needs a branch name;
-Start session stays grey and says &quot;Name the branch&quot; until you type one. To
+(a new branch in its own folder) is selected first, with the branch name
+<code>session-1</code> filled in, or the next number no branch has yet. Change it if
+you like, then press Start session. To
 work in the project folder itself, pick the button named after the project
 and &quot;(shared)&quot;, then Start session. The form shows the exact <code>claude</code>
 command it will run. The session opens in a tab with Claude's terminal, and
@@ -270,7 +290,7 @@ there is a message.</p>
 </li>
 <li>
 <p>Make a worktree and merge it. Alt+4 opens Worktrees. Type a branch name
-and click Create worktree. The new folder is made next to your project,
+and press Enter, or click Create worktree. The new folder is made next to your project,
 named <code>&lt;project&gt;-&lt;branch&gt;</code>. Work in it (start a session there, or make your
 own commits), then click Review on its row. The left column shows &quot;Merge
 into main&quot; with a Merge... button, and a &quot;Confirm merge&quot; pane shows the
@@ -309,9 +329,9 @@ both only for sessions started after you turn the switch on.</p>
 </li>
 <li>
 <p>Settings. Settings is the top one of the icons at the bottom left, above
-Problems, TODO, Bookmarks, Tests, Debug and the terminal. Its sections are Appearance,
-keys, terminal; Live templates; Claude and API keys; Notifications; Remote and account; Devices; Audit log;
-Updates; Help and logs. You can change the shortcuts here.</p>
+Problems, TODO, Bookmarks, Tests, Debug and the terminal. Its sections are General,
+Live templates, Claude and API keys, Notifications, Remote and account, Devices, Audit log,
+Updates, and Help and logs. You can change the shortcuts here.</p>
 </li>
 <li>
 <p>Shortcuts. F1 opens the list of keyboard shortcuts. Shift twice, or
@@ -339,21 +359,37 @@ nothing and says so.</p>
 <h2 id="updates">Updates</h2>
 <p>Once a day Flockdeck checks for a newer release. It tells you and installs
 nothing: use Settings, Updates, or <code>flockdeck update</code>. A download is checked
-against the release signature before it is installed.</p>
+against the release signature before it is installed. Installing restarts
+Flockdeck, and the open sessions start again once it is back.</p>
 <p>To stop the daily check, turn it off in Settings, Updates, or set
 <code>FLOCKDECK_UPDATE=off</code> for the host. The variable also stops the host fetching
 a missing desktop window. &quot;Check now&quot;, &quot;Install and restart&quot; and
 <code>flockdeck update</code> still work.</p>
+<h2 id="start-at-sign-in">Start at sign-in</h2>
+<p>Flockdeck starts in the background when you sign in to the computer, with no
+window, and the sessions that were running start again. The first start of the
+host sets this up for your user, with no administrator rights: an entry in the
+current user's Run key on Windows, a LaunchAgent in <code>~/Library/LaunchAgents</code>
+on macOS, and an entry in <code>~/.config/autostart</code> on Linux. Turn it off in
+Settings, General, &quot;Start Flockdeck when you sign in&quot;, or with
+<code>flockdeck autostart off</code>. <code>flockdeck autostart on</code> turns it back on, and
+<code>flockdeck autostart status</code> says which it is. Only the computer itself can
+turn it on; a paired device can turn it off.</p>
+<p>On Linux with the systemd user unit enabled (see <a href="headless.html">headless.md</a>),
+the unit starts the host at sign-in and no autostart entry is written. Turn it
+off with <code>systemctl --user disable flockdeck</code>.</p>
 <h2 id="stop">Stop</h2>
-<p>Settings, Updates, &quot;Stop every session and quit&quot;, then Quit. The dialog says
-how many sessions are running. Their current turns are lost, and the
-conversations can be resumed. The host exits and the page shows a &quot;Lost
-connection to <computer>&quot; box. To use Flockdeck again, run <code>flockdeck serve</code>
-and open the address it prints. A new host has a new token, so the old tab asks
-for that address. In the desktop window, close the window and open Flockdeck
-again, which starts the host.</p>
+<p>Settings, Updates, &quot;Quit Flockdeck&quot;, then Quit. The dialog says how many
+sessions are busy; their current turns are lost. The sessions running then
+start again, each in its conversation, the next time Flockdeck starts. The
+host exits and the page shows a &quot;Lost connection to <computer>&quot; box. To use
+Flockdeck again, run <code>flockdeck serve</code> and open the address it prints. A new
+host has a new token, so the old tab asks for that address. In the desktop
+window, close the window and open Flockdeck again, which starts the host.</p>
 <p>Ctrl+C in the window where <code>flockdeck serve</code> runs also quits the host, and so
-does stopping its service.</p>
+do stopping its service, signing out and shutting down. The sessions start
+again with the next host in each case. To end a session for good, use End
+session on its row.</p>
 <h2 id="reset">Reset</h2>
 <p>Everything the IDE keeps is in one folder: <code>%APPDATA%\flockdeck-ide</code> on
 Windows, <code>~/.config/flockdeck-ide</code> on Linux and
@@ -367,23 +403,25 @@ sessions. To start again from the first screen on Windows, stop the host, then:<
 <h2 id="troubleshooting">Troubleshooting</h2>
 <h3 id="the-port-is-taken">The port is taken</h3>
 <p>With <code>--addr</code>, a port in use fails with
-<code>bind: Only one usage of each socket address ... is normally permitted</code>. Pick
-another port, or leave <code>--addr</code> out to get a free one.</p>
+<code>bind: Only one usage of each socket address ... is normally permitted</code>, and
+<code>serve</code> says to pick another port with <code>--addr</code>, or leave <code>--addr</code> out to use a
+free one.</p>
 <h3 id="a-host-is-already-running">A host is already running</h3>
 <p>A second <code>serve</code> stops with
 <code>a Flockdeck host is already running for this user</code> and names the address it
-listens on, without the token. Use the address the first one printed, or stop
-it first. To run a second, separate host for testing, set <code>APPDATA</code> to an empty
+listens on, without the token. Run <code>flockdeck</code> with no command to open it, or
+stop it first. To run a second, separate host for testing, set <code>APPDATA</code> to an empty
 folder in that window so it has its own state folder.</p>
 <h3 id="claude-was-not-found">Claude was not found</h3>
 <p>If <code>claude</code> is not on the PATH the host started with, New session shows
-&quot;Claude did not start: Claude Code was not found on PATH&quot;, with links to
-install and sign in. Install Claude Code, check <code>claude --version</code> in a new
+&quot;Claude did not start: Claude Code was not found on PATH. Install it, then
+restart Flockdeck.&quot;, with links to install and sign in. Install Claude Code, check <code>claude --version</code> in a new
 window, and start the host from a window where that works. The host reads PATH
 once, when it starts.</p>
 <h3 id="signing-in">Signing in</h3>
 <p>&quot;Sign in to Claude&quot; on the first screen, or in the F1 list, opens a terminal
-that runs <code>claude auth login</code>. Follow Claude's prompts there. Flockdeck never
+that runs <code>claude auth login</code>. The first screen shows it until the computer's
+Claude Code says it is signed in. Follow Claude's prompts there. Flockdeck never
 asks for your Claude password. An <code>ANTHROPIC_API_KEY</code> in the host's
 environment overrides a subscription sign-in.</p>
 <h2 id="build-from-source">Build from source</h2>

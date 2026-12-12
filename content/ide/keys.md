@@ -1,7 +1,7 @@
 # Keys
 
 F1 lists the keys, with any you have changed. Change the ones in the first table
-under Settings, "Appearance, keys, terminal". A change made on a Mac applies to
+under Settings, General. A change made on a Mac applies to
 Macs, and one made on Windows or Linux applies there. Settings refuses a key
 the browser keeps for itself, one terminals use, and one the editor already
 has, since inside a file the editor's key comes first. It says what already
@@ -22,6 +22,7 @@ uses it.
 | Next session that needs you | Alt+J | Cmd+Option+] |
 | Previous session that needs you | Alt+K | Cmd+Option+[ |
 | Save the open file | Ctrl+S | Cmd+S |
+| Find in files | Ctrl+Shift+F | Cmd+Shift+F |
 | Replace in files | Ctrl+Shift+H | Cmd+Shift+H |
 | Run the last configuration again | Alt+F10 | Cmd+F10 |
 | Run to cursor, while debugging | Alt+F9 | Cmd+F9 |
@@ -33,6 +34,10 @@ uses it.
 | Bookmark the line | Ctrl+F2 | Cmd+F2 |
 | Bookmark the line with a mnemonic | Alt+Shift+F2 | Cmd+Option+F2 |
 | Bookmarks | Ctrl+Shift+F2 | Cmd+Shift+F2 |
+| Settings | Ctrl+, | Cmd+, |
+| Select the file on screen in Files | Alt+F1 | Cmd+Option+F1 |
+| Go to line, in the installed app | Ctrl+G | Cmd+L |
+| Next or previous region: toolbar, stripes, panes, editor, status bar | F6 or Shift+F6 | F6 or Shift+F6 |
 | Commit, from the message box | Ctrl+Enter | Cmd+Enter |
 | Start, from New session | Ctrl+Enter | Cmd+Enter |
 
@@ -46,9 +51,16 @@ work from a terminal too.
 The keys for Files to Problems and Structure move the focus into the window they
 show. Pressed again while the focus is there, they hide it and put the focus
 back where it was. Worktrees is a tab, so its key puts the focus back and
-leaves the tab open. In the file tree, Structure and the session and team
-lists, the arrow keys move and Tab leaves the list; coming back lands on the
-row you left. Type the start of a name to go to it.
+leaves the tab open. In the file tree, Changes, Structure and the session and
+team lists, the arrow keys move, Home and End go to the first and last row,
+and Tab leaves the list; coming back lands on the row you left. Type the start
+of a name to go to it, even when its row is scrolled out of sight.
+
+Esc in a pane outside the editor puts the focus back in the editor, unless
+the focus is in a field or a menu is open. F6 and Shift+F6 move between the
+regions of the window, back to where the focus was in each, from a terminal
+too. In the editor, Shift+F6 is Rename. A window with a mouse keeps this
+layout however narrow it is, such as a small screen at 200% zoom.
 
 ## In the editor
 
@@ -75,9 +87,16 @@ These keys work while the editor has the focus, and cannot be changed.
 | Quick documentation | Ctrl+Alt+Q | Ctrl+J |
 | Rename a symbol | Shift+F6 | Shift+F6 |
 | Quick fixes and refactorings | Alt+Enter | Ctrl+Enter or Option+Enter |
+| Refactor this: the server's refactorings only | Ctrl+Alt+Shift+T | Ctrl+T |
+| Surround the selection, or the line, with if, for, try, a block, brackets or quotes | Alt+Shift+T | Cmd+Option+T |
 | Show the parameters of the call | Ctrl+Shift+Space | Cmd+Shift+Space |
 | Duplicate the selection, or the line | Ctrl+D | Cmd+D |
 | Move the line up or down | Alt+Shift+Up or Down | Option+Shift+Up or Down |
+| Comment or uncomment the lines | Ctrl+/ | Cmd+/ |
+| Put a block comment round the selection, or take it away | Ctrl+Shift+/ | Cmd+Option+/ |
+| Join the next line onto the caret's, or the selected lines into one | Ctrl+Shift+J, in the installed app | Ctrl+Shift+J |
+| Toggle the case of the word at the caret, or of the selection | Ctrl+Shift+U | Cmd+Shift+U |
+| Paste one of the last 20 texts copied or cut in the editor | Ctrl+Shift+V | Cmd+Shift+V |
 | Extend the selection | Alt+Shift+Right | Option+Up |
 | Shrink the selection | Alt+Shift+Left | Option+Down |
 | Next or previous problem in the file | F2 or Shift+F2 | F2 or Shift+F2 |
@@ -86,6 +105,10 @@ These keys work while the editor has the focus, and cannot be changed.
 | Edit the line's breakpoint: condition, hit count or log message | Ctrl+Shift+F8 | Cmd+Shift+F8 |
 | Run or debug the test the caret is in | Ctrl+Shift+F10 or Ctrl+Shift+F9 | Ctrl+Shift+R or Ctrl+Shift+D |
 | Next or previous conflict, in the merge editor | Ctrl+F7 or Ctrl+Shift+F7 | Cmd+F7 or Cmd+Shift+F7 |
+
+In a browser tab on Windows and Linux, the browser keeps Ctrl+Shift+J for its
+console, so Join lines is in the editor's right-click menu instead. The
+installed app, and a Mac, get the key.
 
 On Windows and Linux, Alt+J is the editor's while the editor has the focus.
 Anywhere else it goes to the next session that needs you. If you move that
@@ -121,10 +144,18 @@ or trackpad, a secondary click opens the menu as it does on a computer.
 On a touch screen, such as a tablet, everything you tap is at least 44 pixels
 tall, and the tab bars, tool window bar and status bar are taller to fit.
 
-Items that change something are greyed out on a Watch device. When the browser
+A Watch device's menus leave out the items that change something. When the browser
 does not let Flockdeck read the clipboard, Paste says to press Ctrl+V (Cmd+V)
 instead, or on a touch screen to paste from the keyboard.
 
 Paste in a terminal, from the menu or the keys, keeps tabs and line breaks and
 drops every other control character. Copied text cannot end the paste early and
 press keys in the shell or in Claude.
+
+A web address in a terminal opens in a new browser tab with Ctrl+click
+(Cmd+click on a Mac), and so does a link a program writes as a link. A
+path of a file in the project, such as `src/app.ts:12:5`, opens in the
+editor at that line and column the same way. A session's terminal looks
+for the file in the session's checkout first, which in a folder of several
+repositories is its repository. A plain click selects text, as in other
+terminals.

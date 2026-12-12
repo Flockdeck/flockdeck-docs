@@ -60,9 +60,10 @@ Pairing a phone or browser then works as in
 
 A plain `flockdeck remote enable` on a second computer creates a separate
 account. To add it to an existing account, make a join code on the first
-computer: Settings, "Remote and account", "Join code for another computer",
-Create code. On the second computer, enter the code under "Join code from
-another computer", or set `FLOCKDECK_REMOTE_JOIN` for the `enable` command.
+computer: Settings, "Remote and account", "Join code for another desktop",
+Create code, or run `flockdeck remote join-code`. On the second computer,
+enter the code under "Join code from another desktop", or set
+`FLOCKDECK_REMOTE_JOIN` for the `enable` command.
 Joining needs no invite and works with `-registration closed`. A join fails
 once the account has `-max-hosts` computers.
 
@@ -80,10 +81,9 @@ the computer joins it.
 ## Moving a computer to another relay
 
 Run `flockdeck remote enable` with the other relay's `--relay` and
-`--client-origin`. Changing the relay in Settings, "Remote and account" keeps
-the client origin, so use it only when the client stays the same. The computer
-registers with the new relay, and every device paired with it pairs again. To
-go back to the shared relay:
+`--client-origin`, or change the relay in Settings, "Remote and account". The
+computer registers with the new relay, and every device paired with it pairs
+again. To go back to the shared relay:
 
 ```sh
 flockdeck remote enable --relay https://remote.flockdeck.ai --client-origin https://app.flockdeck.ai
@@ -92,4 +92,4 @@ flockdeck remote enable --relay https://remote.flockdeck.ai --client-origin http
 ## Checking which relay a computer uses
 
 Settings, "Remote and account" shows the relay, and `flockdeck remote status`
-prints it while remote access is on.
+prints it.

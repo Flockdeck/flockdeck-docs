@@ -1,7 +1,7 @@
 # Storage and data
 
-The relay keeps accounts, desktops (name, when last seen, and whose join code
-or which verified email enrolled each one), join codes and invites not yet used (as hashes, with the
+The relay keeps accounts, desktops (name, when last seen, and which join code
+enrolled each one), join codes and invites not yet used (as hashes, with the
 admin's note on an invite), and hashes of every credential. Some settings add
 more: with `-audit`, the audit log (with addresses under `-audit-ip`); with
 verified registration, each account's verified email. Nothing that passes
@@ -16,7 +16,7 @@ An account outlives its desktops. Removing the last one leaves the account,
 and a desktop can join it again with a join code, or by enrolling with the same
 verified email address.
 
-An account is deleted, with its desktops and codes, in three ways:
+The relay deletes an account, with its desktops and codes, in two ways:
 
 - Retention. Once an hour, the relay deletes each account that has not been
   used for `-account-retention` (90 days by default) and has no subscription.
@@ -24,8 +24,6 @@ An account is deleted, with its desktops and codes, in three ways:
   join, or a desktop being removed. The relay logs how many accounts and
   desktops it deleted, never an id or an address, and with `-audit` it records
   an `account.deleted` event for each.
-- Its owner, from one of its desktops: Settings, "Remote and account",
-  "Delete account", or `flockdeck remote delete-account`.
 - You, with `flockdeck-relay account delete`, described in [Admin and
   invites](admin-and-invites.html#deleting-accounts).
 
@@ -45,16 +43,48 @@ set `-database` (or `FLOCKDECK_RELAY_DATABASE_URL`) to a MySQL 8 or later DSN.
 `-data` is still used, for the admin credentials and ACME certificates. Use
 `-database-ca` (or `FLOCKDECK_RELAY_DATABASE_CA`) when the database's
 certificate is signed by a CA of its own. The relay creates and updates its
-own tables on start, so its database user needs to be able to create, alter
-and drop tables.
+own tables on start, so its database user needs to be able to create and
+alter tables.
 
 `/readyz` answers only while the database does.
 
 ## Backing it up
 
-Back up the volume, or the MySQL database with your usual process. Losing it
-means every desktop enrols again and every device pairs again. Agents and
-conversations are unaffected: none of that is kept by the relay.
+With the embedded database, `backup` copies it while the relay runs, as one
+moment saw it, and says what the copy holds:
+
+```
+flockdeck-relay backup -data /data -o /backups/relay-2026-12-11.db
+```
+
+```
+wrote /backups/relay-2026-12-11.db: 1.2 MB, 40 accounts, 52 desktops, 1180 audit events
+```
+
+`-o -` writes the copy to standard output, for `docker exec` or
+`kubectl exec`. Each backup is recorded in the audit log. Keep the copies as
+safe as the data directory: they hold the hashes of every desktop's token.
+Run it on a schedule, for example from cron or a Kubernetes CronJob that can
+reach `-data`.
+
+With MySQL, back the database up with its own tools, such as `mysqldump`.
+
+Losing the database means every desktop enrols again and every device pairs
+again. Agents and conversations are unaffected: none of that is kept by the
+relay.
+
+## Restoring a backup
+
+Stop the relay, then:
+
+```
+flockdeck-relay restore -data /data /backups/relay-2026-12-11.db
+```
+
+`restore` checks that the file is a relay database, refuses while a relay
+has the directory's database open, and keeps the database it replaces as
+`relay.db.before-restore-<time>`. Start the relay again afterwards. A desktop
+that enrolled after the backup was taken enrols again.
 
 ## Moving between them
 

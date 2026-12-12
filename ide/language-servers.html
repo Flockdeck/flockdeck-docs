@@ -17,7 +17,8 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/language-servers.html">
 <link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.65cf5b0229.css">
+<link rel="stylesheet" href="/docs.48befb5e5f.css">
+<script src="/search.b65337ffbc.js" defer></script>
 
 </head>
 <body>
@@ -32,6 +33,14 @@
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
+  
+  <div class="search" role="search" data-index="/search.54c8c46aea.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
 </header>
 
 
@@ -55,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.11</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.12</a></li>
       
     </ol>
   </div>
@@ -152,12 +161,19 @@ the problem at the caret, its refactorings for the selection, and Organize
 imports. Only the ones that edit existing files in the project are listed;
 none runs a command on the machine. A quick fix is made in the editor and left
 unsaved.</p>
+<p>Refactor This, Ctrl+Alt+Shift+T (Ctrl+T on a Mac), lists only the server's
+refactorings, such as extracting the selection to a variable or a function,
+or inlining one. Select the code first; at a caret, the server offers what it
+can do there. &quot;No refactorings here&quot; means the server has none for that
+place.</p>
+<p>Completion shows the chosen item's documentation beside the list, when the
+server sends it with the items, as gopls does.</p>
 <p>Typing ( or , in a call shows the call's signature above it, with the argument
 being typed in bold. Ctrl+Shift+Space (Cmd+Shift+Space on a Mac) shows it
 without typing, and Esc hides it.</p>
 <p>Inlay hints show what the server knows between the code, such as the type of a
 variable or the name of a parameter. Turn them on with &quot;Inlay hints&quot; in
-Settings, &quot;Appearance, keys, terminal&quot;, under Editor. They are off by default.</p>
+Settings, General, under Editor. They are off by default.</p>
 <h2 id="problems">Problems</h2>
 <p>The Problems window, Alt+6 or the triangle in the side bar, lists every error,
 warning and note the language servers have reported for the checkout, grouped

@@ -17,7 +17,8 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/sessions.html">
 <link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.65cf5b0229.css">
+<link rel="stylesheet" href="/docs.48befb5e5f.css">
+<script src="/search.b65337ffbc.js" defer></script>
 
 </head>
 <body>
@@ -32,6 +33,14 @@
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
+  
+  <div class="search" role="search" data-index="/search.54c8c46aea.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
 </header>
 
 
@@ -55,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.11</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.12</a></li>
       
     </ol>
   </div>
@@ -91,8 +100,9 @@ Worktrees page where you review, merge and remove their branches.</p>
 <p>&quot;+ New session&quot;, at the top right, opens the form.</p>
 <ul>
 <li>Folder. &quot;New worktree&quot; is selected first: the session gets a new branch, in
-a folder of its own next to the project named <code>&lt;project&gt;-&lt;branch&gt;</code>. Type the
-branch name in Branch. The other choice, the project's name with
+a folder of its own next to the project named <code>&lt;project&gt;-&lt;branch&gt;</code>. Branch
+starts as <code>session-1</code>, or the next number no branch has yet; type over it
+to use another name. The phone's Start does the same. The other choice, the project's name with
 &quot;(shared)&quot;, runs the session in the project folder itself.</li>
 <li>Name, shown on the session's tab and in the lists. Left empty, the session
 takes the start of its first message, or else its branch.</li>
@@ -104,7 +114,7 @@ attach.</li>
 </ul>
 <p>The form shows the exact <code>claude</code> command it will run. Start session, or
 Ctrl+Enter (Cmd+Enter on a Mac), starts it. Start session stays grey, and says
-why, until the form is complete: a new worktree needs a branch name.</p>
+why, while the branch name is empty, taken or not one git allows.</p>
 <h2 id="follow-your-sessions">Follow your sessions</h2>
 <p>Alt+2 (Cmd+Option+2 on a Mac) opens Sessions. Each row shows the session's
 state:</p>
@@ -138,6 +148,8 @@ state:</p>
 and Cmd+Option+[ on a Mac) go to the next and previous one that needs you.
 Under Notifications in Settings you can have the browser tell you when a
 session waits or finishes.</p>
+<p>Interrupt, in a session's header, sends Esc to Claude, which stops its
+turn.</p>
 <p>A row's menu has Rename, Restart (Resume once it has exited), Session info,
 &quot;What it did on its branch&quot;, Attach image, Find in terminal and End session.
 &quot;What it did on its branch&quot; shows the branch's newest commits, each file it
@@ -145,12 +157,15 @@ changed with the lines added and removed, and how the checks went on its head,
 with the branch diff and the merge a step away. Earlier, at the top of
 Sessions, lists this project's earlier Claude Code conversations, including
 ones you had outside Flockdeck, and resumes any of them as a session.</p>
-<p>Closing the window leaves the sessions running. When Flockdeck restarts, for
-an update say, it starts again the sessions and helpers that were running, one
-at a time, each resuming its conversation in the permission mode it was last
-in, so a session can still reach its helpers. Settings, Updates, &quot;Stop every
-session and quit&quot; stops them and the host for good; their conversations can be
-resumed by hand afterwards.</p>
+<p>Closing the window leaves the sessions running. The sessions and helpers
+running when the host stops start again the next time it starts, whatever
+stopped it: an update, Quit Flockdeck in Settings, Ctrl+C where
+<code>flockdeck serve</code> runs, stopping its service, signing out, shutting down the
+computer or a crash. They start one at a time, each resuming its conversation
+in the permission mode it was last in, so a session can still reach its
+helpers. A session you ended, or whose Claude exited by itself, stays stopped.
+Flockdeck starts when you sign in, so after a restart of the computer the
+sessions come back on their own; see <a href="settings.html#startup">Settings</a>.</p>
 <h3 id="the-conflict-forecast">The conflict forecast</h3>
 <p>Flockdeck asks git, for each session's working tree, whether its changes would
 conflict with another session's or with the project folder's branch. A
@@ -170,7 +185,12 @@ Roles on the Team page (Alt+5, or Cmd+Option+5 on a Mac).</p>
 session asks for one. Flockdeck asks you first, showing the task, worktree,
 model, role and permission mode, with Start helper and Refuse. &quot;Ask before a
 session starts a helper&quot;, in Settings, &quot;Claude and API keys&quot;, turns the
-question off.</li>
+question off. In a project folder that holds several repositories, the
+worktree is of the repository <code>spawn</code>'s <code>repo</code> names, such as <code>api</code> or
+<code>libs/shared</code>. A session in one repository's checkout gets a worktree of
+that repository. A session working in the project folder itself, when it
+names none, gets the repository of the file it changed last, and is asked
+to name one when it has changed none. The question shows the repository.</li>
 <li><code>wait</code> waits until one of its helpers finishes, needs you or exits.</li>
 <li><code>result</code> reads a helper's state, final answer, branch, commits and changed
 files.</li>

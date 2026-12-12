@@ -17,7 +17,8 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/editor.html">
 <link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.65cf5b0229.css">
+<link rel="stylesheet" href="/docs.48befb5e5f.css">
+<script src="/search.b65337ffbc.js" defer></script>
 
 </head>
 <body>
@@ -32,6 +33,14 @@
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
+  
+  <div class="search" role="search" data-index="/search.54c8c46aea.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
 </header>
 
 
@@ -55,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.11</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.12</a></li>
       
     </ol>
   </div>
@@ -85,6 +94,39 @@
 <p class="doc-lede">Click a file in the tree, or find it with Ctrl+P, to open it in a tab. Errors,
 hover, go to definition and the other code features come from
 <a href="language-servers.html">language servers</a>. <a href="keys.html">Keys</a> lists every key.</p>
+<h2 id="arranging-panes">Arranging panes</h2>
+<p>Files, Sessions, Changes, Review, Structure, Team, the terminal, Problems,
+Tests, Debug, Search, Replace in files, Settings, Worktrees and Run
+configurations are panes. Each can sit at the left, the right or the
+bottom of the window, in the editor as a tab, or float over the window.</p>
+<ul>
+<li>Drag a pane by its head. While you drag, the place it would land is
+highlighted: the top or bottom half of the left or right side, the left
+or right half of the bottom, or the editor. Esc cancels the drag.</li>
+<li>Two panes in the same side or the bottom share it, one above the other
+at a side and side by side at the bottom. Drag the line between them to
+change their shares, and the area's edge to change its size.
+Double-click either to go back to the default.</li>
+<li>Each pane's head has Options (⋮), with Move to for each place, including
+Float, then Hide and Reset layout. The same moves are in Search, such as
+&quot;Move Terminal to Bottom right&quot;.</li>
+<li>A floating pane moves by its head and resizes from its lower right
+corner.</li>
+</ul>
+<p>A pane keeps what it shows when it moves: a terminal keeps its output, and
+lists keep their scroll position. Its stripe button and key open it
+wherever it is, with the focus in it. The button follows the pane: a pane
+at the right has its button in a stripe at the right edge of the window,
+and one at the bottom has its button at the foot of the stripe on that
+side.</p>
+<p>Search opens as a popup with Ctrl+P or Shift twice. As a pane, from its
+stripe button or Move to, it stays open after you pick a result and keeps
+what you typed. Replace in files opens in its pane wherever that is, with
+the search it was opened from.</p>
+<p>Each device keeps its own layout, which is there the next time Flockdeck
+opens. Reset layout, in a pane's Options, in Search, and in Settings under
+General, puts every pane back where it started. The phone keeps its own
+layout.</p>
 <h2 id="the-file-tree">The file tree</h2>
 <p>The menu on a file or folder in the tree has New file, New file from a
 template, New folder, Copy, Paste, Duplicate, Rename and Delete. On a row,
@@ -102,6 +144,22 @@ Those files are saved first, then the move is made. A file with unsaved
 edits cannot be moved until they are saved.</p>
 <p>&quot;Rename file...&quot; on an editor tab's menu renames that file in its folder the
 same way, and the tab follows it.</p>
+<p>Select in Files (Alt+F1, or Cmd+Option+F1 on a Mac) shows the file on screen
+in the tree, with its folders opened and its row selected. It is also in the
+editor's menu, the file tab's menu and Search.</p>
+<h2 id="tabs-and-splits">Tabs and splits</h2>
+<p>A tab's menu has Close, Close others, Close all, Close tabs to the right and
+Close unmodified tabs. Closing several tabs asks once about those with
+unsaved changes. Pin tab keeps a tab at the front of its group, without a
+close button, and the Close items leave it open; Unpin tab undoes it. New
+tabs open after the pinned ones, and pins are kept with the layout.</p>
+<p>Split right moves a tab into a new group beside its own. Unsplit puts the
+tabs of a group into the group beside it, and Unsplit all, with three
+groups, makes one. Search lists the same items for the tab on screen.</p>
+<p>Copy reference, in the editor's menu and in Search, copies the file's path
+and the caret's line, such as <code>src/app.ts:12</code>, or the lines selected, such
+as <code>src/app.ts:3-5</code>. Copy path, in the editor's menu, the file tab's menu
+and Search, copies the path.</p>
 <p>New file from a template starts a Go file with its package named for the
 folder, a Go test file, a TypeScript module, or one of your
 <a href="#live-templates">live templates</a>.</p>
@@ -148,12 +206,11 @@ keyboard, Ctrl+- folds the block the caret is in and Ctrl+= unfolds it. With
 Shift they fold and unfold every block. Where the language server says which
 lines fold, its blocks are used, and the syntax gives the rest.</p>
 <p>To hide the markers, turn off &quot;Fold markers beside the line numbers&quot; in
-Settings, &quot;Appearance, keys, terminal&quot;, under Editor.</p>
+Settings, General, under Editor.</p>
 <h2 id="sticky-lines-and-the-breadcrumb">Sticky lines and the breadcrumb</h2>
 <p>While you scroll through a function, class or other block, its first line
 stays at the top of the editor, up to the three innermost. Click one to go to
-it. Turn them off with &quot;Sticky lines&quot; in Settings, &quot;Appearance, keys,
-terminal&quot;, under Editor.</p>
+it. Turn them off with &quot;Sticky lines&quot; in Settings, General, under Editor.</p>
 <p>Above the editor, the breadcrumb shows the file's path, then the functions and
 types the caret is in. Click one to go to its name.</p>
 <h2 id="lines-and-selections">Lines and selections</h2>
@@ -167,7 +224,35 @@ larger piece of code, as the file's language server sees it. Without a
 server, or with several carets, it is the word, then what the brackets
 around it hold, then the brackets too, and on out to the whole file.
 Alt+Shift+Left (Option+Down) goes back a step.</li>
+<li>Ctrl+/ (Cmd+/ on a Mac) comments the caret's line, or the selected lines,
+with the language's line comment, and uncomments them when they all are
+comments. Ctrl+Shift+/ (Cmd+Option+/ on a Mac) puts a block comment, such
+as <code>/* */</code>, round the selection, or takes it away.</li>
+<li>Ctrl+Shift+J (Ctrl+Shift+J on a Mac too) joins the next line onto the
+caret's line, or makes the selected lines one. In a browser tab on Windows
+or Linux, the browser keeps Ctrl+Shift+J for its console, so use Join lines
+in the editor's right-click menu there. The installed app gets the key. The spaces at the join become
+one space, or none after an opening bracket and before a closing bracket, a
+dot, a comma or a semicolon. When both lines are line comments, the second
+one's <code>//</code> or <code>#</code> goes.</li>
+<li>Ctrl+Shift+U (Cmd+Shift+U on a Mac) puts the selection in upper case, or in
+lower case when it is all upper case already. With nothing selected, it
+takes the word at the caret and leaves it selected, so a second press turns
+it back.</li>
+<li>Comment or uncomment, Join lines and Toggle case are also in the editor's
+right-click menu.</li>
+<li>Ctrl+Shift+V (Cmd+Shift+V on a Mac) is Paste from history. It lists the
+last 20 texts you copied or cut in the editor, newest first, and pastes the
+one you choose. Flockdeck keeps them in the window's memory only, never on
+disk, so they are gone when the window closes or reloads.</li>
 </ul>
+<h2 id="go-to-line">Go to line</h2>
+<p>Type a colon and a line number in Search, such as <code>:120</code>, then Enter, to go
+to that line of the file on screen. Clicking the line and column in the
+status bar, or &quot;Go to line&quot; in Search, opens Search with the colon typed.
+In the installed app, Ctrl+G (Cmd+L on a Mac) does the same.</p>
+<p>Two open files with the same name show their folders in their tabs, and
+every file tab shows its path on hover.</p>
 <h2 id="back-forward-and-recent-places">Back, Forward and recent places</h2>
 <p>Going to a definition, a search result, a symbol, a TODO item or any other
 place in a file is a jump. Back (Alt+-, or Cmd+[ on a Mac) returns the caret
@@ -210,7 +295,7 @@ formatting, so a file with no server has no &quot;Reformat code&quot;. Some serv
 format only whole files: clear the selection first. The changes are one edit,
 which one undo takes back, and the file is left unsaved.</p>
 <p>To format every file as you save it, turn on &quot;Reformat files in ... with
-the language server when they are saved&quot; under Editor in Settings, Appearance, keys, terminal. It is kept
+the language server when they are saved&quot; under Editor in Settings, General. It is kept
 for each project, on the host, so every device saves the same way. Saving a
 changed file then formats it first. When its server cannot format it, the
 file is saved as it is, and Flockdeck says why.</p>
@@ -218,6 +303,21 @@ file is saved as it is, and Flockdeck says why.</p>
 <p>Ctrl+Alt+O (Ctrl+Shift+O on a Mac), or &quot;Optimize imports&quot; in the editor's
 menu, sorts the file's imports and removes those it does not use, as the
 language server does it. The file is left unsaved, as with a quick fix.</p>
+<h2 id="find-in-files">Find in files</h2>
+<p>Ctrl+Shift+F (Cmd+Shift+F on a Mac) opens Search on &quot;Text in files&quot;. When the
+editor has text selected on one line, the search starts with it. To search
+one folder, right-click it in the file tree and choose &quot;Find in folder...&quot;,
+which starts the search with that folder as the file mask. The project's
+usual mask comes back the next time, unless you change the field.</p>
+<p>Choose Match case, Whole word or Regex beside the field. The file mask chooses
+which files are read: globs split by commas, such as <code>*.go, !vendor/</code>. A glob
+that starts with <code>!</code> leaves files out. One with a <code>/</code> is matched against the
+path from the top of the project, and one that ends in <code>/</code>, such as
+<code>internal/api/</code>, takes the whole folder. A glob without a <code>/</code> is matched
+against the file name. <code>*</code> matches any run of characters within a folder, <code>**</code>
+crosses folders, <code>?</code> matches one character, and <code>[0-9]</code> one of the characters
+in the brackets, with <code>[!0-9]</code> one that is not. Letter case does not matter. Search keeps the mask for each project. It lists up to
+500 matches, and Enter on one opens the file at that line.</p>
 <h2 id="replace-in-files">Replace in files</h2>
 <p>Ctrl+Shift+H opens &quot;Replace in files&quot;. It is also in Search (Ctrl+P), as the
 &quot;Replace in files&quot; action, and as &quot;Replace...&quot; beside a &quot;Text in files&quot;
@@ -231,6 +331,10 @@ and what the match becomes. It lists up to 1,000 matches. For more, replace
 those, then preview again.</li>
 <li>Untick the matches, or whole files, to leave as they are.</li>
 <li>Press Replace. It says how many matches it replaced in how many files.</li>
+<li>To take it back, press Undo replace under that line. Each file goes back
+to the version <a href="#local-history">local history</a> kept just before the
+replace. A file written since the replace is left as it is and listed with
+the reason.</li>
 </ol>
 <p>File mask limits which files are searched, here and in a &quot;Text in files&quot;
 search. List globs separated by commas, and start one with <code>!</code> to leave those
@@ -249,14 +353,16 @@ preview, preview again before replacing. Replace needs an Owner device.</p>
 XXX, grouped by file, with each line's text. Open it with the TODO button in
 the side bar, the TODO tab beside Problems, or &quot;TODO&quot; in Search (Ctrl+P). Click
 a line to open the file there. While the view is open, it updates when files
-change on disk.</p>
+change on disk. Above the list, choose Project, Current file or Changed
+files to list the items of every file, the file on screen, or the files git
+reports as changed.</p>
 <p>A word counts when it is a whole word in the same letter case, after the start
 of a comment on its line: <code>//</code>, <code>/*</code>, <code>#</code>, <code>--</code> or <code>&lt;!--</code>, or a line of a block
 comment that starts with <code>*</code>. So <code>// TODO: rename</code> is listed, while a <code>todo</code>
 in lower case, and a TODO with no comment start before it on its line, are
 not. Files that git ignores are left
 out, as they are in a text search. The view lists up to 500 items.</p>
-<p>Change the words in Settings, &quot;Appearance, keys, terminal&quot;, under TODO. Type
+<p>Change the words in Settings, General, under TODO. Type
 them separated by spaces or commas, then press Save words. Each is letters,
 digits or <code>_</code>.</p>
 <h2 id="run-configurations">Run configurations</h2>
@@ -333,9 +439,9 @@ a function in the program.</p>
 <p>Debugging needs an Owner device. A Watch device shows no breakpoints and
 offers no Debug.</p>
 <h2 id="running-tests">Running tests</h2>
-<p>A run configuration whose command is <code>go test</code>, <code>node --test</code> or <code>vitest</code> has
-Test beside Run. <code>vitest</code> can also be run through <code>npx</code>, <code>pnpm</code>, <code>yarn</code>,
-<code>bunx</code> or <code>npm exec</code>. Test runs it in the Tests view of the dock, which lists
+<p>A run configuration whose command is <code>go test</code>, <code>node --test</code>, <code>vitest</code> or
+<code>pytest</code> has Test beside Run. <code>vitest</code> can also be run through <code>npx</code>, <code>pnpm</code>,
+<code>yarn</code>, <code>bunx</code> or <code>npm exec</code>, and <code>pytest</code> as <code>python -m pytest</code>. Test runs it in the Tests view of the dock, which lists
 each Go package or test file, its tests and subtests, with a tick, a cross or
 a dash for passed, failed or skipped, and how long each took. Go tests show
 as they finish. JavaScript tests show when the run ends, and vitest needs the
@@ -348,6 +454,26 @@ subtest on its own. Stop ends a run.</p>
 <p>In a <code>_test.go</code> file, each test function has a green mark left of its line.
 Click it to run or debug that test. Ctrl+Shift+F10 runs the test the caret is
 in, and Ctrl+Shift+F9 debugs it (Ctrl+Shift+R and Ctrl+Shift+D on a Mac).</p>
+<p>A JavaScript or TypeScript test file, such as <code>parse.test.ts</code> or a file under
+<code>test/</code>, has the same mark beside each <code>test(...)</code> and <code>it(...)</code> whose name is
+a plain string. Click it, or press Ctrl+Shift+F10, to run that test alone in
+the Tests view, with the project's <code>node --test</code> or <code>vitest</code> configuration.
+When there are several, it uses the one whose folder is nearest the file. If
+the project has none, add one first. A test inside a <code>describe</code> is named by
+the <code>describe</code> and the test, as the Tests view lists it. A name built with
+<code>${}</code> cannot be read from the file, so that test, and every test in a
+<code>describe</code> with such a name, has no mark.</p>
+<p>In a Go program, <code>func main</code> has a mark too. Click it to run or debug the
+folder's <code>go run .</code> configuration. If the folder has none, Run or Debug makes
+one first, named after the folder, which you can change in Run
+configurations.</p>
+<p>A <code>pytest</code> or <code>python -m pytest</code> configuration runs in the Tests view too,
+listed by file, class and test. In a <code>test_*.py</code> or <code>*_test.py</code> file, each
+<code>test_</code> function, <code>Test</code> class and <code>test_</code> method has a run mark, which runs
+it alone with the project's pytest configuration nearest the file. Rerun and
+the marks name each test by its pytest node id, such as
+<code>tests/test_math.py::TestDiv::test_by_zero</code>. pytest has no Coverage run, and
+its tests are run, not debugged.</p>
 <p>A <code>go test</code> or <code>vitest</code> configuration also has Coverage, which runs its tests
 and records which lines they ran. The editor then shows a bar beside each line
 of code in those files: green where the tests ran it, half green and half red
@@ -410,6 +536,40 @@ language, and the text. In the text, <code>${1:name}</code> is a field that star
 &quot;name&quot;, and <code>${}</code> is where the caret ends. One of yours comes before the
 editor's own with the same abbreviation. The host keeps them for you; a
 project's files never add one.</p>
+<h3 id="surround-with">Surround with</h3>
+<p>Alt+Shift+T (Cmd+Option+T on a Mac) puts a template round the selection.
+Choose one from the menu at the caret:</p>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Templates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Go</td>
+<td><code>if</code>, <code>for ... range</code> and a <code>{ }</code> block</td>
+</tr>
+<tr>
+<td>TypeScript and JavaScript</td>
+<td><code>if</code>, <code>for ... of</code>, <code>try / catch</code> and a <code>{ }</code> block</td>
+</tr>
+<tr>
+<td>Python</td>
+<td><code>if</code>, <code>for ... in</code>, <code>try / except</code> and <code>with</code></td>
+</tr>
+<tr>
+<td>Any file</td>
+<td><code>( )</code>, <code>[ ]</code> and the three kinds of quotes</td>
+</tr>
+</tbody>
+</table>
+<p><code>if</code>, <code>for</code>, <code>try</code>, <code>with</code> and a block take every line the selection touches,
+or the caret's line, and indent them one step further. Brackets and quotes
+go round exactly the text selected, or the line's text when nothing is. The
+template's fields, such as the condition of an <code>if</code>, are then filled in as a
+live template's are, with Tab.</p>
 <h2 id="local-history">Local history</h2>
 <p>The host keeps earlier versions of the text files in your open projects, on
 the computer it runs on. It keeps a version when a file is opened, saved,
@@ -432,7 +592,7 @@ history but cannot restore.</p>
 empty space below the files, lists the files under the folder that have
 versions kept, newest change first. A deleted file is marked &quot;(deleted)&quot;.
 Open it and restore a version to bring it back.</p>
-<p>Settings, &quot;Appearance, keys, terminal&quot;, under Local history, sets how long
+<p>Settings, General, under Local history, sets how long
 versions are kept (7 to 365 days, 30 by default) and how much space they may
 take (64 MB to 4 GB, 256 MB by default). The oldest versions go first when
 either limit is reached.</p>

@@ -6,15 +6,31 @@ for a join code or an invite, enter it there, or set `FLOCKDECK_REMOTE_JOIN` or
 `FLOCKDECK_REMOTE_INVITE` for the command. See
 [a machine with no screen](headless.md#4-turn-on-remote-access).
 
-1. Run `flockdeck remote pair`, or press "Pair a device" in Settings. The link
-   works once, for 10 minutes.
-2. Open it on the other device and name the device. It shows a 40 digit safety
-   code.
-3. At the computer, run `flockdeck remote verify` and answer yes only if every
-   digit matches.
+1. In Settings, "Remote and account", press Pair beside "Pair a device", or
+   run `flockdeck remote pair`. Settings shows a QR code first, then the link
+   with Copy link; the command prints both in a terminal. The link works
+   once, and the dialog counts down its 10 minutes. Once it has expired, New
+   code makes another.
+2. Scan the code with the other device's camera, or open the link there, and
+   name the device. It shows a 40 digit safety code.
+3. At the computer, check the code. The Settings dialog moves on to it by
+   itself once the device has opened the link; from a terminal, run
+   `flockdeck remote verify`. Answer yes only if every digit matches.
+
+While remote access is on, Settings also shows the remote page's address as
+a QR code, "Scan to open on your phone", and `flockdeck remote status` prints
+it. A phone that opens the remote page with no machine paired says where to
+find the pairing code.
+
+A join code for another desktop, made in Settings or with
+`flockdeck remote join-code`, comes with a QR code of the code. A desktop cannot scan it: it is there to carry the code to the
+other desktop with your phone.
 
 A verified device has one of two roles. Watch can look. Owner can also type,
-change files and commit. Change the role with
+change files and commit. A Watch device has no buttons or menu items that
+change something. Checkboxes and switches still show their setting, greyed
+out, and a screen only an Owner can use says "Only an owner device can do
+this". Change the role with
 `flockdeck remote role <device> <owner|watch>`. `flockdeck remote list` shows
 the devices, and `flockdeck remote revoke <device>` removes one along with any
 device it added. Settings has the same list under "Devices", and what the
@@ -23,11 +39,41 @@ devices did under "Audit log".
 Some things work only at the computer itself, among them turning remote access
 on, changing the relay and quitting the host.
 
+## Pairing by email
+
+A phone or browser can also pair without a link from the computer. On the
+remote page, enter your account's email address under "Or pair by email" and
+press "Email me a link". The link works once, for 10 minutes, and only on the
+device that asked for it. Open it there and name the device. It pairs with
+every desktop on the account that allows pairing by email, and shows the
+safety code for each one.
+
+"Allow pairing by email" is on for every desktop by default. With it on, the
+relay can add a device to that desktop from an emailed link. A device paired by
+email joins as Watch. To confirm it, compare the safety code shown on the
+device with the one in Settings, under "Devices", where it is listed as added
+by email. To give it full control, make it an Owner at the computer:
+
+```sh
+flockdeck remote role <device> owner
+```
+
+To turn pairing by email off, use the switch in Settings, under "Devices", or
+run:
+
+```sh
+flockdeck remote email-pairing off
+```
+
+An Owner device can turn it off too. Turning it back on happens only at the
+computer, with the switch or `flockdeck remote email-pairing on`.
+`flockdeck remote email-pairing` on its own says whether it is on.
+
 ## Desktops on your account
 
 Each computer that runs Flockdeck with remote access on is a desktop on your
 relay account. Settings, "Remote and account", lists them under Desktops, each
-with its state: "This computer", "Online", "Last seen" and a date, or "Not seen
+with its state: "This desktop", "Online", "Last seen" and a date, or "Not seen
 yet". From the command line:
 
 ```sh
@@ -35,20 +81,32 @@ flockdeck remote desktops
 ```
 
 prints one line for each desktop: its id, its name and its state, with "(this
-computer)" after this one's name.
+desktop)" after this one's name.
 
 To put another computer on the same account, press "Create code" under "Join
-code for another computer". It shows a code that works once, when it expires,
-and the command to run on the other computer:
+code for another desktop". It shows a code that works once, when it expires,
+and the command to run on the other desktop:
 
 ```sh
 FLOCKDECK_REMOTE_JOIN=<code> flockdeck remote enable
 ```
 
+From the command line,
+
+```sh
+flockdeck remote join-code
+```
+
+prints the same: the code, when it expires, the command for the other
+desktop, and the code as a QR code. On the other desktop you can also enter
+the code in Settings, under "Join code from another desktop", before turning
+remote access on. Like a pairing link, a join code is not shown in a terminal
+inside Flockdeck: run the command over SSH or in a console outside it.
+
 To take a desktop off the account, press Remove beside it, or run
 `flockdeck remote remove <desktop>` with its name or id. Both ask first. Only
 that desktop goes. The desktops and devices it added stay. With no desktop
-named, `flockdeck remote remove` removes this computer: remote access turns off
+named, `flockdeck remote remove` removes this desktop: remote access turns off
 and its relay credential is deleted. Paired devices are kept, and
 `flockdeck remote enable` joins an account again. `remote remove` cannot be run
 inside Claude Code.
@@ -59,7 +117,7 @@ connection. Only someone at that computer can turn remote access on again.
 ## Deleting the account
 
 Delete account, at the foot of Settings, "Remote and account", deletes the
-relay account with every desktop on it, this computer included. Remote access
+relay account with every desktop on it, this one included. Remote access
 turns off on each of them, and no device can reach them through the relay until
 they join an account again. Paired devices are kept. To confirm, type `delete`
 in the dialog. This cannot be undone.
@@ -73,10 +131,19 @@ flockdeck remote delete-account
 says what goes, then asks you to type `delete`. Anything else deletes nothing.
 It needs an interactive terminal and cannot be run inside Claude Code.
 
-Only a computer on the account can delete it. On a paired phone or browser the
-button is greyed out and says to delete the account from a computer on the
+Only a desktop on the account can delete it. On a paired phone or browser the
+button is greyed out and says to delete the account from a desktop on the
 account, so a lost or stolen device cannot delete it.
 
 While the account has a subscription, both refuse and say to cancel it from
 Billing first, because deleting the account does not cancel it. The account can
 be deleted once the period you paid for has ended.
+
+## When the trial or subscription ends
+
+A phone or browser paired with a desktop whose account has no trial or
+subscription left can't connect to it. It says "Flockdeck Remote's trial or
+subscription has ended for this account" and to subscribe in Flockdeck on your
+desktop, under Settings > Remote and account. It has no Retry button: it keeps
+trying by itself, and connects once the account has a trial or subscription
+again. Choose another machine goes back to your list.

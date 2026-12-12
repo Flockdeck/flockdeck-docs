@@ -11,8 +11,9 @@ Worktrees page where you review, merge and remove their branches.
 "+ New session", at the top right, opens the form.
 
 - Folder. "New worktree" is selected first: the session gets a new branch, in
-  a folder of its own next to the project named `<project>-<branch>`. Type the
-  branch name in Branch. The other choice, the project's name with
+  a folder of its own next to the project named `<project>-<branch>`. Branch
+  starts as `session-1`, or the next number no branch has yet; type over it
+  to use another name. The phone's Start does the same. The other choice, the project's name with
   "(shared)", runs the session in the project folder itself.
 - Name, shown on the session's tab and in the lists. Left empty, the session
   takes the start of its first message, or else its branch.
@@ -24,7 +25,7 @@ Worktrees page where you review, merge and remove their branches.
 
 The form shows the exact `claude` command it will run. Start session, or
 Ctrl+Enter (Cmd+Enter on a Mac), starts it. Start session stays grey, and says
-why, until the form is complete: a new worktree needs a branch name.
+why, while the branch name is empty, taken or not one git allows.
 
 ## Follow your sessions
 
@@ -43,6 +44,9 @@ and Cmd+Option+[ on a Mac) go to the next and previous one that needs you.
 Under Notifications in Settings you can have the browser tell you when a
 session waits or finishes.
 
+Interrupt, in a session's header, sends Esc to Claude, which stops its
+turn.
+
 A row's menu has Rename, Restart (Resume once it has exited), Session info,
 "What it did on its branch", Attach image, Find in terminal and End session.
 "What it did on its branch" shows the branch's newest commits, each file it
@@ -51,12 +55,15 @@ with the branch diff and the merge a step away. Earlier, at the top of
 Sessions, lists this project's earlier Claude Code conversations, including
 ones you had outside Flockdeck, and resumes any of them as a session.
 
-Closing the window leaves the sessions running. When Flockdeck restarts, for
-an update say, it starts again the sessions and helpers that were running, one
-at a time, each resuming its conversation in the permission mode it was last
-in, so a session can still reach its helpers. Settings, Updates, "Stop every
-session and quit" stops them and the host for good; their conversations can be
-resumed by hand afterwards.
+Closing the window leaves the sessions running. The sessions and helpers
+running when the host stops start again the next time it starts, whatever
+stopped it: an update, Quit Flockdeck in Settings, Ctrl+C where
+`flockdeck serve` runs, stopping its service, signing out, shutting down the
+computer or a crash. They start one at a time, each resuming its conversation
+in the permission mode it was last in, so a session can still reach its
+helpers. A session you ended, or whose Claude exited by itself, stays stopped.
+Flockdeck starts when you sign in, so after a restart of the computer the
+sessions come back on their own; see [Settings](settings.md#startup).
 
 ### The conflict forecast
 
@@ -81,7 +88,12 @@ A session whose role can start helpers gets three tools from Flockdeck:
   session asks for one. Flockdeck asks you first, showing the task, worktree,
   model, role and permission mode, with Start helper and Refuse. "Ask before a
   session starts a helper", in Settings, "Claude and API keys", turns the
-  question off.
+  question off. In a project folder that holds several repositories, the
+  worktree is of the repository `spawn`'s `repo` names, such as `api` or
+  `libs/shared`. A session in one repository's checkout gets a worktree of
+  that repository. A session working in the project folder itself, when it
+  names none, gets the repository of the file it changed last, and is asked
+  to name one when it has changed none. The question shows the repository.
 - `wait` waits until one of its helpers finishes, needs you or exits.
 - `result` reads a helper's state, final answer, branch, commits and changed
   files.

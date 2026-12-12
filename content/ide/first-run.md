@@ -92,7 +92,7 @@ window. It does not add that folder to your PATH, so give a command such as
 `%LOCALAPPDATA%\Programs\flockdeck` instead and adds that folder to your PATH.
 
 To run the installer again over an installed copy, first close the desktop
-window and quit the host (Settings, Updates, "Stop every session and quit").
+window and quit the host (Settings, Updates, "Quit Flockdeck").
 
 If Windows shows "Windows protected your PC" when you open the installer or
 one of the programs, click More info, then Run anyway.
@@ -165,26 +165,37 @@ no address is printed. Closing the window leaves the host running.
 The part after `#` is the access token. Anyone on this computer who has it can
 use your sessions and terminals, so treat it like a password: don't paste it
 into chats or issues, and don't redirect the host's output to a file other
-people can read.
+people can read. A host started again prints a new token. A window, or the
+phone page, that still has the old one asks for the new address: paste it
+and press Connect.
 
 The host listens on 127.0.0.1 only. `--addr 127.0.0.1:8080` picks a fixed port.
 It refuses an address other machines could reach.
 
 ## Try it
 
-1. Open a project. The first screen says "Open a project" and "Enter a
-   folder path." Click the box under that line (screen readers call it "Folder
-   path"), type the full path of a git folder and press Enter. The file tree
+1. Open a project. The first screen says "Open a project" and asks for the
+   full path of a folder. Click the box under that line (screen readers call
+   it "Folder path"), type the full path of a git folder and press Enter. `~`
+   stands for your home folder, as in `~/code/app`. Choose folder... beside
+   the box picks the folder instead: the desktop window opens your system's
+   folder dialog, and a browser or the phone lists the computer's folders,
+   starting at your home folder. Projects you closed are
+   listed below the box, with Reopen. The file tree
    shows on the left, and files with uncommitted changes say "changed". The
    middle says "No sessions in demo" (your folder's name) with New session and
-   Resume.
+   Resume. The project's name at the top left opens a menu, and its "Open
+   folder..." lists your projects with Rename and Close, and the ten closed
+   most recently with Reopen. The notice after Close has Undo. Opening a
+   closed project's folder again brings back its sessions.
 
 2. Open a file. Click a file in the tree. It opens in a tab with line
    numbers and syntax colours. Changed lines have a mark in the margin.
 
 3. Start a session. Click "+ New session" at the top right. "New worktree"
-   (a new branch in its own folder) is selected first and needs a branch name;
-   Start session stays grey and says "Name the branch" until you type one. To
+   (a new branch in its own folder) is selected first, with the branch name
+   `session-1` filled in, or the next number no branch has yet. Change it if
+   you like, then press Start session. To
    work in the project folder itself, pick the button named after the project
    and "(shared)", then Start session. The form shows the exact `claude`
    command it will run. The session opens in a tab with Claude's terminal, and
@@ -207,7 +218,7 @@ It refuses an address other machines could reach.
    there is a message.
 
 6. Make a worktree and merge it. Alt+4 opens Worktrees. Type a branch name
-   and click Create worktree. The new folder is made next to your project,
+   and press Enter, or click Create worktree. The new folder is made next to your project,
    named `<project>-<branch>`. Work in it (start a session there, or make your
    own commits), then click Review on its row. The left column shows "Merge
    into main" with a Merge... button, and a "Confirm merge" pane shows the
@@ -246,9 +257,9 @@ It refuses an address other machines could reach.
    both only for sessions started after you turn the switch on.
 
 8. Settings. Settings is the top one of the icons at the bottom left, above
-   Problems, TODO, Bookmarks, Tests, Debug and the terminal. Its sections are Appearance,
-   keys, terminal; Live templates; Claude and API keys; Notifications; Remote and account; Devices; Audit log;
-   Updates; Help and logs. You can change the shortcuts here.
+   Problems, TODO, Bookmarks, Tests, Debug and the terminal. Its sections are General,
+   Live templates, Claude and API keys, Notifications, Remote and account, Devices, Audit log,
+   Updates, and Help and logs. You can change the shortcuts here.
 
 9. Shortcuts. F1 opens the list of keyboard shortcuts. Shift twice, or
    Ctrl+P, searches files, sessions, actions, settings and symbols. Alt+1 to Alt+5 open Files,
@@ -280,25 +291,44 @@ nothing and says so.
 
 Once a day Flockdeck checks for a newer release. It tells you and installs
 nothing: use Settings, Updates, or `flockdeck update`. A download is checked
-against the release signature before it is installed.
+against the release signature before it is installed. Installing restarts
+Flockdeck, and the open sessions start again once it is back.
 
 To stop the daily check, turn it off in Settings, Updates, or set
 `FLOCKDECK_UPDATE=off` for the host. The variable also stops the host fetching
 a missing desktop window. "Check now", "Install and restart" and
 `flockdeck update` still work.
 
+## Start at sign-in
+
+Flockdeck starts in the background when you sign in to the computer, with no
+window, and the sessions that were running start again. The first start of the
+host sets this up for your user, with no administrator rights: an entry in the
+current user's Run key on Windows, a LaunchAgent in `~/Library/LaunchAgents`
+on macOS, and an entry in `~/.config/autostart` on Linux. Turn it off in
+Settings, General, "Start Flockdeck when you sign in", or with
+`flockdeck autostart off`. `flockdeck autostart on` turns it back on, and
+`flockdeck autostart status` says which it is. Only the computer itself can
+turn it on; a paired device can turn it off.
+
+On Linux with the systemd user unit enabled (see [headless.md](headless.md)),
+the unit starts the host at sign-in and no autostart entry is written. Turn it
+off with `systemctl --user disable flockdeck`.
+
 ## Stop
 
-Settings, Updates, "Stop every session and quit", then Quit. The dialog says
-how many sessions are running. Their current turns are lost, and the
-conversations can be resumed. The host exits and the page shows a "Lost
-connection to <computer>" box. To use Flockdeck again, run `flockdeck serve`
-and open the address it prints. A new host has a new token, so the old tab asks
-for that address. In the desktop window, close the window and open Flockdeck
-again, which starts the host.
+Settings, Updates, "Quit Flockdeck", then Quit. The dialog says how many
+sessions are busy; their current turns are lost. The sessions running then
+start again, each in its conversation, the next time Flockdeck starts. The
+host exits and the page shows a "Lost connection to <computer>" box. To use
+Flockdeck again, run `flockdeck serve` and open the address it prints. A new
+host has a new token, so the old tab asks for that address. In the desktop
+window, close the window and open Flockdeck again, which starts the host.
 
 Ctrl+C in the window where `flockdeck serve` runs also quits the host, and so
-does stopping its service.
+do stopping its service, signing out and shutting down. The sessions start
+again with the next host in each case. To end a session for good, use End
+session on its row.
 
 ## Reset
 
@@ -320,29 +350,31 @@ Worktree folders are not in it; remove them in Worktrees or with
 ### The port is taken
 
 With `--addr`, a port in use fails with
-`bind: Only one usage of each socket address ... is normally permitted`. Pick
-another port, or leave `--addr` out to get a free one.
+`bind: Only one usage of each socket address ... is normally permitted`, and
+`serve` says to pick another port with `--addr`, or leave `--addr` out to use a
+free one.
 
 ### A host is already running
 
 A second `serve` stops with
 `a Flockdeck host is already running for this user` and names the address it
-listens on, without the token. Use the address the first one printed, or stop
-it first. To run a second, separate host for testing, set `APPDATA` to an empty
+listens on, without the token. Run `flockdeck` with no command to open it, or
+stop it first. To run a second, separate host for testing, set `APPDATA` to an empty
 folder in that window so it has its own state folder.
 
 ### Claude was not found
 
 If `claude` is not on the PATH the host started with, New session shows
-"Claude did not start: Claude Code was not found on PATH", with links to
-install and sign in. Install Claude Code, check `claude --version` in a new
+"Claude did not start: Claude Code was not found on PATH. Install it, then
+restart Flockdeck.", with links to install and sign in. Install Claude Code, check `claude --version` in a new
 window, and start the host from a window where that works. The host reads PATH
 once, when it starts.
 
 ### Signing in
 
 "Sign in to Claude" on the first screen, or in the F1 list, opens a terminal
-that runs `claude auth login`. Follow Claude's prompts there. Flockdeck never
+that runs `claude auth login`. The first screen shows it until the computer's
+Claude Code says it is signed in. Follow Claude's prompts there. Flockdeck never
 asks for your Claude password. An `ANTHROPIC_API_KEY` in the host's
 environment overrides a subscription sign-in.
 

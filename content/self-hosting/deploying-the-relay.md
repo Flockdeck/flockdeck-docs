@@ -14,12 +14,8 @@ image, a Helm chart, and the upgrade and security guides. With a checkout and
 a Go toolchain of the version in `go.mod`, one command builds it:
 
 ```
-make build
+go build -trimpath -o flockdeck-relay ./cmd/flockdeck-relay
 ```
-
-It writes `flockdeck-relay` with the checkout's git tag as its version, which
-`flockdeck-relay version` and the startup log report. A plain `go build`
-reports `dev`.
 
 Run the binary under whatever process supervisor your platform uses (systemd,
 a container orchestrator's restart policy). The relay doesn't daemonize.

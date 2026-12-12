@@ -5,19 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keys | Flockdeck docs</title>
-<meta name="description" content="F1 lists the keys, with any you have changed. Change the ones in the first table under Settings, &#34;Appearance, keys, terminal&#34;. A change made on a Mac applies to Macs, and one made on Windows or Linux applies there. Settings refuses a key the browser keeps for itself, one terminals use, and one the editor already has, since inside a file the editor&#39;s key comes first. It says what already uses it.">
+<meta name="description" content="F1 lists the keys, with any you have changed. Change the ones in the first table under Settings, General. A change made on a Mac applies to Macs, and one made on Windows or Linux applies there. Settings refuses a key the browser keeps for itself, one terminals use, and one the editor already has, since inside a file the editor&#39;s key comes first. It says what already uses it.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Keys | Flockdeck docs">
-<meta property="og:description" content="F1 lists the keys, with any you have changed. Change the ones in the first table under Settings, &#34;Appearance, keys, terminal&#34;. A change made on a Mac applies to Macs, and one made on Windows or Linux applies there. Settings refuses a key the browser keeps for itself, one terminals use, and one the editor already has, since inside a file the editor&#39;s key comes first. It says what already uses it.">
+<meta property="og:description" content="F1 lists the keys, with any you have changed. Change the ones in the first table under Settings, General. A change made on a Mac applies to Macs, and one made on Windows or Linux applies there. Settings refuses a key the browser keeps for itself, one terminals use, and one the editor already has, since inside a file the editor&#39;s key comes first. It says what already uses it.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/keys.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/keys.html">
 <link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.65cf5b0229.css">
+<link rel="stylesheet" href="/docs.48befb5e5f.css">
+<script src="/search.b65337ffbc.js" defer></script>
 
 </head>
 <body>
@@ -32,6 +33,14 @@
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
+  
+  <div class="search" role="search" data-index="/search.54c8c46aea.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
 </header>
 
 
@@ -55,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.11</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.12</a></li>
       
     </ol>
   </div>
@@ -83,7 +92,7 @@
     <p class="eyebrow">Using Flockdeck</p>
 <h1 id="keys">Keys</h1>
 <p class="doc-lede">F1 lists the keys, with any you have changed. Change the ones in the first table
-under Settings, &quot;Appearance, keys, terminal&quot;. A change made on a Mac applies to
+under Settings, General. A change made on a Mac applies to
 Macs, and one made on Windows or Linux applies there. Settings refuses a key
 the browser keeps for itself, one terminals use, and one the editor already
 has, since inside a file the editor's key comes first. It says what already
@@ -163,6 +172,11 @@ uses it.</p>
 <td>Cmd+S</td>
 </tr>
 <tr>
+<td>Find in files</td>
+<td>Ctrl+Shift+F</td>
+<td>Cmd+Shift+F</td>
+</tr>
+<tr>
 <td>Replace in files</td>
 <td>Ctrl+Shift+H</td>
 <td>Cmd+Shift+H</td>
@@ -218,6 +232,26 @@ uses it.</p>
 <td>Cmd+Shift+F2</td>
 </tr>
 <tr>
+<td>Settings</td>
+<td>Ctrl+,</td>
+<td>Cmd+,</td>
+</tr>
+<tr>
+<td>Select the file on screen in Files</td>
+<td>Alt+F1</td>
+<td>Cmd+Option+F1</td>
+</tr>
+<tr>
+<td>Go to line, in the installed app</td>
+<td>Ctrl+G</td>
+<td>Cmd+L</td>
+</tr>
+<tr>
+<td>Next or previous region: toolbar, stripes, panes, editor, status bar</td>
+<td>F6 or Shift+F6</td>
+<td>F6 or Shift+F6</td>
+</tr>
+<tr>
 <td>Commit, from the message box</td>
 <td>Ctrl+Enter</td>
 <td>Cmd+Enter</td>
@@ -238,9 +272,15 @@ work from a terminal too.</p>
 <p>The keys for Files to Problems and Structure move the focus into the window they
 show. Pressed again while the focus is there, they hide it and put the focus
 back where it was. Worktrees is a tab, so its key puts the focus back and
-leaves the tab open. In the file tree, Structure and the session and team
-lists, the arrow keys move and Tab leaves the list; coming back lands on the
-row you left. Type the start of a name to go to it.</p>
+leaves the tab open. In the file tree, Changes, Structure and the session and
+team lists, the arrow keys move, Home and End go to the first and last row,
+and Tab leaves the list; coming back lands on the row you left. Type the start
+of a name to go to it, even when its row is scrolled out of sight.</p>
+<p>Esc in a pane outside the editor puts the focus back in the editor, unless
+the focus is in a field or a menu is open. F6 and Shift+F6 move between the
+regions of the window, back to where the focus was in each, from a terminal
+too. In the editor, Shift+F6 is Rename. A window with a mouse keeps this
+layout however narrow it is, such as a small screen at 200% zoom.</p>
 <h2 id="in-the-editor">In the editor</h2>
 <p>These keys work while the editor has the focus, and cannot be changed.</p>
 <table>
@@ -348,6 +388,16 @@ row you left. Type the start of a name to go to it.</p>
 <td>Ctrl+Enter or Option+Enter</td>
 </tr>
 <tr>
+<td>Refactor this: the server's refactorings only</td>
+<td>Ctrl+Alt+Shift+T</td>
+<td>Ctrl+T</td>
+</tr>
+<tr>
+<td>Surround the selection, or the line, with if, for, try, a block, brackets or quotes</td>
+<td>Alt+Shift+T</td>
+<td>Cmd+Option+T</td>
+</tr>
+<tr>
 <td>Show the parameters of the call</td>
 <td>Ctrl+Shift+Space</td>
 <td>Cmd+Shift+Space</td>
@@ -361,6 +411,31 @@ row you left. Type the start of a name to go to it.</p>
 <td>Move the line up or down</td>
 <td>Alt+Shift+Up or Down</td>
 <td>Option+Shift+Up or Down</td>
+</tr>
+<tr>
+<td>Comment or uncomment the lines</td>
+<td>Ctrl+/</td>
+<td>Cmd+/</td>
+</tr>
+<tr>
+<td>Put a block comment round the selection, or take it away</td>
+<td>Ctrl+Shift+/</td>
+<td>Cmd+Option+/</td>
+</tr>
+<tr>
+<td>Join the next line onto the caret's, or the selected lines into one</td>
+<td>Ctrl+Shift+J, in the installed app</td>
+<td>Ctrl+Shift+J</td>
+</tr>
+<tr>
+<td>Toggle the case of the word at the caret, or of the selection</td>
+<td>Ctrl+Shift+U</td>
+<td>Cmd+Shift+U</td>
+</tr>
+<tr>
+<td>Paste one of the last 20 texts copied or cut in the editor</td>
+<td>Ctrl+Shift+V</td>
+<td>Cmd+Shift+V</td>
 </tr>
 <tr>
 <td>Extend the selection</td>
@@ -404,6 +479,9 @@ row you left. Type the start of a name to go to it.</p>
 </tr>
 </tbody>
 </table>
+<p>In a browser tab on Windows and Linux, the browser keeps Ctrl+Shift+J for its
+console, so Join lines is in the editor's right-click menu instead. The
+installed app, and a Mac, get the key.</p>
 <p>On Windows and Linux, Alt+J is the editor's while the editor has the focus.
 Anywhere else it goes to the next session that needs you. If you move that
 shortcut to other keys, the editor keeps Alt+J. On a Mac, where Option with a
@@ -431,12 +509,19 @@ finger scrolls instead, and lifting it early is a tap. On an iPad with a mouse
 or trackpad, a secondary click opens the menu as it does on a computer.</p>
 <p>On a touch screen, such as a tablet, everything you tap is at least 44 pixels
 tall, and the tab bars, tool window bar and status bar are taller to fit.</p>
-<p>Items that change something are greyed out on a Watch device. When the browser
+<p>A Watch device's menus leave out the items that change something. When the browser
 does not let Flockdeck read the clipboard, Paste says to press Ctrl+V (Cmd+V)
 instead, or on a touch screen to paste from the keyboard.</p>
 <p>Paste in a terminal, from the menu or the keys, keeps tabs and line breaks and
 drops every other control character. Copied text cannot end the paste early and
 press keys in the shell or in Claude.</p>
+<p>A web address in a terminal opens in a new browser tab with Ctrl+click
+(Cmd+click on a Mac), and so does a link a program writes as a link. A
+path of a file in the project, such as <code>src/app.ts:12:5</code>, opens in the
+editor at that line and column the same way. A session's terminal looks
+for the file in the session's checkout first, which in a folder of several
+repositories is its repository. A plain click selects text, as in other
+terminals.</p>
 
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/language-servers.html"><span class="eyebrow">Previous</span> Language servers</a>

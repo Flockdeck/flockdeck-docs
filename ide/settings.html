@@ -5,19 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Settings | Flockdeck docs</title>
-<meta name="description" content="Settings is the top one of the icons at the bottom left, above Problems, TODO, Bookmarks, Tests, Debug and the terminal. Changes save at once and the host keeps them. A Watch device can only read them.">
+<meta name="description" content="Settings is the top one of the icons at the bottom left, above Problems, TODO, Bookmarks, Tests, Debug and the terminal. Ctrl&#43;, (Cmd&#43;, on a Mac) opens it too. Changes save at once and the host keeps them. A Watch device can only read them.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Settings | Flockdeck docs">
-<meta property="og:description" content="Settings is the top one of the icons at the bottom left, above Problems, TODO, Bookmarks, Tests, Debug and the terminal. Changes save at once and the host keeps them. A Watch device can only read them.">
+<meta property="og:description" content="Settings is the top one of the icons at the bottom left, above Problems, TODO, Bookmarks, Tests, Debug and the terminal. Ctrl&#43;, (Cmd&#43;, on a Mac) opens it too. Changes save at once and the host keeps them. A Watch device can only read them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/settings.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/settings.html">
 <link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.65cf5b0229.css">
+<link rel="stylesheet" href="/docs.48befb5e5f.css">
+<script src="/search.b65337ffbc.js" defer></script>
 
 </head>
 <body>
@@ -32,6 +33,14 @@
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
+  
+  <div class="search" role="search" data-index="/search.54c8c46aea.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
 </header>
 
 
@@ -55,7 +64,7 @@
       <li><a href="/ide/settings.html" aria-current="page">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.11</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.12</a></li>
       
     </ol>
   </div>
@@ -83,8 +92,11 @@
     <p class="eyebrow">Using Flockdeck</p>
 <h1 id="settings">Settings</h1>
 <p class="doc-lede">Settings is the top one of the icons at the bottom left, above Problems, TODO,
-Bookmarks, Tests, Debug and the terminal. Changes save at once and the host keeps them. A Watch device can only
+Bookmarks, Tests, Debug and the terminal. Ctrl+, (Cmd+, on a Mac) opens it too. Changes save at once and the host keeps them. A Watch device can only
 read them.</p>
+<p>&quot;Search settings&quot;, above the list of sections, narrows the list to the
+sections with a setting whose name has what you type, and names those
+settings under each section. Enter opens the first.</p>
 <table>
 <thead>
 <tr>
@@ -94,8 +106,8 @@ read them.</p>
 </thead>
 <tbody>
 <tr>
-<td>Appearance, keys, terminal</td>
-<td>Accent colour, shortcuts, the editor's fold markers, format on save for the project, terminal font size, scrollback, cursor and screen reader mode, how long <a href="editor.html#local-history">local history</a> keeps versions and how much space it takes, and the <a href="editor.html#todo">TODO</a> words.</td>
+<td>General</td>
+<td>Whether Flockdeck starts when you sign in, accent colour, shortcuts, the editor's fold markers, format on save for the project, terminal font size, scrollback, cursor and screen reader mode, how long <a href="editor.html#local-history">local history</a> keeps versions and how much space it takes, and the <a href="editor.html#todo">TODO</a> words.</td>
 </tr>
 <tr>
 <td>Live templates</td>
@@ -107,11 +119,11 @@ read them.</p>
 </tr>
 <tr>
 <td>Notifications</td>
-<td>Notices in the page and from the browser when a session waits or finishes its turn, and push to paired devices.</td>
+<td>Notices in the page and from the browser when a session waits or finishes its turn, and push to paired devices. &quot;Notifications&quot; in the status bar also lists the last 30 notices the window showed.</td>
 </tr>
 <tr>
 <td>Remote and account</td>
-<td>Remote access, the relay, an optional join code or invite, a join code for another computer, pairing, your relay account and billing, the <a href="pairing.html#desktops-on-your-account">desktops on the account</a>, and <a href="pairing.html#deleting-the-account">deleting the account</a>.</td>
+<td>Remote access, the relay, an optional join code or invite, a join code for another desktop, pairing, your relay account and billing, the <a href="pairing.html#desktops-on-your-account">desktops on the account</a>, and <a href="pairing.html#deleting-the-account">deleting the account</a>.</td>
 </tr>
 <tr>
 <td>Devices</td>
@@ -123,7 +135,7 @@ read them.</p>
 </tr>
 <tr>
 <td>Updates</td>
-<td>The version, &quot;Check now&quot;, &quot;Install a version&quot;, &quot;Check once a day&quot; and &quot;Restart Flockdeck&quot;. At the computer only: &quot;Detach&quot; and &quot;Quit&quot;.</td>
+<td>The version, &quot;Check now&quot;, &quot;Install a version&quot;, &quot;Check once a day&quot; and &quot;Restart Flockdeck&quot;. At the computer only: &quot;Detach&quot; and &quot;Quit Flockdeck&quot;.</td>
 </tr>
 <tr>
 <td>Help and logs</td>
@@ -137,8 +149,16 @@ its signature and restarts. A restart ends any turn in progress. When
 Flockdeck is back, it starts the sessions and helpers that were running again,
 one at a time, each resuming its conversation. &quot;Wait until idle&quot; restarts once
 no session is working.</p>
-<p>&quot;Detach&quot; closes the window and leaves sessions running. &quot;Stop every session and
-quit&quot;, then &quot;Quit&quot;, stops the host and every session.</p>
+<p>&quot;Detach&quot; closes the window and leaves sessions running. &quot;Quit Flockdeck&quot;, then
+&quot;Quit&quot;, stops the host and its sessions. The sessions running then start again
+the next time Flockdeck starts.</p>
+<h2 id="startup">Startup</h2>
+<p>&quot;Start Flockdeck when you sign in&quot;, in General, is on from the first start. The
+host then starts in the background, with no window, each time you sign in to
+the computer, and the sessions that were running start again. Turning it off
+removes the entry the system starts; <code>flockdeck autostart on|off|status</code> does
+the same from a terminal. A paired device can turn it off, and only the
+computer itself can turn it on.</p>
 
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/keys.html"><span class="eyebrow">Previous</span> Keys</a>

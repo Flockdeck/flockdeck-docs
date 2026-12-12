@@ -6,6 +6,60 @@ diff against the branch it merges into, and the merge. This page covers
 reading history, branches, comparing, committing, stashing, reverting, and
 sending review comments to a session.
 
+## Projects with several repositories
+
+A project folder can be one git repository or hold several, such as a folder
+of related clones opened as one project. Flockdeck looks for repositories up to
+three folders down. It skips hidden folders, package and build folders such as
+`node_modules`, `vendor` and `dist`, linked worktrees and submodules, and
+notices a repository cloned in or removed within 15 seconds. Files, search and
+the editor cover the whole folder, and files outside every repository are
+there too.
+
+Changes shows every repository at once, each in a group with its branch and
+how far it is ahead or behind. The repository of the file open comes first,
+then those changed most recently, and each group appears as soon as its
+status is read. After that, a group is read again only when something changes
+in its repository. Click a repository's name to close its group; a closed
+group is not read until it is opened again. Its menu has "Show only this
+repository", Git log and Review.
+
+One commit message serves them all: Commit takes the checked files of each
+repository and makes one commit in each, with the same message, and says how
+many it commits to, as "Commit to 2 repositories". Fetch fetches every
+repository, and Pull and Push act on each repository with commits to pull or
+push, naming how many.
+
+The Repository list in the header of Changes picks one repository instead.
+Changes then works as in a project of one, with Amend, Stash, Branches and the
+Push dialog, for that repository.
+
+Elsewhere git works on one repository at a time:
+
+- Branches, the Push dialog and Stashes act on the repository picked, or the
+  one that holds the file open.
+- The git log, blame, the changed-line marks, Compare with a branch or commit,
+  and the history of selected lines read the file's own repository. A file in
+  no repository has local history only.
+- New worktree, on the Worktrees page, and New session, for a session in a new
+  worktree, have a Repository field, which starts at the repository of the
+  file open. The worktree is made next to that repository, inside the project
+  folder.
+- Worktrees lists every repository's worktrees. Review, the merge card, the
+  merge order, rebasing and the conflict forecast compare each branch with its
+  own repository's checkout.
+- Search, Replace in files and local history follow each repository's
+  `.gitignore`.
+- Language servers get each repository as a workspace folder, so each Go
+  module or package is its own. Run configurations offer the `package.json`
+  scripts of every repository, each to run in its folder.
+- On the phone, Review groups the changes of every repository in the same
+  way, with the same Repository list, and Start asks which repository a new
+  worktree is of.
+
+A project folder that is itself a repository has no Repository list, and
+works as it always has.
+
 ## Git log
 
 Git log, next to Review under the commit box in Changes, lists the commits of
@@ -310,7 +364,7 @@ Revert asks first, then throws away the unstaged changes of the hunk, or of
 the lines picked. If the file changed after the diff was shown, the hunk is
 refused. Look at the diff again.
 A file with a merge conflict, a file not yet in git, and a staged rename are
-staged or unstaged whole. A Watch device sees the buttons but cannot use them.
+staged or unstaged whole. A Watch device has none of these buttons.
 
 ## Revert files
 

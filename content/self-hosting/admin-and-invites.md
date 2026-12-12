@@ -13,7 +13,8 @@ loopback.
 
 It's authenticated with a token the relay writes to `admin.json` in the data
 directory (`-data`) when it starts, and removes when it stops. Run the admin
-commands (`invite`, `stats`, `plan`, `account`, `desktop` and `audit export`)
+commands (`invite`, `stats`, `plan`, `account`, `desktop`, `audit export` and
+`backup`)
 where they can read `-data`, for example `docker exec <container>
 /flockdeck-relay invite -data /data`. Anyone who can read that file has full
 admin access, so hold it as tightly as a root credential.
@@ -50,6 +51,45 @@ and how many are connected, join codes waiting and invites unused, and how
 many requests each limit has refused since it started. Refusals piling up on
 every limit at once usually mean a proxy is making every client look like one
 address; see [Troubleshooting](troubleshooting.html#rate-limiting).
+
+## Metrics
+
+`GET /metrics` on the admin API gives the same figures, and more, in the
+Prometheus text format, for your monitoring to scrape. It takes the admin
+token as a bearer token. The metrics are counts and sizes, with no account,
+desktop or address in them, so a scrape needs no `X-Admin-Actor` header and
+is not recorded in the audit log.
+
+| Metric | What it is |
+| --- | --- |
+| `flockdeck_relay_build_info{version}` | 1, labelled with the running version |
+| `flockdeck_relay_start_time_seconds` | When the relay started |
+| `flockdeck_relay_store_up` | 1 while the database answers the scrape's ping, 0 when it does not |
+| `flockdeck_relay_store_ping_seconds` | How long that ping took |
+| `flockdeck_relay_accounts`, `_desktops`, `_join_codes`, `_invites` | What the database holds. Left out while it does not answer. |
+| `flockdeck_relay_accounts_by_plan{plan}` | Accounts by plan, with `-enforce-plans` |
+| `flockdeck_relay_desktops_connected` | Desktops connected now |
+| `flockdeck_relay_tunnels{state}` | Device connections now: `waiting` for their desktop, or `open` |
+| `flockdeck_relay_tunnels_opened_total` | Device connections opened since the relay started |
+| `flockdeck_relay_tunnel_messages_total{to}`, `_tunnel_bytes_total{to}` | Messages and encrypted bytes carried, `to` the `desktop` or the `device` |
+| `flockdeck_relay_refused_total{limit}` | Requests each limit refused |
+| `flockdeck_relay_mail_total{result}` | Emails handed to the mail service, `sent` or `failed` |
+| `flockdeck_relay_goroutines`, `flockdeck_relay_heap_bytes` | The process's goroutines and heap in use |
+
+A Prometheus scrape job for it, with the token in a file:
+
+```yaml
+scrape_configs:
+  - job_name: flockdeck-relay
+    authorization:
+      credentials_file: /etc/prometheus/flockdeck-relay-admin-token
+    static_configs:
+      - targets: ["127.0.0.1:8081"]
+```
+
+Alerts worth having: `flockdeck_relay_store_up == 0`, a rise in
+`flockdeck_relay_mail_total{result="failed"}` on a relay that verifies email,
+and `flockdeck_relay_refused_total` climbing on every limit at once.
 
 ## Desktops
 
@@ -90,7 +130,7 @@ which writes the export to standard output, and redirect that to a file on
 your own machine:
 
 ```
-kubectl exec deploy/relay-flockdeck-relay -- /flockdeck-relay account delete -data /data ACCOUNT -apply -export - -confirm-exported > rows.json
+kubectl exec deploy/relay -- /flockdeck-relay account delete ACCOUNT -apply -export - -confirm-exported > rows.json
 ```
 
 Check that `rows.json` is not empty and parses as JSON before you rely on it.

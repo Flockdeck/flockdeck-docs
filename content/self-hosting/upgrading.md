@@ -1,11 +1,9 @@
 # Upgrading
 
 The relay is one process, and you don't migrate its database by hand: a newer
-release updates its own tables when it starts. Changes to the schema add
-tables and columns, and drop the ones of features that were removed. The
-release before runs on the database a newer one left behind: it ignores tables
-and columns it doesn't know, and makes any of its own that are missing. A
-release whose notes say otherwise says what to do instead.
+release updates its own tables when it starts. Changes to the schema only add
+tables and columns, so the release before runs on the database a newer one
+left behind, unless a release's notes say otherwise.
 
 ## Before an upgrade
 
@@ -31,14 +29,16 @@ the binary and start it again. Never run two relays against the same data.
 
 Pin the image tag, so the relay is upgraded when you say so. Stop the old
 relay before starting the new one (a recreate, not a rolling restart). A
-restart drops every desktop's connection; desktops reconnect by themselves,
-usually within a minute, and paired devices stay paired. A pairing link open
+restart drops every desktop's connection. Desktops, phones and browsers
+reconnect by themselves within a few seconds of the new relay being ready, and
+paired devices stay paired. A pairing link open
 during the upgrade stops working, so make a new one. Agents on the computers
 keep running.
 
 ## Going back
 
-Put the previous image or binary back, and start it on the same data.
+Put the previous image or binary back: it ignores what it doesn't know. A
+release whose notes say otherwise says what to do instead.
 
 ## Checking what's running
 

@@ -5,19 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Upgrading | Flockdeck docs</title>
-<meta name="description" content="The relay is one process, and you don&#39;t migrate its database by hand: a newer release updates its own tables when it starts. Changes to the schema add tables and columns, and drop the ones of features that were removed. The release before runs on the database a newer one left behind: it ignores tables and columns it doesn&#39;t know, and makes any of its own that are missing. A release whose notes say otherwise says what to do instead.">
+<meta name="description" content="The relay is one process, and you don&#39;t migrate its database by hand: a newer release updates its own tables when it starts. Changes to the schema only add tables and columns, so the release before runs on the database a newer one left behind, unless a release&#39;s notes say otherwise.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Upgrading | Flockdeck docs">
-<meta property="og:description" content="The relay is one process, and you don&#39;t migrate its database by hand: a newer release updates its own tables when it starts. Changes to the schema add tables and columns, and drop the ones of features that were removed. The release before runs on the database a newer one left behind: it ignores tables and columns it doesn&#39;t know, and makes any of its own that are missing. A release whose notes say otherwise says what to do instead.">
+<meta property="og:description" content="The relay is one process, and you don&#39;t migrate its database by hand: a newer release updates its own tables when it starts. Changes to the schema only add tables and columns, so the release before runs on the database a newer one left behind, unless a release&#39;s notes say otherwise.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/self-hosting/upgrading.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/self-hosting/upgrading.html">
 <link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.65cf5b0229.css">
+<link rel="stylesheet" href="/docs.48befb5e5f.css">
+<script src="/search.b65337ffbc.js" defer></script>
 
 </head>
 <body>
@@ -32,6 +33,14 @@
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
+  
+  <div class="search" role="search" data-index="/search.54c8c46aea.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
 </header>
 
 
@@ -55,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.11</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.12</a></li>
       
     </ol>
   </div>
@@ -83,11 +92,9 @@
     <p class="eyebrow">Self-hosting</p>
 <h1 id="upgrading">Upgrading</h1>
 <p class="doc-lede">The relay is one process, and you don't migrate its database by hand: a newer
-release updates its own tables when it starts. Changes to the schema add
-tables and columns, and drop the ones of features that were removed. The
-release before runs on the database a newer one left behind: it ignores tables
-and columns it doesn't know, and makes any of its own that are missing. A
-release whose notes say otherwise says what to do instead.</p>
+release updates its own tables when it starts. Changes to the schema only add
+tables and columns, so the release before runs on the database a newer one
+left behind, unless a release's notes say otherwise.</p>
 <h2 id="before-an-upgrade">Before an upgrade</h2>
 <p>Read the release notes of every release between the one you run and the one
 you are moving to; each says whether it changes the database and anything you
@@ -105,12 +112,14 @@ the binary and start it again. Never run two relays against the same data.</p>
 <h2 id="container-deployments">Container deployments</h2>
 <p>Pin the image tag, so the relay is upgraded when you say so. Stop the old
 relay before starting the new one (a recreate, not a rolling restart). A
-restart drops every desktop's connection; desktops reconnect by themselves,
-usually within a minute, and paired devices stay paired. A pairing link open
+restart drops every desktop's connection. Desktops, phones and browsers
+reconnect by themselves within a few seconds of the new relay being ready, and
+paired devices stay paired. A pairing link open
 during the upgrade stops working, so make a new one. Agents on the computers
 keep running.</p>
 <h2 id="going-back">Going back</h2>
-<p>Put the previous image or binary back, and start it on the same data.</p>
+<p>Put the previous image or binary back: it ignores what it doesn't know. A
+release whose notes say otherwise says what to do instead.</p>
 <h2 id="checking-whats-running">Checking what's running</h2>
 <p><code>flockdeck-relay version</code>, the first line of <code>flockdeck-relay stats</code>, and the
 <code>version=</code> field in the relay's &quot;relay listening&quot; log line at startup all

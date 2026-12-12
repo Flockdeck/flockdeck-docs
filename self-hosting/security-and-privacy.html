@@ -17,7 +17,8 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/self-hosting/security-and-privacy.html">
 <link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.65cf5b0229.css">
+<link rel="stylesheet" href="/docs.48befb5e5f.css">
+<script src="/search.b65337ffbc.js" defer></script>
 
 </head>
 <body>
@@ -32,6 +33,14 @@
     <a href="https://flockdeck.ai/">flockdeck.ai</a>
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
+  
+  <div class="search" role="search" data-index="/search.54c8c46aea.json" hidden>
+    <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <div class="search-panel" hidden>
+      <ul id="search-results" role="listbox" aria-label="Search results"></ul>
+      <p class="search-none" hidden>No page mentions that.</p>
+    </div>
+  </div>
 </header>
 
 
@@ -55,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.11</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.12</a></li>
       
     </ol>
   </div>
@@ -96,9 +105,15 @@ the same way on the shared relay and on a relay you run yourself.</p>
 and which host each device connects to.</p>
 <h2 id="who-decides-which-devices-get-in">Who decides which devices get in</h2>
 <p>The host keeps the list of paired devices, not the relay. Both ends pin each
-other's keys. A newly paired device gets nothing from the host until someone
-at the computer compares its 40-digit safety code and accepts it. A relay
-cannot add a device.</p>
+other's keys. A device paired with a link from the computer gets nothing from
+the host until someone there compares its 40-digit safety code and accepts it.</p>
+<p>A device can also pair by a link the relay emails to the account's address. A
+desktop with &quot;Allow pairing by email&quot; on, which is the default, takes such a
+device as Watch, which can look but not change anything. The relay states the
+device's key to the desktop, and the desktop admits only that key. Comparing
+the safety code on the device with the one the desktop lists confirms it.
+Raising it to Owner happens at the computer. <code>flockdeck remote email-pairing off</code>
+on a desktop stops the relay adding devices to it.</p>
 <h2 id="the-browser-client">The browser client</h2>
 <p>Phones and browsers run a client served from static hosting of its own, apart
 from the relay. Host it on infrastructure you control, with credentials
@@ -124,8 +139,8 @@ learn only that a device was notified, and when.</p>
 the host does not connect to a relay.</p>
 <h2 id="the-audit-log">The audit log</h2>
 <p><code>-audit</code> (see <a href="configuration.html">Configuration</a>) turns on the relay's log of
-desktops enrolled and removed, invites made, accounts deleted and audit
-exports, with who did each and when. It never records an email address or
+desktops enrolled and removed, invites made, accounts deleted, audit exports
+and backups, with who did each and when. It never records an email address or
 anything a desktop carries.</p>
 <p>The relay has no record of the phones and browsers paired with a computer.
 Their pairing, and what they do, are in the computer's own audit log, under
@@ -133,7 +148,7 @@ Settings, &quot;Audit log&quot;.</p>
 <p><code>-audit-ip</code> adds the address each event came from, and <code>-audit-retention</code>
 bounds how long events are kept. Both need <code>-audit</code>.</p>
 <h2 id="operating-a-relay-securely">Operating a relay securely</h2>
-<p>Serve the relay over HTTPS (see <a href="requirements.html">Requirements</a>), keep the admin
+<p>Use TLS on every hop (see <a href="requirements.html">Requirements</a>), keep the admin
 API on loopback (<code>-admin-addr</code>; empty turns it off, see
 <a href="admin-and-invites.html">Admin and invites</a>), back up and restrict access to
 the data directory or database, and keep the relay current (see

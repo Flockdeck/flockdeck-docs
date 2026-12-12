@@ -4,6 +4,43 @@ Click a file in the tree, or find it with Ctrl+P, to open it in a tab. Errors,
 hover, go to definition and the other code features come from
 [language servers](language-servers.md). [Keys](keys.md) lists every key.
 
+## Arranging panes
+
+Files, Sessions, Changes, Review, Structure, Team, the terminal, Problems,
+Tests, Debug, Search, Replace in files, Settings, Worktrees and Run
+configurations are panes. Each can sit at the left, the right or the
+bottom of the window, in the editor as a tab, or float over the window.
+
+- Drag a pane by its head. While you drag, the place it would land is
+  highlighted: the top or bottom half of the left or right side, the left
+  or right half of the bottom, or the editor. Esc cancels the drag.
+- Two panes in the same side or the bottom share it, one above the other
+  at a side and side by side at the bottom. Drag the line between them to
+  change their shares, and the area's edge to change its size.
+  Double-click either to go back to the default.
+- Each pane's head has Options (⋮), with Move to for each place, including
+  Float, then Hide and Reset layout. The same moves are in Search, such as
+  "Move Terminal to Bottom right".
+- A floating pane moves by its head and resizes from its lower right
+  corner.
+
+A pane keeps what it shows when it moves: a terminal keeps its output, and
+lists keep their scroll position. Its stripe button and key open it
+wherever it is, with the focus in it. The button follows the pane: a pane
+at the right has its button in a stripe at the right edge of the window,
+and one at the bottom has its button at the foot of the stripe on that
+side.
+
+Search opens as a popup with Ctrl+P or Shift twice. As a pane, from its
+stripe button or Move to, it stays open after you pick a result and keeps
+what you typed. Replace in files opens in its pane wherever that is, with
+the search it was opened from.
+
+Each device keeps its own layout, which is there the next time Flockdeck
+opens. Reset layout, in a pane's Options, in Search, and in Settings under
+General, puts every pane back where it started. The phone keeps its own
+layout.
+
 ## The file tree
 
 The menu on a file or folder in the tree has New file, New file from a
@@ -24,6 +61,27 @@ edits cannot be moved until they are saved.
 
 "Rename file..." on an editor tab's menu renames that file in its folder the
 same way, and the tab follows it.
+
+Select in Files (Alt+F1, or Cmd+Option+F1 on a Mac) shows the file on screen
+in the tree, with its folders opened and its row selected. It is also in the
+editor's menu, the file tab's menu and Search.
+
+## Tabs and splits
+
+A tab's menu has Close, Close others, Close all, Close tabs to the right and
+Close unmodified tabs. Closing several tabs asks once about those with
+unsaved changes. Pin tab keeps a tab at the front of its group, without a
+close button, and the Close items leave it open; Unpin tab undoes it. New
+tabs open after the pinned ones, and pins are kept with the layout.
+
+Split right moves a tab into a new group beside its own. Unsplit puts the
+tabs of a group into the group beside it, and Unsplit all, with three
+groups, makes one. Search lists the same items for the tab on screen.
+
+Copy reference, in the editor's menu and in Search, copies the file's path
+and the caret's line, such as `src/app.ts:12`, or the lines selected, such
+as `src/app.ts:3-5`. Copy path, in the editor's menu, the file tab's menu
+and Search, copies the path.
 
 New file from a template starts a Go file with its package named for the
 folder, a Go test file, a TypeScript module, or one of your
@@ -81,14 +139,13 @@ Shift they fold and unfold every block. Where the language server says which
 lines fold, its blocks are used, and the syntax gives the rest.
 
 To hide the markers, turn off "Fold markers beside the line numbers" in
-Settings, "Appearance, keys, terminal", under Editor.
+Settings, General, under Editor.
 
 ## Sticky lines and the breadcrumb
 
 While you scroll through a function, class or other block, its first line
 stays at the top of the editor, up to the three innermost. Click one to go to
-it. Turn them off with "Sticky lines" in Settings, "Appearance, keys,
-terminal", under Editor.
+it. Turn them off with "Sticky lines" in Settings, General, under Editor.
 
 Above the editor, the breadcrumb shows the file's path, then the functions and
 types the caret is in. Click one to go to its name.
@@ -104,6 +161,37 @@ types the caret is in. Click one to go to its name.
   server, or with several carets, it is the word, then what the brackets
   around it hold, then the brackets too, and on out to the whole file.
   Alt+Shift+Left (Option+Down) goes back a step.
+- Ctrl+/ (Cmd+/ on a Mac) comments the caret's line, or the selected lines,
+  with the language's line comment, and uncomments them when they all are
+  comments. Ctrl+Shift+/ (Cmd+Option+/ on a Mac) puts a block comment, such
+  as `/* */`, round the selection, or takes it away.
+- Ctrl+Shift+J (Ctrl+Shift+J on a Mac too) joins the next line onto the
+  caret's line, or makes the selected lines one. In a browser tab on Windows
+  or Linux, the browser keeps Ctrl+Shift+J for its console, so use Join lines
+  in the editor's right-click menu there. The installed app gets the key. The spaces at the join become
+  one space, or none after an opening bracket and before a closing bracket, a
+  dot, a comma or a semicolon. When both lines are line comments, the second
+  one's `//` or `#` goes.
+- Ctrl+Shift+U (Cmd+Shift+U on a Mac) puts the selection in upper case, or in
+  lower case when it is all upper case already. With nothing selected, it
+  takes the word at the caret and leaves it selected, so a second press turns
+  it back.
+- Comment or uncomment, Join lines and Toggle case are also in the editor's
+  right-click menu.
+- Ctrl+Shift+V (Cmd+Shift+V on a Mac) is Paste from history. It lists the
+  last 20 texts you copied or cut in the editor, newest first, and pastes the
+  one you choose. Flockdeck keeps them in the window's memory only, never on
+  disk, so they are gone when the window closes or reloads.
+
+## Go to line
+
+Type a colon and a line number in Search, such as `:120`, then Enter, to go
+to that line of the file on screen. Clicking the line and column in the
+status bar, or "Go to line" in Search, opens Search with the colon typed.
+In the installed app, Ctrl+G (Cmd+L on a Mac) does the same.
+
+Two open files with the same name show their folders in their tabs, and
+every file tab shows its path on hover.
 
 ## Back, Forward and recent places
 
@@ -160,7 +248,7 @@ format only whole files: clear the selection first. The changes are one edit,
 which one undo takes back, and the file is left unsaved.
 
 To format every file as you save it, turn on "Reformat files in ... with
-the language server when they are saved" under Editor in Settings, Appearance, keys, terminal. It is kept
+the language server when they are saved" under Editor in Settings, General. It is kept
 for each project, on the host, so every device saves the same way. Saving a
 changed file then formats it first. When its server cannot format it, the
 file is saved as it is, and Flockdeck says why.
@@ -170,6 +258,24 @@ file is saved as it is, and Flockdeck says why.
 Ctrl+Alt+O (Ctrl+Shift+O on a Mac), or "Optimize imports" in the editor's
 menu, sorts the file's imports and removes those it does not use, as the
 language server does it. The file is left unsaved, as with a quick fix.
+
+## Find in files
+
+Ctrl+Shift+F (Cmd+Shift+F on a Mac) opens Search on "Text in files". When the
+editor has text selected on one line, the search starts with it. To search
+one folder, right-click it in the file tree and choose "Find in folder...",
+which starts the search with that folder as the file mask. The project's
+usual mask comes back the next time, unless you change the field.
+
+Choose Match case, Whole word or Regex beside the field. The file mask chooses
+which files are read: globs split by commas, such as `*.go, !vendor/`. A glob
+that starts with `!` leaves files out. One with a `/` is matched against the
+path from the top of the project, and one that ends in `/`, such as
+`internal/api/`, takes the whole folder. A glob without a `/` is matched
+against the file name. `*` matches any run of characters within a folder, `**`
+crosses folders, `?` matches one character, and `[0-9]` one of the characters
+in the brackets, with `[!0-9]` one that is not. Letter case does not matter. Search keeps the mask for each project. It lists up to
+500 matches, and Enter on one opens the file at that line.
 
 ## Replace in files
 
@@ -185,6 +291,10 @@ search, which takes the search with it.
    those, then preview again.
 3. Untick the matches, or whole files, to leave as they are.
 4. Press Replace. It says how many matches it replaced in how many files.
+5. To take it back, press Undo replace under that line. Each file goes back
+   to the version [local history](#local-history) kept just before the
+   replace. A file written since the replace is left as it is and listed with
+   the reason.
 
 File mask limits which files are searched, here and in a "Text in files"
 search. List globs separated by commas, and start one with `!` to leave those
@@ -206,7 +316,9 @@ The TODO view lists the comments in the checkout that hold TODO, FIXME, HACK or
 XXX, grouped by file, with each line's text. Open it with the TODO button in
 the side bar, the TODO tab beside Problems, or "TODO" in Search (Ctrl+P). Click
 a line to open the file there. While the view is open, it updates when files
-change on disk.
+change on disk. Above the list, choose Project, Current file or Changed
+files to list the items of every file, the file on screen, or the files git
+reports as changed.
 
 A word counts when it is a whole word in the same letter case, after the start
 of a comment on its line: `//`, `/*`, `#`, `--` or `<!--`, or a line of a block
@@ -215,7 +327,7 @@ in lower case, and a TODO with no comment start before it on its line, are
 not. Files that git ignores are left
 out, as they are in a text search. The view lists up to 500 items.
 
-Change the words in Settings, "Appearance, keys, terminal", under TODO. Type
+Change the words in Settings, General, under TODO. Type
 them separated by spaces or commas, then press Save words. Each is letters,
 digits or `_`.
 
@@ -307,9 +419,9 @@ offers no Debug.
 
 ## Running tests
 
-A run configuration whose command is `go test`, `node --test` or `vitest` has
-Test beside Run. `vitest` can also be run through `npx`, `pnpm`, `yarn`,
-`bunx` or `npm exec`. Test runs it in the Tests view of the dock, which lists
+A run configuration whose command is `go test`, `node --test`, `vitest` or
+`pytest` has Test beside Run. `vitest` can also be run through `npx`, `pnpm`,
+`yarn`, `bunx` or `npm exec`, and `pytest` as `python -m pytest`. Test runs it in the Tests view of the dock, which lists
 each Go package or test file, its tests and subtests, with a tick, a cross or
 a dash for passed, failed or skipped, and how long each took. Go tests show
 as they finish. JavaScript tests show when the run ends, and vitest needs the
@@ -324,6 +436,29 @@ subtest on its own. Stop ends a run.
 In a `_test.go` file, each test function has a green mark left of its line.
 Click it to run or debug that test. Ctrl+Shift+F10 runs the test the caret is
 in, and Ctrl+Shift+F9 debugs it (Ctrl+Shift+R and Ctrl+Shift+D on a Mac).
+
+A JavaScript or TypeScript test file, such as `parse.test.ts` or a file under
+`test/`, has the same mark beside each `test(...)` and `it(...)` whose name is
+a plain string. Click it, or press Ctrl+Shift+F10, to run that test alone in
+the Tests view, with the project's `node --test` or `vitest` configuration.
+When there are several, it uses the one whose folder is nearest the file. If
+the project has none, add one first. A test inside a `describe` is named by
+the `describe` and the test, as the Tests view lists it. A name built with
+`${}` cannot be read from the file, so that test, and every test in a
+`describe` with such a name, has no mark.
+
+In a Go program, `func main` has a mark too. Click it to run or debug the
+folder's `go run .` configuration. If the folder has none, Run or Debug makes
+one first, named after the folder, which you can change in Run
+configurations.
+
+A `pytest` or `python -m pytest` configuration runs in the Tests view too,
+listed by file, class and test. In a `test_*.py` or `*_test.py` file, each
+`test_` function, `Test` class and `test_` method has a run mark, which runs
+it alone with the project's pytest configuration nearest the file. Rerun and
+the marks name each test by its pytest node id, such as
+`tests/test_math.py::TestDiv::test_by_zero`. pytest has no Coverage run, and
+its tests are run, not debugged.
 
 A `go test` or `vitest` configuration also has Coverage, which runs its tests
 and records which lines they ran. The editor then shows a bar beside each line
@@ -360,6 +495,24 @@ language, and the text. In the text, `${1:name}` is a field that starts as
 editor's own with the same abbreviation. The host keeps them for you; a
 project's files never add one.
 
+### Surround with
+
+Alt+Shift+T (Cmd+Option+T on a Mac) puts a template round the selection.
+Choose one from the menu at the caret:
+
+| Language | Templates |
+| --- | --- |
+| Go | `if`, `for ... range` and a `{ }` block |
+| TypeScript and JavaScript | `if`, `for ... of`, `try / catch` and a `{ }` block |
+| Python | `if`, `for ... in`, `try / except` and `with` |
+| Any file | `( )`, `[ ]` and the three kinds of quotes |
+
+`if`, `for`, `try`, `with` and a block take every line the selection touches,
+or the caret's line, and indent them one step further. Brackets and quotes
+go round exactly the text selected, or the line's text when nothing is. The
+template's fields, such as the condition of an `if`, are then filled in as a
+live template's are, with Tab.
+
 ## Local history
 
 The host keeps earlier versions of the text files in your open projects, on
@@ -387,7 +540,7 @@ empty space below the files, lists the files under the folder that have
 versions kept, newest change first. A deleted file is marked "(deleted)".
 Open it and restore a version to bring it back.
 
-Settings, "Appearance, keys, terminal", under Local history, sets how long
+Settings, General, under Local history, sets how long
 versions are kept (7 to 365 days, 30 by default) and how much space they may
 take (64 MB to 4 GB, 256 MB by default). The oldest versions go first when
 either limit is reached.
