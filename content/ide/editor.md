@@ -360,6 +360,13 @@ press New run configuration to add one: a name, the command, and optionally a
 folder of the checkout to run it in. The command is one line, as you would type
 it in the terminal.
 
+A configuration can also set its environment. "Env file in the checkout"
+names a file of `NAME=value` lines, such as `.env`, which is read each time
+the configuration runs, tests or debugs. Blank lines and `#` comments are
+passed over, a line may start with `export`, and a value may be quoted.
+"Environment variables" takes one `NAME=value` a line, set over the env
+file's. The list says what each configuration sets.
+
 Run starts a new terminal in the dock, in the checkout open now, and types the
 command into it. The terminal stays open when the command ends, so you can read
 the output and type more. Each configuration is also in Search as "Run" and its
@@ -378,11 +385,18 @@ Any other is added as `npm run <name>`, or `pnpm`, `yarn` or `bun` when the
 checkout has that tool's lock file. When that tool would also run the script's
 pre or post script, such as `pretest` before `test`, the row shows it too.
 
+The list offers two more kinds the same way. "From the Makefile" lists the
+targets of the checkout's Makefile, each with the first lines of its recipe,
+to add as `make <target>`. "Go programs" lists each folder whose `main.go` is
+a Go program, with `package main` and `func main`, to add as `go run .` in
+that folder, named after it. In a folder of repositories, each repository's
+package.json and Makefile are offered.
+
 Run configurations are kept by Flockdeck, not in the repository, so opening a
 project never brings commands with it. A script becomes one only when you
 add it, and the configuration keeps the command as you saw it. Adding, changing and running them needs
-an Owner device. A Watch device sees their names but not their commands, which
-can hold a token.
+an Owner device. A Watch device sees their names but not their commands or
+variables, which can hold a token.
 
 ## Debugging Go
 
@@ -426,14 +440,16 @@ the Debug view in the dock shows:
 - Watches: type an expression and press Enter. Each one is read in the frame
   shown, at each stop. Up to 20 are kept for the project in this browser.
 - the frame's variables. A struct, slice or map opens when you click it, and a
-  long slice shows its elements a hundred at a time.
+  long slice shows its elements a hundred at a time. To change a variable's
+  value in the stopped program, press F2 on it, or click its pencil, and type
+  the new value.
 
 The frames, the watches and the variables are each one Tab stop. Up and Down
 move through them, Right opens a variable and Left closes it or goes to the one
 it is in. Delete on a watch removes it.
 
-Watches, Evaluate, conditions and log messages read values. They cannot call
-a function in the program.
+Watches, Evaluate, conditions, log messages and new values read values. They
+cannot call a function in the program.
 
 Debugging needs an Owner device. A Watch device shows no breakpoints and
 offers no Debug.
@@ -453,6 +469,16 @@ Click a test to see its output. In Go output, a file and line such as
 or the test you clicked. Rerun failed runs again each test that had a
 failure, with all its subtests. When only one subtest failed, it runs that
 subtest on its own. Stop ends a run.
+
+Tick "Rerun on save" to run the latest run again each time you save a file
+of the project. Saves made close together run it once, and nothing runs
+while the tests are still running.
+
+History lists the latest 20 test runs of the project, newest first: when each
+started, how long it took, how many tests passed, failed and were skipped,
+and its slowest tests. Next to a run of a configuration that ran before, it
+says which tests failed newly and which were fixed since then. Press History
+again to go back to the latest run.
 
 In a `_test.go` file, each test function has a green mark left of its line.
 Click it to run or debug that test. Ctrl+Shift+F10 runs the test the caret is
