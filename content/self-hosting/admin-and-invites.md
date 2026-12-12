@@ -122,7 +122,9 @@ flockdeck-relay account delete -data /data -email sam@example.com -apply -export
 Without `-apply` it is a dry run that says what would go. `-apply` needs
 `-export`, which writes the account's rows out first; the account is deleted
 only after that. An account with a subscription is refused unless you give
-`-force`, since deleting does not cancel a subscription.
+`-force`, since deleting does not cancel a subscription. On a relay with
+`-require-verified-registration`, the account's address is then emailed that
+the account was deleted, with the names of its desktops.
 
 Inside a container, a file named with `-export FILE` is written inside the
 container, and a restart loses it. Give `-export - -confirm-exported` instead,

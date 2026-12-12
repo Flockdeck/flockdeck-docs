@@ -20,6 +20,8 @@
 # red; upstream asks about the newest release, on a schedule.
 #
 # check and upstream read the committed tree (git archive HEAD), as CI sees it.
+# docgen reads the tag in .docs-generated-from for the release each page says
+# it was last updated with, so the stamp is written before docgen runs.
 set -euo pipefail
 
 repo=Flockdeck/flockdeck
@@ -85,15 +87,17 @@ regenerate)
   for d in self-hosting ide; do
     if [ -d "$root/$d" ]; then mv "$root/$d" "$work/old/$d"; fi
   done
+  if [ -f "$stamp" ]; then cp "$stamp" "$work/old/stamp"; fi
+  printf '%s %s\n' "$tag" "$sha" >"$stamp"
   if ! generate "$root"; then
-    echo "docgen failed; restoring self-hosting/ and ide/ as they were" >&2
+    echo "docgen failed; restoring self-hosting/, ide/ and the stamp as they were" >&2
     rm -rf "$root/self-hosting" "$root/ide"
     for d in self-hosting ide; do
       if [ -d "$work/old/$d" ]; then mv "$work/old/$d" "$root/$d"; fi
     done
+    if [ -f "$work/old/stamp" ]; then mv "$work/old/stamp" "$stamp"; else rm -f "$stamp"; fi
     exit 1
   fi
-  printf '%s %s\n' "$tag" "$sha" >"$stamp"
   echo "regenerated from flockdeck $tag ($sha); review with git diff, then commit .docs-generated-from with it"
   ;;
 
@@ -124,9 +128,14 @@ upstream)
   if [ -f "$stamp" ]; then read -r stamped _ <<<"$(tr -d "[:cntrl:]" <"$stamp")"; fi
   [ -n "$stamped" ] || stamped=unknown
   tag=$(latest_tag)
-  fetch_flockdeck "$tag" >/dev/null
+  sha=$(fetch_flockdeck "$tag")
   scratch_copy
+  # docgen reads the newest tag from the stamp; the committed stamp goes back
+  # afterwards, so the report lists pages, not the stamp.
+  cp "$work/site/.docs-generated-from" "$work/stamp" 2>/dev/null || true
+  printf '%s %s\n' "$tag" "$sha" >"$work/site/.docs-generated-from"
   generate "$work/site"
+  if [ -f "$work/stamp" ]; then mv "$work/stamp" "$work/site/.docs-generated-from"; else rm -f "$work/site/.docs-generated-from"; fi
   changed_pages >"$report"
   printf '%s\n' "$tag" >"${report}.latest"
   printf '%s\n' "$stamped" >"${report}.stamped"

@@ -59,7 +59,7 @@ already on it is found the next time you open a file.
 
 A server starts when a file of its language is first opened, one for each
 checkout, and stops after 10 minutes with no use. At most four run at once. A
-server that stops working shows "<server> stopped. Restart" in the status bar;
+server that stops working shows "*server* stopped. Restart" in the status bar;
 click it to start the server again.
 
 A Watch device starts no server.
@@ -104,14 +104,16 @@ imports. Only the ones that edit existing files in the project are listed;
 none runs a command on the machine. A quick fix is made in the editor and left
 unsaved.
 
-Refactor This, Ctrl+Alt+Shift+T (Ctrl+T on a Mac), lists only the server's
+Refactor this, Ctrl+Alt+Shift+T (Ctrl+T on a Mac), lists only the server's
 refactorings, such as extracting the selection to a variable or a function,
 or inlining one. Select the code first; at a caret, the server offers what it
 can do there. "No refactorings here" means the server has none for that
 place.
 
-Completion shows the chosen item's documentation beside the list, when the
-server sends it with the items, as gopls does.
+Completion shows the chosen item's documentation beside the list. gopls
+sends it with the items; a server that sends it on request, such as the
+TypeScript and Python servers, is asked for it when you move to an item, and
+only the item you are on is shown.
 
 Typing ( or , in a call shows the call's signature above it, with the argument
 being typed in bold. Ctrl+Shift+Space (Cmd+Shift+Space on a Mac) shows it
@@ -123,7 +125,7 @@ Settings, General, under Editor. They are off by default.
 
 ## Problems
 
-The Problems window, Alt+6 or the triangle in the side bar, lists every error,
+The Problems window, Alt+6 or the triangle in the tool window bar, lists every error,
 warning and note the language servers have reported for the checkout, grouped
 by file. Tick Errors, Warnings or Information to choose what it shows; errors
 and warnings are shown at first. Click a problem to open the file at its line.
@@ -147,9 +149,9 @@ supertypes and subtypes of a type the same way. In Go, gopls shows a type
 hierarchy from version 0.17.
 
 Quick documentation (Ctrl+Alt+Q) shows the hover card for the name at the
-caret, until the caret moves or you press Escape. All of these are also in the
-editor's right-click menu, and on a Mac their keys are in
-[Keyboard shortcuts](keys.md).
+caret, until the caret moves or you press Esc. All of these are also in the
+editor's right-click menu, and [Keys](keys.md#in-the-editor) lists their keys
+on a Mac.
 
 ## Large files and definitions
 

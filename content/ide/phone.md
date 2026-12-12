@@ -1,22 +1,50 @@
 # Phone
 
 Scan the pairing code shown in Flockdeck on your desktop, under Settings >
-Remote and account > Pair a device, or open the pairing link on the phone, and
+Devices > Pair a device, or open the pairing link on the phone, and
 follow [pairing and roles](pairing.md). The remote page opened with no machine
 paired says the same.
 On a phone, either way up, and on a touch screen under 700 pixels wide,
 Flockdeck has its own layout, with tabs for Sessions, Start, Review, Files and More. Sessions shows
 how many sessions are waiting for an answer, whichever tab is open. Notices
 appear just above the tabs, and More lists the recent ones, where one about a
-session opens it. More has Open the full IDE, the computer's layout;
+session opens it. More has What's new, the release notes of the version the
+computer runs, with its Back button at the bottom, and Open the desktop layout;
 Phone layout, in its status bar, comes back. The line at the very top says "encrypted" through the
-relay, "this computer" for a page opened on the host's own computer, and
-"offline" while the connection is down. Sessions lists what needs you and opens
-each session's terminal. A session whose worktree git predicts will conflict with another's, or
+relay, "this computer" for a page opened on the host's own computer, "this
+network" when the phone reaches the computer over your local network, and
+"offline" while the connection is down. A first connection that takes more
+than 10 seconds says to check that Flockdeck is running on the computer and
+that it is online, with Retry to try again straight away. Sessions lists what needs you and opens
+each session's terminal, with pinned sessions first in each group. A session whose worktree git predicts will conflict with another's, or
 with the project folder's branch, says so under its name. Branch, beside a
 session, shows what it did on its branch, as described in [git and
 review](review.md#what-a-session-did-on-its-branch), and Review there opens that
-worktree's review. Review lists the changed files by name, adding the folder when two share
+worktree's review. For a session in a worktree of its own, the Branch screen
+also has the branch's merge card, with Merge and Ask for changes. Show diff,
+beside a file it edited, opens Review with that file's diff. A session's
+screen has Rename..., Pin to top and End session.... Back at the top, or the
+phone's back gesture or button, closes the screen that is open. On the
+remote page it also returns from a desktop, or a pairing, to the list of
+desktops.
+
+A session that is asking opens on its cards. Once you have answered them,
+Next opens the session that has waited longest for an answer, so several
+sessions are answered one after another.
+
+While sessions have helpers, Team sits above the list, with how many helpers
+there are and how many have finished. Its Back button is at the bottom, within
+reach of your thumb. It lists each project's sessions that
+started helpers, with their helpers under them, each with what it is doing
+and how many files it has edited. Tap one for Open session, Branch and merge,
+which opens its Branch screen, and the answers its helpers returned. A
+helper in a worktree set has Branch and merge for each repository, such as
+Branch and merge api, each with that repository's merge card. Such a
+helper's Branch in the session list opens its first repository's branch,
+with Branch of web and so on for the others; Review there opens the
+repository shown.
+
+Review lists the changed files by name, adding the folder when two share
 a name. On Review, tap a line's number in a diff to leave a comment
 for the session, as described in [git and
 review](review.md#comments-for-a-session). Review also has Commit, Push..., Pull
@@ -34,23 +62,39 @@ Remove... deletes the worktree's folder and says which ignored files, which git
 does not keep, go with it. For a merged branch it offers Remove with branch, or
 Remove, keep branch. These are the same confirmations as on the computer, and
 need an Owner device. Below the list, name a new branch and press Create
-worktree to make one, and Prune drops git's record of worktrees whose folders
-are gone.
+worktree to make one, Prune drops git's record of worktrees whose folders
+are gone, and Remove merged removes every merged worktree nothing keeps,
+with its branch.
 
 Each worktree with commits to merge has a merge card on Review. Show the diff,
 under it, opens the branch's diff as the computer has it: mark files viewed,
 comment on lines, and undo a change, as described in
 [reviewing an agent's branch](review.md#review-an-agents-branch). A file too
 large to show there has Open it in Compare, and Back to the diff returns to it.
+The merge card has the computer's Merge, with Fast-forward when the project's
+branch has not moved, Ask for changes for the session in the worktree, and
+Remove worktree once the branch is merged. When a helper finishes, Review on
+its notice opens Review for the helper's folder.
 
 A conflicted file in Review has Resolve conflict, which shows each block of the
 conflict with Keep for yours and theirs, and Keep both, then Apply, as
 described in [when git stops for
 conflicts](review.md#when-git-stops-for-conflicts). Back to Review returns.
 While a merge, cherry-pick, revert or rebase is under way, Review shows it
-with Abort, and for a rebase Continue rebase, as Changes does on the
-computer. A merge whose conflicts you resolved to your side lists no file and
-is still committed: write the message and press Commit.
+as Changes does on the computer: where it stopped, Abort, and for a rebase,
+cherry-pick or revert, Continue and Skip commit. A merge whose conflicts you resolved to your side lists no file and
+is still committed: write the message and press Commit. "Compare branches...",
+under the branch name, lists the commits each of two branches has that the
+other does not, and Back to Review returns.
+
+A new session's first message, on Start, is kept on the phone until the
+session starts, as is what you type to Claude under a terminal until it is
+sent. Both are still there if the browser reloads the page while you are in
+another app.
+
+Earlier, on Start, lists the project's earlier conversations to resume or
+fork. Search conversations finds words in what you or Claude said in them,
+and Export saves one as a Markdown file.
 
 With no project open on the computer, Start has a field for a folder: type
 its full path and press Open, or press Choose folder... to pick it from the
@@ -82,7 +126,10 @@ Under a session's terminal is a field to type to Claude and a row of keys:
 Esc, Tab, Shift Tab, the arrows, Enter, New line, Backspace and Ctrl+C. Enter
 sends the prompt. New line starts a new line in it, as Ctrl+J does on a
 keyboard. Ctrl applies to the next letter typed in the field, so Ctrl then R
-sends Ctrl+R. After you send, the terminal scrolls to the newest output. When
+sends Ctrl+R. While Claude works, Queue, next to Send, keeps what you typed
+and Flockdeck sends it once Claude waits at its prompt; it shows under the
+field, with Clear, until then. After you send, the terminal scrolls to the
+newest output. When
 you have scrolled back, Latest takes you there.
 
 Tap a web address in the terminal to open it in a new tab. Tap a file path,
@@ -105,6 +152,25 @@ keyboard, and the field stays in sight above it.
 A Watch device can scroll, find and copy, but has no field, keys or session
 buttons.
 
+## Home screen
+
+Add Flockdeck to the home screen from the browser's share or menu button. It
+then opens in a window of its own, under the status bar, and while it is open
+its icon shows how many sessions are waiting for you. On an
+iPhone, the home screen also keeps the pairing keys, which Safari otherwise
+deletes after 7 days without a visit, and is where notifications work.
+
+When you come back to the page after a while, it checks that the computer
+still answers. If the connection was lost while the phone slept, it
+connects again at once and shows what changed. When the connection drops,
+the phone keeps the screen it was on, with a band above it that says the
+computer cannot be reached, when the page last heard from it, and Retry to try
+again straight away. It says when the connection is back. Send and Queue say
+why they are off: nothing typed, or no connection.
+
+The phone layout works either way up. On its side, the top line moves into
+the header and the tab bar takes less height.
+
 ## One terminal in two windows
 
 A terminal has one size, and the window that last typed into it sets it. When
@@ -119,15 +185,19 @@ the size.
 ## Notifications
 
 Settings, Notifications, has "Push to this device", which sends a notification
-to the phone when a session waits for you, finishes its turn or stops with an
-error, even while the page is closed. Choose which of the three each device
-gets, and send a test to check it works. On an iPhone, add Flockdeck to the
+to the phone when a session waits for you, finishes its turn, a helper
+finishes, or a session stops with an error, even while the page is closed.
+Choose which of the four each device gets, and send a test to check it works.
+Helper done is on unless you turn it off, also for a device that had push on
+before, and a helper finishing is also sent to a device with Finished on. On an iPhone, add Flockdeck to the
 home screen first: Safari sends notifications only to a web app opened from
 there.
 
 Each paired computer sends its own notifications, so a phone paired with
 several can have push on for some and off for others. Tapping a notification
-opens the computer that sent it. Its notifications go once you open that
+opens the computer that sent it, on the one session waiting there. With none
+waiting, it opens the Branch screen of the helper that finished in the last
+15 minutes, or Team when several did. Its notifications go once you open that
 computer and nothing there is waiting for you. Forgetting a computer on the
 phone stops its notifications.
 

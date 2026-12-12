@@ -17,8 +17,8 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/self-hosting/troubleshooting.html">
 <link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.48befb5e5f.css">
-<script src="/search.b65337ffbc.js" defer></script>
+<link rel="stylesheet" href="/docs.fa8a9b858d.css">
+<script src="/docs.7fb55b7510.js" defer></script>
 
 </head>
 <body>
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.8de10f13da.json" hidden>
+  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -64,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.13</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
       
     </ol>
   </div>
@@ -92,6 +92,8 @@
     <p class="eyebrow">Self-hosting</p>
 <h1 id="troubleshooting">Troubleshooting</h1>
 <p class="doc-lede">Common problems on a first self-hosted deployment, and where to look.</p>
+
+    
 <h2 id="the-relay-wont-start">The relay won't start</h2>
 <p>It prints what is wrong and exits. The usual ones are a missing
 <code>-ide-client-origin</code> or <code>-public-url</code>, a flag that goes with another one
@@ -144,6 +146,7 @@ request as coming from the proxy and limits everyone behind it together. Turn
 <p>Check <code>/healthz</code> and <code>/readyz</code> first. A relay that isn't up yet looks like
 every problem above at once.</p>
 
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/self-hosting/upgrading.html"><span class="eyebrow">Previous</span> Upgrading</a>
       

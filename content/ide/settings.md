@@ -1,24 +1,38 @@
 # Settings
 
 Settings is the top one of the icons at the bottom left, above Problems, TODO,
-Bookmarks, Tests, Debug and the terminal. Ctrl+, (Cmd+, on a Mac) opens it too. Changes save at once and the host keeps them. A Watch device can only
-read them.
+Bookmarks, Tests, Debug, Search and the terminal. Ctrl+, (Cmd+, on a Mac) opens it too. Changes save at once. Most settings
+are the host's, the same on every device. On a Watch device those pages
+start with "You can see these settings for *computer*. Only an Owner device
+can change them." Notifications, and screen reader mode in General, are each
+device's own, and a Watch device changes them too.
 
 "Search settings", above the list of sections, narrows the list to the
 sections with a setting whose name has what you type, and names those
-settings under each section. Enter opens the first.
+settings under each section. It finds the names and headings each page
+shows. Enter opens the first. Within a page, the settings most people change
+come first.
 
 | Section | What is there |
 | --- | --- |
-| General | Whether Flockdeck starts when you sign in, accent colour, shortcuts, the editor's fold markers, format on save for the project, terminal font size, scrollback, cursor and screen reader mode, how long [local history](editor.md#local-history) keeps versions and how much space it takes, and the [TODO](editor.md#todo) words. |
+| General | The accent colour; the editor's fold markers, sticky lines and inlay hints; the terminal's font size, cursor, scrollback and screen reader mode; keyboard shortcuts; resetting the layout; whether Flockdeck starts when you sign in; how long [local history](editor.md#local-history) keeps versions and how much space it takes; the [TODO](editor.md#todo) words; and where js-debug is. |
+| This project | For the open project, kept by the host for every device: the model for new sessions, whether to ask before a session starts a helper, whether saving a file reformats it with the language server, and whether saving a file runs the latest tests again. |
 | Live templates | Your [live templates](editor.md#live-templates), and the editor's own. |
-| Claude and API keys | The model for each project, whether to ask before a session starts a helper, the Claude Code sign-in and update, and API keys. |
-| Notifications | Notices in the page and from the browser when a session waits or finishes its turn, and push to paired devices. "Notifications" in the status bar also lists the last 30 notices the window showed. |
-| Remote and account | Remote access, the relay, an optional join code or invite, a join code for another desktop, pairing, your relay account and billing, the [desktops on the account](pairing.md#desktops-on-your-account), and [deleting the account](pairing.md#deleting-the-account). |
-| Devices | Paired devices and their roles. |
+| Claude and API keys | The Claude Code sign-in and update, and API keys. |
+| Notifications | Notices in the page and from the browser, or in the desktop app from the system, when a session waits or finishes its turn or a helper finishes, and push to paired devices. "Notifications" in the status bar also lists the last 30 notices the window showed. |
+| Remote and account | Remote access, an optional join code or invite, your relay account and billing, the [desktops on the account](pairing.md#desktops-on-your-account), a join code for another desktop, [deleting the account](pairing.md#deleting-the-account), and at the end the relay, which you change only for one you host. |
+| Devices | "Pair a device", paired devices and their roles, and whether a device can pair by email. |
 | Audit log | Changes to paired devices, and who made them. |
-| Updates | The version, "Check now", "Install a version", "Check once a day" and "Restart Flockdeck". At the computer only: "Detach" and "Quit Flockdeck". |
-| Help and logs | This documentation, the version and the host's log. |
+| Updates | The version, "Check now", "Check once a day", "Install a version" and "Restart Flockdeck". At the computer only, under "This computer": "Detach" and "Quit Flockdeck". |
+| Help and logs | This documentation, the version, What's new, the host's log, "Check this computer" and a link to install Flockdeck on another machine. |
+
+## Screen reader mode
+
+"Screen reader mode", under Terminal in General, gives a screen reader the
+terminals' text as lines it can read. Each device keeps its own, so turning
+it on for your screen reader changes nothing on another device. Before
+v1.0.14 it was one setting for every device; the host drops the old setting
+from its settings file the first time it starts.
 
 ## Updates and restart
 
@@ -32,11 +46,30 @@ no session is working.
 "Quit", stops the host and its sessions. The sessions running then start again
 the next time Flockdeck starts.
 
+## What's new
+
+After an update, the first window to connect on each device shows a notice
+that Flockdeck is updated, with "Read" and "Dismiss". "Read" opens the notes
+of the new version in a tab. The notice shows once for each version on each
+device, and not at all on a first install. "What's new", in Help and logs,
+opens the same notes at any time. On the phone they are under More, "What's
+new".
+
 ## Startup
 
 "Start Flockdeck when you sign in", in General, is on from the first start. The
 host then starts in the background, with no window, each time you sign in to
 the computer, and the sessions that were running start again. Turning it off
 removes the entry the system starts; `flockdeck autostart on|off|status` does
-the same from a terminal. A paired device can turn it off, and only the
-computer itself can turn it on.
+the same from a terminal. A paired Owner device can turn it off, and only the
+computer itself can turn it on. [First run](first-run.md#start-at-sign-in)
+says where each system keeps the entry.
+
+## Check this computer
+
+"Check this computer", in Help and logs, checks the host's computer as
+`flockdeck doctor` does: Claude Code, git, the host, start at sign-in, the
+relay, disk space, updates, and each project's folder and language servers.
+Each line says OK, Warning or Problem, and what to do about each warning and
+problem. [Troubleshooting](troubleshooting.md#check-this-computer) lists the
+checks. A Watch device does not show it.

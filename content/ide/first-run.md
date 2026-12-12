@@ -31,10 +31,11 @@ Download one file for your system:
 | Fedora, RHEL | `flockdeck_linux_amd64.rpm` (`arm64` for Arm) |
 | Other Linux | `flockdeck_linux_amd64.tar.gz` (`arm64` for Arm) |
 
-Each holds two programs, `flockdeck`, the host, and `flockdeck-app`, a desktop
-window onto it, with the licence files. The Linux archive also holds the
-headless install script and systemd unit, and the macOS archive a launch agent
-file. You can use the host alone with any browser.
+Each holds two programs, `flockdeck`, the host, and `flockdeck-app`, the
+desktop app, a window onto it, with the licence files. In the macOS archives both programs are
+inside `Flockdeck.app`, beside a launch agent file. The Linux archive also
+holds the headless install script and systemd unit. You can use the host alone
+with any browser.
 
 ## Check the download
 
@@ -81,7 +82,7 @@ It prints the version.
 
 The installer puts both programs in `%LOCALAPPDATA%\Programs\Flockdeck IDE`,
 for you only, and adds Flockdeck to the Start menu, which opens the desktop
-window. It does not add that folder to your PATH, so give a command such as
+app. It does not add that folder to your PATH, so give a command such as
 `flockdeck serve` or `flockdeck remote` with its full path:
 
 ```powershell
@@ -91,25 +92,37 @@ window. It does not add that folder to your PATH, so give a command such as
 `install.ps1` (`irm https://flockdeck.ai/install.ps1 | iex`) installs in
 `%LOCALAPPDATA%\Programs\flockdeck` instead and adds that folder to your PATH.
 
-To run the installer again over an installed copy, first close the desktop
-window and quit the host (Settings, Updates, "Quit Flockdeck").
+To run the installer again over an installed copy, first quit Flockdeck (Quit
+Flockdeck in the tray icon's menu, or Settings, Updates, "Quit Flockdeck") and
+close the window.
 
 If Windows shows "Windows protected your PC" when you open the installer or
 one of the programs, click More info, then Run anyway.
 
 ### macOS
 
+Open the zip in Finder and drag `Flockdeck.app` to Applications. From a
+terminal:
+
 ```sh
-mkdir flockdeck
 unzip flockdeck_darwin_arm64.zip -d flockdeck
-cd flockdeck
-./flockdeck version
+mv flockdeck/Flockdeck.app ~/Applications/
 ```
 
-If macOS will not open `flockdeck` because it cannot check the developer,
-open System Settings, then Privacy & Security, click Open Anyway beside the
-message about `flockdeck`, and run it again. Do the same for `flockdeck-app` if
-you use the window.
+Open Flockdeck from Applications or Launchpad. If macOS will not open it
+because it cannot check the developer, open System Settings, then Privacy &
+Security, click Open Anyway beside the message about Flockdeck, and open it
+again.
+
+The host is inside the app. To run it from a terminal, link it onto your PATH:
+
+```sh
+mkdir -p ~/.local/bin
+ln -s ~/Applications/Flockdeck.app/Contents/MacOS/flockdeck ~/.local/bin/flockdeck
+```
+
+The install script does both: it puts `Flockdeck.app` in `~/Applications` and
+the link in `~/.local/bin`.
 
 ### Linux
 
@@ -136,7 +149,7 @@ cd flockdeck
 `install.sh` copies the host to `~/.local/bin/flockdeck`, and `flockdeck-app`
 beside it when the archive holds one; `--no-app` skips the window. Without
 `--no-service` it also installs and starts the systemd user unit. For that, see
-[a machine with no screen](headless.md). The desktop window needs GTK 4 and
+[a machine with no screen](headless.md). The desktop app needs GTK 4 and
 WebKitGTK 6.0; the host does not.
 
 ## Start
@@ -147,7 +160,7 @@ Start the host from a terminal. On Windows, in the folder you unpacked:
 .\flockdeck.exe serve
 ```
 
-On macOS, `./flockdeck serve` in its folder; on Linux, `flockdeck serve`.
+On macOS and Linux, `flockdeck serve`.
 
 It prints one line in that terminal:
 
@@ -158,9 +171,10 @@ Flockdeck is at http://127.0.0.1:63942/#token=7a898b06...
 Open that whole address in your browser. The port and the token change each
 time the host starts.
 
-The desktop window, `flockdeck-app` (Flockdeck in the Start menu after the
-installer), starts the host if none is running and shows the page itself, so
-no address is printed. Closing the window leaves the host running.
+The desktop app, `flockdeck-app` (Flockdeck in the Start menu after the
+installer, and in Applications on a Mac), starts the host if none is running and shows the page itself, so
+no address is printed. Closing the window leaves the host running, and the
+app in the tray (see [The desktop app](#the-desktop-app)).
 
 The part after `#` is the access token. Anyone on this computer who has it can
 use your sessions and terminals, so treat it like a password: don't paste it
@@ -174,19 +188,29 @@ It refuses an address other machines could reach.
 
 ## Try it
 
-1. Open a project. The first screen says "Open a project" and asks for the
-   full path of a folder. Click the box under that line (screen readers call
-   it "Folder path"), type the full path of a git folder and press Enter. `~`
-   stands for your home folder, as in `~/code/app`. Choose folder... beside
-   the box picks the folder instead: the desktop window opens your system's
-   folder dialog, and a browser or the phone lists the computer's folders,
-   starting at your home folder. Projects you closed are
-   listed below the box, with Reopen. The file tree
-   shows on the left, and files with uncommitted changes say "changed". The
-   middle says "No sessions in demo" (your folder's name) with New session and
-   Resume. The project's name at the top left opens a menu, and its "Open
-   folder..." lists your projects with Rename and Close, and the ten closed
-   most recently with Reopen. The notice after Close has Undo. Opening a
+1. Open a project. The first screen says "Open a project": a project is a
+   folder of code, usually a git repository, that sessions work in. Press
+   Choose folder...: the desktop app opens your system's folder dialog, and
+   a browser or the phone lists the computer's folders, starting at your
+   home folder. Click a folder to go into it, then press Choose this folder.
+   You can also type the full path in the box (screen readers call it
+   "Folder path") and press Enter. `~` stands for your home folder, as in
+   `~/code/app`. Projects you closed are listed below the box, with Reopen.
+
+   When Claude Code is not installed on the computer, or not signed in, the
+   first screen says so above the box, with the fix: Install Claude Code,
+   which opens its install page, or Sign in. Check again asks once more
+   after you fix it. New session and the phone's Start say the same.
+
+   The file tree shows on the left, and files with uncommitted changes say
+   "changed". The middle says "No sessions in demo" (your folder's name) with
+   New session and Resume, and what a new session gets in this folder: its
+   own branch and worktree in a git repository, a branch of the repository
+   you pick in a folder of several, or the folder itself when it is not a
+   repository. Until a project is open, the tool window buttons that need
+   one say "Open a project first". The project's name at the top left opens a
+   menu, and its Projects lists your projects with Rename... and Close, and
+   the ten closed most recently with Reopen. The notice after Close has Undo. Opening a
    closed project's folder again brings back its sessions.
 
 2. Open a file. Click a file in the tree. It opens in a tab with line
@@ -195,8 +219,11 @@ It refuses an address other machines could reach.
 3. Start a session. Click "+ New session" at the top right. "New worktree"
    (a new branch in its own folder) is selected first, with the branch name
    `session-1` filled in, or the next number no branch has yet. Change it if
-   you like, then press Start session. To
-   work in the project folder itself, pick the button named after the project
+   you like, then press Start session. First message is optional: left
+   empty, Claude starts and waits for you in its terminal. Options, closed
+   at first, holds the session's name, role, model, permission mode and
+   effort, and says which are set; each permission mode says what it lets
+   Claude do. To work in the project folder itself, pick the button named after the project
    and "(shared)", then Start session. The form shows the exact `claude`
    command it will run. The session opens in a tab with Claude's terminal, and
    its state ("working", "waiting", "finished") shows on the tab.
@@ -204,8 +231,8 @@ It refuses an address other machines could reach.
 4. Answer a permission request. When Claude asks to run a tool, the tab shows
    "waiting: Bash" (or the tool's name) and the status bar says "1 session
    waiting". In the desktop layout you answer in the session's terminal as
-   usual. In a window narrower than 700 px, such as a phone, the page switches
-   to the phone layout and "Needs you" lists the session. When the host runs
+   usual. On a phone the page uses the [phone layout](phone.md), and "Needs
+   you" lists the session. When the host runs
    on Windows, opening it shows a card with the command and Allow and Deny.
    Allow sends the answer to Claude straight away. Answer within 10 minutes.
    After that Claude keeps asking in the terminal, and the card says "Timed
@@ -221,13 +248,15 @@ It refuses an address other machines could reach.
    and press Enter, or click Create worktree. The new folder is made next to your project,
    named `<project>-<branch>`. Work in it (start a session there, or make your
    own commits), then click Review on its row. The left column shows "Merge
-   into main" with a Merge... button, and a "Confirm merge" pane shows the
-   commit count, files and checks. Merge... opens a dialog with the exact
-   commit and the commit it goes into; Merge does it. If main has uncommitted
-   changes the card says "Blocked: main has uncommitted changes" until you
-   commit or revert them. After a merge the card says "Merged as <commit>" and,
-   under "Blocked:", that there is nothing to merge, because the branch has no
-   commits main lacks. A commit made outside the IDE, in any of the project's
+   into main" with Merge... and Ask for changes..., and a "Confirm merge" pane
+   shows the commit count and files, with the same card and its checks.
+   Merge... opens a dialog with the exact commit and the commit it goes into;
+   Merge does it, and Fast-forward is there too when the branch can
+   fast-forward. "Remove the worktree and its branch after merging", in the
+   same dialog, is off at first. If main has uncommitted changes the card
+   says "Blocked: main has uncommitted changes" until you commit or revert
+   them. After a merge the card says "Merged as *commit*", and Remove
+   worktree... removes the merged worktree. A commit made outside the IDE, in any of the project's
    folders, shows in Worktrees within a few seconds: a merged branch with a new
    commit says "clean" again, not "merged".
 
@@ -246,25 +275,29 @@ It refuses an address other machines could reach.
    says whether the branch merges into main cleanly now ("merges cleanly
    now", or "conflicts with main: rebase it first"), and which other branches
    would need a rebase once it lands. Above the table, Worktrees names the
-   branches that can land first without breaking another. Remove deletes a
-   worktree's folder and names the ignored files, which git does not keep,
-   that go with it. For a merged branch it offers "Remove with branch", or
-   "Remove, keep branch".
+   branches that can land first without breaking another. Remove... on a
+   row deletes the worktree's folder and names the ignored files, which git
+   does not keep, that go with it. For a merged branch it offers "Remove with
+   branch", or "Remove, keep branch". "Remove N merged...", beside Create
+   worktree, removes every merged worktree at once.
 
 7. Usage. Click Usage at the top right. It lists each session's context,
    cost, CPU and memory, and has one switch, "Read limits from the status
-   line". Limits show for Pro and Max sign-ins and cost only with an API key,
-   both only for sessions started after you turn the switch on.
+   line". Limits show for Pro and Max sign-ins, and with an API key only
+   cost shows, for sessions started or restarted after you turn it on.
 
 8. Settings. Settings is the top one of the icons at the bottom left, above
-   Problems, TODO, Bookmarks, Tests, Debug and the terminal. Its sections are General,
-   Live templates, Claude and API keys, Notifications, Remote and account, Devices, Audit log,
-   Updates, and Help and logs. You can change the shortcuts here.
+   Problems, TODO, Bookmarks, Tests, Debug, Search and the terminal. Its
+   sections are General, This project, Live templates, Claude and API keys,
+   Notifications, Remote and account, Devices, Audit log, Updates, and Help
+   and logs. You can change the shortcuts here.
 
 9. Shortcuts. F1 opens the list of keyboard shortcuts. Shift twice, or
    Ctrl+P, searches files, sessions, actions, settings and symbols. Alt+1 to Alt+5 open Files,
-   Sessions, Changes, Worktrees and Team; Alt+0 shows the terminal; Alt+J and
-   Alt+K jump to the next and previous session that needs you.
+   Sessions, Changes, Worktrees and Team; Alt+0 shows or hides the terminal;
+   Alt+J and Alt+K jump to the next and previous session that needs you, and
+   Alt+Shift+J and Alt+Shift+K to the next and previous session.
+   [Keyboard shortcuts](keys.md) has the Mac keys.
 
 ## Remote access
 
@@ -296,7 +329,7 @@ Flockdeck, and the open sessions start again once it is back.
 
 To stop the daily check, turn it off in Settings, Updates, or set
 `FLOCKDECK_UPDATE=off` for the host. The variable also stops the host fetching
-a missing desktop window. "Check now", "Install and restart" and
+a missing desktop app. "Check now", "Install and restart" and
 `flockdeck update` still work.
 
 ## Start at sign-in
@@ -309,25 +342,84 @@ on macOS, and an entry in `~/.config/autostart` on Linux. Each later start
 points the entry at the program that is running, so moving Flockdeck, such as
 from Downloads or out of a disk image, keeps it starting at sign-in. On Linux,
 turning Flockdeck off in the desktop's own startup settings turns this setting
-off too. Turn it off in
-Settings, General, "Start Flockdeck when you sign in", or with
+off too. On Windows so does turning it off in Task Manager's Startup apps, and
+turning the setting on turns it on there again.
+Turn it off in Settings, General, "Start Flockdeck when you sign in", or with
 `flockdeck autostart off`. `flockdeck autostart on` turns it back on, and
 `flockdeck autostart status` says which it is. Only the computer itself can
-turn it on; a paired device can turn it off.
+turn it on; a paired device can turn it off. Reinstalling on Windows keeps
+the setting as it was.
+
+On a Mac, a LaunchAgent you installed yourself under Flockdeck's name, such as
+the one for a Mac with no screen, is left as you wrote it. The setting shows
+as on, and turning it off says how to remove the LaunchAgent.
+
+With the desktop app installed, sign-in starts the app in the tray with no
+window, and the app starts the host. With only the host installed, sign-in
+starts the host by itself.
 
 On Linux with the systemd user unit enabled (see [headless.md](headless.md)),
-the unit starts the host at sign-in and no autostart entry is written. Turn it
-off with `systemctl --user disable flockdeck`.
+the unit starts the host at sign-in and no autostart entry is written. The
+unit is a service, so it starts the host alone, without the desktop app or
+its tray; open the app to get them. Turn the unit off with
+`systemctl --user disable flockdeck`.
+
+## The desktop app
+
+The desktop app puts an icon in the Windows notification area, the macOS menu
+bar, or a Linux desktop's tray where the desktop has one. The icon has a
+waiting mark while a session needs you, and on a Mac the number of them beside
+it. Click it to open the window (on a Mac, click it for its menu). Its menu
+has:
+
+- Open Flockdeck
+- Restart to update, after an update, until the app has restarted
+- under "Needs you", each session that needs you, which opens that session
+- Pair a device, which opens Settings at "Remote and account"
+- Start at sign-in, the same setting as in Settings, General
+- Quit Flockdeck, which asks first and says what quitting stops
+
+Closing the window leaves the app in the tray, and the host and its sessions
+running. Open Flockdeck again, from the tray, the Start menu or the dock, and
+the window comes back. Starting the app while it runs shows its window.
+
+The taskbar button on Windows and the dock icon on a Mac show how many
+sessions need you.
+
+When a session waits, the app shows a system notification if the window is not
+in front, and with the window closed. Clicking it opens the session. "Also when
+a session finishes its turn", in Settings, Notifications, adds one for a
+session that finishes. A notification says only that something needs you, as
+it can show on a locked screen. Turn them off with "System notification" in the
+same place, where Send test sends one. On a Mac, allow them the first time
+macOS asks.
+
+On a Mac the app has a menu bar. The Flockdeck menu has Settings (Cmd+,),
+Pair a device... and Quit Flockdeck (Cmd+Q), View has the tool windows and
+Split right, and Go has the rest of the [shortcuts](keys.md), each with the
+keys Settings gives it. File, Edit and Window are the usual ones, and Cmd+W
+closes the window.
+
+An update replaces the desktop app along with the host. An app left open
+through it restarts into the new version by itself: at once when its window
+is closed to the tray, or once the window has been out of focus for two
+minutes, so nothing you are typing is lost. Restart to update, in the tray
+menu, restarts it straight away. On Windows the previous version's program is
+removed the next time the app starts.
 
 ## Stop
 
 Settings, Updates, "Quit Flockdeck", then Quit. The dialog says how many
 sessions are busy; their current turns are lost. The sessions running then
 start again, each in its conversation, the next time Flockdeck starts. The
-host exits and the page shows a "Lost connection to <computer>" box. To use
+host exits and the page shows a "Lost connection to *computer*" box. To use
 Flockdeck again, run `flockdeck serve` and open the address it prints. A new
 host has a new token, so the old tab asks for that address. In the desktop
-window, close the window and open Flockdeck again, which starts the host.
+app, open Flockdeck again, which starts the host. With the host quit, closing
+the window quits the app as well.
+
+Quit Flockdeck in the desktop app's tray menu, or Cmd+Q on a Mac, opens the
+same question.
 
 Ctrl+C in the window where `flockdeck serve` runs also quits the host, and so
 do stopping its service, signing out and shutting down. The sessions start
@@ -349,6 +441,22 @@ Remove-Item -Recurse -Force "$env:APPDATA\flockdeck-ide"
 Worktree folders are not in it; remove them in Worktrees or with
 `git worktree remove`. Claude's own settings and sign-in are not touched.
 
+## Commands
+
+`flockdeck -h` lists the commands in four groups: opening and running the
+host (`start`, `serve`, `autostart`), checking and updating (`doctor`,
+`update`, `version`), remote access (`remote`), and the two that Claude Code
+runs (`hook`, `mcp`). `flockdeck <command> -h` prints a command's flags, and
+`flockdeck remote -h` lists the remote access, device and account commands.
+Help goes to standard output; a mistake in a command goes to standard error
+with where its help is.
+
+Every command exits 0 when it is done, 1 when it failed and 2 when the
+command was not understood. Two say more: `flockdeck doctor` exits 1 when a
+check fails, and `flockdeck serve` exits 3 when a host is already running for
+this user, which the systemd unit counts as a clean stop. An error is one
+line: what went wrong, then what to do.
+
 ## Troubleshooting
 
 ### The port is taken
@@ -369,18 +477,30 @@ folder in that window so it has its own state folder.
 ### Claude was not found
 
 If `claude` is not on the PATH the host started with, New session shows
-"Claude did not start: Claude Code was not found on PATH. Install it, then
-restart Flockdeck.", with links to install and sign in. Install Claude Code, check `claude --version` in a new
+"Claude did not start: Claude Code was not found on PATH. Install it from
+https://code.claude.com/docs/en/setup, then restart Flockdeck.", with links
+to install and sign in. The first screen says "Claude Code isn't installed on
+*computer*" before you get that far. Install Claude Code, check `claude --version` in a new
 window, and start the host from a window where that works. The host reads PATH
 once, when it starts.
 
 ### Signing in
 
-"Sign in to Claude" on the first screen, or in the F1 list, opens a terminal
-that runs `claude auth login`. The first screen shows it until the computer's
-Claude Code says it is signed in. Follow Claude's prompts there. Flockdeck never
+When Claude Code is not signed in, the first screen and New session say
+"Claude Code isn't signed in on *computer*" with Sign in, which opens a terminal that runs
+`claude auth login`, with the steps beside it. Sign in to Claude in the F1
+list does the same. Open the address it prints, sign in, and paste the code
+into the terminal. Done checks the sign-in, and keeps the steps open until
+Claude Code says it is signed in. On the phone, sign in from the computer, or
+run `claude auth login` in a terminal there. Flockdeck never
 asks for your Claude password. An `ANTHROPIC_API_KEY` in the host's
 environment overrides a subscription sign-in.
+
+An API key counts as signed in: one in the computer's environment, an
+`apiKeyHelper` in Claude's settings, or a key saved in Settings, "Claude and
+API keys", for a project, which counts for that project. The first screen,
+New session and `flockdeck doctor` then say "an API key is set" instead of
+asking you to sign in.
 
 ## Build from source
 

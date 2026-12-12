@@ -17,8 +17,8 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/self-hosting/connecting-desktops.html">
 <link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.48befb5e5f.css">
-<script src="/search.b65337ffbc.js" defer></script>
+<link rel="stylesheet" href="/docs.fa8a9b858d.css">
+<script src="/docs.7fb55b7510.js" defer></script>
 
 </head>
 <body>
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.8de10f13da.json" hidden>
+  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -64,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.13</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
       
     </ol>
   </div>
@@ -94,20 +94,22 @@
 <p class="doc-lede">To use your relay instead of the shared one at <code>remote.flockdeck.ai</code>, each
 computer running Flockdeck needs the relay's address and the origin of a
 browser client built for that relay.</p>
+
+    
 <h2 id="host-the-browser-client">Host the browser client</h2>
 <p>Phones and browsers run a client that the relay does not serve. Build one with
 your relay's address in it, from a checkout of
 <a href="https://github.com/Flockdeck/flockdeck">Flockdeck</a> at the release your
 computers run:</p>
-<pre><code class="language-sh">make web-remote RELAY=wss://relay.example.com
-</code></pre>
+<div class="code"><pre><code class="language-sh">make web-remote RELAY=wss://relay.example.com
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>The files are written to <code>ide/web/dist-remote</code>. Serve them on an origin of
 their own, such as <code>https://app.relay.example.com</code>, on hosting with
 credentials separate from the relay's. The relay's repository has a server for them,
 <code>flockdeck-ide-client</code>, which sets the headers the client needs; run it behind
 something that terminates TLS:</p>
-<pre><code class="language-sh">flockdeck-ide-client -dir ide/web/dist-remote -relay-host relay.example.com
-</code></pre>
+<div class="code"><pre><code class="language-sh">flockdeck-ide-client -dir ide/web/dist-remote -relay-host relay.example.com
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>To serve the files from other static hosting, use the content security policy
 and other headers in section 8.7 of <code>ide/docs/channel.md</code> in the Flockdeck
 repository. To publish hashes others can check the build against, see <a href="/ide/headless.html#published-hashes-of-the-browser-client">a
@@ -115,8 +117,8 @@ machine with no screen</a>.</p>
 <p>Start the relay with <code>-ide-client-origin https://app.relay.example.com</code>.</p>
 <h2 id="turn-on-remote-access-against-your-relay">Turn on remote access against your relay</h2>
 <p>On each computer, from a terminal that is not inside Claude Code:</p>
-<pre><code class="language-sh">flockdeck remote enable --relay https://relay.example.com --client-origin https://app.relay.example.com
-</code></pre>
+<div class="code"><pre><code class="language-sh">flockdeck remote enable --relay https://relay.example.com --client-origin https://app.relay.example.com
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>This registers the computer with your relay and turns remote access on.
 Pairing links then point at your client. The relay can also be changed in
 Settings, &quot;Remote and account&quot;, at the computer itself; the client origin is
@@ -124,8 +126,8 @@ set only by the command.</p>
 <p>If the relay runs with <code>-registration invite</code>, a new account needs an invite
 code from an admin (see <a href="admin-and-invites.html">Admin and invites</a>). Give it
 in the command's environment, or under &quot;Invite (optional)&quot; in Settings:</p>
-<pre><code class="language-sh">FLOCKDECK_REMOTE_INVITE=&lt;code&gt; flockdeck remote enable --relay https://relay.example.com --client-origin https://app.relay.example.com
-</code></pre>
+<div class="code"><pre><code class="language-sh">FLOCKDECK_REMOTE_INVITE=&lt;code&gt; flockdeck remote enable --relay https://relay.example.com --client-origin https://app.relay.example.com
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>Pairing a phone or browser then works as in
 <a href="/ide/pairing.html">pairing and roles</a>.</p>
 <h2 id="a-second-computer-on-the-same-account">A second computer on the same account</h2>
@@ -150,12 +152,13 @@ the computer joins it.</p>
 <code>--client-origin</code>, or change the relay in Settings, &quot;Remote and account&quot;. The
 computer registers with the new relay, and every device paired with it pairs
 again. To go back to the shared relay:</p>
-<pre><code class="language-sh">flockdeck remote enable --relay https://remote.flockdeck.ai --client-origin https://app.flockdeck.ai
-</code></pre>
+<div class="code"><pre><code class="language-sh">flockdeck remote enable --relay https://remote.flockdeck.ai --client-origin https://app.flockdeck.ai
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <h2 id="checking-which-relay-a-computer-uses">Checking which relay a computer uses</h2>
 <p>Settings, &quot;Remote and account&quot; shows the relay, and <code>flockdeck remote status</code>
 prints it.</p>
 
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/self-hosting/admin-and-invites.html"><span class="eyebrow">Previous</span> Admin and invites</a>
       <a class="next" href="/self-hosting/security-and-privacy.html"><span class="eyebrow">Next</span> Security and privacy</a>

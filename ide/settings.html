@@ -5,20 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Settings | Flockdeck docs</title>
-<meta name="description" content="Settings is the top one of the icons at the bottom left, above Problems, TODO, Bookmarks, Tests, Debug and the terminal. Ctrl&#43;, (Cmd&#43;, on a Mac) opens it too. Changes save at once and the host keeps them. A Watch device can only read them.">
+<meta name="description" content="Settings is the top one of the icons at the bottom left, above Problems, TODO, Bookmarks, Tests, Debug, Search and the terminal. Ctrl&#43;, (Cmd&#43;, on a Mac) opens it too. Changes save at once. Most settings are the host&#39;s, the same on every device. On a Watch device those pages start with &#34;You can see these settings for computer. Only an Owner device can change them.&#34; Notifications, and screen reader mode in General, are each device&#39;s own, and a Watch device changes them too.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Settings | Flockdeck docs">
-<meta property="og:description" content="Settings is the top one of the icons at the bottom left, above Problems, TODO, Bookmarks, Tests, Debug and the terminal. Ctrl&#43;, (Cmd&#43;, on a Mac) opens it too. Changes save at once and the host keeps them. A Watch device can only read them.">
+<meta property="og:description" content="Settings is the top one of the icons at the bottom left, above Problems, TODO, Bookmarks, Tests, Debug, Search and the terminal. Ctrl&#43;, (Cmd&#43;, on a Mac) opens it too. Changes save at once. Most settings are the host&#39;s, the same on every device. On a Watch device those pages start with &#34;You can see these settings for computer. Only an Owner device can change them.&#34; Notifications, and screen reader mode in General, are each device&#39;s own, and a Watch device changes them too.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/settings.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/settings.html">
 <link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.48befb5e5f.css">
-<script src="/search.b65337ffbc.js" defer></script>
+<link rel="stylesheet" href="/docs.fa8a9b858d.css">
+<script src="/docs.7fb55b7510.js" defer></script>
 
 </head>
 <body>
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.8de10f13da.json" hidden>
+  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -64,7 +64,7 @@
       <li><a href="/ide/settings.html" aria-current="page">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.13</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
       
     </ol>
   </div>
@@ -92,11 +92,18 @@
     <p class="eyebrow">Using Flockdeck</p>
 <h1 id="settings">Settings</h1>
 <p class="doc-lede">Settings is the top one of the icons at the bottom left, above Problems, TODO,
-Bookmarks, Tests, Debug and the terminal. Ctrl+, (Cmd+, on a Mac) opens it too. Changes save at once and the host keeps them. A Watch device can only
-read them.</p>
+Bookmarks, Tests, Debug, Search and the terminal. Ctrl+, (Cmd+, on a Mac) opens it too. Changes save at once. Most settings
+are the host's, the same on every device. On a Watch device those pages
+start with &quot;You can see these settings for <em>computer</em>. Only an Owner device
+can change them.&quot; Notifications, and screen reader mode in General, are each
+device's own, and a Watch device changes them too.</p>
+
+    
 <p>&quot;Search settings&quot;, above the list of sections, narrows the list to the
 sections with a setting whose name has what you type, and names those
-settings under each section. Enter opens the first.</p>
+settings under each section. It finds the names and headings each page
+shows. Enter opens the first. Within a page, the settings most people change
+come first.</p>
 <table>
 <thead>
 <tr>
@@ -107,7 +114,11 @@ settings under each section. Enter opens the first.</p>
 <tbody>
 <tr>
 <td>General</td>
-<td>Whether Flockdeck starts when you sign in, accent colour, shortcuts, the editor's fold markers, format on save for the project, terminal font size, scrollback, cursor and screen reader mode, how long <a href="editor.html#local-history">local history</a> keeps versions and how much space it takes, and the <a href="editor.html#todo">TODO</a> words.</td>
+<td>The accent colour; the editor's fold markers, sticky lines and inlay hints; the terminal's font size, cursor, scrollback and screen reader mode; keyboard shortcuts; resetting the layout; whether Flockdeck starts when you sign in; how long <a href="editor.html#local-history">local history</a> keeps versions and how much space it takes; the <a href="editor.html#todo">TODO</a> words; and where js-debug is.</td>
+</tr>
+<tr>
+<td>This project</td>
+<td>For the open project, kept by the host for every device: the model for new sessions, whether to ask before a session starts a helper, whether saving a file reformats it with the language server, and whether saving a file runs the latest tests again.</td>
 </tr>
 <tr>
 <td>Live templates</td>
@@ -115,19 +126,19 @@ settings under each section. Enter opens the first.</p>
 </tr>
 <tr>
 <td>Claude and API keys</td>
-<td>The model for each project, whether to ask before a session starts a helper, the Claude Code sign-in and update, and API keys.</td>
+<td>The Claude Code sign-in and update, and API keys.</td>
 </tr>
 <tr>
 <td>Notifications</td>
-<td>Notices in the page and from the browser when a session waits or finishes its turn, and push to paired devices. &quot;Notifications&quot; in the status bar also lists the last 30 notices the window showed.</td>
+<td>Notices in the page and from the browser, or in the desktop app from the system, when a session waits or finishes its turn or a helper finishes, and push to paired devices. &quot;Notifications&quot; in the status bar also lists the last 30 notices the window showed.</td>
 </tr>
 <tr>
 <td>Remote and account</td>
-<td>Remote access, the relay, an optional join code or invite, a join code for another desktop, pairing, your relay account and billing, the <a href="pairing.html#desktops-on-your-account">desktops on the account</a>, and <a href="pairing.html#deleting-the-account">deleting the account</a>.</td>
+<td>Remote access, an optional join code or invite, your relay account and billing, the <a href="pairing.html#desktops-on-your-account">desktops on the account</a>, a join code for another desktop, <a href="pairing.html#deleting-the-account">deleting the account</a>, and at the end the relay, which you change only for one you host.</td>
 </tr>
 <tr>
 <td>Devices</td>
-<td>Paired devices and their roles.</td>
+<td>&quot;Pair a device&quot;, paired devices and their roles, and whether a device can pair by email.</td>
 </tr>
 <tr>
 <td>Audit log</td>
@@ -135,14 +146,20 @@ settings under each section. Enter opens the first.</p>
 </tr>
 <tr>
 <td>Updates</td>
-<td>The version, &quot;Check now&quot;, &quot;Install a version&quot;, &quot;Check once a day&quot; and &quot;Restart Flockdeck&quot;. At the computer only: &quot;Detach&quot; and &quot;Quit Flockdeck&quot;.</td>
+<td>The version, &quot;Check now&quot;, &quot;Check once a day&quot;, &quot;Install a version&quot; and &quot;Restart Flockdeck&quot;. At the computer only, under &quot;This computer&quot;: &quot;Detach&quot; and &quot;Quit Flockdeck&quot;.</td>
 </tr>
 <tr>
 <td>Help and logs</td>
-<td>This documentation, the version and the host's log.</td>
+<td>This documentation, the version, What's new, the host's log, &quot;Check this computer&quot; and a link to install Flockdeck on another machine.</td>
 </tr>
 </tbody>
 </table>
+<h2 id="screen-reader-mode">Screen reader mode</h2>
+<p>&quot;Screen reader mode&quot;, under Terminal in General, gives a screen reader the
+terminals' text as lines it can read. Each device keeps its own, so turning
+it on for your screen reader changes nothing on another device. Before
+v1.0.14 it was one setting for every device; the host drops the old setting
+from its settings file the first time it starts.</p>
 <h2 id="updates-and-restart">Updates and restart</h2>
 <p>Nothing installs by itself. &quot;Install and restart&quot; downloads the update, checks
 its signature and restarts. A restart ends any turn in progress. When
@@ -152,14 +169,30 @@ no session is working.</p>
 <p>&quot;Detach&quot; closes the window and leaves sessions running. &quot;Quit Flockdeck&quot;, then
 &quot;Quit&quot;, stops the host and its sessions. The sessions running then start again
 the next time Flockdeck starts.</p>
+<h2 id="whats-new">What's new</h2>
+<p>After an update, the first window to connect on each device shows a notice
+that Flockdeck is updated, with &quot;Read&quot; and &quot;Dismiss&quot;. &quot;Read&quot; opens the notes
+of the new version in a tab. The notice shows once for each version on each
+device, and not at all on a first install. &quot;What's new&quot;, in Help and logs,
+opens the same notes at any time. On the phone they are under More, &quot;What's
+new&quot;.</p>
 <h2 id="startup">Startup</h2>
 <p>&quot;Start Flockdeck when you sign in&quot;, in General, is on from the first start. The
 host then starts in the background, with no window, each time you sign in to
 the computer, and the sessions that were running start again. Turning it off
 removes the entry the system starts; <code>flockdeck autostart on|off|status</code> does
-the same from a terminal. A paired device can turn it off, and only the
-computer itself can turn it on.</p>
+the same from a terminal. A paired Owner device can turn it off, and only the
+computer itself can turn it on. <a href="first-run.html#start-at-sign-in">First run</a>
+says where each system keeps the entry.</p>
+<h2 id="check-this-computer">Check this computer</h2>
+<p>&quot;Check this computer&quot;, in Help and logs, checks the host's computer as
+<code>flockdeck doctor</code> does: Claude Code, git, the host, start at sign-in, the
+relay, disk space, updates, and each project's folder and language servers.
+Each line says OK, Warning or Problem, and what to do about each warning and
+problem. <a href="troubleshooting.html#check-this-computer">Troubleshooting</a> lists the
+checks. A Watch device does not show it.</p>
 
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/keys.html"><span class="eyebrow">Previous</span> Keys</a>
       <a class="next" href="/ide/security.html"><span class="eyebrow">Next</span> Security and encryption</a>

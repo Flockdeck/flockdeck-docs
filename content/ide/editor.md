@@ -4,6 +4,12 @@ Click a file in the tree, or find it with Ctrl+P, to open it in a tab. Errors,
 hover, go to definition and the other code features come from
 [language servers](language-servers.md). [Keys](keys.md) lists every key.
 
+Search ranks a file whose name has the letters you type first, then one whose
+words start with them, so `ctrl` finds `controller.ts` and `fb` finds
+`FooBar.ts`. Among files that match as well, those you opened last in the
+checkout come first. With nothing typed, Search lists those files before the
+other open tabs.
+
 ## Arranging panes
 
 Files, Sessions, Changes, Review, Structure, Team, the terminal, Problems,
@@ -22,7 +28,10 @@ bottom of the window, in the editor as a tab, or float over the window.
   Float, then Hide and Reset layout. The same moves are in Search, such as
   "Move Terminal to Bottom right".
 - A floating pane moves by its head and resizes from its lower right
-  corner.
+  corner. From the keyboard, choose Move or Resize in its Options: the
+  arrow keys move or size it 10 pixels at a time, 50 with Shift, Enter
+  keeps the new place and Esc puts it back. A screen reader hears the
+  place or size at each step.
 
 A pane keeps what it shows when it moves: a terminal keeps its output, and
 lists keep their scroll position. Its stripe button and key open it
@@ -74,9 +83,13 @@ unsaved changes. Pin tab keeps a tab at the front of its group, without a
 close button, and the Close items leave it open; Unpin tab undoes it. New
 tabs open after the pinned ones, and pins are kept with the layout.
 
-Split right moves a tab into a new group beside its own. Unsplit puts the
-tabs of a group into the group beside it, and Unsplit all, with three
-groups, makes one. Search lists the same items for the tab on screen.
+Split right, or Ctrl+\\ (Cmd+\\ on a Mac), moves a tab into a new group
+beside its own. Move to the group on the left, or on the right, moves it into
+the group beside it. Unsplit puts the tabs of a group into the group beside
+it, and Unsplit all, with three groups, makes one. Search lists the same items for the tab on screen.
+
+When a group has more tabs than fit, the mouse wheel scrolls its tab strip,
+and the button at the end of the strip lists every tab in the group.
 
 Copy reference, in the editor's menu and in Search, copies the file's path
 and the caret's line, such as `src/app.ts:12`, or the lines selected, such
@@ -89,6 +102,27 @@ folder, a Go test file, a TypeScript module, or one of your
 
 [Local history](#local-history) keeps every file of a folder that is moved,
 copied or deleted, so you can put each one back.
+
+## Scratch files
+
+Scratch files are notes and snippets that belong to the project but not to
+its folder. Flockdeck keeps them in its own data folder, out of git and out
+of the file tree, and they are there after a restart.
+
+New scratch file..., in Search or in the menu of Scratches at the foot of
+Files, asks for a language, or plain text, and an optional name. The file is
+named for its language, such as `scratch.go`, then `scratch 2.go`, and opens
+in a tab.
+
+Scratches lists them. Click one to open it, press F2 or choose Rename... to
+rename it, and press Delete or choose Delete to delete it after a question.
+The breadcrumb shows a scratch file under Scratches.
+
+A scratch file opens in the full editor, with syntax colouring, live
+templates and the rest. Language servers that read single files, such as
+the TypeScript and Python servers, give errors, completion and hover there
+too. Scratch files are kept for Owner devices; a Watch device can neither list
+nor read them.
 
 ## Comparing files and folders
 
@@ -124,12 +158,11 @@ its own tab.
 
 - Alt+click adds a caret.
 - Alt+Shift+drag, or a drag with the middle mouse button, selects a column.
-- Alt+J selects the word at the caret, then adds each next occurrence of it.
-  Alt+Shift+J takes the newest one out again.
-- Ctrl+Alt+Shift+J selects every occurrence.
+- Alt+G selects the word at the caret, then adds each next occurrence of it.
+  Alt+Shift+G takes the newest one out again.
+- Ctrl+Alt+Shift+G selects every occurrence.
 
-While the editor has the focus, Alt+J is the editor's. Anywhere else it still
-goes to the next session that needs you.
+Alt+J still goes to the next session that needs you, from the editor too.
 
 ## Folding
 
@@ -168,7 +201,7 @@ types the caret is in. Click one to go to its name.
 - Ctrl+Shift+J (Ctrl+Shift+J on a Mac too) joins the next line onto the
   caret's line, or makes the selected lines one. In a browser tab on Windows
   or Linux, the browser keeps Ctrl+Shift+J for its console, so use Join lines
-  in the editor's right-click menu there. The installed app gets the key. The spaces at the join become
+  in the editor's right-click menu there. The desktop app gets the key. The spaces at the join become
   one space, or none after an opening bracket and before a closing bracket, a
   dot, a comma or a semicolon. When both lines are line comments, the second
   one's `//` or `#` goes.
@@ -188,7 +221,7 @@ types the caret is in. Click one to go to its name.
 Type a colon and a line number in Search, such as `:120`, then Enter, to go
 to that line of the file on screen. Clicking the line and column in the
 status bar, or "Go to line" in Search, opens Search with the colon typed.
-In the installed app, Ctrl+G (Cmd+L on a Mac) does the same.
+In the desktop app, Ctrl+G (Cmd+L on a Mac) does the same.
 
 Two open files with the same name show their folders in their tabs, and
 every file tab shows its path on hover.
@@ -210,7 +243,7 @@ each line in a file the editor has open. Type in either list to filter it.
 
 Ctrl+F2 bookmarks the line the caret is on, and pressed again on that line,
 takes the bookmark off. Bookmarks (Ctrl+Shift+F2) lists them, with a filter;
-pick one to go to its line. "Remove all bookmarks" is in Search (Ctrl+P).
+pick one to go to its line. "Delete all bookmarks" is in Search (Ctrl+P).
 
 Alt+Shift+F2 (Cmd+Option+F2 on a Mac) bookmarks the line with a mnemonic: a
 digit or letter of your choice, which only that bookmark has. In Bookmarks,
@@ -247,9 +280,9 @@ formatting, so a file with no server has no "Reformat code". Some servers
 format only whole files: clear the selection first. The changes are one edit,
 which one undo takes back, and the file is left unsaved.
 
-To format every file as you save it, turn on "Reformat files in ... with
-the language server when they are saved" under Editor in Settings, General. It is kept
-for each project, on the host, so every device saves the same way. Saving a
+To format every file as you save it, turn on "Reformat files with the
+language server when they are saved" in Settings, This project. It is kept for
+each project, on the host, so every device saves the same way. Saving a
 changed file then formats it first. When its server cannot format it, the
 file is saved as it is, and Flockdeck says why.
 
@@ -267,7 +300,9 @@ one folder, right-click it in the file tree and choose "Find in folder...",
 which starts the search with that folder as the file mask. The project's
 usual mask comes back the next time, unless you change the field.
 
-Choose Match case, Whole word or Regex beside the field. The file mask chooses
+Choose Match case, Whole word or Regex beside the field. They stay as you
+left them, here and in Replace in files. Above the results, Search says how
+many matches it found, in how many files. The file mask chooses
 which files are read: globs split by commas, such as `*.go, !vendor/`. A glob
 that starts with `!` leaves files out. One with a `/` is matched against the
 path from the top of the project, and one that ends in `/`, such as
@@ -287,7 +322,8 @@ search, which takes the search with it.
    word or Regex. With Regex on, `$1` in the replacement is the first group,
    `${name}` a named group, and `$$` a dollar sign.
 2. Press Preview. It lists every match, file by file, with the line around it
-   and what the match becomes. It lists up to 1,000 matches. For more, replace
+   and what the match becomes. Click a match's line number to open the file
+   at that line. It lists up to 1,000 matches. For more, replace
    those, then preview again.
 3. Untick the matches, or whole files, to leave as they are.
 4. Press Replace. It says how many matches it replaced in how many files.
@@ -296,14 +332,8 @@ search, which takes the search with it.
    replace. A file written since the replace is left as it is and listed with
    the reason.
 
-File mask limits which files are searched, here and in a "Text in files"
-search. List globs separated by commas, and start one with `!` to leave those
-files out: `*.go, !*_test.go, !vendor/`. A glob without a `/` matches file
-names in any folder. One with a `/` matches the path from the checkout's root,
-and one that ends in `/` takes everything in that folder. `*` and `?` stay
-within one folder, and `**` crosses folders, as in `cmd/**/*.go`. Letter case
-does not matter. With only `!` globs, every other file is searched. Each
-project keeps its mask in the window.
+The file mask works as in [Find in files](#find-in-files). With only `!`
+globs, every other file is searched.
 
 A file that changed after the preview is left as it is and listed with the
 reason. So is a file open in the editor with unsaved edits: save or close it,
@@ -314,7 +344,7 @@ preview, preview again before replacing. Replace needs an Owner device.
 
 The TODO view lists the comments in the checkout that hold TODO, FIXME, HACK or
 XXX, grouped by file, with each line's text. Open it with the TODO button in
-the side bar, the TODO tab beside Problems, or "TODO" in Search (Ctrl+P). Click
+the tool window bar, the TODO tab beside Problems, or "TODO" in Search (Ctrl+P). Click
 a line to open the file there. While the view is open, it updates when files
 change on disk. Above the list, choose Project, Current file or Changed
 files to list the items of every file, the file on screen, or the files git
@@ -339,6 +369,13 @@ press New run configuration to add one: a name, the command, and optionally a
 folder of the checkout to run it in. The command is one line, as you would type
 it in the terminal.
 
+A configuration can also set its environment. "Env file in this folder"
+names a file of `NAME=value` lines, such as `.env`, which is read each time
+the configuration runs, tests or debugs. Blank lines and `#` comments are
+passed over, a line may start with `export`, and a value may be quoted.
+"Environment variables" takes one `NAME=value` a line, set over the env
+file's. The list says what each configuration sets.
+
 Run starts a new terminal in the dock, in the checkout open now, and types the
 command into it. The terminal stays open when the command ends, so you can read
 the output and type more. Each configuration is also in Search as "Run" and its
@@ -357,11 +394,18 @@ Any other is added as `npm run <name>`, or `pnpm`, `yarn` or `bun` when the
 checkout has that tool's lock file. When that tool would also run the script's
 pre or post script, such as `pretest` before `test`, the row shows it too.
 
+The list offers two more kinds the same way. "From the Makefile" lists the
+targets of the checkout's Makefile, each with the first lines of its recipe,
+to add as `make <target>`. "Go programs" lists each folder whose `main.go` is
+a Go program, with `package main` and `func main`, to add as `go run .` in
+that folder, named after it. In a folder of repositories, each repository's
+package.json and Makefile are offered.
+
 Run configurations are kept by Flockdeck, not in the repository, so opening a
 project never brings commands with it. A script becomes one only when you
 add it, and the configuration keeps the command as you saw it. Adding, changing and running them needs
-an Owner device. A Watch device sees their names but not their commands, which
-can hold a token.
+an Owner device. A Watch device sees their names but not their commands or
+variables, which can hold a token.
 
 ## Debugging Go
 
@@ -394,7 +438,7 @@ the Debug view in the dock shows:
 
 - the step bar: Continue (F9), Step over (F8), Step into (F7), Step out
   (Shift+F8), Run to cursor, Pause and Stop. The step keys work anywhere in
-  the window while the program is stopped. Run to cursor (Alt+F9) runs to the
+  the window but a terminal while the program is stopped. Run to cursor (Alt+F9) runs to the
   caret's line, stopping sooner at a breakpoint on the way.
 - the call stack. Click a frame to see its line and its variables. When the
   program has more than one goroutine, pick one from the Thread list to see its
@@ -405,17 +449,58 @@ the Debug view in the dock shows:
 - Watches: type an expression and press Enter. Each one is read in the frame
   shown, at each stop. Up to 20 are kept for the project in this browser.
 - the frame's variables. A struct, slice or map opens when you click it, and a
-  long slice shows its elements a hundred at a time.
+  long slice shows its elements a hundred at a time. To change a variable's
+  value in the stopped program, press F2 on it, or click its pencil, and type
+  the new value.
 
 The frames, the watches and the variables are each one Tab stop. Up and Down
 move through them, Right opens a variable and Left closes it or goes to the one
 it is in. Delete on a watch removes it.
 
-Watches, Evaluate, conditions and log messages read values. They cannot call
-a function in the program.
+Watches, Evaluate, conditions, log messages and new values read values. They
+cannot call a function in the program.
 
 Debugging needs an Owner device. A Watch device shows no breakpoints and
 offers no Debug.
+
+## Debugging Node.js and TypeScript
+
+Flockdeck debugs Node.js and TypeScript programs with js-debug, the debug
+adapter from Microsoft's vscode-js-debug. Install it yourself, in either of
+these ways:
+
+- Download `js-debug-dap-v<version>.tar.gz` from the vscode-js-debug
+  releases on GitHub and unpack it. Open Settings, and under Debugging give
+  the whole path to `js-debug/src/dapDebugServer.js` in the folder you
+  unpacked it to, then press Save path. Flockdeck runs it with `node`, so
+  Node.js has to be on the PATH.
+- Install a package that puts `js-debug-adapter` on the PATH, and leave the
+  path in Settings empty.
+
+Settings says which js-debug Flockdeck found, or what it is missing.
+
+A run configuration whose command starts with `node`, `npm`, `npx`, `pnpm`,
+`yarn`, `tsx` or `ts-node` then has Debug beside Run, such as `node
+server.js`, `npm run dev` or `npx tsx src/main.ts`. Debug starts js-debug in
+a terminal of the dock, and the program's output is written there. Each
+Node.js process the program starts, such as the one `npm run` starts or a
+child process, is debugged too.
+
+Breakpoints, conditions, hit counts and logpoints work as for Go, and so do
+the step bar, Run to cursor, the call stack, Evaluate, Watches and the
+variables, including setting a value with F2. Conditions and log messages
+are JavaScript. A breakpoint in a TypeScript file stops where the source
+maps place it, for code built or run with source maps, as `tsx` and
+`ts-node` do. When the program has more than one process or worker, each
+of their threads is in the Thread list.
+
+Watches and Evaluate read values without changing the program: an
+expression that would change something, such as an assignment or a call
+that writes, is refused.
+
+In a JavaScript or TypeScript test file, the mark beside a test also has
+Debug. It debugs that test alone, with the project's `node --test` or
+`vitest` configuration nearest the file, as Run in the Tests view runs it.
 
 ## Running tests
 
@@ -429,9 +514,20 @@ project's packages installed. Untick "Show passed" to hide the tests that passed
 
 Click a test to see its output. In Go output, a file and line such as
 `parse_test.go:42` opens the file at that line. Rerun runs everything again,
-or the test you clicked. Rerun failed runs again each test that had a
+and with a test clicked, Rerun this runs that test. Rerun failed runs again each test that had a
 failure, with all its subtests. When only one subtest failed, it runs that
 subtest on its own. Stop ends a run.
+
+Tick "Rerun on save" to run the latest run again each time you save a file
+of the project. The host keeps it for the project, so it stays on after a
+reload and on every device; Settings > This project has it too. Saves made close together run it once, and nothing runs
+while the tests are still running.
+
+History lists the latest 20 test runs of the project, newest first: when each
+started, how long it took, how many tests passed, failed and were skipped,
+and its slowest tests. Next to a run of a configuration that ran before, it
+says which tests failed newly and which were fixed since then. Press History
+again to go back to the latest run.
 
 In a `_test.go` file, each test function has a green mark left of its line.
 Click it to run or debug that test. Ctrl+Shift+F10 runs the test the caret is
@@ -440,7 +536,8 @@ in, and Ctrl+Shift+F9 debugs it (Ctrl+Shift+R and Ctrl+Shift+D on a Mac).
 A JavaScript or TypeScript test file, such as `parse.test.ts` or a file under
 `test/`, has the same mark beside each `test(...)` and `it(...)` whose name is
 a plain string. Click it, or press Ctrl+Shift+F10, to run that test alone in
-the Tests view, with the project's `node --test` or `vitest` configuration.
+the Tests view, with the project's `node --test` or `vitest` configuration,
+or choose Debug to [debug it](#debugging-nodejs-and-typescript).
 When there are several, it uses the one whose folder is nearest the file. If
 the project has none, add one first. A test inside a `describe` is named by
 the `describe` and the test, as the Tests view lists it. A name built with
@@ -470,7 +567,8 @@ bars. They come back with the next coverage run. For vitest, the project needs
 a coverage provider installed, `@vitest/coverage-v8` or
 `@vitest/coverage-istanbul`.
 
-Running tests needs an Owner device. A Watch device has no Tests view and no coverage.
+Running tests needs an Owner device. On a Watch device the Tests view has no
+Rerun, Rerun failed, Stop or History, and the editor shows no coverage.
 
 ## Live templates
 

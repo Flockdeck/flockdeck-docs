@@ -63,12 +63,12 @@ works as it always has.
 ## Git log
 
 Git log, next to Review under the commit box in Changes, lists the commits of
-the open checkout. "Show git history" in a worktree's menu lists that
-worktree's commits. For one file, "Show git history" is in the editor's menu,
+the open checkout. Git log in a worktree's menu lists that worktree's
+commits. For one file, "Show git history" is in the editor's menu,
 the file's tab menu, the file tree and the menu of a row in Changes. A file's
 log follows it through renames.
 
-Branch, above the commits, picks whose commits to list: "This checkout", or
+Branch, above the commits, picks whose commits to list: "This folder", or
 one of the project's local branches, the one with the newest commit first. A branch's log
 opens as its own tab, named after the branch. A file's log keeps to that
 file on the branch you pick. A Watch device can pick a branch too. A branch
@@ -104,6 +104,15 @@ branch...", under the commit box, list the files of the working tree that
 differ from that commit or branch. Click one to open it beside the working
 copy. Files not yet in git are not listed.
 
+"Compare branches...", under the commit box, opens a tab with two branch
+picks, the branch checked out already picked in the first. Once you pick the
+first, the second takes the focus. It lists the
+commits in the second branch that the first does not have, and those in the
+first that the second does not have, newest first. Swap turns the two
+branches round. Click a commit to open it. "Compare with" in [Branches](#branches) opens the same tab for the
+branch you picked. On the [phone](phone.md), "Compare branches..." is under
+the branch name in Review. A Watch device can compare branches too.
+
 A commit opens in a tab with its author, date, message and the files it
 changed. Click a file for the diff of that commit, or "Compare with working
 copy" beside it for the file at that commit next to the working copy.
@@ -124,6 +133,7 @@ Pick a branch to see what you can do with it:
   it. A branch checked out in another worktree cannot be checked out here.
 - New branch from here, which asks for a name and checks the new branch out.
 - Merge into the branch checked out, or rebase the branch checked out onto it.
+- Compare with the branch checked out (see [Git log](#git-log)).
 - Rename.
 - Delete, which asks first. A branch with commits that are not merged
   anywhere asks a second time, since deleting it can lose them.
@@ -153,14 +163,37 @@ In the git log, the menu on a commit has:
 - Revert commit, to add a commit that undoes that one. A merge commit cannot
   be cherry-picked or reverted;
 - "Reset branch to here...", in the checkout's own log, for any commit but
-  the newest. It asks first, then moves the branch back to that commit. The
-  commits after it leave the branch, and your files are not changed: Reset
-  leaves the changes those commits made unstaged, and "Reset and keep
-  staged" leaves them staged. If a commit was made after the log was shown,
-  the reset is refused;
+  the newest. See [Reset](#reset);
 - "Rebase the commits after this...", in the checkout's own log, when the
   commits above it up to the newest are a straight line with no merge
   commit. See [Interactive rebase](#interactive-rebase).
+
+To cherry-pick or revert several commits at once, Ctrl+click (Cmd+click on
+a Mac) each one, or click one and Shift+click another to take every commit
+between them. "Add to selection" in a commit's menu does the same where
+there is no keyboard. The log says how many are selected. The menu on any of
+them then has "Cherry-pick N commits" and "Revert N commits". A cherry-pick
+applies them oldest first, and a revert undoes them newest first, so each
+applies on top of the one before. A commit whose changes are already on the
+branch is passed over. If one of them conflicts, git stops there, and the
+card on Changes says which commit it stopped at and how many are left (see
+[When git stops for conflicts](#when-git-stops-for-conflicts)).
+
+### Reset
+
+"Reset branch to here..." opens a dialog that says what the reset takes away
+before anything moves: how many commits leave the branch, and how many of
+those are on no other branch or tag. Choose how your files are left:
+
+- Mixed, the default, leaves your files as they are, with the changes those
+  commits made unstaged.
+- Soft leaves your files as they are, with those changes staged.
+- Hard makes your files as they were at that commit. The changes those
+  commits made are dropped, and so are uncommitted changes, which the dialog
+  names file by file. [Local history](editor.md#local-history) keeps a copy
+  of each file it changes.
+
+If a commit was made after the log was shown, the reset is refused.
 
 ### Interactive rebase
 
@@ -216,7 +249,8 @@ Apply saves the result and marks the file resolved. It cannot be pressed
 while a conflict marker is left. "Take yours whole..." and "Take theirs
 whole..." resolve the file with one side as it was before; the other side's
 changes to the file are dropped, including those git merged without a
-conflict.
+conflict. Once a file is resolved, the next conflicting file opens in its
+place, and with none left Flockdeck says so.
 
 A file that has no text to merge shows buttons in place of the panes. That is
 a file one side deleted and the other changed, a file that is not text or is
@@ -232,12 +266,25 @@ below them. Take whole and Apply work as on the computer, and so do the
 buttons for a file with no text to merge. To edit the result by hand, or to
 resolve a block whose sides git wrote unclearly, use a computer.
 
-Resolve each file, then:
+For a rebase, or a cherry-pick or revert, the card says which commit git
+stopped at, with its subject. For a rebase it gives the step, such as
+"commit 2 of 5"; for a cherry-pick or revert of several commits, how many are
+left to apply.
 
-- for a merge, a cherry-pick or a revert, commit as usual: every staged file
-  goes into the commit;
-- for a rebase, press "Continue rebase" on the card. The rebase may stop again
-  at a later commit.
+The card also says how many files still conflict, and Resolve next conflict
+opens the first of them. Resolve each file, then:
+
+- for a merge, commit as usual: every staged file goes into the commit;
+- for a rebase, a cherry-pick or a revert, press Continue on the card. With
+  more commits to go, git goes on with them and may stop again at a later
+  one. Continue waits until no file conflicts, and says why. When Continue
+  applies the last commit, its notice offers Edit its message, which opens
+  that commit's message with Amend ticked. A cherry-pick or revert of one
+  commit can also be committed as usual.
+
+"Skip commit", on the card of a rebase, cherry-pick or revert, asks first,
+then leaves out the commit git stopped at, with its changes, and goes on with
+the rest.
 
 Abort on the card puts the branch back as it was before, and loses the
 resolutions made so far.
@@ -274,6 +321,36 @@ checked files..." and stashes all of them.
 "To branch..." on a stash makes a new branch at the commit the stash was
 made on, switches to it, and applies the stash there, where it cannot
 conflict with later commits. The stash is deleted once it applies.
+
+## Shelve
+
+The shelf puts changes aside as a named patch that Flockdeck keeps for the
+repository, outside it. Unlike a stash, a shelf can hold single hunks and
+files not yet in git, and nothing of it is in git.
+
+- Shelve..., at the foot of Changes, shelves the checked files.
+- "Shelve this file...", in the menu of a row, shelves that file; on a ticked
+  row, when several are ticked, it reads "Shelve 3 checked files...".
+- Shelve..., on a hunk of a file's diff, shelves that hunk of what is not
+  staged.
+
+Each asks for a name, then saves the shelf and reverts what it holds. A whole
+file is shelved as it differs from the last commit, staged and unstaged
+changes together. Local history keeps each file first.
+
+The Shelf list, under the changed files, has the repository's shelves,
+newest first:
+
+- Unshelve applies the shelf. When it applies cleanly the shelf is deleted.
+  Otherwise git merges it three ways: a conflict is marked in the file, to
+  resolve as for a merge, and the shelf is kept. The message names the
+  files that did not apply cleanly.
+- Diff shows the shelf's changes below it.
+- Delete deletes the shelf after a question.
+
+In a project with several repositories, each repository has its own shelf,
+and Changes shows the one of the repository picked. A repository's worktrees
+share its shelf. Shelving needs an Owner device.
 
 ## Ignore files
 
@@ -358,7 +435,11 @@ has both, "Not staged" and "Staged" above the diff switch between them.
 To act on some lines of a hunk, click the + or - beside each changed line
 you want. The hunk's buttons then say how many lines they act on, such as
 "Stage 2 lines", and the rest of the hunk stays as it is. Click a line again
-to leave it out. A changed diff clears the lines picked.
+to leave it out. Shift and a click picks every line from the last one picked.
+From the keyboard, Down and Up go between the lines that can be picked, Space
+picks one and Shift+Space picks every line from the last one picked. A
+changed diff clears the lines picked. After each Stage, Unstage or Revert,
+Flockdeck says what it did and how many hunks are left.
 
 Revert asks first, then throws away the unstaged changes of the hunk, or of
 the lines picked. If the file changed after the diff was shown, the hunk is
@@ -424,15 +505,18 @@ changes. If the last commit is already on a remote branch, the box says which:
 the amended commit is a new one, so a plain push is refused there, and the
 Push dialog offers to replace it with a force push with lease. If another
 commit lands first, the amend is refused, so the wrong commit is never
-replaced.
+replaced. While amending is not possible, such as during a merge or before
+the first commit, "Amend last commit" is off and says why.
 
 "Recent messages" lists the last 20 messages committed in the project, by
-their first line. Pick one to put it back in the box.
+their first line. Pick one to put it back in the box. Type in its filter to
+narrow the list; Enter takes the first message left.
 
 ## Review an agent's branch
 
 Review shows the diff of a worktree's branch against the branch it merges
-into, file by file.
+into, file by file, in a tab named "Review: " and the worktree's folder. A
+session's "What it did on its branch" links to it.
 
 Each file shows its name, with the old one for a rename, and the lines added
 and removed. Every file is listed, up to 1000. When the whole diff is larger
@@ -440,6 +524,36 @@ than the window reads at once, about 256 KB, the files past that point show
 "Too large to show here." with Open it in Compare, which opens the file as the
 branch it merges into has it beside the worktree's copy. On the phone it opens
 in one column, as Compare with branch... does there.
+
+Files that programs write are folded: lockfiles such as package-lock.json,
+go.sum or Cargo.lock, minified `.min.js` and `.min.css` files, source maps and
+generated protocol buffer code. Each shows its counts and "Generated file, not
+shown." with Open it in Compare, and its lines do not count towards the
+256 KB, so the files after it show their changes.
+
+Confirm merge, beside the diff, says how many commits and files the merge
+takes, and has the branch's merge card with Merge..., Ask for changes and,
+once merged, Remove worktree. A session's Merge... opens it too, and
+Ctrl+Enter (Cmd+Enter on a Mac) there opens the merge confirmation.
+
+To remove the worktree once it is merged, tick "Remove the worktree and its
+branch after merging" in the confirmation. Each project remembers the choice.
+A worktree with a session running in it, or with unsaved edits, stays, and
+Flockdeck says why.
+
+### Keys in the diff
+
+Ctrl+F7 and Ctrl+Shift+F7 (Cmd+F7 and Cmd+Shift+F7 on a Mac) go to the next
+and previous change, as in the conflict editor, and Alt+Down and Alt+Up go to
+the next and previous file. Tab stops once at each change, on its first line
+number; Down and Up move from line to line, and Enter on a line number starts
+a comment there, as a click does. The keyboard shortcuts list, F1, has these
+keys.
+
+The change and file keys work in one file's diff from Changes too: Alt+Down
+and Alt+Up (Option+Down and Option+Up on a Mac) open the next or previous
+changed file in the same tab, and a conflicting file opens in the conflict
+editor.
 
 Under the branch's commits, "Not committed yet" shows the agent's changes to
 tracked files that it has not committed, against the branch's last commit.
@@ -487,10 +601,10 @@ the session's branch that the project folder's branch does not have yet:
 - how the checks went on the branch's latest commit, or which commit they ran on
   when it is an earlier one.
 
-Branch diff opens the whole diff under Review, and Merge... opens the merge
-beside it. A session in another project switches the window to that project
-first. A Watch device sees the summary, but not Branch diff or Merge..., which
-need an Owner device.
+Review opens the whole diff under Review, and Merge... opens the merge beside
+it. A session in another project switches the window to that project first. A
+Watch device sees the summary, but not Review or Merge..., which need an Owner
+device.
 
 ## Comments for a session
 
@@ -518,7 +632,7 @@ counts the sent comments still open beside the drafts. When a worktree has as
 many comments as the host keeps, a new draft takes the place of the oldest
 resolved one.
 
-Comments are kept by the host, so the desk and the phone show the same ones, and
+Comments are kept by the host, so the desktop and the phone show the same ones, and
 closing the window loses none. When lines change after you comment on them, the
 comment is listed above the diff as outdated, and the prompt says those lines
 have changed. Removing the worktree deletes its comments. Comments need an Owner

@@ -1,17 +1,17 @@
 # Upgrading
 
 The relay is one process, and you don't migrate its database by hand: a newer
-release updates its own tables when it starts. Changes to the schema only add
-tables and columns, so the release before runs on the database a newer one
-left behind, unless a release's notes say otherwise.
+release updates its own tables when it starts. The release before runs on the
+database a newer one left behind, unless a release's notes say otherwise.
 
 ## Before an upgrade
 
 Read the release notes of every release between the one you run and the one
 you are moving to; each says whether it changes the database and anything you
-have to do. Back up the state: a snapshot of the volume, or a copy of
-`relay.db` taken while the relay is stopped; with MySQL, a dump of the
-database. Check the relay is healthy now (`/readyz`, and `flockdeck-relay stats
+have to do. Back up the state: with the embedded database, a copy from
+`flockdeck-relay backup` (see [Storage and
+data](storage-and-data.html#backing-it-up)) or a snapshot of the volume; with
+MySQL, a dump of the database. Check the relay is healthy now (`/readyz`, and `flockdeck-relay stats
 -data /data`, noting how many desktops are connected), so anything wrong
 afterwards is known to be new. The kit's upgrade guide, `docs/UPGRADING.md`,
 has the steps for the Helm chart and for rolling back.
@@ -31,8 +31,11 @@ Pin the image tag, so the relay is upgraded when you say so. Stop the old
 relay before starting the new one (a recreate, not a rolling restart). A
 restart drops every desktop's connection. Desktops, phones and browsers
 reconnect by themselves within a few seconds of the new relay being ready, and
-paired devices stay paired. A pairing link open
-during the upgrade stops working, so make a new one. Agents on the computers
+paired devices stay paired. For two minutes after the relay starts, a phone or
+browser whose desktop hasn't reconnected yet is told the desktop is offline
+and keeps retrying, so it gets back in as soon as its desktop does. A pairing
+link or QR code shown during the upgrade keeps working for the rest of its 10
+minutes once the desktop that made it has reconnected. Agents on the computers
 keep running.
 
 ## Going back

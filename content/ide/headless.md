@@ -55,7 +55,7 @@ cd flockdeck
 sh install.sh --no-app flockdeck
 ```
 
-The archive holds `flockdeck`, `flockdeck-app` (the desktop window, not needed
+The archive holds `flockdeck`, `flockdeck-app` (the desktop app, not needed
 here), `install.sh`, `flockdeck.service`, `LICENSE` and `THIRD-PARTY-NOTICES.md`.
 `install.sh` copies the program to `~/.local/bin/flockdeck`. Without
 `--no-app` it also copies `flockdeck-app` from beside it, which a machine with
@@ -139,7 +139,7 @@ sets `XDG_CONFIG_HOME` and the service does not, they will not find each other.
 
 ## 5. Pair a device
 
-In an SSH or console shell, not a terminal inside the IDE:
+In an SSH or console shell, not a terminal inside Flockdeck:
 
 ```sh
 flockdeck remote pair
@@ -157,20 +157,24 @@ flockdeck remote verify
 
 Compare the two codes. `verify` needs a terminal for its input. Answer `y` only
 if every digit matches; anything else refuses the device and removes it. A
-verified device can watch. To let it type, write and commit:
+verified device is Watch: it can see your sessions. To make it an Owner, which
+can type, change files and commit:
 
 ```sh
 flockdeck remote role "Work laptop" owner
 ```
 
-`pair`, `verify`, `role`, `remove`, `notices --seen` and
-`enable --client-origin` refuse to run inside Claude Code. `flockdeck remote list` shows the devices and
-`flockdeck remote revoke <device>` removes one.
+`pair`, `verify`, `role`, `remove`, `delete-account`, `notices --seen`,
+`email-pairing on` and `enable --client-origin` refuse to run inside Claude
+Code. `flockdeck remote list` shows the devices and
+`flockdeck remote revoke <device>` revokes one. A device is named by its name
+or its id, as `list` shows.
 
 ## 7. Sign in to Claude
 
-In the browser on the paired Owner device, use "Open a folder" and give the
-path of a project on the machine. A terminal needs an open project. Then open a
+In the browser on the paired Owner device, type the path of a project on the
+machine in the first screen's folder box, or press Choose folder... to pick
+it. A terminal needs an open project. Then open a
 terminal in the bottom dock and run `claude`:
 
 1. Open the address it prints in the browser on your own device.

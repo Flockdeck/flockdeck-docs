@@ -17,8 +17,8 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/pairing.html">
 <link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.48befb5e5f.css">
-<script src="/search.b65337ffbc.js" defer></script>
+<link rel="stylesheet" href="/docs.fa8a9b858d.css">
+<script src="/docs.7fb55b7510.js" defer></script>
 
 </head>
 <body>
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.8de10f13da.json" hidden>
+  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -64,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.13</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
       
     </ol>
   </div>
@@ -96,12 +96,24 @@ and account&quot;, &quot;Remote access&quot;, or <code>flockdeck remote enable</
 for a join code or an invite, enter it there, or set <code>FLOCKDECK_REMOTE_JOIN</code> or
 <code>FLOCKDECK_REMOTE_INVITE</code> for the command. See
 <a href="headless.html#4-turn-on-remote-access">a machine with no screen</a>.</p>
+
+    <nav class="page-toc" aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <ol>
+        <li><a href="#pairing-by-email">Pairing by email</a></li>
+        <li><a href="#desktops-on-your-account">Desktops on your account</a></li>
+        <li><a href="#deleting-the-account">Deleting the account</a></li>
+        <li><a href="#when-the-trial-or-subscription-ends">When the trial or subscription ends</a></li>
+        
+      </ol>
+    </nav>
+
 <ol>
-<li>In Settings, &quot;Remote and account&quot;, press Pair beside &quot;Pair a device&quot;, or
+<li>In Settings, &quot;Devices&quot;, press &quot;Pair a device&quot;, or
 run <code>flockdeck remote pair</code>. Settings shows a QR code first, then the link
 with Copy link; the command prints both in a terminal. The link works
-once, and the dialog counts down its 10 minutes. Once it has expired, New
-code makes another.</li>
+once, and the dialog counts down its 10 minutes, even if the relay
+restarts meanwhile. Once it has expired, New link makes another.</li>
 <li>Scan the code with the other device's camera, or open the link there, and
 name the device. It shows a 40 digit safety code.</li>
 <li>At the computer, check the code. The Settings dialog moves on to it by
@@ -110,17 +122,21 @@ itself once the device has opened the link; from a terminal, run
 </ol>
 <p>While remote access is on, Settings also shows the remote page's address as
 a QR code, &quot;Scan to open on your phone&quot;, and <code>flockdeck remote status</code> prints
-it. A phone that opens the remote page with no machine paired says where to
-find the pairing code.</p>
+it. That code only opens the page; pairing is the code from &quot;Pair a device&quot;,
+which &quot;Go to Devices&quot; beside it opens. A phone
+that opens the remote page with no desktop paired says to scan the code from
+Pair a device with its camera. Pasting a link and pairing by email are under
+&quot;Other ways to pair&quot;, which opens by itself after an incomplete link.</p>
 <p>A join code for another desktop, made in Settings or with
 <code>flockdeck remote join-code</code>, comes with a QR code of the code. A desktop cannot scan it: it is there to carry the code to the
 other desktop with your phone.</p>
 <p>A verified device has one of two roles. Watch can look. Owner can also type,
 change files and commit. A Watch device has no buttons or menu items that
 change something. Checkboxes and switches still show their setting, greyed
-out, and a screen only an Owner can use says &quot;Only an owner device can do
-this&quot;. Change the role with
-<code>flockdeck remote role &lt;device&gt; &lt;owner|watch&gt;</code>. <code>flockdeck remote list</code> shows
+out, and a screen only an Owner can use says &quot;Only an Owner device can do
+this&quot;. Change the role with Make Owner... or Make Watch... on the device's row in
+Settings, under &quot;Devices&quot;, or with
+<code>flockdeck remote role &lt;device&gt; owner|watch</code>. <code>flockdeck remote list</code> shows
 the devices, and <code>flockdeck remote revoke &lt;device&gt;</code> removes one along with any
 device it added. Settings has the same list under &quot;Devices&quot;, and what the
 devices did under &quot;Audit log&quot;.</p>
@@ -128,27 +144,30 @@ devices did under &quot;Audit log&quot;.</p>
 on, changing the relay and quitting the host.</p>
 <h2 id="pairing-by-email">Pairing by email</h2>
 <p>A phone or browser can also pair without a link from the computer. On the
-remote page, enter your account's email address under &quot;Or pair by email&quot; and
-press &quot;Email me a link&quot;. The link works once, for 10 minutes, and only on the
+remote page, open &quot;Other ways to pair&quot;, enter your account's email address
+and press &quot;Email me a link&quot;. The link works once, for 10 minutes, and only on the
 device that asked for it. Asking again, because the first email is slow, does
 not stop the first link working. For an address the relay will not send to,
 such as one with no dot in its domain, the page says &quot;Flockdeck cannot use
 that email address&quot;. Open the link on the device that asked and name the device. It pairs with
 every desktop on the account that allows pairing by email, and shows the
-safety code for each one.</p>
+safety code for each one. A device removed from a desktop can pair with it
+again this way. A desktop that already has as many devices as it can hold
+says so: remove one in Settings, under &quot;Devices&quot;, and ask for a new link.</p>
 <p>&quot;Allow pairing by email&quot; is on for every desktop by default. With it on, the
 relay can add a device to that desktop from an emailed link. A device paired by
 email joins as Watch. To confirm it, compare the safety code shown on the
-device with the one in Settings, under &quot;Devices&quot;, where it is listed as added
-by email. To give it full control, make it an Owner at the computer. The
-command shows the device's safety code and asks you to compare it, so run it in
-a terminal; it will not take its answer from a pipe:</p>
-<pre><code class="language-sh">flockdeck remote role &lt;device&gt; owner
-</code></pre>
+device with the one in Settings, under &quot;Devices&quot;, where its Added by column
+says email. To give it full control, make it an Owner at the computer, with
+&quot;Compare codes, then make Owner...&quot; on its row or with the command. The
+command shows the device's safety code and asks you to compare it, so run it
+in a terminal; it will not take its answer from a pipe:</p>
+<div class="code"><pre><code class="language-sh">flockdeck remote role &lt;device&gt; owner
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>To turn pairing by email off, use the switch in Settings, under &quot;Devices&quot;, or
 run:</p>
-<pre><code class="language-sh">flockdeck remote email-pairing off
-</code></pre>
+<div class="code"><pre><code class="language-sh">flockdeck remote email-pairing off
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>An Owner device can turn it off too. Turning it back on happens only at the
 computer, with the switch or <code>flockdeck remote email-pairing on</code>.
 <code>flockdeck remote email-pairing</code> on its own says whether it is on.</p>
@@ -157,24 +176,24 @@ computer, with the switch or <code>flockdeck remote email-pairing on</code>.
 relay account. Settings, &quot;Remote and account&quot;, lists them under Desktops, each
 with its state: &quot;This desktop&quot;, &quot;Online&quot;, &quot;Last seen&quot; and a date, or &quot;Not seen
 yet&quot;. From the command line:</p>
-<pre><code class="language-sh">flockdeck remote desktops
-</code></pre>
+<div class="code"><pre><code class="language-sh">flockdeck remote desktops
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>prints one line for each desktop: its id, its name and its state, with &quot;(this
 desktop)&quot; after this one's name.</p>
 <p>To put another computer on the same account, press &quot;Create code&quot; under &quot;Join
 code for another desktop&quot;. It shows a code that works once, when it expires,
 and the command to run on the other desktop:</p>
-<pre><code class="language-sh">FLOCKDECK_REMOTE_JOIN=&lt;code&gt; flockdeck remote enable
-</code></pre>
+<div class="code"><pre><code class="language-sh">FLOCKDECK_REMOTE_JOIN=&lt;code&gt; flockdeck remote enable
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>From the command line,</p>
-<pre><code class="language-sh">flockdeck remote join-code
-</code></pre>
+<div class="code"><pre><code class="language-sh">flockdeck remote join-code
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>prints the same: the code, when it expires, the command for the other
 desktop, and the code as a QR code. On the other desktop you can also enter
 the code in Settings, under &quot;Join code from another desktop&quot;, before turning
 remote access on. Like a pairing link, a join code is not shown in a terminal
 inside Flockdeck: run the command over SSH or in a console outside it.</p>
-<p>To take a desktop off the account, press Remove beside it, or run
+<p>To take a desktop off the account, press Remove... beside it, or run
 <code>flockdeck remote remove &lt;desktop&gt;</code> with its name or id. Both ask first. Only
 that desktop goes. The desktops and devices it added stay. With no desktop
 named, <code>flockdeck remote remove</code> removes this desktop: remote access turns off
@@ -188,10 +207,12 @@ connection. Only someone at that computer can turn remote access on again.</p>
 relay account with every desktop on it, this one included. Remote access
 turns off on each of them, and no device can reach them through the relay until
 they join an account again. Paired devices are kept. To confirm, type <code>delete</code>
-in the dialog. This cannot be undone.</p>
+in the dialog. This cannot be undone. Afterwards the account's email address
+gets one email saying the account was deleted, with the names of the desktops
+that went with it. Turning remote access on again makes a new account.</p>
 <p>From the command line:</p>
-<pre><code class="language-sh">flockdeck remote delete-account
-</code></pre>
+<div class="code"><pre><code class="language-sh">flockdeck remote delete-account
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>says what goes, then asks you to type <code>delete</code>. Anything else deletes nothing.
 It needs an interactive terminal and cannot be run inside Claude Code.</p>
 <p>Only a desktop on the account can delete it. On a paired phone or browser the
@@ -208,6 +229,7 @@ desktop, under Settings &gt; Remote and account. It has no Retry button: it keep
 trying by itself, and connects once the account has a trial or subscription
 again. Choose another machine goes back to your list.</p>
 
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/headless.html"><span class="eyebrow">Previous</span> Running on a machine with no screen</a>
       <a class="next" href="/ide/phone.html"><span class="eyebrow">Next</span> Phone</a>

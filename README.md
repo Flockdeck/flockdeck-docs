@@ -37,12 +37,17 @@ two sites are deployed separately. The stylesheet and the fonts are named for
 their content, as `docs.<fingerprint>.css`, so nginx keeps them for a year, and
 each regeneration removes the copies it replaced.
 
-The search box in the header is `search.<fingerprint>.js`. It searches
+The pages have one script, `docs.<fingerprint>.js`, which runs the search box
+in the header and the Copy button on each code block. The search reads
 `search.<fingerprint>.json`, which `docgen` writes from the pages: one entry
 for the text under each second- and third-level heading, with its page's
 title, section and the heading's anchor. The script fetches the index from
 this site the first time the box is used, and the search runs in the
 browser.
+
+`docgen` also gives a long page an "On this page" list of its sections under
+its lede, and puts a line at the foot of every page naming the Flockdeck
+release it was last updated with: the tag in `.docs-generated-from`.
 
 ## Keeping the docs current
 

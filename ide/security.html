@@ -17,8 +17,8 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/security.html">
 <link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.48befb5e5f.css">
-<script src="/search.b65337ffbc.js" defer></script>
+<link rel="stylesheet" href="/docs.fa8a9b858d.css">
+<script src="/docs.7fb55b7510.js" defer></script>
 
 </head>
 <body>
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.8de10f13da.json" hidden>
+  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -64,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html" aria-current="page">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.13</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
       
     </ol>
   </div>
@@ -93,15 +93,18 @@
 <h1 id="security-and-encryption">Security and encryption</h1>
 <p class="doc-lede">The host listens on 127.0.0.1 only, and its page address carries an access
 token. It opens no port to the network.</p>
+
+    
 <p>Remote devices connect through a relay. Terminal, file and git traffic is
 encrypted end to end between the device and the host. The relay sees which
 devices connect and when. A device paired with a link can do nothing until its safety code has
 been compared and it has been verified; see <a href="pairing.html">pairing and roles</a>.
 A device paired by an emailed link joins as Watch, which can look but not
-change anything. Compare its safety code with the one in Settings to confirm
-it, and make it an Owner at the computer to give it full control. Pairing by
-email is on by default; <code>flockdeck remote email-pairing off</code>, or the switch in
-Settings under &quot;Devices&quot;, turns it off. See
+change anything. To give it full control, use &quot;Compare codes, then make
+Owner...&quot; in Settings, Devices, at the computer, or <code>flockdeck remote role</code> in
+a terminal there: either compares its safety code before it becomes an Owner.
+Pairing by email is on by default; <code>flockdeck remote email-pairing off</code>, or
+&quot;Allow pairing by email&quot; in Settings, Devices, turns it off. See
 <a href="pairing.html#pairing-by-email">pairing by email</a>.</p>
 <p>An update is installed only when the release's checksum list carries a
 signature the program already trusts.</p>
@@ -122,6 +125,7 @@ device cannot.</p>
 <p>If you run your own relay, <a href="/self-hosting/security-and-privacy.html">its security page</a>
 says what the relay holds and stores.</p>
 
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/settings.html"><span class="eyebrow">Previous</span> Settings</a>
       <a class="next" href="/ide/troubleshooting.html"><span class="eyebrow">Next</span> Troubleshooting</a>

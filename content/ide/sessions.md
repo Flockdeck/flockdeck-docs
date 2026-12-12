@@ -35,25 +35,69 @@ state:
 | State | Meaning |
 | --- | --- |
 | working | Claude is running. |
-| waiting | Claude needs your answer, to a permission request or a question. The row says what for. A question Claude asks before the session starts, such as whether to trust the folder, shows as "waiting on a startup prompt". |
+| waiting | Claude needs your answer, to a permission request or a question. The row says what for. A question Claude asks before the session starts, such as whether to trust the folder, shows as "waiting: a startup prompt in its pane". |
 | finished | Claude ended its turn. |
 | exited | The process has stopped. |
 
+Sessions lists them by project, with a helper a step in under the session
+that started it. A project's heading says how many sessions it has and how
+many wait; click it to fold them, and the window keeps it folded. With five
+or more sessions, All, Waiting, Working and Finished show those in each
+state, with their counts, and the field below filters by name, folder or
+state. Finished lists sessions whose turn ended and those that exited. End
+finished... ends every finished session the list shows, after one
+confirmation that names them; each conversation can be resumed from Earlier.
+
 The status bar counts the sessions waiting, and Alt+J and Alt+K (Cmd+Option+]
 and Cmd+Option+[ on a Mac) go to the next and previous one that needs you.
+Alt+Shift+J and Alt+Shift+K (Cmd+Option+9 and Cmd+Option+8 on a Mac) go to
+the next and previous session in the order Sessions lists them, pinned ones
+first, from a terminal too. Both are in Search and can be changed in Settings.
+Next waiting, at the top of Sessions, shows how many sessions wait.
+
+Needs you, in Search, lists each session waiting for you, with Open. A
+session's permission prompt is answered there, with Allow, Deny and a reason,
+as on the phone. A Watch device has Open only.
 Under Notifications in Settings you can have the browser tell you when a
-session waits or finishes.
+session waits or finishes. The desktop app does this with the system's
+notifications, also with its window closed, and its tray icon lists the
+sessions that need you (see [The desktop app](first-run.md#the-desktop-app)).
+Sessions that wait or finish within a few seconds of each other share one
+notice, such as "3 sessions have finished: api, web and docs", which opens
+the first of them, and one system notification.
 
 Interrupt, in a session's header, sends Esc to Claude, which stops its
 turn.
 
-A row's menu has Rename, Restart (Resume once it has exited), Session info,
-"What it did on its branch", Attach image, Find in terminal and End session.
+Queue prompt, in a session's header, its menu and Search, takes your next
+instruction while Claude works. Flockdeck types it into the session once Claude
+waits at its prompt, with or without a window open. Until then it shows under
+the header, with Clear. A permission request or a question is never answered
+with it, and a queued prompt is kept if the host restarts. It is dropped if the
+session starts another conversation, as after /clear. On the phone, Queue next
+to Send does the same.
+
+A row's menu has Rename, Pin session to top, Restart (Resume once Claude has
+exited), Session info, "What it did on its branch", Queue prompt, Interrupt,
+Attach image, Export transcript, Find in terminal and End session. Search
+(Ctrl+P) lists the same items for the session on screen. A pinned session is
+listed first in its project, here and on the phone, until you unpin it. Export transcript saves
+the conversation as a Markdown file: what you and Claude said, turn by turn,
+and the tools Claude used.
+
 "What it did on its branch" shows the branch's newest commits, each file it
 changed with the lines added and removed, and how the checks went on its head,
-with the branch diff and the merge a step away. Earlier, at the top of
-Sessions, lists this project's earlier Claude Code conversations, including
-ones you had outside Flockdeck, and resumes any of them as a session.
+with the branch diff and the merge a step away. Below them it lists the files
+the session edited, newest first, each with Show diff. The session's header
+links to this list once the session has edited more than one file.
+
+Earlier, at the top of Sessions, lists this project's earlier Claude Code
+conversations, including ones you had outside Flockdeck. Resume carries one
+on as a session; Fork starts a new session from it and leaves the conversation
+as it was. Search conversations, above the list, finds words in what you or
+Claude said in them, with a few lines around each match, marked with who said
+them. A conversation a session holds opens that session. Export saves a
+conversation as a Markdown file.
 
 Closing the window leaves the sessions running. The sessions and helpers
 running when the host stops start again the next time it starts, whatever
@@ -62,6 +106,14 @@ stopped it: an update, Quit Flockdeck in Settings, Ctrl+C where
 computer or a crash. They start one at a time, each resuming its conversation
 in the permission mode it was last in, so a session can still reach its
 helpers. A session you ended, or whose Claude exited by itself, stays stopped.
+One waiting at a question, such as Claude's question about trusting a folder,
+does not hold up the others.
+
+A session that was not started again says why on its row and tab, and on the
+phone: Claude Code missing or too old, its folder gone, its project closed, or
+a start that failed. A session whose conversation Claude no longer has starts
+a new one and says it started fresh. The notice goes at the next start or the
+next prompt.
 Flockdeck starts when you sign in, so after a restart of the computer the
 sessions come back on their own; see [Settings](settings.md#startup).
 
@@ -75,6 +127,11 @@ the conflict forecast" in the row's menu, opens Worktrees, and the status bar
 counts the predicted conflicts. The forecast is read again after a git change,
 and at most every 10 seconds while files change.
 
+When two worktrees become predicted to conflict, a notice says so straight
+away, with the branches and the files, while the sessions in them can still
+change course. Worktrees, on the notice, opens the merge order. Each pair is
+told once.
+
 ## Roles and helpers
 
 A role is a name, a model, a briefing given to each session that has the role,
@@ -86,14 +143,24 @@ A session whose role can start helpers gets three tools from Flockdeck:
 
 - `spawn` starts a helper session on a task, in a worktree of its own if the
   session asks for one. Flockdeck asks you first, showing the task, worktree,
-  model, role and permission mode, with Start helper and Refuse. "Ask before a
-  session starts a helper", in Settings, "Claude and API keys", turns the
-  question off. In a project folder that holds several repositories, the
-  worktree is of the repository `spawn`'s `repo` names, such as `api` or
+  model, role and permission mode, with Start helper and Refuse. With more
+  than one waiting, it says how many more wait for an answer. "Ask before a
+  session starts a helper", in Settings, "This project", turns the question
+  off for that project, and the question says so. In a project folder that holds several repositories,
+  the worktree is of the repository `spawn`'s `repos` names, such as `api` or
   `libs/shared`. A session in one repository's checkout gets a worktree of
   that repository. A session working in the project folder itself, when it
   names none, gets the repository of the file it changed last, and is asked
-  to name one when it has changed none. The question shows the repository.
+  to name one when it has changed none. The question shows the repositories.
+- A task that spans repositories names each of them in `repos`, up to
+  eight. The helper gets one branch in each, in a worktree set: a folder
+  beside the project folder, named like a worktree (`acme-login` for the
+  project folder `acme` and the branch `login`), with each repository's
+  worktree at its own path, such as `acme-login/api` and `acme-login/web`.
+  Paths read as they do in the project folder. If the branch name is taken
+  in any of the repositories, nothing is made. The helper's result names
+  each commit and file by its repository, such as `api: 1a2b3c4 Check the
+  session cookie` and `web/login.ts`.
 - `wait` waits until one of its helpers finishes, needs you or exits.
 - `result` reads a helper's state, final answer, branch, commits and changed
   files.
@@ -101,7 +168,27 @@ A session whose role can start helpers gets three tools from Flockdeck:
 When a helper finishes, its final answer goes back to the session that
 started it. There is no other messaging between sessions.
 
-The Team page shows who started whom, and each finished helper's answer. To
+A helper finishing is also told to you, in the window and by the browser's
+notification or the desktop app's system notification where that is on, even
+if "Also when a session finishes its turn" is off. The desktop app tells it
+with its window closed too. A helper with a worktree of its own has Review on the notice,
+which opens its branch's diff and merge card; on the phone it opens Review
+for the helper's folder. "When a helper finishes", under Notifications in
+Settings, turns these notices off.
+
+The Team page shows who started whom, and each finished helper's answer.
+Its first line counts the helpers waiting, working and finished. Under each
+session, three or more helpers that have ended fold into one row, such as
+"4 ended helpers"; click it to show them, and "Fold 4 ended helpers" to fold
+them again.
+Each session in it says what it is doing, with the tool it is using, and how
+many files it has edited, such as "worker, working: Edit, 3 files edited".
+A helper with a worktree of its own has Review branch next to Open session,
+which opens its branch's diff and merge card. A helper in a worktree set has
+Review for each repository instead, such as Review api and Review web: each
+branch is reviewed and merged into its own repository on its own. Each of
+the set's worktrees is also listed under its repository in Worktrees, and
+removing the last of them removes the set's folder. To
 hand a larger piece of work to a manager, describe it under "Start a team" and
 press "Start manager session". If no role can start helpers, the button says
 to tick "Can start helpers" on one under Roles.
@@ -125,14 +212,14 @@ Overlap names files changed in more than one worktree, and sessions sharing a
 folder, and says which of those git predicts will conflict.
 
 State also says how many commits a worktree's branch is behind the project's
-branch. At 20 or more it is marked stale. "Rebase onto <branch>...", in the
+branch. At 20 or more it is marked stale. "Rebase onto *branch*...", in the
 row's menu, replays the branch on top of the project's branch. It is refused
 while the worktree has uncommitted changes, and asks a second time when a
 session is running there, since its files change under the session. A rebase
 that stops on conflicts leaves them in the worktree's Changes.
 
 Merge gives each branch's place in the merge order: "merges cleanly now",
-"conflicts with <branch>: rebase it first", or that it merges cleanly but the
+"conflicts with *branch*: rebase it first", or that it merges cleanly but the
 named branches would need a rebase once it lands, with their files. Above the
 table, "Can land first, breaking no other branch" names the branches to merge
 first.
@@ -143,20 +230,28 @@ table and press Create worktree, or Enter. Each row has:
 - Open session, for a worktree a session runs in.
 - Review, to read the branch and merge it. See [review a branch](#review-a-branch).
 - Changes, the worktree's uncommitted files.
-- Show git history, the branch's log.
+- Git log, the branch's log.
 - Remove, which deletes the folder. For a branch that is merged, "Remove with
   branch" deletes the branch too, since its commits are in the project's
   branch, and "Remove, keep branch" leaves it. The dialog names any ignored
   files that go with the folder, since git keeps no copy of them. A worktree a
   session is using says why it is kept.
 
-When a worktree's folder has been deleted by hand, "Prune N stale", under the
-table, drops git's record of it.
+When a worktree's folder has been deleted by hand, "Prune N stale...", under
+the table, drops git's record of it.
+
+"Remove N merged...", under the table, removes every worktree whose branch is
+merged and that has no uncommitted work and no session running in it,
+together with its branch. The dialog lists them and any ignored files that go
+with them, and the notice afterwards names any worktree that could not be
+removed, and why.
 
 ## Review a branch
 
 Review on a worktree's row opens its branch: the commits the project's branch
-lacks and each changed file, side by side. Leave a comment on a line to send it
+lacks and each changed file, side by side. A session working in a worktree of
+its own has Review its branch and Merge its branch... in its menu, in
+Sessions and on its tab. Leave a comment on a line to send it
 to the session, as [git and review](review.md#comments-for-a-session)
 describes.
 
@@ -172,4 +267,19 @@ what each branch has there. It runs the project's own checks once you have
 allowed them, and counts those that passed, failed, are running and have not
 run. Merge... shows the exact
 commit and the commit it goes into before anything is merged.
+
+The History line of that dialog says whether the project's branch has moved
+since the branch started. If it has not, Fast-forward sits next to Merge: it
+moves the project's branch to the branch's last commit, so the history stays
+a line with no merge commit. Merge always adds a merge commit. Whenever the
+branch is merged, the card offers Remove worktree..., which removes the
+worktree and its branch after the usual confirmation. Once you merge from the
+card, it also offers End session... for the sessions still running in that
+worktree, and Merge is no longer its main button.
+
+Ask for changes..., on the merge card, sends what to change to the session
+working in that worktree, a helper before any other. It is queued as Queue
+prompt queues a prompt: Claude gets it at once if it waits at its prompt, or
+when its turn ends, and a prompt already queued stays ahead of it. A worktree
+whose session has ended says to resume the session first.
 [First run](first-run.md#try-it) walks through one merge.

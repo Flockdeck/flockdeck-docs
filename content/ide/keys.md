@@ -5,7 +5,8 @@ under Settings, General. A change made on a Mac applies to
 Macs, and one made on Windows or Linux applies there. Settings refuses a key
 the browser keeps for itself, one terminals use, and one the editor already
 has, since inside a file the editor's key comes first. It says what already
-uses it.
+uses it. On a Mac the desktop app's menu bar lists these actions with their
+keys.
 
 | Action | Windows and Linux | macOS |
 | --- | --- | --- |
@@ -21,6 +22,8 @@ uses it.
 | Show or hide terminal | Alt+0 | Cmd+Option+0 |
 | Next session that needs you | Alt+J | Cmd+Option+] |
 | Previous session that needs you | Alt+K | Cmd+Option+[ |
+| Next session | Alt+Shift+J | Cmd+Option+9 |
+| Previous session | Alt+Shift+K | Cmd+Option+8 |
 | Save the open file | Ctrl+S | Cmd+S |
 | Find in files | Ctrl+Shift+F | Cmd+Shift+F |
 | Replace in files | Ctrl+Shift+H | Cmd+Shift+H |
@@ -36,17 +39,23 @@ uses it.
 | Bookmarks | Ctrl+Shift+F2 | Cmd+Shift+F2 |
 | Settings | Ctrl+, | Cmd+, |
 | Select the file on screen in Files | Alt+F1 | Cmd+Option+F1 |
-| Go to line, in the installed app | Ctrl+G | Cmd+L |
+| Split right | Ctrl+\\ | Cmd+\\ |
+| Go to line, in the desktop app | Ctrl+G | Cmd+L |
 | Next or previous region: toolbar, stripes, panes, editor, status bar | F6 or Shift+F6 | F6 or Shift+F6 |
 | Commit, from the message box | Ctrl+Enter | Cmd+Enter |
 | Start, from New session | Ctrl+Enter | Cmd+Enter |
+| Merge, from Confirm merge | Ctrl+Enter | Cmd+Enter |
+
+Search lists every action in this table, among them each tool window, Go to
+symbol, and the session menu's items, such as Interrupt, with its keys beside
+it. Settings in Search use the words their pages show.
 
 On macOS the app writes Option as Alt. No Mac default uses Option with a letter,
 digit or punctuation key, so Option keeps typing characters such as the en
 dash. While a terminal has the focus, it gets
 every key except Files to Problems, Structure, Show or hide terminal, the next and
-previous session that needs you, and Run the last configuration again, which
-work from a terminal too.
+previous session and the next and previous session that needs you, and Run the
+last configuration again, which work from a terminal too.
 
 The keys for Files to Problems and Structure move the focus into the window they
 show. Pressed again while the focus is there, they hide it and put the focus
@@ -70,9 +79,9 @@ These keys work while the editor has the focus, and cannot be changed.
 | --- | --- | --- |
 | Add a caret | Alt+click | Option+click |
 | Select a column | Alt+Shift+drag, or drag with the middle button | Option+Shift+drag, or drag with the middle button |
-| Select the word, then add each next occurrence | Alt+J | Ctrl+G |
-| Take the newest occurrence out again | Alt+Shift+J | Ctrl+Shift+G |
-| Select every occurrence | Ctrl+Alt+Shift+J | Ctrl+Cmd+G |
+| Select the word, then add each next occurrence | Alt+G | Ctrl+G |
+| Take the newest occurrence out again | Alt+Shift+G | Ctrl+Shift+G |
+| Select every occurrence | Ctrl+Alt+Shift+G | Ctrl+Cmd+G |
 | Fold the block at the caret | Ctrl+- | Cmd+- |
 | Unfold the block at the caret | Ctrl+= | Cmd+= |
 | Fold or unfold every block | Ctrl+Shift+- or Ctrl+Shift+= | Cmd+Shift+- or Cmd+Shift+= |
@@ -94,7 +103,7 @@ These keys work while the editor has the focus, and cannot be changed.
 | Move the line up or down | Alt+Shift+Up or Down | Option+Shift+Up or Down |
 | Comment or uncomment the lines | Ctrl+/ | Cmd+/ |
 | Put a block comment round the selection, or take it away | Ctrl+Shift+/ | Cmd+Option+/ |
-| Join the next line onto the caret's, or the selected lines into one | Ctrl+Shift+J, in the installed app | Ctrl+Shift+J |
+| Join the next line onto the caret's, or the selected lines into one | Ctrl+Shift+J, in the desktop app | Ctrl+Shift+J |
 | Toggle the case of the word at the caret, or of the selection | Ctrl+Shift+U | Cmd+Shift+U |
 | Paste one of the last 20 texts copied or cut in the editor | Ctrl+Shift+V | Cmd+Shift+V |
 | Extend the selection | Alt+Shift+Right | Option+Up |
@@ -105,22 +114,32 @@ These keys work while the editor has the focus, and cannot be changed.
 | Edit the line's breakpoint: condition, hit count or log message | Ctrl+Shift+F8 | Cmd+Shift+F8 |
 | Run or debug the test the caret is in | Ctrl+Shift+F10 or Ctrl+Shift+F9 | Ctrl+Shift+R or Ctrl+Shift+D |
 | Next or previous conflict, in the merge editor | Ctrl+F7 or Ctrl+Shift+F7 | Cmd+F7 or Cmd+Shift+F7 |
+| Next or previous change, in a diff | Ctrl+F7 or Ctrl+Shift+F7 | Cmd+F7 or Cmd+Shift+F7 |
+| Next or previous changed file, in a diff | Alt+Down or Alt+Up | Option+Down or Option+Up |
+| Next or previous line that can be picked, in one file's diff | Down or Up | Down or Up |
+| Pick a line, or every line from the last one picked, in one file's diff | Space or Shift+Space | Space or Shift+Space |
 
 In a browser tab on Windows and Linux, the browser keeps Ctrl+Shift+J for its
 console, so Join lines is in the editor's right-click menu instead. The
-installed app, and a Mac, get the key.
+desktop app, and a Mac, get the key.
 
-On Windows and Linux, Alt+J is the editor's while the editor has the focus.
-Anywhere else it goes to the next session that needs you. If you move that
-shortcut to other keys, the editor keeps Alt+J. On a Mac, where Option with a
-letter types a character, the editor uses Ctrl+G instead. Where Flockdeck has a window of its own, as an
-installed app, Ctrl+W and Ctrl+Shift+W (Cmd+W and Cmd+Shift+W on a Mac) also
+Alt+J and Alt+Shift+J go to the next session that needs you and the next
+session from anywhere, the editor included. On a Mac, where Option with a
+letter types a character, the editor's occurrence keys are Ctrl+G and its
+kin. In the desktop app, Ctrl+W and Ctrl+Shift+W (Cmd+W and Cmd+Shift+W on a Mac) also
 extend and shrink the selection. In a browser tab, that key closes the tab. [Editing](editor.md) has more on carets,
 folding and formatting.
 
 While a program being debugged is stopped, F9 continues, F8 steps over, F7
-steps into and Shift+F8 steps out, from anywhere in the window. [Debugging
-Go](editor.md#debugging-go) has more.
+steps into and Shift+F8 steps out, from anywhere in the window but a
+terminal, which keeps those keys for its program. [Debugging
+Go](editor.md#debugging-go) and [Debugging Node.js and
+TypeScript](editor.md#debugging-nodejs-and-typescript) have more.
+
+In a diff, a branch's or one file's from Changes, Ctrl+F7 and Ctrl+Shift+F7
+(Cmd on a Mac) go to the next and previous change, and Alt+Down and Alt+Up
+(Option on a Mac) to the next and previous file.
+[Keys in the diff](review.md#keys-in-the-diff) has the rest.
 
 ## Menus
 
@@ -148,6 +167,13 @@ A Watch device's menus leave out the items that change something. When the brows
 does not let Flockdeck read the clipboard, Paste says to press Ctrl+V (Cmd+V)
 instead, or on a touch screen to paste from the keyboard.
 
+In a terminal, Ctrl+Shift+C copies the selection and Ctrl+Shift+V pastes, and
+Ctrl+C copies when text is selected. Ctrl+C and Ctrl+V otherwise go to the
+program. On a Mac, Cmd+C and Cmd+V copy and paste. Ctrl and the mouse wheel
+(Cmd and the wheel on a Mac) make the terminal's text bigger or smaller in
+this window; Reset text size, in the terminal's menu, goes back to the size
+in Settings.
+
 Paste in a terminal, from the menu or the keys, keeps tabs and line breaks and
 drops every other control character. Copied text cannot end the paste early and
 press keys in the shell or in Claude.
@@ -159,3 +185,52 @@ editor at that line and column the same way. A session's terminal looks
 for the file in the session's checkout first, which in a folder of several
 repositories is its repository. A plain click selects text, as in other
 terminals.
+
+## Keys the system may take first
+
+Some Linux desktops use Alt with a function key for the window: Alt+F7 (Find
+usages) moves it, Alt+F8 (Evaluate expression) resizes it, Alt+F9 (Run to
+cursor) minimises it and Alt+F10 (Run the last configuration again)
+maximises it. KDE and some GNOME versions open their launcher with Alt+F1
+(Select in Files). Where the desktop takes one of these, change the
+desktop's key, or change Flockdeck's in Settings > General.
+
+On a Mac, Cmd+[ and Cmd+] are Back and Forward, so the editor indents with
+Tab and Shift+Tab.
+
+## Keyboard and screen readers
+
+Every control can be reached and used from the keyboard. Tab moves between
+controls, and a blue ring marks the one with the focus. F6 and Shift+F6 move
+between the toolbar, the tool window bar, the panes, the editor, the status
+bar and a notice on screen.
+
+Each tab strip, the tool window bar, the file tree and Structure is one Tab
+stop. The arrow keys move inside it, Home and End go to the first and last
+item, and in a tree, Right and Left open and close a folder and typing
+letters goes to the next name that starts with them. Delete closes the tab in focus. The arrow keys
+move a splitter between panes, and Enter puts it back. A floating pane's
+Options has Move and Resize, which move or size it with the arrow keys
+(see [Arranging panes](editor.md#arranging-panes)).
+
+A dialog keeps Tab inside it, Esc closes it, and the focus goes back to the
+control that opened it. Menus work the same way.
+
+A screen reader hears the name of every button, including those drawn as an
+icon, and finds the toolbar, the tool windows, each editor group and the
+status bar as regions. Each view has a heading, and the view under a tab strip
+is the selected tab's panel. It reads a session's state as it changes, the
+number of sessions waiting, notices, tests as they start and when they end, a
+shell or run that ends, and short confirmations such as "Copied.". A tab or file with
+edits not saved reads "unsaved". A notice with an action, such as Undo, stays
+until you dismiss it. To have a terminal's output read, turn on screen reader
+mode under Settings > General.
+
+Flockdeck has no animations. When the system asks for less motion, the
+caret in the editor and the terminal stops blinking. Text meets the WCAG AA
+contrast ratio of 4.5 to 1, and control edges and the focus ring 3 to 1.
+
+On the phone, everything you tap is at least 44 pixels. A screen that opens
+moves the focus to its title, and Back returns it to the row you opened it
+from. Each session row reads its state, such as waiting or working, and a
+card that arrives on the session you are looking at is read out.

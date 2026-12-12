@@ -17,8 +17,8 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/troubleshooting.html">
 <link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.48befb5e5f.css">
-<script src="/search.b65337ffbc.js" defer></script>
+<link rel="stylesheet" href="/docs.fa8a9b858d.css">
+<script src="/docs.7fb55b7510.js" defer></script>
 
 </head>
 <body>
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.8de10f13da.json" hidden>
+  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -64,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html" aria-current="page">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.13</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
       
     </ol>
   </div>
@@ -96,6 +96,38 @@ in the state directory: <code>%APPDATA%\flockdeck-ide</code> on Windows,
 <code>~/.config/flockdeck-ide</code> on Linux and
 <code>~/Library/Application Support/flockdeck-ide</code> on macOS.
 <a href="first-run.html#troubleshooting">First run</a> has more on starting the host.</p>
+
+    
+<h2 id="check-this-computer">Check this computer</h2>
+<p><code>flockdeck doctor</code> checks the computer Flockdeck runs on and prints a line for
+each check, marked <code>ok</code>, <code>warn</code> or <code>fail</code>. Under each warn and fail is what to
+do. It exits 1 when a check fails. It looks at:</p>
+<ul>
+<li>Claude Code: that it is installed, that it is 2.1.269 or later, and that it
+is signed in or has an API key, when Claude Code says.</li>
+<li>git, and its version.</li>
+<li>The host: whether it is running, and on which port.</li>
+<li>The data folder: that the host can write to it, that other users cannot open
+it on macOS and Linux, and the free space on its drive. Less than 5 GB is a
+warn and less than 1 GB a fail.</li>
+<li>Start at sign-in: whether it is on.</li>
+<li>The relay, when remote access is on: how long it takes to answer, and this
+computer's clock against the relay's. A clock more than a minute off is a
+warn, and more than five minutes a fail.</li>
+<li>Updates: the version, whether a later release is out, and whether one is
+downloaded and waiting to be installed.</li>
+<li>Each project: whether its folder is there, whether it is a git repository or
+a folder of repositories, whether an API key is saved for it, and the
+language server for each language it holds.</li>
+</ul>
+<p><code>flockdeck doctor --json</code> prints the same report as JSON, to send to support.
+The relay is the only computer it asks over the network, and only when remote
+access is on. The report has folder paths and project names, and no token,
+credential or account email.</p>
+<p>&quot;Check this computer&quot;, in Settings &gt; Help and logs, shows the same report for
+the host's computer, marked OK, Warning or Problem. Only an Owner device shows
+it.</p>
+<h2 id="common-problems">Common problems</h2>
 <table>
 <thead>
 <tr>
@@ -121,6 +153,14 @@ in the state directory: <code>%APPDATA%\flockdeck-ide</code> on Windows,
 <td>Read the reason shown with it. If the relay wants a join code or an invite, enter it when you turn remote access on.</td>
 </tr>
 <tr>
+<td>The desktop says &quot;Sign in again to reach <em>name</em> from your devices&quot;</td>
+<td>The relay no longer accepts this desktop's sign-in, as after the relay is restored from a backup. Press Sign in again and confirm your email address. Paired devices connect again by themselves, without pairing again.</td>
+</tr>
+<tr>
+<td>A phone or browser says &quot;<em>name</em> isn't available right now&quot;</td>
+<td>The desktop turned the device away, as while it signs in to the relay again. The device keeps trying, every 30 seconds after the first two minutes, and connects by itself once the desktop is back. From two minutes on it also offers Forget <em>name</em>.</td>
+</tr>
+<tr>
 <td>A phone or browser says &quot;Flockdeck Remote's trial or subscription has ended for this account&quot;</td>
 <td>Subscribe in Flockdeck on the desktop, under Settings &gt; Remote and account. The device connects again by itself.</td>
 </tr>
@@ -137,15 +177,20 @@ in the state directory: <code>%APPDATA%\flockdeck-ide</code> on Windows,
 <td>Nothing was changed. Press &quot;Check now&quot; and try again.</td>
 </tr>
 <tr>
+<td>&quot;this folder's .git file points to a network location, so Flockdeck does not run git here&quot;</td>
+<td>Flockdeck doesn't run git in a folder whose .git file points to a network location. Work in a checkout whose repository is on this computer.</td>
+</tr>
+<tr>
 <td>&quot;Claude Code was not found on PATH&quot;</td>
 <td>Install Claude Code, or add its directory to the PATH of whatever starts the host, then restart the host. The host reads PATH once, when it starts.</td>
 </tr>
 </tbody>
 </table>
 
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/security.html"><span class="eyebrow">Previous</span> Security and encryption</a>
-      <a class="next" href="/ide/release-notes.html"><span class="eyebrow">Next</span> Release notes for v1.0.13</a>
+      <a class="next" href="/ide/release-notes.html"><span class="eyebrow">Next</span> Release notes for v1.0.14</a>
     </nav>
   </article>
 </main>

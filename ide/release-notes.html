@@ -4,21 +4,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.13 | Flockdeck docs</title>
-<meta name="description" content="This release fixes sessions coming back after a restart, starting at sign-in and pairing by email in v1.0.12. Update from v1.0.12 as usual.">
+<title>Release notes for v1.0.14 | Flockdeck docs</title>
+<meta name="description" content="The desktop app lives in the tray, with the system&#39;s notifications and a count of the sessions that need you on the taskbar or the dock, and on a Mac it comes as Flockdeck.app with a menu bar. flockdeck doctor checks the computer Flockdeck runs on. In a folder of repositories, a helper can work on one branch in several of them. Scratch files keep notes outside the project, and shelves put changes aside. Node.js and TypeScript programs can be debugged, and a branch goes from review to merged to removed from its merge card. It is a normal update from v1.0.13.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.13 | Flockdeck docs">
-<meta property="og:description" content="This release fixes sessions coming back after a restart, starting at sign-in and pairing by email in v1.0.12. Update from v1.0.12 as usual.">
+<meta property="og:title" content="Release notes for v1.0.14 | Flockdeck docs">
+<meta property="og:description" content="The desktop app lives in the tray, with the system&#39;s notifications and a count of the sessions that need you on the taskbar or the dock, and on a Mac it comes as Flockdeck.app with a menu bar. flockdeck doctor checks the computer Flockdeck runs on. In a folder of repositories, a helper can work on one branch in several of them. Scratch files keep notes outside the project, and shelves put changes aside. Node.js and TypeScript programs can be debugged, and a branch goes from review to merged to removed from its merge card. It is a normal update from v1.0.13.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://docs.flockdeck.ai/ide/release-notes.html">
 <link rel="preload" href="/fonts/ibm-plex-sans.7cccda0238.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/docs.48befb5e5f.css">
-<script src="/search.b65337ffbc.js" defer></script>
+<link rel="stylesheet" href="/docs.fa8a9b858d.css">
+<script src="/docs.7fb55b7510.js" defer></script>
 
 </head>
 <body>
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.8de10f13da.json" hidden>
+  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -64,7 +64,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.13</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.14</a></li>
       
     </ol>
   </div>
@@ -90,10 +90,478 @@
 
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
-<h1 id="release-notes-for-v1013">Release notes for v1.0.13</h1>
-<p class="doc-lede">This release fixes sessions coming back after a restart, starting at sign-in
-and pairing by email in v1.0.12. Update from v1.0.12 as usual.</p>
+<h1 id="release-notes-for-v1014">Release notes for v1.0.14</h1>
+<p class="doc-lede">The desktop app lives in the tray, with the system's notifications and a count
+of the sessions that need you on the taskbar or the dock, and on a Mac it
+comes as Flockdeck.app with a menu bar. <a href="troubleshooting.html#check-this-computer"><code>flockdeck doctor</code></a> checks the computer Flockdeck
+runs on. In a folder of repositories, a helper can work on <a href="sessions.html#roles-and-helpers">one branch in
+several of them</a>. Scratch files keep notes
+outside the project, and shelves put changes aside. Node.js and TypeScript
+programs can be debugged, and a branch goes from review to merged to removed
+from its merge card. It is a normal update from v1.0.13.</p>
+
+    <nav class="page-toc" aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <ol>
+        <li><a href="#desktop-app">Desktop app</a></li>
+        <li><a href="#check-this-computer">Check this computer</a></li>
+        <li><a href="#helpers-across-repositories">Helpers across repositories</a></li>
+        <li><a href="#scratch-files-and-shelves">Scratch files and shelves</a></li>
+        <li><a href="#debugging-nodejs-and-typescript">Debugging Node.js and TypeScript</a></li>
+        <li><a href="#from-review-to-merged">From review to merged</a></li>
+        <li><a href="#sessions">Sessions</a></li>
+        <li><a href="#running-and-testing">Running and testing</a></li>
+        <li><a href="#starting-at-sign-in">Starting at sign-in</a></li>
+        <li><a href="#projects-with-several-repositories">Projects with several repositories</a></li>
+        <li><a href="#editor-and-terminal">Editor and terminal</a></li>
+        <li><a href="#settings-and-keys">Settings and keys</a></li>
+        <li><a href="#getting-started">Getting started</a></li>
+        <li><a href="#keyboard-and-screen-readers">Keyboard and screen readers</a></li>
+        <li><a href="#settings">Settings</a></li>
+        <li><a href="#phone">Phone</a></li>
+        <li><a href="#command-line">Command line</a></li>
+        <li><a href="#names-devices-and-pairing">Names, devices and pairing</a></li>
+        <li><a href="#v1013">v1.0.13</a></li>
+        <li><a href="#v1012">v1.0.12</a></li>
+        
+      </ol>
+    </nav>
+
+<h2 id="desktop-app">Desktop app</h2>
+<ul>
+<li>The <a href="first-run.html#the-desktop-app">desktop app</a> has a tray icon (the menu
+bar on a Mac) that shows the waiting mark and, on a Mac, how many sessions
+need you. Its menu has Open Flockdeck, each waiting session, Pair a device,
+Start at sign-in and Quit Flockdeck. Quit asks first and says what it stops.</li>
+<li>Closing the window leaves the app in the tray and frees the window's memory.
+After sign-in the app starts in the tray with no window, and opening the app
+again shows the window of the one running.</li>
+<li>The app shows the system's notifications when a session waits, or finishes
+its turn if you ask for that, while its window is not in front or is closed.
+Clicking one opens the session. They follow &quot;System notification&quot; and &quot;Also
+when a session finishes its turn&quot; in Settings, Notifications, where Send
+test sends one.</li>
+<li>The taskbar button on Windows and the dock icon on a Mac show how many
+sessions need you.</li>
+<li>A desktop app left open through an update restarts into the new version by
+itself: at once when its window is closed to the tray, or once the window
+has been out of focus for two minutes. Until then the tray menu has Restart
+to update.</li>
+<li>Signing in on macOS and Linux starts the desktop app in the tray too, as on
+Windows. With only the host installed, the host starts by itself.</li>
+<li>On a Mac the app comes as Flockdeck.app, with its icon, so notifications,
+the dock badge and the menu-bar icon work as macOS expects. The install
+script puts it in <code>~/Applications</code> and links <code>~/.local/bin/flockdeck</code> to the
+host inside it. An update replaces the bundle's contents as one, and if it
+cannot go in, the app stays as it was and the update waits for the next
+restart.</li>
+<li>A copy started through a linked folder, such as a profile on another drive,
+updates as usual.</li>
+<li>An update replaces each program in one step, and on a Mac swaps the inside
+of Flockdeck.app in one step, so the app always has a complete version to
+start.</li>
+<li>On a Mac the app has a menu bar: Settings and Pair a device in the Flockdeck
+menu, the tool windows in View, and the other shortcuts in Go, each with the
+keys Settings gives it. Cmd+W closes the window.</li>
+<li>Pair a device, in the tray menu and the Mac's menu bar, opens Settings at
+Devices.</li>
+</ul>
+<h2 id="check-this-computer">Check this computer</h2>
+<ul>
+<li><code>flockdeck doctor</code> checks the computer and prints a line for each check,
+marked ok, warn or fail, with what to do under each warn and fail. It covers
+Claude Code's version and sign-in, git, the host and its port, the data
+folder's permissions and free space, start at sign-in, the relay's answer
+time and the clock when remote access is on, a waiting update, and for each
+project its folder, its repositories and the language servers its languages
+need.</li>
+<li>It exits 1 when a check fails, and <code>--json</code> prints the same report for
+support. The relay is the only computer it asks over the network, and the
+report holds no token, credential or account email. It shows your home
+folder as <code>~</code>.</li>
+<li>Settings, Help and logs has Check this computer, which shows the same report
+on an Owner device.</li>
+</ul>
+<h2 id="helpers-across-repositories">Helpers across repositories</h2>
+<ul>
+<li>In a folder of repositories, a session can give a helper one branch in
+several of them. The helper works in a worktree set: a folder beside the
+project folder with each repository's worktree at its own path, so paths
+read as they do in the project folder. Its result names each commit and file
+by its repository. A set keeps working if one of its repositories is renamed
+later, and a branch name that clashes with a branch in any of the
+repositories is refused before any worktree is made.</li>
+<li>The Team page has Review for each repository's branch, and the phone has
+Branch and merge for each. On the phone, such a helper's Branch opens its
+first repository's branch with a link to each of the others. Each branch is
+reviewed and merged on its own, and removing the last of the set's worktrees
+removes its folder.</li>
+<li>A helper that finishes is told in the window, and by the browser's or the
+desktop app's notification where that is on, also with the app's window
+closed. A helper with a worktree of its own gets Review on the notice. &quot;When
+a helper finishes&quot;, in Settings, Notifications, turns this off.</li>
+<li>Push to devices has a Helper done column, on for every device unless you
+turn it off. Tapping the notification opens the helper that finished, on its
+branch, or the team when several have.</li>
+<li>Each session in the Team page's graph says what it is doing, with the tool
+it is using, and how many files it has edited. A helper with a worktree of
+its own has Review branch next to Open session.</li>
+<li>The phone's Sessions list has Team above the sessions while there are
+helpers: each project's helpers under the session that started them, with
+what each is doing, the files it has edited and what finished helpers
+returned.</li>
+<li>Two worktrees newly predicted to conflict are told as soon as the forecast
+finds it, while the sessions in them can still change course: which
+branches, in which files, with Worktrees to see the merge order.</li>
+</ul>
+<h2 id="scratch-files-and-shelves">Scratch files and shelves</h2>
+<ul>
+<li><a href="editor.html#scratch-files">Scratch files</a> are notes and snippets that belong
+to a project but live outside its folder and git. Make one in any language
+from Search or the Scratches list at the foot of Files. They open with the
+full editor, with language servers where the language supports loose files,
+and are kept across restarts.</li>
+<li><a href="review.html#shelve">Shelve</a> puts checked files, untracked ones included, or
+single hunks of a diff on a named shelf that Flockdeck keeps for the
+repository, outside it. The Shelf list in Changes brings a shelf back with a
+three-way merge that takes in the edits you made since, staged or not, shows
+its diff and deletes it. A shelf that merges cleanly leaves the list; one
+that meets conflicts is kept, and its files show as conflicts to resolve.</li>
+</ul>
+<h2 id="debugging-nodejs-and-typescript">Debugging Node.js and TypeScript</h2>
+<ul>
+<li>Node.js and TypeScript programs are <a href="editor.html#debugging-nodejs-and-typescript">debugged with
+js-debug</a>: give the path to its
+<code>dapDebugServer.js</code> under Debugging in Settings, or put <code>js-debug-adapter</code>
+on the PATH.</li>
+<li>A run configuration whose command is node, npm, npx, pnpm, yarn, tsx or
+ts-node has Debug, with breakpoints, conditions, hit counts, logpoints,
+stepping, threads, variables and watches, and the program's output in its
+terminal. Each Node.js process the program starts is debugged too, and
+breakpoints in TypeScript files follow the source maps.</li>
+<li>The run mark beside a node:test or vitest test has Debug, which debugs that
+test alone.</li>
+<li>Set value, on a variable in the Debug view, sets it in the stopped program:
+press F2 on it or click its pencil, and type the new value. It works in Go
+programs too.</li>
+<li>When a Node.js program stops, the Debug view shows the variables of the
+frame it stopped in, and watches read them there.</li>
+</ul>
+<h2 id="from-review-to-merged">From review to merged</h2>
+<ul>
+<li>The <a href="sessions.html#review-a-branch">merge dialog</a> offers Fast-forward next to
+Merge when the project's branch has not moved since the branch started,
+which takes the branch's commits in as they are, with no merge commit. Its
+History line says which of the two the merge can be.</li>
+<li>Once a branch is merged, its merge card offers Remove worktree..., which
+removes the worktree and its branch after the usual confirmation. Remove
+merged, next to Create worktree on the desktop and the phone, removes every
+merged worktree with no uncommitted work and no session in it, with its
+branch, and names any it could not remove.</li>
+<li>Ask for changes..., on a branch's merge card on the desktop and the phone,
+sends what to change to the session working in that worktree, a helper
+first. Claude gets it at once if it waits at its prompt, or when its turn
+ends.</li>
+<li>Review's tab is named after the worktree's folder, and a session's &quot;What it
+did on its branch&quot; links to it.</li>
+<li>Lockfiles, minified files and other generated files are folded in a branch's
+diff, and no longer push the files after them past what the diff shows. A
+long diff draws only the files in sight.</li>
+<li>In a branch's diff, Ctrl+F7 and Ctrl+Shift+F7 go from change to change and
+Alt+Down and Alt+Up from file to file. Tab stops once per change.</li>
+<li>The same keys work in one file's diff from Changes, where Alt+Down and
+Alt+Up open the next or previous changed file in the same tab.</li>
+<li>Confirm merge, which a session's Merge... opens, has Merge... itself, and
+Ctrl+Enter there opens the merge confirmation. The confirmation can remove
+the worktree and its branch once the merge is done, and each project
+remembers the choice.</li>
+<li>Once a branch is merged from its card, the card offers End session... for
+the sessions still running in that worktree, and Remove worktree..., and
+Merge is no longer its main button.</li>
+</ul>
 <h2 id="sessions">Sessions</h2>
+<ul>
+<li>Pin session to top, in a session's menu or on the phone's session screen,
+lists it first in Sessions and on the phone, on every device and across
+restarts.</li>
+<li>Next session and Previous session go through every open session in the
+Sessions list's order, from a terminal too: Alt+Shift+J and Alt+Shift+K, or
+Cmd+Option+9 and Cmd+Option+8 on a Mac.</li>
+<li>Queue prompt, in a session's header, its menu and Search, takes the next
+instruction while Claude works. Flockdeck types it in once Claude waits at
+its prompt, with or without a window open, and keeps it across restarts. A
+question or permission prompt is never answered with it. On the phone, Queue
+sits next to Send.</li>
+<li>&quot;What it did on its branch&quot; lists the files the session edited, newest
+first, each with Show diff. The phone's Branch page shows the same list, and
+its Show diff opens Review on that file.</li>
+<li>Search conversations, in Sessions' Earlier list and the phone's Resume,
+finds what you or Claude said in the project's conversations, with a few
+lines around each match. A conversation a session holds opens that session;
+the others offer Resume and Fork.</li>
+<li>Export transcript, in a session's menu, and Export on each earlier
+conversation save the conversation as a Markdown file: what you and Claude
+said, turn by turn, and the tools Claude used.</li>
+<li>A session that was not started again says why, on its row and tab and on the
+phone: Claude Code missing or too old, its folder gone, its project closed,
+or a start that failed. One whose conversation Claude no longer had says it
+started fresh.</li>
+<li>When sessions start again, one waiting at a question, such as Claude's
+question about trusting a folder, no longer holds up the others.</li>
+<li>With many sessions, Sessions filters by state and by name, folds each
+project under its heading and lists helpers under the session that started
+them. End finished... ends every finished session at once.</li>
+<li>Sessions that wait or finish together share one notice that names them, and
+one system notification.</li>
+<li>Team counts its helpers by state, and folds a session's ended helpers into
+one row.</li>
+<li>A session working in a worktree of its own has Review its branch and Merge
+its branch... in its menu, in Sessions and on its tab.</li>
+<li>When a session asks to start a helper, the question says how many more
+helpers wait for an answer, and where to stop being asked: Settings, This
+project.</li>
+<li>Next waiting session and Next session say when no session is waiting or
+open, instead of doing nothing.</li>
+<li>A session from a closed project that can't be reopened from Sessions says to
+open its folder from Projects.</li>
+<li>Needs you answers a session's permission prompt in place, with Allow, Deny
+and a reason, as the phone does. A Watch device still has Open.</li>
+<li>Next waiting, in Sessions, shows how many sessions wait, and says why it is
+dimmed when none does.</li>
+<li>Start a team instead keeps the first message you typed for the new session
+as the team's task.</li>
+<li>A screen reader reads Start session's reason for being unavailable with the
+button.</li>
+</ul>
+<h2 id="running-and-testing">Running and testing</h2>
+<ul>
+<li>A <a href="editor.html#run-configurations">run configuration</a> can name an env file in
+the checkout and set its own environment variables, one <code>NAME=value</code> a line.
+The env file is read each time the configuration runs, tests or debugs.
+Watch devices see neither the values nor the commands.</li>
+<li>Run configurations offers Makefile targets and Go programs to add, as it
+does package.json scripts. In a folder of repositories, each repository's
+Makefile is offered.</li>
+<li>History, in the Tests view, lists the latest 20 test runs with how long each
+took, the tests that newly failed and those fixed since the run before, and
+the slowest tests.</li>
+<li>Rerun on save, in the Tests view, runs the latest tests again each time a
+file of the project is saved.</li>
+<li>Completion fetches an item's documentation when you choose it, from language
+servers that send it on request.</li>
+</ul>
+<h2 id="starting-at-sign-in">Starting at sign-in</h2>
+<ul>
+<li>On Windows, turning Flockdeck off in Task Manager's Startup apps turns
+&quot;Start Flockdeck when you sign in&quot; off too, and turning the setting on in
+Flockdeck turns it back on there.</li>
+<li>Reinstalling on Windows keeps Flockdeck starting at sign-in, unless you had
+turned that off.</li>
+<li>On a Mac, a LaunchAgent you installed yourself, such as for a Mac with no
+screen, is left as you wrote it. The setting shows as on, and turning it off
+says how to remove it.</li>
+</ul>
+<h2 id="projects-with-several-repositories">Projects with several repositories</h2>
+<ul>
+<li>A folder of 30 repositories opens in 0.2 s, and search, status and the
+conflict forecast do far less work. Each repository's local history keeps
+its own pace, so ten minutes in such a folder take a quarter of the work
+they did.</li>
+<li>Language servers hear of changed files from Flockdeck's file watcher.
+Looking through a large checkout for changes takes 85 ms instead of 2.5 s.</li>
+<li>Repositories are named as they are on disk, branch labels follow a branch
+switch, and a folder with no repository is looked through less often.</li>
+<li>A file's tab shows a conflict from its own repository's status.</li>
+<li>Opening a folder of many repositories keeps the computer responsive:
+Flockdeck runs only as many git commands at once as the processor has cores,
+and what's on screen goes first.</li>
+</ul>
+<h2 id="editor-and-terminal">Editor and terminal</h2>
+<ul>
+<li>Search ranks files by the letters in their names and the starts of their
+words, and puts the files you opened last first.</li>
+<li>Find in files says how many matches it found in how many files, and keeps
+Match case, Whole word and Regex as you left them. In the Replace in files
+preview, a match's line number opens the file there.</li>
+<li>A long tab strip scrolls with the mouse wheel and lists every tab behind a
+button at its end. A tab can move to the group beside it, and Ctrl+\ splits
+the tab on screen to the right.</li>
+<li>In a terminal, Ctrl+Shift+C and Ctrl+Shift+V copy and paste, and Ctrl with
+the mouse wheel zooms the text. A terminal's colours match the editor's and
+follow the accent colour.</li>
+<li>Resolving a conflicting file opens the next one in its place, and says when
+none are left.</li>
+<li>A merge, rebase or cherry-pick that stopped says how many files still
+conflict, and Resolve next conflict opens the first. Continue waits until
+none is left, and says why.</li>
+<li>The commit message box names the key that commits, and Amend last commit
+says why it is off.</li>
+<li>Compare branches has Swap, which turns the two branches round.</li>
+<li>In one file's diff, Shift and a click on a line's sign picks every line from
+the last one picked. Down and Up go between the lines that can be picked,
+Space picks one, and Shift+Space picks the range.</li>
+<li>After staging, unstaging or reverting a hunk, Flockdeck says what it did and
+how many hunks are left.</li>
+<li>In Compare branches, the second branch's picker takes the focus once the
+first is picked.</li>
+<li>When Continue applies the last commit of a rebase or cherry-pick, the notice
+offers Edit its message, which opens that commit's message with Amend.</li>
+<li>Recent messages has a filter, and Enter in it takes the first message left.</li>
+</ul>
+<h2 id="settings-and-keys">Settings and keys</h2>
+<ul>
+<li>Settings has a This project page with the model for new sessions, Ask before
+a session starts a helper, Format on save and Rerun on save. Rerun on save
+is kept for each project.</li>
+<li>The editor's occurrence keys are Alt+G, Alt+Shift+G and Ctrl+Alt+Shift+G, so
+Alt+J and Alt+Shift+J reach the next waiting session and the next session
+from a file too.</li>
+<li>After an update, a notice offers What's new, the release's notes, once on
+each device. Help and logs and the phone's More have What's new to read them
+again.</li>
+</ul>
+<h2 id="getting-started">Getting started</h2>
+<ul>
+<li>When Claude Code is not installed or not signed in, the first screen, New
+session and the phone's Start say so, with Install Claude Code or Sign in,
+and Check again. Done after signing in checks that it worked.</li>
+<li>An API key counts as signed in: one in the machine's environment, an
+apiKeyHelper in Claude's settings, or a key saved in Settings for a project,
+for that project. Sessions start without asking you to sign in, and
+<code>flockdeck doctor</code> says an API key is set. With keys saved only for some
+projects, it names the projects where sessions start.</li>
+<li>The first screen says what a project is, and Choose folder... is its one
+primary button. Until a project is open, the tool window buttons that need
+one say so.</li>
+<li>A new project's empty editor says what a session gets in that folder: its
+own worktree, a branch of one of several repositories, or the shared folder
+when it is not a repository.</li>
+<li>New session needs only Start: its options are folded under Options, and each
+permission mode says what it does. The phone with no project goes straight
+to opening one.</li>
+<li>Team explains helpers before the first one, and pairing says what a paired
+device can do.</li>
+<li>An empty Sessions list says what a session is and how to start one.</li>
+<li>The window and the phone open faster.</li>
+</ul>
+<h2 id="keyboard-and-screen-readers">Keyboard and screen readers</h2>
+<ul>
+<li>Each tab strip and the tool window bar is one Tab stop, with the arrow keys
+moving along it. Editor groups are named regions, and each view under a
+strip is its tab's panel.</li>
+<li>A floating pane's menu has Move and Resize, so the arrow keys move or size
+it. Shift takes bigger steps, Enter keeps the change and Esc puts it back.</li>
+<li>Screen readers hear notices, the number of sessions waiting, when tests
+start and end, when a shell or run ends, and confirmations such as
+&quot;Copied.&quot;. Tabs and file rows read &quot;unsaved&quot; and &quot;conflict&quot;.</li>
+<li>Menu buttons say whether their menu is open, and buttons in Sessions name
+the conversation they act on.</li>
+<li>Text colours reach WCAG AA contrast on every surface, and the editor's caret
+stops blinking when the system asks for less motion.</li>
+<li>On the phone, a new screen moves the focus to its title and Back returns it,
+cards are read as they arrive, and every control is at least 44 px.</li>
+<li>A view that is still loading shows the same &quot;Loading...&quot; line after a
+moment, and screen readers hear it as a status.</li>
+<li>On a touch screen, the links under a code hint are 44 px tall, as other
+links are.</li>
+</ul>
+<h2 id="settings">Settings</h2>
+<ul>
+<li>Screen reader mode for terminals is each device's own, so a Watch device can
+turn it on too.</li>
+<li>On a Watch device, each page of the host's settings says that only an Owner
+device can change them. Notifications says it is kept on this device.</li>
+<li>General runs from what most people change to what few do, and rows that had
+one value are gone. Switches whose effect is not obvious say what they do.</li>
+<li>Pair a device is in Devices only. Remote and account links to it, and the
+relay moves to the end of that page.</li>
+<li>Search finds the words each page shows.</li>
+</ul>
+<h2 id="phone">Phone</h2>
+<ul>
+<li>With one session's cards answered, Next opens the session that has waited
+longest for an answer.</li>
+<li>What you type to Claude, and a new session's first message, are kept until
+sent, even if the browser reloads the page in the background.</li>
+<li>A page you come back to checks its connection, and one lost while the phone
+slept connects again at once.</li>
+<li>The back gesture closes the open screen instead of leaving the page.</li>
+<li>On the home screen, the icon shows how many sessions are waiting, fills its
+square on iPhone and takes the launcher's shape on Android.</li>
+<li>On its side, the phone gives more of the screen to what you are reading.</li>
+<li>On the remote page, the back gesture returns from a desktop to the list.</li>
+<li>When the relay restarts, the phone connects again within seconds.</li>
+<li>A phone that a desktop turns away says the desktop isn't available right now
+and keeps trying. After two minutes it tries every 30 seconds, and offers to
+forget it too. A desktop that signs in again later gets its phones back by
+itself.</li>
+<li>When the connection drops, the phone keeps the screen it was on, with a band
+above it that says the computer can't be reached and offers Retry. It says
+when the connection is back.</li>
+<li>&quot;Claude is asking. Show the card&quot; sits above the keys, where your thumb is,
+instead of at the top of the terminal.</li>
+<li>Send and Queue say why they are off: nothing typed, or no connection.</li>
+<li>The check boxes in Review are a finger's size from the start.</li>
+<li>Team and What's new have their Back button at the bottom, within reach of
+your thumb.</li>
+<li>A tap on a session row just after the list regroups is ignored, so it can't
+open a session that moved under your finger.</li>
+<li>A first connection that takes more than 10 seconds says what to check and
+offers Retry.</li>
+<li>Review answers sooner over a remote connection: it reads a file's diff again
+only when the file changed.</li>
+<li>The status line says &quot;this network&quot; when the phone reaches the computer over
+your local network.</li>
+<li>With a session's cards answered, Next and Back to sessions come first.</li>
+</ul>
+<h2 id="command-line">Command line</h2>
+<ul>
+<li><code>flockdeck -h</code> groups the commands, and every command answers <code>-h</code> with its
+flags and exit codes. <code>flockdeck remote -h</code> groups its commands into remote
+access, devices and account.</li>
+<li>A mistake in a command says what was wrong and where its help is, and exits
+2. Errors say what went wrong, then what to do.</li>
+<li>The remote commands use the app's words: Owner and Watch, desktop, revoke a
+device, remove a desktop and delete the account.</li>
+</ul>
+<h2 id="names-devices-and-pairing">Names, devices and pairing</h2>
+<ul>
+<li>Search lists every tool window that has a key, Go to symbol and Interrupt.
+Settings in Search use the words their pages show.</li>
+<li>Roles read Owner and Watch throughout: Make Owner and Make Watch, in
+Settings, Devices, change a device's role.</li>
+<li>A phone or browser removed from a desktop can pair with it again by an
+emailed link.</li>
+<li>When a desktop has as many devices as it can hold, pairing by email says so,
+and says to remove one in Settings, Devices, then ask for a new link.</li>
+<li>A pairing link or QR code shown before the relay restarts still works after
+it.</li>
+<li>A desktop the relay stops accepting signs in to the relay again by itself,
+and its phones and browsers reconnect without pairing again. When the relay
+needs you to confirm your email, the desktop says Sign in again, and its
+button takes you to that step.</li>
+<li>A Watch device no longer sees the session menu's Owner items, the Tests
+view's Rerun, Stop and History, Queue, Send, a helper notice's Review or run
+configuration offers.</li>
+<li>F7, F8, F9 and Shift+F8 leave a focused terminal alone, and the keyboard
+shortcuts list shows them and F6.</li>
+<li>One wording throughout: labels say folder, and Working tree vs is
+Uncommitted changes vs. A control ends in ... only when a confirmation or
+more input follows. Delete is for what Flockdeck stores, such as templates,
+bookmarks, roles and run configurations, and Remove is for worktrees,
+desktops and API keys. Host messages read as sentences, and the phone says
+the desktop.</li>
+<li>A file's tab, the editor, the file tree and a row of Changes offer the same
+file items.</li>
+<li>Flockdeck doesn't run git in a folder whose .git file points to a network
+location, and says so.</li>
+<li>Skip commit, during a rebase, cherry-pick or revert, asks with a red button,
+as other confirmations that drop changes do.</li>
+</ul>
+<h2 id="v1013">v1.0.13</h2>
+<p>This release fixes sessions coming back after a restart, starting at sign-in
+and pairing by email in v1.0.12. Update from v1.0.12 as usual.</p>
+<h3 id="sessions-1">Sessions</h3>
 <ul>
 <li><a href="sessions.html#follow-your-sessions">Sessions come back</a> once Claude Code can
 run again. If Claude Code is missing, being updated or slow to start when
@@ -105,7 +573,7 @@ out or update, comes back the next time.</li>
 Claude's question about trusting a folder, gets that prompt when it starts
 again. The session that started it hears back as it should.</li>
 </ul>
-<h2 id="starting-at-sign-in">Starting at sign-in</h2>
+<h3 id="starting-at-sign-in-1">Starting at sign-in</h3>
 <ul>
 <li>Flockdeck <a href="first-run.html#start-at-sign-in">starts at sign-in</a> from wherever it
 now is. If you move or rename its folder, the next start updates what runs
@@ -118,7 +586,7 @@ leaves it off.</li>
 <li>Only installed releases add themselves to what starts at sign-in. A build
 made from the source code leaves that choice to the release you install.</li>
 </ul>
-<h2 id="pairing">Pairing</h2>
+<h3 id="pairing">Pairing</h3>
 <ul>
 <li>Ask for another <a href="pairing.html#pairing-by-email">email link</a> and every link you
 asked for on that phone or browser still works. Open whichever arrives
@@ -137,7 +605,7 @@ Pair a phone by scanning a QR code or by an emailed link, and open your first
 project from a folder dialog. Everything over the relay is faster, and the
 terminal, the editor and Settings gain links, Go to line, pinned tabs and a
 search. Update from v1.0.11 as usual.</p>
-<h3 id="projects-with-several-repositories">Projects with several repositories</h3>
+<h3 id="projects-with-several-repositories-1">Projects with several repositories</h3>
 <ul>
 <li>A <a href="review.html#projects-with-several-repositories">project folder can hold several git
 repositories</a>, such as a
@@ -190,7 +658,7 @@ Settings, puts the panes back.</li>
 <li>Search as a pane stays open after a result is picked and keeps its query.
 Ctrl+P and Shift twice still open it as a popup.</li>
 </ul>
-<h3 id="getting-started">Getting started</h3>
+<h3 id="getting-started-1">Getting started</h3>
 <ul>
 <li><a href="first-run.html#try-it">Choose folder...</a>, beside the folder path, picks a
 project folder instead of typing it. The desktop app opens the system's
@@ -283,7 +751,7 @@ and the notice says which.</li>
 <code>[0-9]</code> and <code>[!0-9]</code>.</li>
 <li>Settings opens with Ctrl+, (Cmd+, on a Mac).</li>
 </ul>
-<h3 id="running-and-testing">Running and testing</h3>
+<h3 id="running-and-testing-1">Running and testing</h3>
 <ul>
 <li>The <a href="editor.html#running-tests">test runner</a> runs pytest. A pytest or <code>python -m pytest</code> configuration lists its tests by file, class and test, with each
 failure's output, and Rerun and Rerun failed run tests by their node ids.</li>
@@ -400,6 +868,7 @@ the roles load.</li>
 <p>The full list is in
 <a href="https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md">the changes file</a>.</p>
 
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/troubleshooting.html"><span class="eyebrow">Previous</span> Troubleshooting</a>
       
