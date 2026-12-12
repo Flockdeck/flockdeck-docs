@@ -13,7 +13,7 @@ settings under each section. Enter opens the first.
 | General | Whether Flockdeck starts when you sign in, a check of the host's computer, accent colour, shortcuts, the editor's fold markers, format on save for the project, terminal font size, scrollback, cursor and screen reader mode, how long [local history](editor.md#local-history) keeps versions and how much space it takes, and the [TODO](editor.md#todo) words. |
 | Live templates | Your [live templates](editor.md#live-templates), and the editor's own. |
 | Claude and API keys | The model for each project, whether to ask before a session starts a helper, the Claude Code sign-in and update, and API keys. |
-| Notifications | Notices in the page and from the browser, or in the desktop app from the system, when a session waits or finishes its turn, and push to paired devices. "Notifications" in the status bar also lists the last 30 notices the window showed. |
+| Notifications | Notices in the page and from the browser, or in the desktop app from the system, when a session waits or finishes its turn or a helper finishes, and push to paired devices. "Notifications" in the status bar also lists the last 30 notices the window showed. |
 | Remote and account | Remote access, the relay, an optional join code or invite, a join code for another desktop, pairing, your relay account and billing, the [desktops on the account](pairing.md#desktops-on-your-account), and [deleting the account](pairing.md#deleting-the-account). |
 | Devices | Paired devices and their roles. |
 | Audit log | Changes to paired devices, and who made them. |
