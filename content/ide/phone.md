@@ -21,7 +21,9 @@ worktree's review. For a session in a worktree of its own, the Branch screen
 also has the branch's merge card, with Merge and Ask for changes. Show diff,
 beside a file it edited, opens Review with that file's diff. A session's
 screen has Rename..., Pin to top and End session.... Back at the top, or the
-phone's back gesture or button, closes the screen that is open.
+phone's back gesture or button, closes the screen that is open. On the
+remote page it also returns from a desktop, or a pairing, to the list of
+desktops.
 
 A session that is asking opens on its cards. Once you have answered them,
 Next opens the session that has waited longest for an answer, so several

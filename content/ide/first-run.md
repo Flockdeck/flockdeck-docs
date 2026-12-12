@@ -249,7 +249,7 @@ It refuses an address other machines could reach.
    named `<project>-<branch>`. Work in it (start a session there, or make your
    own commits), then click Review on its row. The left column shows "Merge
    into main" with a Merge... button, and a "Confirm merge" pane shows the
-   commit count, files and checks. Merge... opens a dialog with the exact
+   commit count and files, with the same card and its checks. Merge... opens a dialog with the exact
    commit and the commit it goes into; Merge does it. If main has uncommitted
    changes the card says "Blocked: main has uncommitted changes" until you
    commit or revert them. After a merge the card says "Merged as <commit>" and,

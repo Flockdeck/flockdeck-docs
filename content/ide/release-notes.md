@@ -127,6 +127,12 @@ from v1.0.13 as usual.
   ends.
 - Review's tab is named after the worktree's folder, and a session's "What it
   did on its branch" links to it.
+- Lockfiles, minified files and other generated files are folded in a
+  branch's diff, and no longer push the files after them past what the diff
+  shows. A long diff draws only the files in sight.
+- In a branch's diff, Ctrl+F7 and Ctrl+Shift+F7 go from change to change and
+  Alt+Down and Alt+Up from file to file. Tab stops once per change.
+- Confirm merge, which a session's Merge... opens, has Merge... itself.
 
 ## Sessions
 
@@ -238,6 +244,7 @@ from v1.0.13 as usual.
 - On the home screen, the icon shows how many sessions are waiting, fills its
   square on iPhone and takes the launcher's shape on Android.
 - On its side, the phone gives more of the screen to what you are reading.
+- On the remote page, the back gesture returns from a desktop to the list.
 
 ## Command line
 

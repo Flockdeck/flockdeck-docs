@@ -513,6 +513,25 @@ than the window reads at once, about 256 KB, the files past that point show
 branch it merges into has it beside the worktree's copy. On the phone it opens
 in one column, as Compare with branch... does there.
 
+Files that programs write are folded: lockfiles such as package-lock.json,
+go.sum or Cargo.lock, minified `.min.js` and `.min.css` files, source maps and
+generated protocol buffer code. Each shows its counts and "Generated file, not
+shown." with Open it in Compare, and its lines do not count towards the
+256 KB, so the files after it show their changes.
+
+Confirm merge, beside the diff, says how many commits and files the merge
+takes, and has the branch's merge card with Merge..., Ask for changes and,
+once merged, Remove worktree. A session's Merge... opens it too.
+
+### Keys in the diff
+
+Ctrl+F7 and Ctrl+Shift+F7 (Cmd+F7 and Cmd+Shift+F7 on a Mac) go to the next
+and previous change, as in the conflict editor, and Alt+Down and Alt+Up go to
+the next and previous file. Tab stops once at each change, on its first line
+number; Down and Up move from line to line, and Enter on a line number starts
+a comment there, as a click does. The keyboard shortcuts list, F1, has these
+keys.
+
 Under the branch's commits, "Not committed yet" shows the agent's changes to
 tracked files that it has not committed, against the branch's last commit.
 They show for reading only: they may change at any moment, so they cannot be
