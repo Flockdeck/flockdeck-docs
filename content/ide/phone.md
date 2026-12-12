@@ -43,7 +43,9 @@ While sessions have helpers, Team sits above the list, with how many helpers
 there are and how many have finished. Its Back button is at the bottom, within
 reach of your thumb. It lists each project's sessions that
 started helpers, with their helpers under them, each with what it is doing
-and how many files it has edited. Each helper waiting for an answer is listed
+and how many files it has edited. A helper more than two levels down is
+indented no further, and says which session started it, as "started by
+api". Each helper waiting for an answer is listed
 with Start helper and Refuse, and with two or more, Start all and Refuse all.
 Tap one for Open session, Branch and merge,
 which opens its Branch screen, and the answers its helpers returned. A
@@ -75,7 +77,9 @@ worktree to make one, Prune drops git's record of worktrees whose folders
 are gone, and Remove merged removes every merged worktree nothing keeps,
 with its branch.
 
-Each worktree with commits to merge has a merge card on Review. Show the diff,
+Each worktree with commits to merge has a merge card on Review, and the top
+of Review says how many, such as "2 branches to merge": tap it to go to the
+merge cards. Show the diff,
 under it, opens the branch's diff as the computer has it: mark files viewed,
 comment on lines, and undo a change, as described in
 [reviewing an agent's branch](review.md#review-an-agents-branch). A file too
@@ -96,7 +100,8 @@ is still committed: write the message and press Commit. "Compare branches...",
 under the branch name, lists the commits each of two branches has that the
 other does not, and Back to Review returns.
 
-A new session's first message, on Start, is kept on the phone until the
+Start session stays at the bottom of the screen while the form scrolls, so it
+is in reach with the keyboard up. A new session's first message, on Start, is kept on the phone until the
 session starts, as is what you type to Claude under a terminal until it is
 sent. Both are still there if the browser reloads the page while you are in
 another app.
@@ -127,7 +132,12 @@ restore a version.
 When the host runs on Windows with Claude Code 2.1.336 or later, you can answer
 Claude's permission requests and questions from the phone. Answer within 10
 minutes. After that the card says "Timed out", and you answer in the session's
-terminal.
+terminal. A card with one question, where one choice is the answer, has "Or
+your own answer" under its choices, with Send answer: what you type goes to
+Claude as typed, as Other does in the terminal. A question with no choices
+has "Your answer" instead. To answer several questions, or pick several
+choices, use the terminal. A Watch device sees the cards but cannot answer
+them.
 
 ## The terminal
 
