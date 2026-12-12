@@ -7,6 +7,12 @@ would leave the computer short of memory, and the [phone](phone.md) offers
 notifications, shows how long each session has waited and takes a typed
 answer on a question card. It is a normal update from v1.0.14.
 
+## Security
+
+- A Watch device comparing files reads only files inside the project, not
+  the rest of its repository. A file outside the project that a language
+  server points to is not opened from a network share.
+
 ## Team and helpers
 
 - Team lists each helper waiting for an answer with Start helper and Refuse,
