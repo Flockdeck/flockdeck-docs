@@ -138,10 +138,10 @@ email address.
 Then, in Settings, **Devices**, press **Pair a device**. Scan the QR code with
 your phone's camera, or open the link it shows there, and name the phone. The
 phone shows a 40-digit safety code, and the dialog on the computer moves on to
-it: check that every digit matches before you confirm. The phone's row in
-Settings, **Devices**, shows its role: Owner can type, change files and
-commit, and Watch can look. **Make Owner...** and **Make Watch...** change
-it.
+it: check that every digit matches before you confirm. The phone joins as
+Watch, which can look; to type, change files and commit from it, choose
+**Make Owner...** on its row in Settings, **Devices**. **Make Watch...**
+changes it back.
 
 On the phone, Sessions lists what needs you, and a permission prompt comes as
 a card with **Allow** and **Deny**. A phone can also pair without the
@@ -159,4 +159,5 @@ warning. **Check this computer**, in Settings, **Help and logs**, shows the
 same report, and that page also opens the host's log.
 
 [Troubleshooting](troubleshooting.md) lists common messages and what to do
-about each.
+about each, and [common questions](troubleshooting.md#common-questions)
+answers what new users ask most.

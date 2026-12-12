@@ -15,7 +15,8 @@ for a join code or an invite, enter it there, or set `FLOCKDECK_REMOTE_JOIN` or
    name the device. It shows a 40 digit safety code.
 3. At the computer, check the code. The Settings dialog moves on to it by
    itself once the device has opened the link; from a terminal, run
-   `flockdeck remote verify`. Answer yes only if every digit matches.
+   `flockdeck remote verify`. Answer yes only if every digit matches. The
+   device joins as Watch; make it an Owner to act from it.
 
 While remote access is on, Settings also shows the remote page's address as
 a QR code, "Scan to open on your phone", and `flockdeck remote status` prints

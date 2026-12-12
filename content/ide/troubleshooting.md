@@ -54,3 +54,53 @@ it.
 | "Update failed" | Nothing was changed. Press "Check now" and try again. |
 | "this folder's .git file points to a network location, so Flockdeck does not run git here" | Flockdeck doesn't run git in a folder whose .git file points to a network location. Work in a checkout whose repository is on this computer. |
 | "Claude Code was not found on PATH" | Install Claude Code, or add its directory to the PATH of whatever starts the host, then restart the host. The host reads PATH once, when it starts. |
+
+## Common questions
+
+**What do I need?** git, and Claude Code 2.1.269 or later on your PATH,
+signed in. Flockdeck doesn't install Claude Code. See
+[what you need](first-run.md#what-you-need).
+
+**Do I need an API key?** No. Claude Code uses the sign-in it already has.
+To use a key instead, save one in Settings, "Claude and API keys". See
+[signing in](first-run.md#signing-in).
+
+**Where do a session's changes go?** Into a branch of its own, in a worktree
+folder beside the project, unless you chose the project folder when you
+started it. Nothing reaches the project's branch until you merge. See
+[worktrees](sessions.md#worktrees).
+
+**How do I know a session needs me?** Its state says waiting, the status bar
+counts the sessions waiting, and Alt+J (Cmd+Option+] on a Mac) goes to the
+next one. Needs you, in Search, lists them with Allow and Deny. See
+[follow your sessions](sessions.md#follow-your-sessions).
+
+**Can a session start other sessions?** Yes, when its role can start
+helpers, as manager can. Flockdeck asks you first, with Start helper and
+Refuse. See [roles and helpers](sessions.md#roles-and-helpers).
+
+**Two branches changed the same file. What now?** The merge card says so
+before you merge. Rebase the branch onto the project's branch from its row
+in Worktrees, or merge and resolve each file in the merge editor. Abort merge
+puts the project's branch back. See
+[when git stops for conflicts](review.md#when-git-stops-for-conflicts).
+
+**Do sessions keep running when I close the window?** Yes. The desktop app
+stays in the tray, and the host and its sessions keep running. Quitting ends
+their current turns, and the next start resumes each conversation. See
+[stop](first-run.md#stop).
+
+**Why can't my phone change anything?** A newly paired device joins as
+Watch, which can look. Make it an Owner with Make Owner... on its row in
+Settings, "Devices". A device paired by email needs its safety code compared
+at the computer first. See [pairing and roles](pairing.md).
+
+**Does my code leave my computer?** Flockdeck runs on your computer and
+doesn't collect your code. Claude Code talks to its provider as it does in a
+terminal. Traffic to a paired phone is encrypted end to end, so the relay
+can't read it. See [security and encryption](security.md).
+
+**Is Flockdeck free?** The app is. Flockdeck Remote, for reaching it from
+your phone through the shared relay, has a free trial and then a
+subscription: press Billing in Settings, "Remote and account". See
+[subscribe](first-run.md#subscribe).
