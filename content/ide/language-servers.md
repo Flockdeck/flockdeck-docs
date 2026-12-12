@@ -59,7 +59,7 @@ already on it is found the next time you open a file.
 
 A server starts when a file of its language is first opened, one for each
 checkout, and stops after 10 minutes with no use. At most four run at once. A
-server that stops working shows "<server> stopped. Restart" in the status bar;
+server that stops working shows "*server* stopped. Restart" in the status bar;
 click it to start the server again.
 
 A Watch device starts no server.

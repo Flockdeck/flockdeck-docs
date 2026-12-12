@@ -152,6 +152,8 @@ from its merge card. Update from v1.0.13 as usual.
   long diff draws only the files in sight.
 - In a branch's diff, Ctrl+F7 and Ctrl+Shift+F7 go from change to change and
   Alt+Down and Alt+Up from file to file. Tab stops once per change.
+- The same keys work in one file's diff from Changes, where Alt+Down and
+  Alt+Up open the next or previous changed file in the same tab.
 - Confirm merge, which a session's Merge... opens, has Merge... itself, and
   Ctrl+Enter there opens the merge confirmation. The confirmation can remove
   the worktree and its branch once the merge is done, and each project
@@ -270,6 +272,14 @@ from its merge card. Update from v1.0.13 as usual.
 - In a terminal, Ctrl+Shift+C and Ctrl+Shift+V copy and paste, and Ctrl with
   the mouse wheel zooms the text. A terminal's colours match the editor's and
   follow the accent colour.
+- Resolving a conflicting file opens the next one in its place, and says when
+  none are left.
+- A merge, rebase or cherry-pick that stopped says how many files still
+  conflict, and Resolve next conflict opens the first. Continue waits until
+  none is left, and says why.
+- The commit message box names the key that commits, and Amend last commit
+  says why it is off.
+- Compare branches has Swap, which turns the two branches round.
 
 ## Settings and keys
 

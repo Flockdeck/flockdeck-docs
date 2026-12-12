@@ -212,14 +212,14 @@ Overlap names files changed in more than one worktree, and sessions sharing a
 folder, and says which of those git predicts will conflict.
 
 State also says how many commits a worktree's branch is behind the project's
-branch. At 20 or more it is marked stale. "Rebase onto <branch>...", in the
+branch. At 20 or more it is marked stale. "Rebase onto *branch*...", in the
 row's menu, replays the branch on top of the project's branch. It is refused
 while the worktree has uncommitted changes, and asks a second time when a
 session is running there, since its files change under the session. A rebase
 that stops on conflicts leaves them in the worktree's Changes.
 
 Merge gives each branch's place in the merge order: "merges cleanly now",
-"conflicts with <branch>: rebase it first", or that it merges cleanly but the
+"conflicts with *branch*: rebase it first", or that it merges cleanly but the
 named branches would need a rebase once it lands, with their files. Above the
 table, "Can land first, breaking no other branch" names the branches to merge
 first.

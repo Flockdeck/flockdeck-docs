@@ -114,6 +114,8 @@ These keys work while the editor has the focus, and cannot be changed.
 | Edit the line's breakpoint: condition, hit count or log message | Ctrl+Shift+F8 | Cmd+Shift+F8 |
 | Run or debug the test the caret is in | Ctrl+Shift+F10 or Ctrl+Shift+F9 | Ctrl+Shift+R or Ctrl+Shift+D |
 | Next or previous conflict, in the merge editor | Ctrl+F7 or Ctrl+Shift+F7 | Cmd+F7 or Cmd+Shift+F7 |
+| Next or previous change, in a diff | Ctrl+F7 or Ctrl+Shift+F7 | Cmd+F7 or Cmd+Shift+F7 |
+| Next or previous changed file, in a diff | Alt+Down or Alt+Up | Option+Down or Option+Up |
 
 In a browser tab on Windows and Linux, the browser keeps Ctrl+Shift+J for its
 console, so Join lines is in the editor's right-click menu instead. The
@@ -132,8 +134,9 @@ terminal, which keeps those keys for its program. [Debugging
 Go](editor.md#debugging-go) and [Debugging Node.js and
 TypeScript](editor.md#debugging-nodejs-and-typescript) have more.
 
-In a branch's diff, Ctrl+F7 and Ctrl+Shift+F7 (Cmd on a Mac) go to the next
-and previous change, and Alt+Down and Alt+Up to the next and previous file.
+In a diff, a branch's or one file's from Changes, Ctrl+F7 and Ctrl+Shift+F7
+(Cmd on a Mac) go to the next and previous change, and Alt+Down and Alt+Up
+(Option on a Mac) to the next and previous file.
 [Keys in the diff](review.md#keys-in-the-diff) has the rest.
 
 ## Menus

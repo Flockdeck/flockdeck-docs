@@ -3,7 +3,7 @@
 Settings is the top one of the icons at the bottom left, above Problems, TODO,
 Bookmarks, Tests, Debug, Search and the terminal. Ctrl+, (Cmd+, on a Mac) opens it too. Changes save at once. Most settings
 are the host's, the same on every device. On a Watch device those pages
-start with "You can see these settings for <computer>. Only an Owner device
+start with "You can see these settings for *computer*. Only an Owner device
 can change them." Notifications, and screen reader mode in General, are each
 device's own, and a Watch device changes them too.
 

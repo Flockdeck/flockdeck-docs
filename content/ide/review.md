@@ -107,8 +107,8 @@ copy. Files not yet in git are not listed.
 "Compare branches...", under the commit box, opens a tab with two branch
 picks, the branch checked out already picked in the first. It lists the
 commits in the second branch that the first does not have, and those in the
-first that the second does not have, newest first. Click a commit to open
-it. "Compare with" in [Branches](#branches) opens the same tab for the
+first that the second does not have, newest first. Swap turns the two
+branches round. Click a commit to open it. "Compare with" in [Branches](#branches) opens the same tab for the
 branch you picked. On the [phone](phone.md), "Compare branches..." is under
 the branch name in Review. A Watch device can compare branches too.
 
@@ -248,7 +248,8 @@ Apply saves the result and marks the file resolved. It cannot be pressed
 while a conflict marker is left. "Take yours whole..." and "Take theirs
 whole..." resolve the file with one side as it was before; the other side's
 changes to the file are dropped, including those git merged without a
-conflict.
+conflict. Once a file is resolved, the next conflicting file opens in its
+place, and with none left Flockdeck says so.
 
 A file that has no text to merge shows buttons in place of the panes. That is
 a file one side deleted and the other changed, a file that is not text or is
@@ -269,12 +270,13 @@ stopped at, with its subject. For a rebase it gives the step, such as
 "commit 2 of 5"; for a cherry-pick or revert of several commits, how many are
 left to apply.
 
-Resolve each file, then:
+The card also says how many files still conflict, and Resolve next conflict
+opens the first of them. Resolve each file, then:
 
 - for a merge, commit as usual: every staged file goes into the commit;
 - for a rebase, a cherry-pick or a revert, press Continue on the card. With
   more commits to go, git goes on with them and may stop again at a later
-  one. A cherry-pick or revert of one commit can also be committed as usual.
+  one. Continue waits until no file conflicts, and says why. A cherry-pick or revert of one commit can also be committed as usual.
 
 "Skip commit", on the card of a rebase, cherry-pick or revert, asks first,
 then leaves out the commit git stopped at, with its changes, and goes on with
@@ -495,7 +497,8 @@ changes. If the last commit is already on a remote branch, the box says which:
 the amended commit is a new one, so a plain push is refused there, and the
 Push dialog offers to replace it with a force push with lease. If another
 commit lands first, the amend is refused, so the wrong commit is never
-replaced.
+replaced. While amending is not possible, such as during a merge or before
+the first commit, "Amend last commit" is off and says why.
 
 "Recent messages" lists the last 20 messages committed in the project, by
 their first line. Pick one to put it back in the box.
@@ -537,6 +540,11 @@ the next and previous file. Tab stops once at each change, on its first line
 number; Down and Up move from line to line, and Enter on a line number starts
 a comment there, as a click does. The keyboard shortcuts list, F1, has these
 keys.
+
+The change and file keys work in one file's diff from Changes too: Alt+Down
+and Alt+Up (Option+Down and Option+Up on a Mac) open the next or previous
+changed file in the same tab, and a conflicting file opens in the conflict
+editor.
 
 Under the branch's commits, "Not committed yet" shows the agent's changes to
 tracked files that it has not committed, against the branch's last commit.

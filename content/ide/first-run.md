@@ -255,7 +255,7 @@ It refuses an address other machines could reach.
    fast-forward. "Remove the worktree and its branch after merging", in the
    same dialog, is off at first. If main has uncommitted changes the card
    says "Blocked: main has uncommitted changes" until you commit or revert
-   them. After a merge the card says "Merged as <commit>", and Remove
+   them. After a merge the card says "Merged as *commit*", and Remove
    worktree... removes the merged worktree. A commit made outside the IDE, in any of the project's
    folders, shows in Worktrees within a few seconds: a merged branch with a new
    commit says "clean" again, not "merged".
@@ -412,7 +412,7 @@ removed the next time the app starts.
 Settings, Updates, "Quit Flockdeck", then Quit. The dialog says how many
 sessions are busy; their current turns are lost. The sessions running then
 start again, each in its conversation, the next time Flockdeck starts. The
-host exits and the page shows a "Lost connection to <computer>" box. To use
+host exits and the page shows a "Lost connection to *computer*" box. To use
 Flockdeck again, run `flockdeck serve` and open the address it prints. A new
 host has a new token, so the old tab asks for that address. In the desktop
 app, open Flockdeck again, which starts the host. With the host quit, closing
@@ -480,14 +480,14 @@ If `claude` is not on the PATH the host started with, New session shows
 "Claude did not start: Claude Code was not found on PATH. Install it from
 https://code.claude.com/docs/en/setup, then restart Flockdeck.", with links
 to install and sign in. The first screen says "Claude Code isn't installed on
-<computer>" before you get that far. Install Claude Code, check `claude --version` in a new
+*computer*" before you get that far. Install Claude Code, check `claude --version` in a new
 window, and start the host from a window where that works. The host reads PATH
 once, when it starts.
 
 ### Signing in
 
 When Claude Code is not signed in, the first screen and New session say
-"Claude Code isn't signed in on <computer>" with Sign in, which opens a terminal that runs
+"Claude Code isn't signed in on *computer*" with Sign in, which opens a terminal that runs
 `claude auth login`, with the steps beside it. Sign in to Claude in the F1
 list does the same. Open the address it prints, sign in, and paste the code
 into the terminal. Done checks the sign-in, and keeps the steps open until
