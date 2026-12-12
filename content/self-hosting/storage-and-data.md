@@ -27,6 +27,13 @@ The relay deletes an account, with its desktops and codes, in two ways:
 - You, with `flockdeck-relay account delete`, described in [Admin and
   invites](admin-and-invites.html#deleting-accounts).
 
+Its owner can also delete it from a desktop on it. On a relay with
+`-require-verified-registration`, every deletion, whichever way it happens,
+is followed by one email to the account's address: why it was deleted, the
+names of the desktops that went with it, and that turning remote access on
+makes a new account. It has no links, it goes out once the deletion has
+committed, and the relay keeps no copy of the address afterwards.
+
 A desktop that registered and never connected is removed after 7 days, and only
 the desktop. A desktop that has connected is never removed for being quiet.
 
@@ -101,11 +108,14 @@ how many it revoked:
 revoked 52 desktop tokens: each desktop signs in again when remote access is turned on there
 ```
 
-Accounts, plans and email addresses stay. Each desktop shows that the relay
-refused it until its owner turns remote access off and on in Settings >
-Remote and account and confirms their email address; it is then back on the
-same account. Its paired phones and browsers reconnect by themselves once it
-is back, without pairing again.
+Accounts, plans and email addresses stay. A desktop on Flockdeck v1.0.14 or
+later signs in again by itself when the relay refuses its token. On a relay
+with `-require-verified-registration` it shows "Sign in again to reach
+*name* from your devices", with a Sign in again button that opens the email
+step in Settings; once its owner confirms the address, it is back on the same
+account. Its paired phones and browsers keep retrying, every 30 seconds after
+the first two minutes, and reconnect by themselves once it is back, without
+pairing again.
 
 Restore with `-keep-desktop-tokens` to keep the tokens, and every desktop
 reconnects by itself:

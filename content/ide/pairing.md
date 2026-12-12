@@ -132,7 +132,9 @@ Delete account, at the foot of Settings, "Remote and account", deletes the
 relay account with every desktop on it, this one included. Remote access
 turns off on each of them, and no device can reach them through the relay until
 they join an account again. Paired devices are kept. To confirm, type `delete`
-in the dialog. This cannot be undone.
+in the dialog. This cannot be undone. Afterwards the account's email address
+gets one email saying the account was deleted, with the names of the desktops
+that went with it. Turning remote access on again makes a new account.
 
 From the command line:
 
