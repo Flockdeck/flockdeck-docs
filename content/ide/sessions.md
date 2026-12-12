@@ -39,6 +39,15 @@ state:
 | finished | Claude ended its turn. |
 | exited | The process has stopped. |
 
+Sessions lists them by project, with a helper a step in under the session
+that started it. A project's heading says how many sessions it has and how
+many wait; click it to fold them, and the window keeps it folded. With five
+or more sessions, All, Waiting, Working and Finished show those in each
+state, with their counts, and the field below filters by name, folder or
+state. Finished lists sessions whose turn ended and those that exited. End
+finished... ends every finished session the list shows, after one
+confirmation that names them; each conversation can be resumed from Earlier.
+
 The status bar counts the sessions waiting, and Alt+J and Alt+K (Cmd+Option+]
 and Cmd+Option+[ on a Mac) go to the next and previous one that needs you.
 Alt+Shift+J and Alt+Shift+K (Cmd+Option+9 and Cmd+Option+8 on a Mac) go to
@@ -48,6 +57,9 @@ Under Notifications in Settings you can have the browser tell you when a
 session waits or finishes. The desktop app does this with the system's
 notifications, also with its window closed, and its tray icon lists the
 sessions that need you (see [The desktop app](first-run.md#the-desktop-app)).
+Sessions that wait or finish within a few seconds of each other share one
+notice, such as "3 sessions have finished: api, web and docs", which opens
+the first of them, and one system notification.
 
 Interrupt, in a session's header, sends Esc to Claude, which stops its
 turn.
@@ -157,6 +169,10 @@ for the helper's folder. "When a helper finishes", under Notifications in
 Settings, turns these notices off.
 
 The Team page shows who started whom, and each finished helper's answer.
+Its first line counts the helpers waiting, working and finished. Under each
+session, three or more helpers that have ended fold into one row, such as
+"4 ended helpers"; click it to show them, and "Fold 4 ended helpers" to fold
+them again.
 Each session in it says what it is doing, with the tool it is using, and how
 many files it has edited, such as "worker, working: Edit, 3 files edited".
 A helper with a worktree of its own has Review branch next to Open session,

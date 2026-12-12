@@ -153,6 +153,14 @@ from v1.0.13 as usual.
 
 ## Sessions
 
+- With many sessions, [Sessions](sessions.md#follow-your-sessions) filters by
+  state and by name, folds each project under its heading and lists helpers
+  under the session that started them. End finished... ends every finished
+  session at once.
+- Sessions that wait or finish together share one notice that names them,
+  and one system notification.
+- Team counts its helpers by state, and folds a session's ended helpers into
+  one row.
 - Pin session to top, in a session's menu, lists it first in Sessions and on
   the phone, on every device and across restarts.
 - Next session and Previous session go through every open session in the
