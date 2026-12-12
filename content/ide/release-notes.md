@@ -55,6 +55,9 @@ answer on a question card. It is a normal update from v1.0.14.
   is low", turns it off.
 - On a computer short of memory, a git command that could not start is tried
   once more a moment later, so a listing or a status is complete.
+- A window that has shown many sessions over a long day uses far less memory.
+  The terminals shown most recently keep their scrollback, and one shown
+  before them opens again with its recent output.
 
 ## Phone
 
