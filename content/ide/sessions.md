@@ -98,6 +98,11 @@ the conflict forecast" in the row's menu, opens Worktrees, and the status bar
 counts the predicted conflicts. The forecast is read again after a git change,
 and at most every 10 seconds while files change.
 
+When two worktrees become predicted to conflict, a notice says so straight
+away, with the branches and the files, while the sessions in them can still
+change course. Worktrees, on the notice, opens the merge order. Each pair is
+told once.
+
 ## Roles and helpers
 
 A role is a name, a model, a briefing given to each session that has the role,
@@ -123,6 +128,13 @@ A session whose role can start helpers gets three tools from Flockdeck:
 
 When a helper finishes, its final answer goes back to the session that
 started it. There is no other messaging between sessions.
+
+A helper finishing is also told to you, in the window and by the browser's
+notification where that is on, even if "Also when a session finishes its
+turn" is off. A helper with a worktree of its own has Review on the notice,
+which opens its branch's diff and merge card; on the phone it opens Review
+for the helper's folder. "When a helper finishes", under Notifications in
+Settings, turns these notices off.
 
 The Team page shows who started whom, and each finished helper's answer. To
 hand a larger piece of work to a manager, describe it under "Start a team" and
@@ -176,6 +188,12 @@ table and press Create worktree, or Enter. Each row has:
 When a worktree's folder has been deleted by hand, "Prune N stale", under the
 table, drops git's record of it.
 
+"Remove N merged...", under the table, removes every worktree whose branch is
+merged and that has no uncommitted work and no session running in it,
+together with its branch. The dialog lists them and any ignored files that go
+with them, and the notice afterwards names any worktree that could not be
+removed, and why.
+
 ## Review a branch
 
 Review on a worktree's row opens its branch: the commits the project's branch
@@ -195,4 +213,17 @@ what each branch has there. It runs the project's own checks once you have
 allowed them, and counts those that passed, failed, are running and have not
 run. Merge... shows the exact
 commit and the commit it goes into before anything is merged.
+
+The History line of that dialog says whether the project's branch has moved
+since the branch started. If it has not, Fast-forward sits next to Merge: it
+moves the project's branch to the branch's last commit, so the history stays
+a line with no merge commit. Merge always adds a merge commit. Once the
+branch is merged, the card offers Remove worktree, which removes the
+worktree and its branch after the usual confirmation.
+
+Ask for changes..., on the merge card, sends what to change to the session
+working in that worktree, a helper before any other. It is queued as Queue
+prompt queues a prompt: Claude gets it at once if it waits at its prompt, or
+when its turn ends, and a prompt already queued stays ahead of it. A worktree
+whose session has ended says to resume the session first.
 [First run](first-run.md#try-it) walks through one merge.
