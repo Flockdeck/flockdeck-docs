@@ -22,6 +22,8 @@ keys.
 | Show or hide terminal | Alt+0 | Cmd+Option+0 |
 | Next session that needs you | Alt+J | Cmd+Option+] |
 | Previous session that needs you | Alt+K | Cmd+Option+[ |
+| Next session | Alt+Shift+J | Cmd+Option+9 |
+| Previous session | Alt+Shift+K | Cmd+Option+8 |
 | Save the open file | Ctrl+S | Cmd+S |
 | Find in files | Ctrl+Shift+F | Cmd+Shift+F |
 | Replace in files | Ctrl+Shift+H | Cmd+Shift+H |
@@ -111,8 +113,9 @@ In a browser tab on Windows and Linux, the browser keeps Ctrl+Shift+J for its
 console, so Join lines is in the editor's right-click menu instead. The
 installed app, and a Mac, get the key.
 
-On Windows and Linux, Alt+J is the editor's while the editor has the focus.
-Anywhere else it goes to the next session that needs you. If you move that
+On Windows and Linux, Alt+J and Alt+Shift+J are the editor's while the editor
+has the focus. Anywhere else they go to the next session that needs you and
+the next session. If you move that
 shortcut to other keys, the editor keeps Alt+J. On a Mac, where Option with a
 letter types a character, the editor uses Ctrl+G instead. Where Flockdeck has a window of its own, as an
 installed app, Ctrl+W and Ctrl+Shift+W (Cmd+W and Cmd+Shift+W on a Mac) also
