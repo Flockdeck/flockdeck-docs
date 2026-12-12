@@ -90,6 +90,27 @@ folder, a Go test file, a TypeScript module, or one of your
 [Local history](#local-history) keeps every file of a folder that is moved,
 copied or deleted, so you can put each one back.
 
+## Scratch files
+
+Scratch files are notes and snippets that belong to the project but not to
+its folder. Flockdeck keeps them in its own data folder, out of git and out
+of the file tree, and they are there after a restart.
+
+New scratch file..., in Search or in the menu of Scratches at the foot of
+Files, asks for a language, or plain text, and an optional name. The file is
+named for its language, such as `scratch.go`, then `scratch 2.go`, and opens
+in a tab.
+
+Scratches lists them. Click one to open it, press F2 or choose Rename... to
+rename it, and press Delete or choose Delete to delete it after a question.
+The breadcrumb shows a scratch file under Scratches.
+
+A scratch file opens in the full editor, with syntax colouring, live
+templates and the rest. Language servers that read single files, such as
+the TypeScript and Python servers, give errors, completion and hover there
+too. Scratch files are kept for Owner devices; a Watch device does not list
+them.
+
 ## Comparing files and folders
 
 To compare two files, choose Select for compare in the tree's menu on one,
