@@ -10,7 +10,7 @@ for a join code or an invite, enter it there, or set `FLOCKDECK_REMOTE_JOIN` or
    run `flockdeck remote pair`. Settings shows a QR code first, then the link
    with Copy link; the command prints both in a terminal. The link works
    once, and the dialog counts down its 10 minutes. Once it has expired, New
-   code makes another.
+   link makes another.
 2. Scan the code with the other device's camera, or open the link there, and
    name the device. It shows a 40 digit safety code.
 3. At the computer, check the code. The Settings dialog moves on to it by
@@ -19,8 +19,10 @@ for a join code or an invite, enter it there, or set `FLOCKDECK_REMOTE_JOIN` or
 
 While remote access is on, Settings also shows the remote page's address as
 a QR code, "Scan to open on your phone", and `flockdeck remote status` prints
-it. A phone that opens the remote page with no machine paired says where to
-find the pairing code.
+it. That code only opens the page; pairing is the code from Pair. A phone
+that opens the remote page with no desktop paired says to scan the code from
+Pair a device with its camera. Pasting a link and pairing by email are under
+"Other ways to pair", which opens by itself after an incomplete link.
 
 A join code for another desktop, made in Settings or with
 `flockdeck remote join-code`, comes with a QR code of the code. A desktop cannot scan it: it is there to carry the code to the
@@ -43,8 +45,8 @@ on, changing the relay and quitting the host.
 ## Pairing by email
 
 A phone or browser can also pair without a link from the computer. On the
-remote page, enter your account's email address under "Or pair by email" and
-press "Email me a link". The link works once, for 10 minutes, and only on the
+remote page, open "Other ways to pair", enter your account's email address
+and press "Email me a link". The link works once, for 10 minutes, and only on the
 device that asked for it. Asking again, because the first email is slow, does
 not stop the first link working. For an address the relay will not send to,
 such as one with no dot in its domain, the page says "Flockdeck cannot use
