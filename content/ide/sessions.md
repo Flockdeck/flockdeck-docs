@@ -53,6 +53,11 @@ and Cmd+Option+[ on a Mac) go to the next and previous one that needs you.
 Alt+Shift+J and Alt+Shift+K (Cmd+Option+9 and Cmd+Option+8 on a Mac) go to
 the next and previous session in the order Sessions lists them, pinned ones
 first, from a terminal too. Both are in Search and can be changed in Settings.
+Next waiting, at the top of Sessions, shows how many sessions wait.
+
+Needs you, in Search, lists each session waiting for you, with Open. A
+session's permission prompt is answered there, with Allow, Deny and a reason,
+as on the phone. A Watch device has Open only.
 Under Notifications in Settings you can have the browser tell you when a
 session waits or finishes. The desktop app does this with the system's
 notifications, also with its window closed, and its tray icon lists the
@@ -268,7 +273,9 @@ since the branch started. If it has not, Fast-forward sits next to Merge: it
 moves the project's branch to the branch's last commit, so the history stays
 a line with no merge commit. Merge always adds a merge commit. Whenever the
 branch is merged, the card offers Remove worktree..., which removes the
-worktree and its branch after the usual confirmation.
+worktree and its branch after the usual confirmation. Once you merge from the
+card, it also offers End session... for the sessions still running in that
+worktree, and Merge is no longer its main button.
 
 Ask for changes..., on the merge card, sends what to change to the session
 working in that worktree, a helper before any other. It is queued as Queue

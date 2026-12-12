@@ -127,6 +127,8 @@ from its merge card. Update from v1.0.13 as usual.
 - Set value, on a variable in the Debug view, sets it in the stopped program:
   press F2 on it or click its pencil, and type the new value. It works in Go
   programs too.
+- When a Node.js program stops, the Debug view shows the variables of the
+  frame it stopped in, and watches read them there.
 
 ## From review to merged
 
@@ -154,6 +156,9 @@ from its merge card. Update from v1.0.13 as usual.
   Ctrl+Enter there opens the merge confirmation. The confirmation can remove
   the worktree and its branch once the merge is done, and each project
   remembers the choice.
+- Once a branch is merged from its card, the card offers End session... for
+  the sessions still running in that worktree, and Remove worktree..., and
+  Merge is no longer its main button.
 
 ## Sessions
 
@@ -200,6 +205,14 @@ from its merge card. Update from v1.0.13 as usual.
   open, instead of doing nothing.
 - A session from a closed project that can't be reopened from Sessions says to
   open its folder from Projects.
+- Needs you answers a session's permission prompt in place, with Allow, Deny
+  and a reason, as the phone does. A Watch device still has Open.
+- Next waiting, in Sessions, shows how many sessions wait, and says why it is
+  dimmed when none does.
+- Start a team instead keeps the first message you typed for the new session
+  as the team's task.
+- A screen reader reads Start session's reason for being unavailable with the
+  button.
 
 ## Running and testing
 
