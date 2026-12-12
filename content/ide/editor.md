@@ -454,6 +454,45 @@ cannot call a function in the program.
 Debugging needs an Owner device. A Watch device shows no breakpoints and
 offers no Debug.
 
+## Debugging Node.js and TypeScript
+
+Flockdeck debugs Node.js and TypeScript programs with js-debug, the debug
+adapter from Microsoft's vscode-js-debug. Install it yourself, in either of
+these ways:
+
+- Download `js-debug-dap-v<version>.tar.gz` from the vscode-js-debug
+  releases on GitHub and unpack it. Open Settings, and under Debugging give
+  the whole path to `js-debug/src/dapDebugServer.js` in the folder you
+  unpacked it to, then press Save path. Flockdeck runs it with `node`, so
+  Node.js has to be on the PATH.
+- Install a package that puts `js-debug-adapter` on the PATH, and leave the
+  path in Settings empty.
+
+Settings says which js-debug Flockdeck found, or what it is missing.
+
+A run configuration whose command starts with `node`, `npm`, `npx`, `pnpm`,
+`yarn`, `tsx` or `ts-node` then has Debug beside Run, such as `node
+server.js`, `npm run dev` or `npx tsx src/main.ts`. Debug starts js-debug in
+a terminal of the dock, and the program's output is written there. Each
+Node.js process the program starts, such as the one `npm run` starts or a
+child process, is debugged too.
+
+Breakpoints, conditions, hit counts and logpoints work as for Go, and so do
+the step bar, Run to cursor, the call stack, Evaluate, Watches and the
+variables, including setting a value with F2. Conditions and log messages
+are JavaScript. A breakpoint in a TypeScript file stops where the source
+maps place it, for code built or run with source maps, as `tsx` and
+`ts-node` do. When the program has more than one process or worker, each
+of their threads is in the Thread list.
+
+Watches and Evaluate read values without changing the program: an
+expression that would change something, such as an assignment or a call
+that writes, is refused.
+
+In a JavaScript or TypeScript test file, the mark beside a test also has
+Debug. It debugs that test alone, with the project's `node --test` or
+`vitest` configuration nearest the file, as Run in the Tests view runs it.
+
 ## Running tests
 
 A run configuration whose command is `go test`, `node --test`, `vitest` or
@@ -487,7 +526,8 @@ in, and Ctrl+Shift+F9 debugs it (Ctrl+Shift+R and Ctrl+Shift+D on a Mac).
 A JavaScript or TypeScript test file, such as `parse.test.ts` or a file under
 `test/`, has the same mark beside each `test(...)` and `it(...)` whose name is
 a plain string. Click it, or press Ctrl+Shift+F10, to run that test alone in
-the Tests view, with the project's `node --test` or `vitest` configuration.
+the Tests view, with the project's `node --test` or `vitest` configuration,
+or choose Debug to [debug it](#debugging-nodejs-and-typescript).
 When there are several, it uses the one whose folder is nearest the file. If
 the project has none, add one first. A test inside a `describe` is named by
 the `describe` and the test, as the Tests view lists it. A name built with
