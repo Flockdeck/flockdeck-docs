@@ -214,6 +214,18 @@ from v1.0.13 as usual.
 - Team explains helpers before the first one, and pairing says what a
   paired device can do.
 
+## Settings
+
+- Screen reader mode for terminals is each device's own, so a Watch device can
+  turn it on too.
+- On a Watch device, each page of the host's settings says that only an Owner
+  device can change them. Notifications says it is kept on this device.
+- General runs from what most people change to what few do, and rows that had
+  one value are gone. Switches whose effect is not obvious say what they do.
+- Pair a device is in Devices only; Remote and account links to it, and moves
+  the relay to the end.
+- Search finds the words each page shows.
+
 ## Command line
 
 - `flockdeck -h` groups the commands, and every command answers `-h` with its

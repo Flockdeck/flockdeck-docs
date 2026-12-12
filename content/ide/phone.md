@@ -1,7 +1,7 @@
 # Phone
 
 Scan the pairing code shown in Flockdeck on your desktop, under Settings >
-Remote and account > Pair a device, or open the pairing link on the phone, and
+Devices > Pair a device, or open the pairing link on the phone, and
 follow [pairing and roles](pairing.md). The remote page opened with no machine
 paired says the same.
 On a phone, either way up, and on a touch screen under 700 pixels wide,
