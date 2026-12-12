@@ -61,6 +61,11 @@ flockdeck-relay backup -data /data -o /backups/relay-2026-12-11.db
 wrote /backups/relay-2026-12-11.db: 1.2 MB, 40 accounts, 52 desktops, 1180 audit events
 ```
 
+The copy holds the records the relay has at that moment, and nothing of an
+account deleted before it. The relay builds it in the data directory first
+and removes it once it has gone out, so the directory needs room for a second
+copy of the data while a backup runs.
+
 `-o -` writes the copy to standard output, for `docker exec` or
 `kubectl exec`. Each backup is recorded in the audit log. Keep the copies as
 safe as the data directory: they hold the hashes of every desktop's token.
@@ -85,6 +90,33 @@ flockdeck-relay restore -data /data /backups/relay-2026-12-11.db
 has the directory's database open, and keeps the database it replaces as
 `relay.db.before-restore-<time>`. Start the relay again afterwards. A desktop
 that enrolled after the backup was taken enrols again.
+
+### Desktop tokens
+
+By default `restore` revokes every desktop's token in the copy, since the
+backup may hold the token of a desktop removed after it was taken, and says
+how many it revoked:
+
+```
+revoked 52 desktop tokens: each desktop signs in again when remote access is turned on there
+```
+
+Accounts, plans and email addresses stay. Each desktop shows that the relay
+refused it until its owner turns remote access off and on in Settings >
+Remote and account and confirms their email address; it is then back on the
+same account. Its paired phones and browsers reconnect by themselves once it
+is back, without pairing again.
+
+Restore with `-keep-desktop-tokens` to keep the tokens, and every desktop
+reconnects by itself:
+
+```
+flockdeck-relay restore -data /data -keep-desktop-tokens /backups/relay-2026-12-11.db
+```
+
+Use it when the backup was taken after the last desktop was removed, and on a
+relay without `-require-verified-registration`, where a desktop that signs in
+again can't be matched to its account and gets a new one.
 
 ## Moving between them
 
