@@ -136,8 +136,8 @@ Settings, Notifications, has "Push to this device", which sends a notification
 to the phone when a session waits for you, finishes its turn, a helper
 finishes, or a session stops with an error, even while the page is closed.
 Choose which of the four each device gets, and send a test to check it works.
-Helper done is on for a device that turns push on, and a helper finishing is
-also sent to a device with Finished on. On an iPhone, add Flockdeck to the
+Helper done is on unless you turn it off, also for a device that had push on
+before, and a helper finishing is also sent to a device with Finished on. On an iPhone, add Flockdeck to the
 home screen first: Safari sends notifications only to a web app opened from
 there.
 
