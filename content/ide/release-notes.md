@@ -1,4 +1,140 @@
-# Release notes for v1.0.14
+# Release notes for v1.0.15
+
+[Team](sessions.md#roles-and-helpers) lets you answer waiting helpers in any
+order or all at once, and takes you through the finished helpers' branches
+one after another. Flockdeck [asks before a new session](sessions.md#start-a-session)
+would leave the computer short of memory, and the [phone](phone.md) offers
+notifications, shows how long each session has waited and takes a typed
+answer on a question card. It is a normal update from v1.0.14.
+
+## Team and helpers
+
+- Team lists each helper waiting for an answer with Start helper and Refuse,
+  on the desktop and the phone, so several can be answered in any order.
+  With two or more waiting, the question and Team also have Start all and
+  Refuse all, which list the helpers and ask once.
+- The question that asks to start a helper has Later, and Esc does the same:
+  the helper waits in Team until you answer it. Only Refuse refuses it.
+- Each answer a helper returned has Open session and Review branch beside it.
+- Answers waiting to be read have a button such as Send to manager now, which
+  gives the session its helpers' answers as soon as it waits at its prompt,
+  rather than at its next turn.
+- Review finished, then Next finished, in Team open the review of each
+  finished helper's branch in turn and say which one is under review.
+- A helper that ended without an answer reads "stopped without an answer",
+  and the count at the top of Team says how many stopped.
+- Right-click a session in Team for its menu: Rename, Session info, Review its
+  branch, Merge its branch and the rest.
+- In the Team tool window, a helper that has ended opens the Team page with it
+  picked and what it returned.
+
+## Sessions
+
+- When starting a session would leave less than 1.5 GB of memory free,
+  Flockdeck asks first, under "Memory is low": it says how much memory is free
+  and about how much a Claude Code session uses, with Start anyway and Cancel.
+  Resuming or forking an earlier conversation asks the same, on the desktop
+  and the phone. Settings, General, "Ask before starting a session when memory
+  is low", turns it off.
+- On a computer short of memory, a git command that could not start is tried
+  once more a moment later, so a listing or a status is complete.
+
+## Phone
+
+- The sessions list offers to notify the phone when a session needs you,
+  under "Know when Claude needs you", with Turn on notifications and Not now.
+  In Safari on an iPhone or iPad it says to add Flockdeck to the Home Screen
+  first.
+- Needs you says how long each session has waited, such as "5 min ago".
+- A question card with one question takes an answer of your own under its
+  choices, "Or your own answer" with Send answer, and sends it as typed, as
+  Other does in the terminal. A question with no choices takes one too.
+- Queue is offered while Claude is starting or asking as well as while it
+  works, and reads Replace queued when a prompt is already queued.
+- A terminal sized by another window has [Fit to this
+  window](phone.md#one-terminal-in-two-windows), so a long answer can be read
+  without typing into the session. The desktop has it too.
+- Start session stays at the bottom of the screen while the form scrolls, so
+  it is in reach with the keyboard up.
+- Review says at the top how many branches wait to be merged, such as "2
+  branches to merge", and tapping it goes to their merge cards.
+- In Team, a helper more than two levels down is indented no further, and says
+  which session started it, as "started by api".
+- A drop of a few seconds, as when the phone wakes or changes network, shows
+  only as "offline" in the line at the top. The band with Retry shows once the
+  drop has lasted 4 seconds.
+
+## Remote
+
+- A pairing link that cannot reach Flockdeck Remote, or meets a limit, says so
+  and to open the link again, instead of saying the link no longer works.
+- A desktop that refuses the device, and a pairing that expires before it is
+  verified, each say so by the desktop's name, and [how to pair
+  again](troubleshooting.md#common-problems).
+- Pairing by email says to wait a few minutes when it meets a limit, on
+  opening a link as on asking for one, and names Flockdeck Remote when it
+  cannot reach it.
+- The remote page no longer stays blank when it cannot load. After an update
+  it says to reload, with Reload; otherwise it says the page did not load,
+  with Try again, which reloads it. A page open from before an update says the
+  same when a view it has not opened yet cannot load.
+- In a private window, where browser storage is closed, Email me a link shows
+  only "Could not open browser storage. Pair from a normal window, not a
+  private one.", without a connection error under it.
+
+## Editor and terminal
+
+- Go to definition, Find usages and the call hierarchy open a file outside the
+  project, such as a standard library's source, at its line, [read
+  only](language-servers.md#large-files-and-definitions).
+- A tab's menu has [Reopen closed tab](editor.md#tabs-and-splits), which names
+  the tab it brings back, and Search lists the last five closed tabs, also
+  with no tab open.
+- Paths in a terminal open at their line in the forms tools print them:
+  `src/app.ts(12,5)` from tsc and MSBuild, `File "tool.py", line 40` from
+  Python, and Windows paths with backslashes or a drive letter.
+- A terminal's right-click menu has Find in terminal, which searches that
+  terminal.
+- A terminal scrolled up from its newest output shows Latest, which goes back
+  to it, on the desktop as on the phone.
+- Shells of the same name are told apart in the terminal's tabs, as "bash
+  (2)". A shell tab's menu has Close other shells, and Rename shell..., whose
+  name shows in every window until the shell is closed.
+- With text selected, the status bar shows how many characters and lines, as
+  "Ln 4, Col 7 (12 chars, 2 lines)", and with more than one caret, how many
+  carets.
+- Find in files marks the text that matched in each line it lists, and its
+  Match case, Whole word and Regex buttons look the same as in Replace in
+  files.
+
+## Running and testing
+
+- The [Debug view](editor.md#debugging-go) lists the project's breakpoints,
+  before and during a debug session. A breakpoint opens its line, and Delete
+  or its x removes it.
+- While a program runs, the Debug view says how many breakpoints it can stop
+  at, and with none, how to set one.
+- Watches can be added before the program stops, and are read at the next
+  stop. A watch whose value changed since the last stop is marked, and screen
+  readers hear it.
+- With nothing debugged or tested yet, the Debug and Tests views have a Run
+  configurations button.
+- The [run configuration](editor.md#run-configurations) dialog says, as you
+  type the command, whether it can also run in the test runner and be
+  debugged. Its folder field is "Folder to run in, inside the checkout".
+- On a Watch device, the Tests view's Rerun on save says why it is off.
+
+## Settings
+
+- [Search in Settings](settings.md) opens the page on the setting it found,
+  marks it a moment and puts the focus on it.
+- Search in Settings also finds a setting by other words for it: theme finds
+  Accent, keybindings finds Keyboard shortcuts, and format on save finds the
+  project's reformat setting.
+- General and Live templates say they are kept for every project, and This
+  project says it is kept for that project alone.
+
+## v1.0.14
 
 The desktop app lives in the tray, with the system's notifications and a count
 of the sessions that need you on the taskbar or the dock, and on a Mac it
@@ -10,7 +146,7 @@ outside the project, and shelves put changes aside. Node.js and TypeScript
 programs can be debugged, and a branch goes from review to merged to removed
 from its merge card. It is a normal update from v1.0.13.
 
-## Desktop app
+### Desktop app
 
 - The [desktop app](first-run.md#the-desktop-app) has a tray icon (the menu
   bar on a Mac) that shows the waiting mark and, on a Mac, how many sessions
@@ -49,7 +185,7 @@ from its merge card. It is a normal update from v1.0.13.
 - Pair a device, in the tray menu and the Mac's menu bar, opens Settings at
   Devices.
 
-## Check this computer
+### Check this computer
 
 - `flockdeck doctor` checks the computer and prints a line for each check,
   marked ok, warn or fail, with what to do under each warn and fail. It covers
@@ -65,7 +201,7 @@ from its merge card. It is a normal update from v1.0.13.
 - Settings, Help and logs has Check this computer, which shows the same report
   on an Owner device.
 
-## Helpers across repositories
+### Helpers across repositories
 
 - In a folder of repositories, a session can give a helper one branch in
   several of them. The helper works in a worktree set: a folder beside the
@@ -97,7 +233,7 @@ from its merge card. It is a normal update from v1.0.13.
   finds it, while the sessions in them can still change course: which
   branches, in which files, with Worktrees to see the merge order.
 
-## Scratch files and shelves
+### Scratch files and shelves
 
 - [Scratch files](editor.md#scratch-files) are notes and snippets that belong
   to a project but live outside its folder and git. Make one in any language
@@ -111,7 +247,7 @@ from its merge card. It is a normal update from v1.0.13.
   its diff and deletes it. A shelf that merges cleanly leaves the list; one
   that meets conflicts is kept, and its files show as conflicts to resolve.
 
-## Debugging Node.js and TypeScript
+### Debugging Node.js and TypeScript
 
 - Node.js and TypeScript programs are [debugged with
   js-debug](editor.md#debugging-nodejs-and-typescript): give the path to its
@@ -130,7 +266,7 @@ from its merge card. It is a normal update from v1.0.13.
 - When a Node.js program stops, the Debug view shows the variables of the
   frame it stopped in, and watches read them there.
 
-## From review to merged
+### From review to merged
 
 - The [merge dialog](sessions.md#review-a-branch) offers Fast-forward next to
   Merge when the project's branch has not moved since the branch started,
@@ -162,7 +298,7 @@ from its merge card. It is a normal update from v1.0.13.
   the sessions still running in that worktree, and Remove worktree..., and
   Merge is no longer its main button.
 
-## Sessions
+### Sessions
 
 - Pin session to top, in a session's menu or on the phone's session screen,
   lists it first in Sessions and on the phone, on every device and across
@@ -216,7 +352,7 @@ from its merge card. It is a normal update from v1.0.13.
 - A screen reader reads Start session's reason for being unavailable with the
   button.
 
-## Running and testing
+### Running and testing
 
 - A [run configuration](editor.md#run-configurations) can name an env file in
   the checkout and set its own environment variables, one `NAME=value` a line.
@@ -233,7 +369,7 @@ from its merge card. It is a normal update from v1.0.13.
 - Completion fetches an item's documentation when you choose it, from language
   servers that send it on request.
 
-## Starting at sign-in
+### Starting at sign-in
 
 - On Windows, turning Flockdeck off in Task Manager's Startup apps turns
   "Start Flockdeck when you sign in" off too, and turning the setting on in
@@ -244,7 +380,7 @@ from its merge card. It is a normal update from v1.0.13.
   screen, is left as you wrote it. The setting shows as on, and turning it off
   says how to remove it.
 
-## Projects with several repositories
+### Projects with several repositories
 
 - A folder of 30 repositories opens in 0.2 s, and search, status and the
   conflict forecast do far less work. Each repository's local history keeps
@@ -259,7 +395,7 @@ from its merge card. It is a normal update from v1.0.13.
   Flockdeck runs only as many git commands at once as the processor has cores,
   and what's on screen goes first.
 
-## Editor and terminal
+### Editor and terminal
 
 - Search ranks files by the letters in their names and the starts of their
   words, and puts the files you opened last first.
@@ -291,7 +427,7 @@ from its merge card. It is a normal update from v1.0.13.
   offers Edit its message, which opens that commit's message with Amend.
 - Recent messages has a filter, and Enter in it takes the first message left.
 
-## Settings and keys
+### Settings and keys
 
 - Settings has a This project page with the model for new sessions, Ask before
   a session starts a helper, Format on save and Rerun on save. Rerun on save
@@ -303,7 +439,7 @@ from its merge card. It is a normal update from v1.0.13.
   each device. Help and logs and the phone's More have What's new to read them
   again.
 
-## Getting started
+### Getting started
 
 - When Claude Code is not installed or not signed in, the first screen, New
   session and the phone's Start say so, with Install Claude Code or Sign in,
@@ -327,7 +463,7 @@ from its merge card. It is a normal update from v1.0.13.
 - An empty Sessions list says what a session is and how to start one.
 - The window and the phone open faster.
 
-## Keyboard and screen readers
+### Keyboard and screen readers
 
 - Each tab strip and the tool window bar is one Tab stop, with the arrow keys
   moving along it. Editor groups are named regions, and each view under a
@@ -348,7 +484,7 @@ from its merge card. It is a normal update from v1.0.13.
 - On a touch screen, the links under a code hint are 44 px tall, as other
   links are.
 
-## Settings
+### Settings
 
 - Screen reader mode for terminals is each device's own, so a Watch device can
   turn it on too.
@@ -360,7 +496,7 @@ from its merge card. It is a normal update from v1.0.13.
   relay moves to the end of that page.
 - Search finds the words each page shows.
 
-## Phone
+### Phone
 
 - With one session's cards answered, Next opens the session that has waited
   longest for an answer.
@@ -397,7 +533,7 @@ from its merge card. It is a normal update from v1.0.13.
   your local network.
 - With a session's cards answered, Next and Back to sessions come first.
 
-## Command line
+### Command line
 
 - `flockdeck -h` groups the commands, and every command answers `-h` with its
   flags and exit codes. `flockdeck remote -h` groups its commands into remote
@@ -407,7 +543,7 @@ from its merge card. It is a normal update from v1.0.13.
 - The remote commands use the app's words: Owner and Watch, desktop, revoke a
   device, remove a desktop and delete the account.
 
-## Names, devices and pairing
+### Names, devices and pairing
 
 - Search lists every tool window that has a key, Go to symbol and Interrupt.
   Settings in Search use the words their pages show.
