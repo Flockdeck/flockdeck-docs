@@ -75,7 +75,8 @@ jobs:
 
       # The pages need nothing the Content-Security-Policy in nginx.conf
       # refuses: no inline script, style or event handler, and nothing loaded
-      # from another host. The one script is the search, a file on this host.
+      # from another host. The one script is the docs' own, a file on this host
+      # that runs the search and the code blocks' Copy buttons.
       - name: Pages keep to the content policy
         run: |
           found=0
@@ -84,8 +85,8 @@ jobs:
               echo "$page has what the content policy refuses (above)"
               found=1
             fi
-            if grep -nEi '<script' "$page" | grep -vE '<script src="/search\.[0-9a-f]{10}\.js" defer></script>'; then
-              echo "$page has a script other than the search's own file (above)"
+            if grep -nEi '<script' "$page" | grep -vE '<script src="/docs\.[0-9a-f]{10}\.js" defer></script>'; then
+              echo "$page has a script other than the docs' own file (above)"
               found=1
             fi
           done < <(find . -name '*.html' -not -path './.git/*')
@@ -163,8 +164,8 @@ jobs:
           [ -n "$css" ] && [ -n "$font" ] || { echo "the page links no fingerprinted stylesheet or font"; exit 1; }
           curl -fsS -o /dev/null "http://127.0.0.1:8080$css"
           curl -fsS -o /dev/null "http://127.0.0.1:8080$font"
-          # The search script and the index it fetches, where the pages have them.
-          js=$(grep -o 'src="/search\.[0-9a-f]\{10\}\.js"' /tmp/page | head -1 | cut -d'"' -f2)
+          # The script and the search index it fetches, where the pages have them.
+          js=$(grep -o 'src="/docs\.[0-9a-f]\{10\}\.js"' /tmp/page | head -1 | cut -d'"' -f2)
           index=$(grep -o 'data-index="/search\.[0-9a-f]\{10\}\.json"' /tmp/page | head -1 | cut -d'"' -f2)
           if [ -n "$js$index" ]; then
             [ -n "$js" ] && [ -n "$index" ] || { echo "the page has half of the search: script '$js', index '$index'"; exit 1; }
@@ -210,7 +211,7 @@ jobs:
           for f in "" index.html ide/ ide/install.html self-hosting/ self-hosting/overview.html "${css#/}" "${font#/}" ${js:+"${js#/}"} ${index:+"${index#/}"} favicon.ico favicon.svg app/getting-started.html no-such-page; do
             headers=$(curl -sSI "http://127.0.0.1:8080/$f" | tr -d '\r')
             case "$f" in
-              docs.*.css | fonts/*.woff2 | search.*.js | search.*.json) cache="Cache-Control: public, max-age=31536000, immutable" ;;
+              docs.*.css | fonts/*.woff2 | docs.*.js | search.*.json) cache="Cache-Control: public, max-age=31536000, immutable" ;;
               *) cache="Cache-Control: no-cache" ;;
             esac
             for h in "$cache" "Strict-Transport-Security: max-age=31536000" "X-Content-Type-Options: nosniff" \
