@@ -18,7 +18,7 @@ settings under each section. Enter opens the first.
 | Devices | Paired devices and their roles. |
 | Audit log | Changes to paired devices, and who made them. |
 | Updates | The version, "Check now", "Install a version", "Check once a day" and "Restart Flockdeck". At the computer only: "Detach" and "Quit Flockdeck". |
-| Help and logs | This documentation, the version and the host's log. |
+| Help and logs | This documentation, the version, What's new and the host's log. |
 
 ## Updates and restart
 
@@ -31,6 +31,15 @@ no session is working.
 "Detach" closes the window and leaves sessions running. "Quit Flockdeck", then
 "Quit", stops the host and its sessions. The sessions running then start again
 the next time Flockdeck starts.
+
+## What's new
+
+After an update, the first window to connect on each device shows a notice
+that Flockdeck is updated, with "Read" and "Dismiss". "Read" opens the notes
+of the new version in a tab. The notice shows once for each version on each
+device, and not at all on a first install. "What's new", in Help and logs,
+opens the same notes at any time. On the phone they are under More, "What's
+new".
 
 ## Startup
 
