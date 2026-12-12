@@ -109,13 +109,18 @@ When a helper finishes, its final answer goes back to the session that
 started it. There is no other messaging between sessions.
 
 A helper finishing is also told to you, in the window and by the browser's
-notification where that is on, even if "Also when a session finishes its
-turn" is off. A helper with a worktree of its own has Review on the notice,
+notification or the desktop app's system notification where that is on, even
+if "Also when a session finishes its turn" is off. The desktop app tells it
+with its window closed too. A helper with a worktree of its own has Review on the notice,
 which opens its branch's diff and merge card; on the phone it opens Review
 for the helper's folder. "When a helper finishes", under Notifications in
 Settings, turns these notices off.
 
-The Team page shows who started whom, and each finished helper's answer. To
+The Team page shows who started whom, and each finished helper's answer.
+Each session in it says what it is doing, with the tool it is using, and how
+many files it has edited, such as "worker, working: Edit, 3 files edited".
+A helper with a worktree of its own has Review branch next to Open session,
+which opens its branch's diff and merge card. To
 hand a larger piece of work to a manager, describe it under "Start a team" and
 press "Start manager session". If no role can start helpers, the button says
 to tick "Can start helpers" on one under Roles.
