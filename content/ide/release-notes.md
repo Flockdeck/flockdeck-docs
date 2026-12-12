@@ -128,14 +128,7 @@ search. Update from v1.0.11 as usual.
 - Copy reference copies the file's path and the caret's line, such as
   `src/app.ts:12`, or the lines selected. Copy path is in the editor's and a
   file tab's menus.
-- Completion shows the chosen item's documentation beside the list, and asks
-  a server that sends it on request when you move to the item.
-- [Scratch files](editor.md#scratch-files) keep notes and snippets for the
-  project outside its folder and git. New scratch file... makes one in any
-  language, and Scratches, at the foot of Files, lists them.
-- [Shelve](review.md#shelve) puts checked files, or a single hunk, on a named
-  shelf and reverts them. Unshelve brings a shelf back with a three-way
-  merge, and keeps it when there are conflicts.
+- Completion shows the chosen item's documentation beside the list.
 - The [TODO view](editor.md#todo) lists the items of the whole project, the
   current file or the changed files.
 - [Refactor This](language-servers.md#quick-fixes-signatures-and-inlay-hints),

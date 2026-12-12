@@ -275,36 +275,6 @@ checked files..." and stashes all of them.
 made on, switches to it, and applies the stash there, where it cannot
 conflict with later commits. The stash is deleted once it applies.
 
-## Shelve
-
-The shelf puts changes aside as a named patch that Flockdeck keeps for the
-repository, outside it. Unlike a stash, a shelf can hold single hunks and
-files not yet in git, and nothing of it is in git.
-
-- Shelve..., at the foot of Changes, shelves the checked files.
-- "Shelve this file...", in the menu of a row, shelves that file; on a ticked
-  row, when several are ticked, it reads "Shelve 3 checked files...".
-- Shelve..., on a hunk of a file's diff, shelves that hunk of what is not
-  staged.
-
-Each asks for a name, then saves the shelf and reverts what it holds. A whole
-file is shelved as it differs from the last commit, staged and unstaged
-changes together. Local history keeps each file first.
-
-The Shelf list, under the changed files, has the repository's shelves,
-newest first:
-
-- Unshelve applies the shelf. When it applies cleanly the shelf is deleted.
-  Otherwise git merges it three ways: a conflict is marked in the file, to
-  resolve as for a merge, and the shelf is kept. The message names the
-  files that did not apply cleanly.
-- Diff shows the shelf's changes below it.
-- Delete deletes the shelf after a question.
-
-In a project with several repositories, each repository has its own shelf,
-and Changes shows the one of the repository picked. A repository's worktrees
-share its shelf. Shelving needs an Owner device.
-
 ## Ignore files
 
 "Add to .gitignore", in the file tree's menu and on a file in Changes that
