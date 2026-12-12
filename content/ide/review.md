@@ -503,7 +503,8 @@ their first line. Pick one to put it back in the box.
 ## Review an agent's branch
 
 Review shows the diff of a worktree's branch against the branch it merges
-into, file by file.
+into, file by file, in a tab named "Review: " and the worktree's folder. A
+session's "What it did on its branch" links to it.
 
 Each file shows its name, with the old one for a rename, and the lines added
 and removed. Every file is listed, up to 1000. When the whole diff is larger

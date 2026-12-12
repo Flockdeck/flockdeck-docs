@@ -44,12 +44,16 @@ keys.
 | Commit, from the message box | Ctrl+Enter | Cmd+Enter |
 | Start, from New session | Ctrl+Enter | Cmd+Enter |
 
+Search lists every action in this table, among them each tool window, Go to
+symbol, and the session menu's items, such as Interrupt, with its keys beside
+it. Settings in Search use the words their pages show.
+
 On macOS the app writes Option as Alt. No Mac default uses Option with a letter,
 digit or punctuation key, so Option keeps typing characters such as the en
 dash. While a terminal has the focus, it gets
 every key except Files to Problems, Structure, Show or hide terminal, the next and
-previous session that needs you, and Run the last configuration again, which
-work from a terminal too.
+previous session and the next and previous session that needs you, and Run the
+last configuration again, which work from a terminal too.
 
 The keys for Files to Problems and Structure move the focus into the window they
 show. Pressed again while the focus is there, they hide it and put the focus

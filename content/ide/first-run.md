@@ -365,7 +365,8 @@ in front, and with the window closed. Clicking it opens the session. "Also when
 a session finishes its turn", in Settings, Notifications, adds one for a
 session that finishes. A notification says only that something needs you, as
 it can show on a locked screen. Turn them off with "System notification" in the
-same place. On a Mac, allow them the first time macOS asks.
+same place, where Send test sends one. On a Mac, allow them the first time
+macOS asks.
 
 On a Mac the app has a menu bar. The Flockdeck menu has Settings (Cmd+,) and
 Pair a device, View has the tool windows, and Go has the rest of the

@@ -73,11 +73,12 @@ the session edited, newest first, each with Show diff. The session's header
 links to this list once the session has edited more than one file.
 
 Earlier, at the top of Sessions, lists this project's earlier Claude Code
-conversations, including ones you had outside Flockdeck, and resumes any of
-them as a session. Search conversations, above the list, finds words in what
-you or Claude said in them, with a few lines around each match. A
-conversation a session holds opens that session. Export saves a conversation
-as a Markdown file.
+conversations, including ones you had outside Flockdeck. Resume carries one
+on as a session; Fork starts a new session from it and leaves the conversation
+as it was. Search conversations, above the list, finds words in what you or
+Claude said in them, with a few lines around each match, marked with who said
+them. A conversation a session holds opens that session. Export saves a
+conversation as a Markdown file.
 
 Closing the window leaves the sessions running. The sessions and helpers
 running when the host stops start again the next time it starts, whatever
