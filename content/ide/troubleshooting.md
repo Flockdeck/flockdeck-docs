@@ -103,6 +103,7 @@ can't read it. See [security and encryption](security.md).
 
 **Is Flockdeck free?** The app is, for good: it's free, with its source
 available for noncommercial use. Reaching it from your phone through
-Flockdeck's shared relay is free for a 30-day trial, then £5 a month. To
-subscribe, press Billing in Settings, "Remote and account". See
+Flockdeck's shared relay has a free trial, then a subscription; see the
+[questions on flockdeck.ai](https://flockdeck.ai/#faq). To subscribe, press
+Billing in Settings, "Remote and account". See
 [subscribe](first-run.md#subscribe).
