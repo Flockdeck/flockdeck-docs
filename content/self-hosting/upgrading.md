@@ -34,8 +34,9 @@ reconnect by themselves within a few seconds of the new relay being ready, and
 paired devices stay paired. For two minutes after the relay starts, a phone or
 browser whose desktop hasn't reconnected yet is told the desktop is offline
 and keeps retrying, so it gets back in as soon as its desktop does. A pairing
-link or QR code shown during the upgrade stops working; make a new one. Agents
-on the computers keep running.
+link or QR code shown during the upgrade keeps working for the rest of its 10
+minutes once the desktop that made it has reconnected. Agents on the computers
+keep running.
 
 ## Going back
 
