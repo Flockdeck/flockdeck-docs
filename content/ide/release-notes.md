@@ -1,4 +1,90 @@
-# Release notes for v1.0.15
+# Release notes for v1.0.16
+
+[Read](sessions.md#follow-your-sessions) opens an earlier conversation without
+resuming it. The Sessions list can [group sessions by
+state](sessions.md#follow-your-sessions) and says how long each has waited,
+with one waiting count everywhere. A session can [start in several
+repositories](sessions.md#start-a-session) at once, and a session whose Claude
+Code ends unexpectedly starts again by itself. The [phone](phone.md) gains
+Read, project names in a mixed list and the desktop's waiting count. It is a
+normal update from v1.0.15.
+
+## Reading earlier conversations
+
+- Read opens an earlier conversation in a tab without resuming it: what you
+  and Claude said, under a heading for each turn, with the tools Claude used.
+  A long conversation loads a page at a time as you scroll.
+- Resume, Fork and Export are at the top of it, and Open session once a
+  session holds the conversation.
+- Read is in Earlier, in its search results and in Session info.
+- Session info's earlier conversations have Fork and Export as well as Resume.
+
+## Sessions list
+
+- The Sessions list can group sessions by state as well as by project: Waiting
+  first, with the one that has waited longest at the top, then Working, Idle
+  and Finished. Each row then names its project, and the window keeps the
+  choice.
+- A waiting session's row says how long it has waited, such as "waiting:
+  question, 4 min ago", and the rows and Needs you move on together.
+- The Sessions button, Next waiting, the tab's title and the app's badge show
+  the same number of waiting sessions. A session of a closed project counts,
+  and Next waiting reaches it once no other session waits.
+- In a browser, the tab's title starts with how many sessions are waiting,
+  such as "(2) Flockdeck".
+- Needs you names the project and folder of each waiting session, so two
+  sessions with the same name in different projects are told apart.
+- Next session (Alt+Shift+J) goes through the sessions in the list's order
+  when it is grouped by state.
+- Filtering the Sessions list matches a project's name, so typing it shows
+  that project's sessions.
+- Fold all and Unfold all fold every group of the Sessions list at once.
+
+## Several repositories in one session
+
+- In a folder of repositories, New session and the phone's Start have Also
+  work in, with a box for each other repository. A session started with some
+  ticked gets one branch in each, in a worktree set, and each repository's
+  branch is reviewed and merged on its own.
+- A worktree in a worktree set is named by the set's folder and its
+  repository, such as "orchard-login/api", in Worktrees, in Review on the
+  phone and when it is removed.
+- A session's worktrees in a set are listed in the order of their
+  repositories' paths, as a helper's are.
+
+## Sessions that come back
+
+- A session whose Claude Code ends unexpectedly, as when it crashes or its
+  process is killed, starts again by itself, resuming its conversation, and
+  its notice says why. One that keeps ending stops after three starts in ten
+  minutes and says so. Ending Claude Code with /exit leaves the session
+  stopped.
+- While Flockdeck starts sessions again after a restart, each one still to
+  start says "Flockdeck is starting this session again" in place of its
+  terminal, on the desktop and the phone, with no Resume to press. Its state
+  reads "starting again".
+- A session in a folder reached through a symbolic link resumes its
+  conversation, and Earlier, Read and search find that folder's conversations.
+
+## Phone
+
+- Read in Start's Earlier opens a conversation over the list, a page at a
+  time, with Resume, Fork and Export, as on the desktop.
+- With several projects listed together, each session's line starts with its
+  project's name, such as "orchard: asked a question".
+- The Sessions tab counts waiting sessions as the desktop does, including one
+  in a closed project, and its waited times move with the desktop's.
+- A session that Flockdeck is starting again is listed with the working
+  sessions and says "starting again".
+
+## Smaller changes
+
+- Restarting a session that is waiting for an answer says the question goes
+  unanswered.
+- On the desktop, Interrupt is dimmed while Claude is not working, and says
+  so.
+
+## v1.0.15
 
 [Team](sessions.md#roles-and-helpers) lets you answer waiting helpers in any
 order or all at once, and takes you through the finished helpers' branches
@@ -7,13 +93,13 @@ would leave the computer short of memory, and the [phone](phone.md) offers
 notifications, shows how long each session has waited and takes a typed
 answer on a question card. It is a normal update from v1.0.14.
 
-## Security
+### Security
 
 - A Watch device comparing files reads only files inside the project, not
   the rest of its repository. A file outside the project that a language
   server points to is not opened from a network share.
 
-## Team and helpers
+### Team and helpers
 
 - Team lists each helper waiting for an answer with Start helper and Refuse,
   on the desktop and the phone, so several can be answered in any order.
@@ -34,7 +120,7 @@ answer on a question card. It is a normal update from v1.0.14.
 - In the Team tool window, a helper that has ended opens the Team page with it
   picked and what it returned.
 
-## Review and merge
+### Review and merge
 
 - [Confirm merge](review.md#review-an-agents-branch) lists the commits the
   merge takes in, newest first.
@@ -61,7 +147,7 @@ answer on a question card. It is a normal update from v1.0.14.
 - A file too large to show that is outside the checkout, in a project folder
   inside a larger repository, opens in Compare at the two commits.
 
-## Sessions
+### Sessions
 
 - When starting a session would leave less than 1.5 GB of memory free,
   Flockdeck asks first, under "Memory is low": it says how much memory is free
@@ -77,7 +163,7 @@ answer on a question card. It is a normal update from v1.0.14.
   The terminals shown most recently keep their scrollback, and one shown
   before them opens again with its recent output.
 
-## Getting started
+### Getting started
 
 - After installing Claude Code with its installer, [Check
   again](first-run.md#claude-was-not-found) finds it without restarting
@@ -91,7 +177,7 @@ answer on a question card. It is a normal update from v1.0.14.
 - On the first screen, Connect to another machine says it opens
   app.flockdeck.ai in your browser.
 
-## Phone
+### Phone
 
 - The sessions list offers to notify the phone when a session needs you,
   under "Know when Claude needs you", with Turn on notifications and Not now.
@@ -116,7 +202,7 @@ answer on a question card. It is a normal update from v1.0.14.
   only as "offline" in the line at the top. The band with Retry shows once the
   drop has lasted 4 seconds.
 
-## Remote
+### Remote
 
 - A pairing link that cannot reach Flockdeck Remote, or meets a limit, says so
   and to open the link again, instead of saying the link no longer works.
@@ -138,7 +224,7 @@ answer on a question card. It is a normal update from v1.0.14.
   and a typed answer or a file outside the project [says to
   update](troubleshooting.md#common-problems) Flockdeck on the desktop.
 
-## Editor and terminal
+### Editor and terminal
 
 - Go to definition, Find usages and the call hierarchy open a file outside the
   project, such as a standard library's source, at its line, [read
@@ -163,7 +249,7 @@ answer on a question card. It is a normal update from v1.0.14.
   Match case, Whole word and Regex buttons look the same as in Replace in
   files.
 
-## Running and testing
+### Running and testing
 
 - The [Debug view](editor.md#debugging-go) lists the project's breakpoints,
   before and during a debug session. A breakpoint opens its line, and Delete
@@ -180,7 +266,7 @@ answer on a question card. It is a normal update from v1.0.14.
   debugged. Its folder field is "Folder to run in, inside the checkout".
 - On a Watch device, the Tests view's Rerun on save says why it is off.
 
-## Settings
+### Settings
 
 - Settings has [Editor, Terminal and Keys](settings.md) pages of their own,
   taken out of General, which keeps Appearance, Layout, Startup, Sessions and

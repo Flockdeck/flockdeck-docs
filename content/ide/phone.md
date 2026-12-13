@@ -107,8 +107,9 @@ sent. Both are still there if the browser reloads the page while you are in
 another app.
 
 Earlier, on Start, lists the project's earlier conversations to resume or
-fork. Search conversations finds words in what you or Claude said in them,
-and Export saves one as a Markdown file.
+fork. Read opens one over the list, a page at a time, with Resume, Fork and
+Export, and Back to Earlier. Search conversations finds words in what you or
+Claude said in them, and Export saves one as a Markdown file.
 
 With no project open on the computer, Start has a field for a folder: type
 its full path and press Open, or press Choose folder... to pick it from the

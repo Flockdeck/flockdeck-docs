@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.0f161d1005.json" hidden>
+  <div class="search" role="search" data-index="/search.bf96719028.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.15</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.16</a></li>
       
     </ol>
   </div>
@@ -119,6 +119,12 @@ a folder of its own next to the project named <code>&lt;project&gt;-&lt;branch&g
 starts as <code>session-1</code>, or the next number no branch has yet; type over it
 to use another name. The phone's Start does the same. The other choice, the project's name with
 &quot;(shared)&quot;, runs the session in the project folder itself.</li>
+<li>Also work in. In a folder of repositories, a box for each other
+repository. Each one ticked gets the same branch in its own worktree, in a
+worktree set, and each repository's branch is reviewed and merged on its
+own. A worktree in a set is named by the set's folder and its repository,
+such as <code>orchard-login/api</code>, in Worktrees, in Review on the phone and when
+it is removed. The phone's Start has Also work in too.</li>
 <li>Name, shown on the session's tab and in the lists. Left empty, the session
 takes the start of its first message, or else its branch.</li>
 <li>Role. See <a href="#roles-and-helpers">roles and helpers</a>.</li>
@@ -164,23 +170,38 @@ state:</p>
 <td>exited</td>
 <td>The process has stopped.</td>
 </tr>
+<tr>
+<td>starting again</td>
+<td>Flockdeck is starting the session again after a restart, resuming its conversation.</td>
+</tr>
 </tbody>
 </table>
 <p>Sessions lists them by project, with a helper a step in under the session
 that started it. A project's heading says how many sessions it has and how
-many wait; click it to fold them, and the window keeps it folded. With five
-or more sessions, All, Waiting, Working and Finished show those in each
-state, with their counts, and the field below filters by name, folder or
-state. Finished lists sessions whose turn ended and those that exited. End
+many wait; click it to fold them, and the window keeps it folded. Fold all
+and Unfold all fold every group at once. With five or more sessions, All,
+Waiting, Working and Finished show those in each state, with their counts,
+and the field below filters by name, folder, state or project name.
+Finished lists sessions whose turn ended and those that exited.</p>
+<p>Group by, beside them, lists the sessions by Project or by State: Waiting
+first, with the session that has waited longest at the top, then Working,
+Idle and Finished. Grouped by state, each row names its project, Alt+Shift+J
+goes through the sessions in that order, and the window keeps the choice. A
+waiting session's row says how long it has waited, such as &quot;waiting:
+question, 4 min ago&quot;. End
 finished... ends every finished session the list shows, after one
 confirmation that names them; each conversation can be resumed from Earlier.</p>
-<p>The status bar counts the sessions waiting, and Alt+J and Alt+K (Cmd+Option+]
+<p>The status bar counts the sessions waiting, and the Sessions button, Next
+waiting, the tab's title and the desktop app's badge show the same number,
+including a session of a closed project. In a browser, the tab's title starts
+with it, such as &quot;(2) Flockdeck&quot;. Alt+J and Alt+K (Cmd+Option+]
 and Cmd+Option+[ on a Mac) go to the next and previous one that needs you.
 Alt+Shift+J and Alt+Shift+K (Cmd+Option+9 and Cmd+Option+8 on a Mac) go to
 the next and previous session in the order Sessions lists them, pinned ones
 first, from a terminal too. Both are in Search and can be changed in Settings.
 Next waiting, at the top of Sessions, shows how many sessions wait.</p>
-<p>Needs you, in Search, lists each session waiting for you, with Open. A
+<p>Needs you, in Search, lists each session waiting for you, with its project
+and folder, and Open. A
 session's permission prompt is answered there, with Allow, Deny and a reason,
 as on the phone. A Watch device has Open only.
 Under Notifications in Settings you can have the browser tell you when a
@@ -191,7 +212,7 @@ Sessions that wait or finish within a few seconds of each other share one
 notice, such as &quot;3 sessions have finished: api, web and docs&quot;, which opens
 the first of them, and one system notification.</p>
 <p>Interrupt, in a session's header, sends Esc to Claude, which stops its
-turn.</p>
+turn. While Claude is not working, Interrupt is dimmed and says so.</p>
 <p>Queue prompt, in a session's header, its menu and Search, takes your next
 instruction while Claude works. Flockdeck types it into the session once Claude
 waits at its prompt, with or without a window open. Until then it shows under
@@ -217,9 +238,16 @@ links to this list once the session has edited more than one file.</p>
 <p>Earlier, at the top of Sessions, lists this project's earlier Claude Code
 conversations, including ones you had outside Flockdeck. Resume carries one
 on as a session; Fork starts a new session from it and leaves the conversation
-as it was. Search conversations, above the list, finds words in what you or
-Claude said in them, with a few lines around each match, marked with who said
-them. A conversation a session holds opens that session. Export saves a
+as it was. Read opens one in a tab without resuming it: what you and Claude
+said, under a heading for each turn, with the tools Claude used, a page at a
+time as you scroll. Resume, Fork and Export are at the top of it, and Open
+session once a session holds the conversation. On the phone, Read is in
+Start's Earlier.</p>
+<p>Search conversations, above the list, finds words in what you or Claude said
+in them, with a few lines around each match, marked with who said them, and
+Read on each result. A conversation a session holds opens that session.
+Session info lists the session's earlier conversations, with Read, Resume,
+Fork and Export. Export saves a
 conversation as a Markdown file.</p>
 <p>Closing the window leaves the sessions running. The sessions and helpers
 running when the host stops start again the next time it starts, whatever
@@ -227,7 +255,14 @@ stopped it: an update, Quit Flockdeck in Settings, Ctrl+C where
 <code>flockdeck serve</code> runs, stopping its service, signing out, shutting down the
 computer or a crash. They start one at a time, each resuming its conversation
 in the permission mode it was last in, so a session can still reach its
-helpers. A session you ended, or whose Claude exited by itself, stays stopped.
+helpers. Until it starts, a session says &quot;Flockdeck is starting this session
+again&quot; in place of its terminal, on the desktop and the phone, and its state
+reads &quot;starting again&quot;. A session you ended stays stopped.</p>
+<p>A session whose Claude Code ends unexpectedly, as when it crashes or its
+process is killed, starts again by itself, resuming its conversation, and its
+notice says why. One that ends four times in ten minutes is left stopped, and
+says so; Resume starts it again. Ending Claude Code with /exit leaves the
+session stopped.
 One waiting at a question, such as Claude's question about trusting a folder,
 does not hold up the others.</p>
 <p>A session that was not started again says why on its row and tab, and on the
@@ -397,7 +432,7 @@ when its turn ends, and a prompt already queued stays ahead of it. A worktree
 whose session has ended says to resume the session first.
 <a href="first-run.html#try-it">First run</a> walks through one merge.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-15">Flockdeck v1.0.15</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-16">Flockdeck v1.0.16</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/first-hour.html"><span class="eyebrow">Previous</span> Your first hour</a>
       <a class="next" href="/ide/headless.html"><span class="eyebrow">Next</span> Running on a machine with no screen</a>
