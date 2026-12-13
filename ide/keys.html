@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keys | Flockdeck docs</title>
-<meta name="description" content="F1 lists the keys, with any you have changed. Change the ones in the first table under Settings, General. A change made on a Mac applies to Macs, and one made on Windows or Linux applies there. Settings refuses a key the browser keeps for itself, one terminals use, and one the editor already has, since inside a file the editor&#39;s key comes first. It says what already uses it. On a Mac the desktop app&#39;s menu bar lists these actions with their keys.">
+<meta name="description" content="F1 lists the keys, with any you have changed. Change the ones in the first table under Settings, Keys. A change made on a Mac applies to Macs, and one made on Windows or Linux applies there. Settings refuses a key the browser keeps for itself, one terminals use, and one the editor already has, since inside a file the editor&#39;s key comes first. It says what already uses it. On a Mac the desktop app&#39;s menu bar lists these actions with their keys.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Keys | Flockdeck docs">
-<meta property="og:description" content="F1 lists the keys, with any you have changed. Change the ones in the first table under Settings, General. A change made on a Mac applies to Macs, and one made on Windows or Linux applies there. Settings refuses a key the browser keeps for itself, one terminals use, and one the editor already has, since inside a file the editor&#39;s key comes first. It says what already uses it. On a Mac the desktop app&#39;s menu bar lists these actions with their keys.">
+<meta property="og:description" content="F1 lists the keys, with any you have changed. Change the ones in the first table under Settings, Keys. A change made on a Mac applies to Macs, and one made on Windows or Linux applies there. Settings refuses a key the browser keeps for itself, one terminals use, and one the editor already has, since inside a file the editor&#39;s key comes first. It says what already uses it. On a Mac the desktop app&#39;s menu bar lists these actions with their keys.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/keys.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
+  <div class="search" role="search" data-index="/search.0f161d1005.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -53,6 +53,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/first-hour.html">Your first hour</a></li>
       <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
@@ -64,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.15</a></li>
       
     </ol>
   </div>
@@ -92,7 +93,7 @@
     <p class="eyebrow">Using Flockdeck</p>
 <h1 id="keys">Keys</h1>
 <p class="doc-lede">F1 lists the keys, with any you have changed. Change the ones in the first table
-under Settings, General. A change made on a Mac applies to
+under Settings, Keys. A change made on a Mac applies to
 Macs, and one made on Windows or Linux applies there. Settings refuses a key
 the browser keeps for itself, one terminals use, and one the editor already
 has, since inside a file the editor's key comes first. It says what already
@@ -285,7 +286,7 @@ keys.</p>
 <td>Cmd+Enter</td>
 </tr>
 <tr>
-<td>Start, from New session</td>
+<td>Start session, from New session</td>
 <td>Ctrl+Enter</td>
 <td>Cmd+Enter</td>
 </tr>
@@ -582,10 +583,17 @@ in Settings.</p>
 <p>Paste in a terminal, from the menu or the keys, keeps tabs and line breaks and
 drops every other control character. Copied text cannot end the paste early and
 press keys in the shell or in Claude.</p>
+<p>A terminal scrolled up from its newest output shows Latest, which goes back
+to it. Shells of the same name are told apart in the terminal's tabs, as
+&quot;bash (2)&quot;. A shell tab's menu has Close other shells, and Rename shell...,
+whose name shows in every window until the shell is closed. A terminal's
+right-click menu has Find in terminal, which searches that terminal.</p>
 <p>A web address in a terminal opens in a new browser tab with Ctrl+click
 (Cmd+click on a Mac), and so does a link a program writes as a link. A
-path of a file in the project, such as <code>src/app.ts:12:5</code>, opens in the
-editor at that line and column the same way. A session's terminal looks
+path of a file in the project opens in the editor at its line and column the
+same way, in the forms tools print them: <code>src/app.ts:12:5</code>,
+<code>src/app.ts(12,5)</code> from tsc and MSBuild, <code>File &quot;tool.py&quot;, line 40</code> from
+Python, and Windows paths with backslashes or a drive letter. A session's terminal looks
 for the file in the session's checkout first, which in a folder of several
 repositories is its repository. A plain click selects text, as in other
 terminals.</p>
@@ -595,7 +603,7 @@ usages) moves it, Alt+F8 (Evaluate expression) resizes it, Alt+F9 (Run to
 cursor) minimises it and Alt+F10 (Run the last configuration again)
 maximises it. KDE and some GNOME versions open their launcher with Alt+F1
 (Select in Files). Where the desktop takes one of these, change the
-desktop's key, or change Flockdeck's in Settings &gt; General.</p>
+desktop's key, or change Flockdeck's in Settings &gt; Keys.</p>
 <p>On a Mac, Cmd+[ and Cmd+] are Back and Forward, so the editor indents with
 Tab and Shift+Tab.</p>
 <h2 id="keyboard-and-screen-readers">Keyboard and screen readers</h2>
@@ -620,7 +628,7 @@ number of sessions waiting, notices, tests as they start and when they end, a
 shell or run that ends, and short confirmations such as &quot;Copied.&quot;. A tab or file with
 edits not saved reads &quot;unsaved&quot;. A notice with an action, such as Undo, stays
 until you dismiss it. To have a terminal's output read, turn on screen reader
-mode under Settings &gt; General.</p>
+mode under Settings &gt; Terminal.</p>
 <p>Flockdeck has no animations. When the system asks for less motion, the
 caret in the editor and the terminal stops blinking. Text meets the WCAG AA
 contrast ratio of 4.5 to 1, and control edges and the focus ring 3 to 1.</p>
@@ -629,7 +637,7 @@ moves the focus to its title, and Back returns it to the row you opened it
 from. Each session row reads its state, such as waiting or working, and a
 card that arrives on the session you are looking at is read out.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-15">Flockdeck v1.0.15</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/language-servers.html"><span class="eyebrow">Previous</span> Language servers</a>
       <a class="next" href="/ide/settings.html"><span class="eyebrow">Next</span> Settings</a>

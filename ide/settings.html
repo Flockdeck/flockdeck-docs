@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Settings | Flockdeck docs</title>
-<meta name="description" content="Settings is the top one of the icons at the bottom left, above Problems, TODO, Bookmarks, Tests, Debug, Search and the terminal. Ctrl&#43;, (Cmd&#43;, on a Mac) opens it too. Changes save at once. Most settings are the host&#39;s, the same on every device. On a Watch device those pages start with &#34;You can see these settings for computer. Only an Owner device can change them.&#34; Notifications, and screen reader mode in General, are each device&#39;s own, and a Watch device changes them too.">
+<meta name="description" content="Settings is the top one of the icons at the bottom left, above Problems, TODO, Bookmarks, Tests, Debug, Search and the terminal. Ctrl&#43;, (Cmd&#43;, on a Mac) opens it too. Changes save at once. Most settings are the host&#39;s, the same on every device. On a Watch device those pages start with &#34;You can see these settings for computer. Only an Owner device can change them.&#34; Notifications, the layout, and screen reader mode in Terminal, are each device&#39;s own, and a Watch device changes them too.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Settings | Flockdeck docs">
-<meta property="og:description" content="Settings is the top one of the icons at the bottom left, above Problems, TODO, Bookmarks, Tests, Debug, Search and the terminal. Ctrl&#43;, (Cmd&#43;, on a Mac) opens it too. Changes save at once. Most settings are the host&#39;s, the same on every device. On a Watch device those pages start with &#34;You can see these settings for computer. Only an Owner device can change them.&#34; Notifications, and screen reader mode in General, are each device&#39;s own, and a Watch device changes them too.">
+<meta property="og:description" content="Settings is the top one of the icons at the bottom left, above Problems, TODO, Bookmarks, Tests, Debug, Search and the terminal. Ctrl&#43;, (Cmd&#43;, on a Mac) opens it too. Changes save at once. Most settings are the host&#39;s, the same on every device. On a Watch device those pages start with &#34;You can see these settings for computer. Only an Owner device can change them.&#34; Notifications, the layout, and screen reader mode in Terminal, are each device&#39;s own, and a Watch device changes them too.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/settings.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
+  <div class="search" role="search" data-index="/search.0f161d1005.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -53,6 +53,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/first-hour.html">Your first hour</a></li>
       <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
@@ -64,7 +65,7 @@
       <li><a href="/ide/settings.html" aria-current="page">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.15</a></li>
       
     </ol>
   </div>
@@ -95,15 +96,35 @@
 Bookmarks, Tests, Debug, Search and the terminal. Ctrl+, (Cmd+, on a Mac) opens it too. Changes save at once. Most settings
 are the host's, the same on every device. On a Watch device those pages
 start with &quot;You can see these settings for <em>computer</em>. Only an Owner device
-can change them.&quot; Notifications, and screen reader mode in General, are each
-device's own, and a Watch device changes them too.</p>
+can change them.&quot; Notifications, the layout, and screen reader mode in
+Terminal, are each device's own, and a Watch device changes them too.</p>
 
-    
+    <nav class="page-toc" aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <ol>
+        <li><a href="#screen-reader-mode">Screen reader mode</a></li>
+        <li><a href="#updates-and-restart">Updates and restart</a></li>
+        <li><a href="#whats-new">What&#39;s new</a></li>
+        <li><a href="#startup">Startup</a></li>
+        <li><a href="#check-this-computer">Check this computer</a></li>
+        
+      </ol>
+    </nav>
+
 <p>&quot;Search settings&quot;, above the list of sections, narrows the list to the
-sections with a setting whose name has what you type, and names those
-settings under each section. It finds the names and headings each page
-shows. Enter opens the first. Within a page, the settings most people change
-come first.</p>
+sections with a setting whose name has what you type, and lists each
+setting found under its section as a link of its own, up to four, then how
+many more. It finds a keyboard shortcut by its action too, such as Go to
+symbol, and opens Keys on its row. It finds the names and headings each page
+shows, and other words for a setting: theme finds Accent, keybindings finds
+Keyboard shortcuts, and format on save finds the project's reformat setting.
+Pick a setting, or press Enter for the first, and the page opens on it, marks
+it a moment and puts the focus on it. Within a page, the settings most people
+change come first.</p>
+<p>General, Editor, Terminal, Keys and Live templates say at the top that they
+are kept for every project, and This project that it is kept for that project alone.
+On General and Terminal, Layout and Screen reader mode say they are kept on
+this device, so each device has its own.</p>
 <table>
 <thead>
 <tr>
@@ -114,11 +135,23 @@ come first.</p>
 <tbody>
 <tr>
 <td>General</td>
-<td>The accent colour; the editor's fold markers, sticky lines and inlay hints; the terminal's font size, cursor, scrollback and screen reader mode; keyboard shortcuts; resetting the layout; whether Flockdeck starts when you sign in; how long <a href="editor.html#local-history">local history</a> keeps versions and how much space it takes; the <a href="editor.html#todo">TODO</a> words; and where js-debug is.</td>
+<td>The accent colour; resetting the layout; whether Flockdeck starts when you sign in; whether to ask before starting a session when memory is low; and how long <a href="editor.html#local-history">local history</a> keeps versions and how much space it takes.</td>
+</tr>
+<tr>
+<td>Editor</td>
+<td>Fold markers, sticky lines and inlay hints; the <a href="editor.html#todo">TODO</a> words; and where js-debug is.</td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td>The terminal's font size, cursor, scrollback and screen reader mode.</td>
+</tr>
+<tr>
+<td>Keys</td>
+<td>The <a href="keys.html">keyboard shortcuts</a>.</td>
 </tr>
 <tr>
 <td>This project</td>
-<td>For the open project, kept by the host for every device: the model for new sessions, whether to ask before a session starts a helper, whether saving a file reformats it with the language server, and whether saving a file runs the latest tests again.</td>
+<td>For the open project, kept by the host for every device: the model for new sessions (Claude's own default is the model Claude Code picks for your account, or the one its own settings name, and sessions already running keep theirs), whether to ask before a session starts a helper, whether saving a file reformats it with the language server, and whether saving a file runs the latest tests again. With no project open, it has Open a project.</td>
 </tr>
 <tr>
 <td>Live templates</td>
@@ -150,17 +183,19 @@ come first.</p>
 </tr>
 <tr>
 <td>Help and logs</td>
-<td>This documentation, the version, What's new, the host's log, &quot;Check this computer&quot; and a link to install Flockdeck on another machine.</td>
+<td>This documentation, the version, What's new, the host's log, with its last lines folded under &quot;Last lines of the host log&quot;, &quot;Check this computer&quot; and a link to install Flockdeck on another machine.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="screen-reader-mode">Screen reader mode</h2>
-<p>&quot;Screen reader mode&quot;, under Terminal in General, gives a screen reader the
+<p>&quot;Screen reader mode&quot;, in Settings, Terminal, gives a screen reader the
 terminals' text as lines it can read. Each device keeps its own, so turning
 it on for your screen reader changes nothing on another device. Before
 v1.0.14 it was one setting for every device; the host drops the old setting
 from its settings file the first time it starts.</p>
 <h2 id="updates-and-restart">Updates and restart</h2>
+<p>When Updates cannot read the version, it says &quot;Could not read the version and
+updates&quot;, with the reason and Try again.</p>
 <p>Nothing installs by itself. &quot;Install and restart&quot; downloads the update, checks
 its signature and restarts. A restart ends any turn in progress. When
 Flockdeck is back, it starts the sessions and helpers that were running again,
@@ -192,7 +227,7 @@ Each line says OK, Warning or Problem, and what to do about each warning and
 problem. <a href="troubleshooting.html#check-this-computer">Troubleshooting</a> lists the
 checks. A Watch device does not show it.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-15">Flockdeck v1.0.15</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/keys.html"><span class="eyebrow">Previous</span> Keys</a>
       <a class="next" href="/ide/security.html"><span class="eyebrow">Next</span> Security and encryption</a>

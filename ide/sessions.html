@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
+  <div class="search" role="search" data-index="/search.0f161d1005.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -53,6 +53,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/first-hour.html">Your first hour</a></li>
       <li><a href="/ide/sessions.html" aria-current="page">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
@@ -64,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.15</a></li>
       
     </ol>
   </div>
@@ -129,6 +130,13 @@ attach.</li>
 <p>The form shows the exact <code>claude</code> command it will run. Start session, or
 Ctrl+Enter (Cmd+Enter on a Mac), starts it. Start session stays grey, and says
 why, while the branch name is empty, taken or not one git allows.</p>
+<p>When starting a session would leave less than 1.5 GB of memory free,
+Flockdeck asks first, under &quot;Memory is low&quot;. It says how much memory is free
+and about how much a Claude Code session uses, measured from the sessions
+running, with Start anyway and Cancel. Resume and Fork in Earlier ask the
+same, on the desktop and the phone. A helper a session starts is not asked
+about. &quot;Ask before starting a session when memory is low&quot;, in Settings,
+General, turns the question off.</p>
 <h2 id="follow-your-sessions">Follow your sessions</h2>
 <p>Alt+2 (Cmd+Option+2 on a Mac) opens Sessions. Each row shows the session's
 state:</p>
@@ -191,9 +199,12 @@ the header, with Clear. A permission request or a question is never answered
 with it, and a queued prompt is kept if the host restarts. It is dropped if the
 session starts another conversation, as after /clear. On the phone, Queue next
 to Send does the same.</p>
-<p>A row's menu has Rename, Pin session to top, Restart (Resume once Claude has
-exited), Session info, &quot;What it did on its branch&quot;, Queue prompt, Interrupt,
-Attach image, Export transcript, Find in terminal and End session. Search
+<p>A row's menu has Rename..., Pin session to top, Restart (Resume once Claude
+has exited), Session info, &quot;What it did on its branch&quot;, Review its branch and
+Merge its branch... for a session in a worktree of its own, or Review its
+changes for one in the project folder, Queue prompt...,
+Interrupt, Attach image..., Export transcript, Find in terminal, &quot;Show the
+conflict forecast&quot; when git predicts a conflict, and End session.... Search
 (Ctrl+P) lists the same items for the session on screen. A pinned session is
 listed first in its project, here and on the phone, until you unpin it. Export transcript saves
 the conversation as a Markdown file: what you and Claude said, turn by turn,
@@ -247,8 +258,10 @@ Roles on the Team page (Alt+5, or Cmd+Option+5 on a Mac).</p>
 <ul>
 <li><code>spawn</code> starts a helper session on a task, in a worktree of its own if the
 session asks for one. Flockdeck asks you first, showing the task, worktree,
-model, role and permission mode, with Start helper and Refuse. With more
-than one waiting, it says how many more wait for an answer. &quot;Ask before a
+model, role and permission mode, with Start helper, Refuse and Later. With
+more than one waiting, it says how many more wait for an answer, and has
+Start all and Refuse all, which list the helpers and ask once. Later, or
+Esc, leaves the helper waiting in Team; only Refuse refuses it. &quot;Ask before a
 session starts a helper&quot;, in Settings, &quot;This project&quot;, turns the question
 off for that project, and the question says so. In a project folder that holds several repositories,
 the worktree is of the repository <code>spawn</code>'s <code>repos</code> names, such as <code>api</code> or
@@ -278,7 +291,19 @@ which opens its branch's diff and merge card; on the phone it opens Review
 for the helper's folder. &quot;When a helper finishes&quot;, under Notifications in
 Settings, turns these notices off.</p>
 <p>The Team page shows who started whom, and each finished helper's answer.
-Its first line counts the helpers waiting, working and finished. Under each
+Its first line counts the helpers waiting, working, finished and stopped. Each
+helper waiting for an answer is listed with Start helper and Refuse, so
+several can be answered in any order, and with two or more, Start all and
+Refuse all. A helper that ended without an answer reads &quot;stopped without an
+answer&quot;. Each answer, under the session that started the helper, has Open
+session and Review branch. When answers are waiting to be read, Send to
+<em>name</em> now gives them to that session as soon as it waits at its prompt,
+rather than at its next turn. Review finished opens the review of a finished
+helper's branch, and then Next finished opens the next, with &quot;Reviewing 1 of
+3 finished&quot; and the branch's name beside it. Right-click a session in Team
+for its menu: Rename, Session info, Review its branch, Merge its branch and
+the rest. In the Team tool window, a helper that has ended opens the Team
+page with it picked and what it returned. Under each
 session, three or more helpers that have ended fold into one row, such as
 &quot;4 ended helpers&quot;; click it to show them, and &quot;Fold 4 ended helpers&quot; to fold
 them again.
@@ -351,7 +376,9 @@ in its worktree as an uncommitted change the agent sees.</p>
 <p>The merge card says whether the branch can merge into the project's branch,
 and what blocks it, such as uncommitted changes in the project folder. Before
 a merge it lists where it would conflict: each region's file and line, with
-what each branch has there. It runs the project's own checks once you have
+what each branch has there. Then &quot;Rebase onto <em>branch</em>...&quot; on the card replays
+the branch on the project's branch first, so the conflicts are resolved in
+the worktree. It runs the project's own checks once you have
 allowed them, and counts those that passed, failed, are running and have not
 run. Merge... shows the exact
 commit and the commit it goes into before anything is merged.</p>
@@ -370,9 +397,9 @@ when its turn ends, and a prompt already queued stays ahead of it. A worktree
 whose session has ended says to resume the session first.
 <a href="first-run.html#try-it">First run</a> walks through one merge.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-15">Flockdeck v1.0.15</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
-      <a class="prev" href="/ide/first-run.html"><span class="eyebrow">Previous</span> First run</a>
+      <a class="prev" href="/ide/first-hour.html"><span class="eyebrow">Previous</span> Your first hour</a>
       <a class="next" href="/ide/headless.html"><span class="eyebrow">Next</span> Running on a machine with no screen</a>
     </nav>
   </article>

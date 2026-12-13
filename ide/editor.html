@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
+  <div class="search" role="search" data-index="/search.0f161d1005.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -53,6 +53,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/first-hour.html">Your first hour</a></li>
       <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
@@ -64,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.15</a></li>
       
     </ol>
   </div>
@@ -193,6 +194,9 @@ Close unmodified tabs. Closing several tabs asks once about those with
 unsaved changes. Pin tab keeps a tab at the front of its group, without a
 close button, and the Close items leave it open; Unpin tab undoes it. New
 tabs open after the pinned ones, and pins are kept with the layout.</p>
+<p>Reopen closed tab, on a tab's menu, brings back the tab closed last and names
+it. Search lists the last five closed tabs as Reopen and the tab's name, also
+with no tab open.</p>
 <p>Split right, or Ctrl+\ (Cmd+\ on a Mac), moves a tab into a new group
 beside its own. Move to the group on the left, or on the right, moves it into
 the group beside it. Unsplit puts the tabs of a group into the group beside
@@ -257,6 +261,9 @@ its own tab.</p>
 Alt+Shift+G takes the newest one out again.</li>
 <li>Ctrl+Alt+Shift+G selects every occurrence.</li>
 </ul>
+<p>With text selected, the status bar shows how many characters and lines, as
+&quot;Ln 4, Col 7 (12 chars, 2 lines)&quot;, and with more than one caret, how many
+carets.</p>
 <p>Alt+J still goes to the next session that needs you, from the editor too.</p>
 <h2 id="folding">Folding</h2>
 <p>Click the marker beside a line number to fold or unfold a block. From the
@@ -264,11 +271,11 @@ keyboard, Ctrl+- folds the block the caret is in and Ctrl+= unfolds it. With
 Shift they fold and unfold every block. Where the language server says which
 lines fold, its blocks are used, and the syntax gives the rest.</p>
 <p>To hide the markers, turn off &quot;Fold markers beside the line numbers&quot; in
-Settings, General, under Editor.</p>
+Settings, Editor.</p>
 <h2 id="sticky-lines-and-the-breadcrumb">Sticky lines and the breadcrumb</h2>
 <p>While you scroll through a function, class or other block, its first line
 stays at the top of the editor, up to the three innermost. Click one to go to
-it. Turn them off with &quot;Sticky lines&quot; in Settings, General, under Editor.</p>
+it. Turn them off with &quot;Sticky lines&quot; in Settings, Editor.</p>
 <p>Above the editor, the breadcrumb shows the file's path, then the functions and
 types the caret is in. Click one to go to its name.</p>
 <h2 id="lines-and-selections">Lines and selections</h2>
@@ -377,7 +384,8 @@ path from the top of the project, and one that ends in <code>/</code>, such as
 against the file name. <code>*</code> matches any run of characters within a folder, <code>**</code>
 crosses folders, <code>?</code> matches one character, and <code>[0-9]</code> one of the characters
 in the brackets, with <code>[!0-9]</code> one that is not. Letter case does not matter. Search keeps the mask for each project. It lists up to
-500 matches, and Enter on one opens the file at that line.</p>
+500 matches, each with the text that matched marked in its line, and Enter
+on one opens the file at that line.</p>
 <h2 id="replace-in-files">Replace in files</h2>
 <p>Ctrl+Shift+H opens &quot;Replace in files&quot;. It is also in Search (Ctrl+P), as the
 &quot;Replace in files&quot; action, and as &quot;Replace...&quot; beside a &quot;Text in files&quot;
@@ -417,15 +425,17 @@ comment that starts with <code>*</code>. So <code>// TODO: rename</code> is list
 in lower case, and a TODO with no comment start before it on its line, are
 not. Files that git ignores are left
 out, as they are in a text search. The view lists up to 500 items.</p>
-<p>Change the words in Settings, General, under TODO. Type
+<p>Change the words in Settings, Editor, under TODO. Type
 them separated by spaces or commas, then press Save words. Each is letters,
 digits or <code>_</code>.</p>
 <h2 id="run-configurations">Run configurations</h2>
 <p>A run configuration is a named command for a project, such as the tests or the
 dev server. Open &quot;Run configurations&quot; from Search (Ctrl+P) to list them, and
-press New run configuration to add one: a name, the command, and optionally a
-folder of the checkout to run it in. The command is one line, as you would type
-it in the terminal.</p>
+press New run configuration to add one: a name, the command, and optionally
+&quot;Folder to run in, inside the checkout&quot;. The command is one line, as you would
+type it in the terminal. As you type it, the dialog says whether the command
+can also run in the test runner and be debugged. With nothing debugged or
+tested yet, the Debug and Tests views have a Run configurations button too.</p>
 <p>A configuration can also set its environment. &quot;Env file in this folder&quot;
 names a file of <code>NAME=value</code> lines, such as <code>.env</code>, which is read each time
 the configuration runs, tests or debugs. Blank lines and <code>#</code> comments are
@@ -465,7 +475,10 @@ dock, where its output goes as with Run. Delve (<code>dlv</code>) has to be inst
 the host's machine.</p>
 <p>Click left of a line number, or press Ctrl+F8 on the line, to set a
 breakpoint; do it again to clear it. Breakpoints are kept for the project and
-move with their lines as you edit.</p>
+move with their lines as you edit. The Debug view lists the project's
+breakpoints, before and during a debug session: click one to open its line,
+and press Delete or its x to remove it. While the program runs, the Debug view
+says how many breakpoints it can stop at, and with none, how to set one.</p>
 <p>Right-click a breakpoint's dot or the gutter beside any line, or press
 Ctrl+Shift+F8 (Cmd+Shift+F8 on a Mac) on the line, to give it:</p>
 <ul>
@@ -494,7 +507,9 @@ frames; the steps then step that goroutine. Pause stops every goroutine.</li>
 It is read again at each stop. Alt+F8 puts the selected text in it. Watch adds
 the expression to the watches.</li>
 <li>Watches: type an expression and press Enter. Each one is read in the frame
-shown, at each stop. Up to 20 are kept for the project in this browser.</li>
+shown, at each stop. A watch added before the program stops is read at the
+next stop. A watch whose value changed since the last stop is marked, and
+screen readers hear it. Up to 20 are kept for the project in this browser.</li>
 <li>the frame's variables. A struct, slice or map opens when you click it, and a
 long slice shows its elements a hundred at a time. To change a variable's
 value in the stopped program, press F2 on it, or click its pencil, and type
@@ -513,7 +528,7 @@ adapter from Microsoft's vscode-js-debug. Install it yourself, in either of
 these ways:</p>
 <ul>
 <li>Download <code>js-debug-dap-v&lt;version&gt;.tar.gz</code> from the vscode-js-debug
-releases on GitHub and unpack it. Open Settings, and under Debugging give
+releases on GitHub and unpack it. Open Settings, Editor, and under Debugging give
 the whole path to <code>js-debug/src/dapDebugServer.js</code> in the folder you
 unpacked it to, then press Save path. Flockdeck runs it with <code>node</code>, so
 Node.js has to be on the PATH.</li>
@@ -709,7 +724,7 @@ versions are kept (7 to 365 days, 30 by default) and how much space they may
 take (64 MB to 4 GB, 256 MB by default). The oldest versions go first when
 either limit is reached.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-15">Flockdeck v1.0.15</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/phone.html"><span class="eyebrow">Previous</span> Phone</a>
       <a class="next" href="/ide/review.html"><span class="eyebrow">Next</span> Git and review</a>

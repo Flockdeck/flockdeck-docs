@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
+  <div class="search" role="search" data-index="/search.0f161d1005.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -53,6 +53,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/first-hour.html">Your first hour</a></li>
       <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
@@ -64,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.15</a></li>
       
     </ol>
   </div>
@@ -335,7 +336,10 @@ while a conflict marker is left. &quot;Take yours whole...&quot; and &quot;Take 
 whole...&quot; resolve the file with one side as it was before; the other side's
 changes to the file are dropped, including those git merged without a
 conflict. Once a file is resolved, the next conflicting file opens in its
-place, and with none left Flockdeck says so.</p>
+place. With none left Flockdeck says so, and for a merge the notice has
+Commit merge. The card in Changes has Commit merge too once no conflicting
+file is left: it commits the merge with git's message, or with the message
+you typed in Changes.</p>
 <p>A file that has no text to merge shows buttons in place of the panes. That is
 a file one side deleted and the other changed, a file that is not text or is
 too large to show, or a submodule that both sides moved to different commits.
@@ -550,21 +554,34 @@ narrow the list; Enter takes the first message left.</p>
 <h2 id="review-an-agents-branch">Review an agent's branch</h2>
 <p>Review shows the diff of a worktree's branch against the branch it merges
 into, file by file, in a tab named &quot;Review: &quot; and the worktree's folder. A
-session's &quot;What it did on its branch&quot; links to it.</p>
+session's &quot;What it did on its branch&quot; links to it. A session in the project
+folder has Review its changes in its menu, when the folder is a repository,
+as one in a worktree of its own has Review its branch. The review opens with
+the focus on its first change.</p>
 <p>Each file shows its name, with the old one for a rename, and the lines added
-and removed. Every file is listed, up to 1000. When the whole diff is larger
+and removed. A binary file says &quot;A binary file, whose contents are not
+shown.&quot; in place of lines, and a rename with nothing else changed says
+&quot;Renamed, with no other changes.&quot; Every file is listed, up to 1000. When the whole diff is larger
 than the window reads at once, about 256 KB, the files past that point show
 &quot;Too large to show here.&quot; with Open it in Compare, which opens the file as the
-branch it merges into has it beside the worktree's copy. On the phone it opens
-in one column, as Compare with branch... does there.</p>
+branch it merges into has it beside the worktree's copy. A committed file
+outside the checkout, in a project folder inside a larger repository, opens
+in Compare at the two commits. On the phone it opens in one column, as
+Compare with branch... does there.</p>
 <p>Files that programs write are folded: lockfiles such as package-lock.json,
 go.sum or Cargo.lock, minified <code>.min.js</code> and <code>.min.css</code> files, source maps and
 generated protocol buffer code. Each shows its counts and &quot;Generated file, not
 shown.&quot; with Open it in Compare, and its lines do not count towards the
 256 KB, so the files after it show their changes.</p>
 <p>Confirm merge, beside the diff, says how many commits and files the merge
-takes, and has the branch's merge card with Merge..., Ask for changes and,
-once merged, Remove worktree. A session's Merge... opens it too, and
+takes, lists those commits under &quot;Commits to merge&quot;, newest first, and has
+the branch's merge card with Merge..., Ask for changes and, once merged,
+Remove worktree. For a worktree in a worktree set, the card names the set's
+other repositories, each merged on its own card. When the merge would
+conflict, the merge card also has
+&quot;Rebase onto <em>branch</em>...&quot;, which replays the branch on the branch it merges
+into, so the conflicts are resolved in the worktree and the project folder is
+not left mid-merge. A session's Merge... opens it too, and
 Ctrl+Enter (Cmd+Enter on a Mac) there opens the merge confirmation.</p>
 <p>To remove the worktree once it is merged, tick &quot;Remove the worktree and its
 branch after merging&quot; in the confirmation. Each project remembers the choice.
@@ -589,8 +606,9 @@ run a program to read its files, such as a filter's clean command, the group
 names the setting instead of showing the changes.</p>
 <h3 id="viewed-files">Viewed files</h3>
 <p>Tick Viewed on a file once you have read it. The file folds away, and the top
-of the diff counts &quot;3 of 8 files viewed&quot;. The mark lasts until the agent
-changes that file again, so a file that comes back unfolded has new changes.
+of the diff counts &quot;3 of 8 files viewed&quot;. When the agent
+changes that file again, it unfolds and reads &quot;Changed since viewed&quot;, and the
+count says how many have, as &quot;3 of 8 files viewed, 1 changed since it was&quot;.
 Marks are kept on this device, at most 500 for a worktree, and go when the
 worktree is removed.</p>
 <h3 id="undo-one-change">Undo one change</h3>
@@ -639,8 +657,10 @@ session's name. When more than one session works in the worktree, choose
 one first.</li>
 </ol>
 <p>The session gets every draft of the worktree as one prompt: each file and line,
-the lines quoted, then your comment. Sending waits while the session is
-starting, or asking you something: answer it first.</p>
+the lines quoted, then your comment. While Claude is starting, working or
+asking you something, the comments go to the session's queue, after any
+prompt queued there, and Flockdeck types them once Claude waits at its
+prompt. It says &quot;Queued for&quot; and the session's name.</p>
 <p>Only drafts are sent. A sent comment stays on its lines, marked &quot;Sent to&quot; the
 session with the time, and can no longer be edited. Press Resolve once the
 session has dealt with it, or Reopen to open it again. The bar above the diff
@@ -653,7 +673,7 @@ comment is listed above the diff as outdated, and the prompt says those lines
 have changed. Removing the worktree deletes its comments. Comments need an Owner
 device.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-15">Flockdeck v1.0.15</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/editor.html"><span class="eyebrow">Previous</span> Editing</a>
       <a class="next" href="/ide/language-servers.html"><span class="eyebrow">Next</span> Language servers</a>
