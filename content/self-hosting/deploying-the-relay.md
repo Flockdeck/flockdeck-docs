@@ -56,7 +56,10 @@ desktop's connection in memory, so a second replica would be a second relay
 that knows only some of the desktops. It needs Kubernetes 1.24 or later,
 Helm 3, an ingress that passes WebSockets through without buffering, a TLS
 certificate for the relay's hostname, and the pull token issued with the
-licence. The chart's README covers installing it.
+licence. A values file sets at least `publicUrl` and `ideClientOrigin`. The
+chart's `registration` is `invite` unless you change it, so each new account
+needs an invite (see [Admin and invites](admin-and-invites.html)). The chart's
+README covers installing it, and its `values.yaml` describes every setting.
 
 ## Three ways to terminate TLS
 

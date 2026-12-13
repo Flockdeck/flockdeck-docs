@@ -71,6 +71,7 @@ is not recorded in the audit log.
 | `flockdeck_relay_desktops_connected` | Desktops connected now |
 | `flockdeck_relay_tunnels{state}` | Device connections now: `waiting` for their desktop, or `open` |
 | `flockdeck_relay_tunnels_opened_total` | Device connections opened since the relay started |
+| `flockdeck_relay_routes{kind}` | Ways to a desktop held now: a `device` route for each device paired with a desktop, kept while the desktop is offline, and a `rendezvous` for each desktop waiting for a device to pair, until it expires |
 | `flockdeck_relay_tunnel_messages_total{to}`, `_tunnel_bytes_total{to}` | Messages and encrypted bytes carried, `to` the `desktop` or the `device` |
 | `flockdeck_relay_refused_total{limit}` | Requests each limit refused |
 | `flockdeck_relay_mail_total{result}` | Emails handed to the mail service, `sent` or `failed` |
@@ -147,3 +148,32 @@ flockdeck-relay audit export -data /data -format csv -o audit.csv
 a date (`2026-09-01`) or a time (`2026-09-01T09:00:00Z`). Without `-o` it
 writes to standard output. It works on a relay running without `-audit` too,
 and writes what was kept before.
+
+## Reading the audit log
+
+`GET /audit` on the admin API reads the log a page at a time, as JSON:
+`{enabled, events, next, previous}`. Like the other admin requests, it takes
+the admin token as a bearer token and names who is asking in the
+`X-Admin-Actor` header:
+
+```
+curl -H "Authorization: Bearer $TOKEN" -H "X-Admin-Actor: sam" \
+  "http://127.0.0.1:8081/audit?event=desktop.removed&limit=100"
+```
+
+| Parameter | What it does |
+| --- | --- |
+| `since`, `until` | Events from this time and before that one, as RFC 3339 |
+| `account` | One account's events |
+| `event` | Only events of this kind, such as `desktop.removed`. Give it more than once for several kinds. A kind the log never records is refused with 400, and the message lists the kinds. |
+| `limit` | Events a page, from 1 to 1000. 1000 when left out. |
+| `order` | `oldest` first, the default, or `newest` first |
+| `after` | The page that follows: pass the `next` of the page before |
+| `before` | The page ahead: pass the `previous` of the page after. With `order=newest`, that is the newer events. |
+
+`after` and `before` together are refused with 400. The filters apply before
+the page is cut, so a page of one kind of event holds `limit` of them, and its
+`next` and `previous` lead to more of the same. `next` is there when the page
+that follows has events, and `previous` when the page ahead has. The first
+page has no `previous`. A page read with `before` always has a `next`, which
+leads back to where it was reached from.

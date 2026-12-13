@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Configuration | Flockdeck docs</title>
-<meta name="description" content="Every flag flockdeck-relay serve takes, with the environment variable that does the same thing where one exists. A flag wins over its environment variable if both are set. flockdeck-relay serve -h prints the same list.">
+<meta name="description" content="Every flag flockdeck-relay serve takes for a self-hosted relay, with the environment variable that does the same thing where one exists. A flag wins over its environment variable if both are set. flockdeck-relay serve -h prints the same list, and also the flags for trials, subscriptions and billing (-enforce-plans, -trial-length, -grace-length, -plan-names, -billing-addr and -billing-url), which a self-hosted relay leaves unset.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Configuration | Flockdeck docs">
-<meta property="og:description" content="Every flag flockdeck-relay serve takes, with the environment variable that does the same thing where one exists. A flag wins over its environment variable if both are set. flockdeck-relay serve -h prints the same list.">
+<meta property="og:description" content="Every flag flockdeck-relay serve takes for a self-hosted relay, with the environment variable that does the same thing where one exists. A flag wins over its environment variable if both are set. flockdeck-relay serve -h prints the same list, and also the flags for trials, subscriptions and billing (-enforce-plans, -trial-length, -grace-length, -plan-names, -billing-addr and -billing-url), which a self-hosted relay leaves unset.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/self-hosting/configuration.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
+  <div class="search" role="search" data-index="/search.0f161d1005.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -53,6 +53,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/first-hour.html">Your first hour</a></li>
       <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
@@ -64,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.15</a></li>
       
     </ol>
   </div>
@@ -91,9 +92,12 @@
   <article class="prose">
     <p class="eyebrow">Self-hosting</p>
 <h1 id="configuration">Configuration</h1>
-<p class="doc-lede">Every flag <code>flockdeck-relay serve</code> takes, with the environment variable that
-does the same thing where one exists. A flag wins over its environment
-variable if both are set. <code>flockdeck-relay serve -h</code> prints the same list.</p>
+<p class="doc-lede">Every flag <code>flockdeck-relay serve</code> takes for a self-hosted relay, with the
+environment variable that does the same thing where one exists. A flag wins
+over its environment variable if both are set. <code>flockdeck-relay serve -h</code>
+prints the same list, and also the flags for trials, subscriptions and
+billing (<code>-enforce-plans</code>, <code>-trial-length</code>, <code>-grace-length</code>, <code>-plan-names</code>,
+<code>-billing-addr</code> and <code>-billing-url</code>), which a self-hosted relay leaves unset.</p>
 
     <nav class="page-toc" aria-label="On this page">
       <p class="eyebrow">On this page</p>
@@ -174,7 +178,7 @@ variable if both are set. <code>flockdeck-relay serve -h</code> prints the same 
 <td><code>-admin-addr</code></td>
 <td></td>
 <td><code>127.0.0.1:8081</code></td>
-<td>Address for the admin endpoints that <code>invite</code>, <code>stats</code>, <code>plan</code>, <code>account</code>, <code>desktop</code> and <code>audit export</code> use. Keep it on loopback unless an admin panel in another pod reads them. Empty turns them off. See <a href="admin-and-invites.html">Admin and invites</a>.</td>
+<td>Address for the admin endpoints that <code>invite</code>, <code>stats</code>, <code>plan</code>, <code>account</code>, <code>desktop</code>, <code>audit export</code> and <code>backup</code> use. Keep it on loopback unless an admin panel in another pod reads them. Empty turns them off. See <a href="admin-and-invites.html">Admin and invites</a>.</td>
 </tr>
 <tr>
 <td><code>-admin-token-file</code></td>
@@ -281,7 +285,7 @@ variable if both are set. <code>flockdeck-relay serve -h</code> prints the same 
 <td><code>-connects-per-minute</code></td>
 <td></td>
 <td><code>60</code></td>
-<td>Connections opened with a desktop token that doesn't work, per client address per minute (0: no limit).</td>
+<td>Calls made with a desktop token that doesn't work, to the desktop API and the remote channel, per client address per minute (0: no limit).</td>
 </tr>
 <tr>
 <td><code>-ide-attempts-per-minute</code></td>
@@ -518,7 +522,7 @@ flockdeck-relay serve \
   -registration invite
 </code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-15">Flockdeck v1.0.15</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/self-hosting/deploying-the-relay.html"><span class="eyebrow">Previous</span> Deploying the relay</a>
       <a class="next" href="/self-hosting/storage-and-data.html"><span class="eyebrow">Next</span> Storage and data</a>

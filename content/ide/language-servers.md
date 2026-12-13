@@ -121,7 +121,7 @@ without typing, and Esc hides it.
 
 Inlay hints show what the server knows between the code, such as the type of a
 variable or the name of a parameter. Turn them on with "Inlay hints" in
-Settings, General, under Editor. They are off by default.
+Settings, Editor. They are off by default.
 
 ## Problems
 
@@ -155,6 +155,8 @@ on a Mac.
 
 ## Large files and definitions
 
-Files over 384 KB get no code intelligence. A definition outside the project, such as
-one in the standard library, is named but not opened. To search TypeScript
+Files over 384 KB get no code intelligence. Go to definition, Find usages and
+the call hierarchy open a file outside the project, such as one in the
+standard library, at its line, read only. The tab says the file is outside
+the project. To search TypeScript
 symbols, open one of the project's TypeScript files first.

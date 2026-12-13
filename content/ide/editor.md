@@ -83,6 +83,10 @@ unsaved changes. Pin tab keeps a tab at the front of its group, without a
 close button, and the Close items leave it open; Unpin tab undoes it. New
 tabs open after the pinned ones, and pins are kept with the layout.
 
+Reopen closed tab, on a tab's menu, brings back the tab closed last and names
+it. Search lists the last five closed tabs as Reopen and the tab's name, also
+with no tab open.
+
 Split right, or Ctrl+\\ (Cmd+\\ on a Mac), moves a tab into a new group
 beside its own. Move to the group on the left, or on the right, moves it into
 the group beside it. Unsplit puts the tabs of a group into the group beside
@@ -162,6 +166,10 @@ its own tab.
   Alt+Shift+G takes the newest one out again.
 - Ctrl+Alt+Shift+G selects every occurrence.
 
+With text selected, the status bar shows how many characters and lines, as
+"Ln 4, Col 7 (12 chars, 2 lines)", and with more than one caret, how many
+carets.
+
 Alt+J still goes to the next session that needs you, from the editor too.
 
 ## Folding
@@ -172,13 +180,13 @@ Shift they fold and unfold every block. Where the language server says which
 lines fold, its blocks are used, and the syntax gives the rest.
 
 To hide the markers, turn off "Fold markers beside the line numbers" in
-Settings, General, under Editor.
+Settings, Editor.
 
 ## Sticky lines and the breadcrumb
 
 While you scroll through a function, class or other block, its first line
 stays at the top of the editor, up to the three innermost. Click one to go to
-it. Turn them off with "Sticky lines" in Settings, General, under Editor.
+it. Turn them off with "Sticky lines" in Settings, Editor.
 
 Above the editor, the breadcrumb shows the file's path, then the functions and
 types the caret is in. Click one to go to its name.
@@ -310,7 +318,8 @@ path from the top of the project, and one that ends in `/`, such as
 against the file name. `*` matches any run of characters within a folder, `**`
 crosses folders, `?` matches one character, and `[0-9]` one of the characters
 in the brackets, with `[!0-9]` one that is not. Letter case does not matter. Search keeps the mask for each project. It lists up to
-500 matches, and Enter on one opens the file at that line.
+500 matches, each with the text that matched marked in its line, and Enter
+on one opens the file at that line.
 
 ## Replace in files
 
@@ -357,7 +366,7 @@ in lower case, and a TODO with no comment start before it on its line, are
 not. Files that git ignores are left
 out, as they are in a text search. The view lists up to 500 items.
 
-Change the words in Settings, General, under TODO. Type
+Change the words in Settings, Editor, under TODO. Type
 them separated by spaces or commas, then press Save words. Each is letters,
 digits or `_`.
 
@@ -365,9 +374,11 @@ digits or `_`.
 
 A run configuration is a named command for a project, such as the tests or the
 dev server. Open "Run configurations" from Search (Ctrl+P) to list them, and
-press New run configuration to add one: a name, the command, and optionally a
-folder of the checkout to run it in. The command is one line, as you would type
-it in the terminal.
+press New run configuration to add one: a name, the command, and optionally
+"Folder to run in, inside the checkout". The command is one line, as you would
+type it in the terminal. As you type it, the dialog says whether the command
+can also run in the test runner and be debugged. With nothing debugged or
+tested yet, the Debug and Tests views have a Run configurations button too.
 
 A configuration can also set its environment. "Env file in this folder"
 names a file of `NAME=value` lines, such as `.env`, which is read each time
@@ -416,7 +427,10 @@ the host's machine.
 
 Click left of a line number, or press Ctrl+F8 on the line, to set a
 breakpoint; do it again to clear it. Breakpoints are kept for the project and
-move with their lines as you edit.
+move with their lines as you edit. The Debug view lists the project's
+breakpoints, before and during a debug session: click one to open its line,
+and press Delete or its x to remove it. While the program runs, the Debug view
+says how many breakpoints it can stop at, and with none, how to set one.
 
 Right-click a breakpoint's dot or the gutter beside any line, or press
 Ctrl+Shift+F8 (Cmd+Shift+F8 on a Mac) on the line, to give it:
@@ -447,7 +461,9 @@ the Debug view in the dock shows:
   It is read again at each stop. Alt+F8 puts the selected text in it. Watch adds
   the expression to the watches.
 - Watches: type an expression and press Enter. Each one is read in the frame
-  shown, at each stop. Up to 20 are kept for the project in this browser.
+  shown, at each stop. A watch added before the program stops is read at the
+  next stop. A watch whose value changed since the last stop is marked, and
+  screen readers hear it. Up to 20 are kept for the project in this browser.
 - the frame's variables. A struct, slice or map opens when you click it, and a
   long slice shows its elements a hundred at a time. To change a variable's
   value in the stopped program, press F2 on it, or click its pencil, and type
@@ -470,7 +486,7 @@ adapter from Microsoft's vscode-js-debug. Install it yourself, in either of
 these ways:
 
 - Download `js-debug-dap-v<version>.tar.gz` from the vscode-js-debug
-  releases on GitHub and unpack it. Open Settings, and under Debugging give
+  releases on GitHub and unpack it. Open Settings, Editor, and under Debugging give
   the whole path to `js-debug/src/dapDebugServer.js` in the folder you
   unpacked it to, then press Save path. Flockdeck runs it with `node`, so
   Node.js has to be on the PATH.

@@ -27,6 +27,14 @@ The form shows the exact `claude` command it will run. Start session, or
 Ctrl+Enter (Cmd+Enter on a Mac), starts it. Start session stays grey, and says
 why, while the branch name is empty, taken or not one git allows.
 
+When starting a session would leave less than 1.5 GB of memory free,
+Flockdeck asks first, under "Memory is low". It says how much memory is free
+and about how much a Claude Code session uses, measured from the sessions
+running, with Start anyway and Cancel. Resume and Fork in Earlier ask the
+same, on the desktop and the phone. A helper a session starts is not asked
+about. "Ask before starting a session when memory is low", in Settings,
+General, turns the question off.
+
 ## Follow your sessions
 
 Alt+2 (Cmd+Option+2 on a Mac) opens Sessions. Each row shows the session's
@@ -77,9 +85,12 @@ with it, and a queued prompt is kept if the host restarts. It is dropped if the
 session starts another conversation, as after /clear. On the phone, Queue next
 to Send does the same.
 
-A row's menu has Rename, Pin session to top, Restart (Resume once Claude has
-exited), Session info, "What it did on its branch", Queue prompt, Interrupt,
-Attach image, Export transcript, Find in terminal and End session. Search
+A row's menu has Rename..., Pin session to top, Restart (Resume once Claude
+has exited), Session info, "What it did on its branch", Review its branch and
+Merge its branch... for a session in a worktree of its own, or Review its
+changes for one in the project folder, Queue prompt...,
+Interrupt, Attach image..., Export transcript, Find in terminal, "Show the
+conflict forecast" when git predicts a conflict, and End session.... Search
 (Ctrl+P) lists the same items for the session on screen. A pinned session is
 listed first in its project, here and on the phone, until you unpin it. Export transcript saves
 the conversation as a Markdown file: what you and Claude said, turn by turn,
@@ -143,8 +154,10 @@ A session whose role can start helpers gets three tools from Flockdeck:
 
 - `spawn` starts a helper session on a task, in a worktree of its own if the
   session asks for one. Flockdeck asks you first, showing the task, worktree,
-  model, role and permission mode, with Start helper and Refuse. With more
-  than one waiting, it says how many more wait for an answer. "Ask before a
+  model, role and permission mode, with Start helper, Refuse and Later. With
+  more than one waiting, it says how many more wait for an answer, and has
+  Start all and Refuse all, which list the helpers and ask once. Later, or
+  Esc, leaves the helper waiting in Team; only Refuse refuses it. "Ask before a
   session starts a helper", in Settings, "This project", turns the question
   off for that project, and the question says so. In a project folder that holds several repositories,
   the worktree is of the repository `spawn`'s `repos` names, such as `api` or
@@ -177,7 +190,19 @@ for the helper's folder. "When a helper finishes", under Notifications in
 Settings, turns these notices off.
 
 The Team page shows who started whom, and each finished helper's answer.
-Its first line counts the helpers waiting, working and finished. Under each
+Its first line counts the helpers waiting, working, finished and stopped. Each
+helper waiting for an answer is listed with Start helper and Refuse, so
+several can be answered in any order, and with two or more, Start all and
+Refuse all. A helper that ended without an answer reads "stopped without an
+answer". Each answer, under the session that started the helper, has Open
+session and Review branch. When answers are waiting to be read, Send to
+*name* now gives them to that session as soon as it waits at its prompt,
+rather than at its next turn. Review finished opens the review of a finished
+helper's branch, and then Next finished opens the next, with "Reviewing 1 of
+3 finished" and the branch's name beside it. Right-click a session in Team
+for its menu: Rename, Session info, Review its branch, Merge its branch and
+the rest. In the Team tool window, a helper that has ended opens the Team
+page with it picked and what it returned. Under each
 session, three or more helpers that have ended fold into one row, such as
 "4 ended helpers"; click it to show them, and "Fold 4 ended helpers" to fold
 them again.
@@ -263,7 +288,9 @@ in its worktree as an uncommitted change the agent sees.
 The merge card says whether the branch can merge into the project's branch,
 and what blocks it, such as uncommitted changes in the project folder. Before
 a merge it lists where it would conflict: each region's file and line, with
-what each branch has there. It runs the project's own checks once you have
+what each branch has there. Then "Rebase onto *branch*..." on the card replays
+the branch on the project's branch first, so the conflicts are resolved in
+the worktree. It runs the project's own checks once you have
 allowed them, and counts those that passed, failed, are running and have not
 run. Merge... shows the exact
 commit and the commit it goes into before anything is merged.

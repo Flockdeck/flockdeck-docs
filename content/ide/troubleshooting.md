@@ -51,6 +51,72 @@ it.
 | A phone or browser says "Flockdeck Remote's trial or subscription has ended for this account" | Subscribe in Flockdeck on the desktop, under Settings > Remote and account. The device connects again by itself. |
 | "this copy cannot be replaced" on update | Flockdeck cannot write to its own folder, as with a copy a package manager installed. Update it the way it was installed. |
 | The file tree says "... is not there any more" | The project's folder was moved or deleted. Put it back, or close the project from Projects and open it where it is now. |
+| A pairing link says "Too many tries. Wait a few minutes, then open the pairing link again." | Flockdeck Remote met a limit. Wait, then open the same link again: it may still work. |
+| A pairing link says "Could not reach Flockdeck Remote. Check that this device is online, then open the pairing link again." | Check the phone or browser's connection, then open the same link again. |
+| "This link no longer works. Check that Flockdeck is running on your desktop, then make a new link there with Pair a device or flockdeck remote pair." | The link has been used or has expired. Make a new one on the desktop. |
+| "*name* did not accept this device. To pair it, make a new link on *name* with Pair a device or flockdeck remote pair." | The desktop answered no to this device's safety code. Make a new link, and compare the codes again. |
+| "The pairing expired before *name* verified this device." | Nobody confirmed the safety code on the desktop in time. Make a new link, and confirm the code there while the device shows it. |
+| "Could not reach *name* before the pairing expired. Check that Flockdeck is running there, then go back and choose Continue pairing with *name*." | Start Flockdeck on that desktop, go back, and choose Continue pairing with *name*. |
+| "This is not the machine you paired with" | The link leads to a different computer from the one this device paired with. Nothing was sent. Make a new link on your desktop and open that one. |
+| Pairing by email says "Too many tries. Wait a few minutes, then try again." | Wait a few minutes before asking for a link or opening one. |
+| Pairing by email says "Flockdeck Remote could not do that. Try again in a few minutes." | Try again in a few minutes. |
+| Pairing by email says "Pairing by email is not available. Scan the code that Pair a device shows on your desktop instead." | Pair with the QR code from Settings, Devices, Pair a device on the desktop. |
+| Pairing by email says "This desktop did not pair. Check that Flockdeck is running on it, then ask for a new link." | Start Flockdeck on that desktop, then ask for a new link. |
+| "Flockdeck was updated since this page opened. Reload the page to open this view." | Press Reload. The page loads the new version. |
+| A phone or browser says "Update Flockdeck on *name* to answer in your own words." or "Update Flockdeck on *name* to read files outside the project." | The device runs a newer Flockdeck than that desktop, and the desktop's version lacks the feature. Update Flockdeck on the desktop. Until then the device hides or turns off what the desktop cannot do. |
 | "Update failed" | Nothing was changed. Press "Check now" and try again. |
 | "this folder's .git file points to a network location, so Flockdeck does not run git here" | Flockdeck doesn't run git in a folder whose .git file points to a network location. Work in a checkout whose repository is on this computer. |
-| "Claude Code was not found on PATH" | Install Claude Code, or add its directory to the PATH of whatever starts the host, then restart the host. The host reads PATH once, when it starts. |
+| "This computer has *X* GB free. Each Claude Code session uses about *Y* MB." | Starting another session would leave less than 1.5 GB of memory free. End a session you no longer need, or close other programs, and start it again. Start anyway starts it now. "Ask before starting a session when memory is low", in Settings, General, turns the question off. |
+| "Claude Code was not found" | Install Claude Code and choose Check again. Flockdeck looks in `~/.local/bin`, where Claude Code's installer puts it, as well as on its PATH. For an install elsewhere, add its directory to the PATH of whatever starts the host, then restart the host, which reads PATH when it starts. |
+
+## Common questions
+
+**What do I need?** git, and Claude Code 2.1.269 or later on your PATH,
+signed in. Flockdeck doesn't install Claude Code. See
+[what you need](first-run.md#what-you-need).
+
+**Do I need an API key?** No. Claude Code uses the sign-in it already has.
+To use a key instead, save one in Settings, "Claude and API keys". See
+[signing in](first-run.md#signing-in).
+
+**Where do a session's changes go?** Into a branch of its own, in a worktree
+folder beside the project, unless you chose the project folder when you
+started it. Nothing reaches the project's branch until you merge. See
+[worktrees](sessions.md#worktrees).
+
+**How do I know a session needs me?** Its state says waiting, the status bar
+counts the sessions waiting, and Alt+J (Cmd+Option+] on a Mac) goes to the
+next one. Needs you, in Search, lists them with Allow and Deny. See
+[follow your sessions](sessions.md#follow-your-sessions).
+
+**Can a session start other sessions?** Yes, when its role can start
+helpers, as manager can. Flockdeck asks you first, with Start helper and
+Refuse. See [roles and helpers](sessions.md#roles-and-helpers).
+
+**Two branches changed the same file. What now?** The merge card says so
+before you merge. Rebase the branch onto the project's branch from its row
+in Worktrees, or merge and resolve each file in the merge editor. Abort merge
+puts the project's branch back. See
+[when git stops for conflicts](review.md#when-git-stops-for-conflicts).
+
+**Do sessions keep running when I close the window?** Yes. The desktop app
+stays in the tray, and the host and its sessions keep running. Quitting ends
+their current turns, and the next start resumes each conversation. See
+[stop](first-run.md#stop).
+
+**Why can't my phone change anything?** A newly paired device joins as
+Watch, which can look. Make it an Owner with Make Owner... on its row in
+Settings, "Devices". A device paired by email needs its safety code compared
+at the computer first. See [pairing and roles](pairing.md).
+
+**Does my code leave my computer?** Flockdeck runs on your computer and
+doesn't collect your code. Claude Code talks to its provider as it does in a
+terminal. Traffic to a paired phone is encrypted end to end, so the relay
+can't read it. See [security and encryption](security.md).
+
+**Is Flockdeck free?** The app is, for good: it's free, with its source
+available for noncommercial use. Reaching it from your phone through
+Flockdeck's shared relay has a free trial, then a subscription; see the
+[questions on flockdeck.ai](https://flockdeck.ai/#faq). To subscribe, press
+Billing in Settings, "Remote and account". See
+[subscribe](first-run.md#subscribe).

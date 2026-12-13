@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
+  <div class="search" role="search" data-index="/search.0f161d1005.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -53,6 +53,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/first-hour.html">Your first hour</a></li>
       <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
@@ -64,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.15</a></li>
       
     </ol>
   </div>
@@ -104,6 +105,7 @@ and devices use.</p>
         <li><a href="#desktops">Desktops</a></li>
         <li><a href="#deleting-accounts">Deleting accounts</a></li>
         <li><a href="#exporting-the-audit-log">Exporting the audit log</a></li>
+        <li><a href="#reading-the-audit-log">Reading the audit log</a></li>
         
       </ol>
     </nav>
@@ -191,6 +193,10 @@ is not recorded in the audit log.</p>
 <td>Device connections opened since the relay started</td>
 </tr>
 <tr>
+<td><code>flockdeck_relay_routes{kind}</code></td>
+<td>Ways to a desktop held now: a <code>device</code> route for each device paired with a desktop, kept while the desktop is offline, and a <code>rendezvous</code> for each desktop waiting for a device to pair, until it expires</td>
+</tr>
+<tr>
 <td><code>flockdeck_relay_tunnel_messages_total{to}</code>, <code>_tunnel_bytes_total{to}</code></td>
 <td>Messages and encrypted bytes carried, <code>to</code> the <code>desktop</code> or the <code>device</code></td>
 </tr>
@@ -258,8 +264,60 @@ your own machine:</p>
 a date (<code>2026-09-01</code>) or a time (<code>2026-09-01T09:00:00Z</code>). Without <code>-o</code> it
 writes to standard output. It works on a relay running without <code>-audit</code> too,
 and writes what was kept before.</p>
+<h2 id="reading-the-audit-log">Reading the audit log</h2>
+<p><code>GET /audit</code> on the admin API reads the log a page at a time, as JSON:
+<code>{enabled, events, next, previous}</code>. Like the other admin requests, it takes
+the admin token as a bearer token and names who is asking in the
+<code>X-Admin-Actor</code> header:</p>
+<div class="code"><pre><code>curl -H &quot;Authorization: Bearer $TOKEN&quot; -H &quot;X-Admin-Actor: sam&quot; \
+  &quot;http://127.0.0.1:8081/audit?event=desktop.removed&amp;limit=100&quot;
+</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>since</code>, <code>until</code></td>
+<td>Events from this time and before that one, as RFC 3339</td>
+</tr>
+<tr>
+<td><code>account</code></td>
+<td>One account's events</td>
+</tr>
+<tr>
+<td><code>event</code></td>
+<td>Only events of this kind, such as <code>desktop.removed</code>. Give it more than once for several kinds. A kind the log never records is refused with 400, and the message lists the kinds.</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>Events a page, from 1 to 1000. 1000 when left out.</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td><code>oldest</code> first, the default, or <code>newest</code> first</td>
+</tr>
+<tr>
+<td><code>after</code></td>
+<td>The page that follows: pass the <code>next</code> of the page before</td>
+</tr>
+<tr>
+<td><code>before</code></td>
+<td>The page ahead: pass the <code>previous</code> of the page after. With <code>order=newest</code>, that is the newer events.</td>
+</tr>
+</tbody>
+</table>
+<p><code>after</code> and <code>before</code> together are refused with 400. The filters apply before
+the page is cut, so a page of one kind of event holds <code>limit</code> of them, and its
+<code>next</code> and <code>previous</code> lead to more of the same. <code>next</code> is there when the page
+that follows has events, and <code>previous</code> when the page ahead has. The first
+page has no <code>previous</code>. A page read with <code>before</code> always has a <code>next</code>, which
+leads back to where it was reached from.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-15">Flockdeck v1.0.15</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/self-hosting/storage-and-data.html"><span class="eyebrow">Previous</span> Storage and data</a>
       <a class="next" href="/self-hosting/connecting-desktops.html"><span class="eyebrow">Next</span> Connecting desktops</a>

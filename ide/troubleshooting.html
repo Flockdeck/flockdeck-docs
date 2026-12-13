@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.dfd61a19b0.json" hidden>
+  <div class="search" role="search" data-index="/search.0f161d1005.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -53,6 +53,7 @@
     <ol>
       <li><a href="/ide/install.html">Install</a></li>
       <li><a href="/ide/first-run.html">First run</a></li>
+      <li><a href="/ide/first-hour.html">Your first hour</a></li>
       <li><a href="/ide/sessions.html">Sessions and worktrees</a></li>
       <li><a href="/ide/headless.html">Running on a machine with no screen</a></li>
       <li><a href="/ide/pairing.html">Pairing and roles</a></li>
@@ -64,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html" aria-current="page">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.14</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.15</a></li>
       
     </ol>
   </div>
@@ -97,7 +98,16 @@ in the state directory: <code>%APPDATA%\flockdeck-ide</code> on Windows,
 <code>~/Library/Application Support/flockdeck-ide</code> on macOS.
 <a href="first-run.html#troubleshooting">First run</a> has more on starting the host.</p>
 
-    
+    <nav class="page-toc" aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <ol>
+        <li><a href="#check-this-computer">Check this computer</a></li>
+        <li><a href="#common-problems">Common problems</a></li>
+        <li><a href="#common-questions">Common questions</a></li>
+        
+      </ol>
+    </nav>
+
 <h2 id="check-this-computer">Check this computer</h2>
 <p><code>flockdeck doctor</code> checks the computer Flockdeck runs on and prints a line for
 each check, marked <code>ok</code>, <code>warn</code> or <code>fail</code>. Under each warn and fail is what to
@@ -173,6 +183,58 @@ it.</p>
 <td>The project's folder was moved or deleted. Put it back, or close the project from Projects and open it where it is now.</td>
 </tr>
 <tr>
+<td>A pairing link says &quot;Too many tries. Wait a few minutes, then open the pairing link again.&quot;</td>
+<td>Flockdeck Remote met a limit. Wait, then open the same link again: it may still work.</td>
+</tr>
+<tr>
+<td>A pairing link says &quot;Could not reach Flockdeck Remote. Check that this device is online, then open the pairing link again.&quot;</td>
+<td>Check the phone or browser's connection, then open the same link again.</td>
+</tr>
+<tr>
+<td>&quot;This link no longer works. Check that Flockdeck is running on your desktop, then make a new link there with Pair a device or flockdeck remote pair.&quot;</td>
+<td>The link has been used or has expired. Make a new one on the desktop.</td>
+</tr>
+<tr>
+<td>&quot;<em>name</em> did not accept this device. To pair it, make a new link on <em>name</em> with Pair a device or flockdeck remote pair.&quot;</td>
+<td>The desktop answered no to this device's safety code. Make a new link, and compare the codes again.</td>
+</tr>
+<tr>
+<td>&quot;The pairing expired before <em>name</em> verified this device.&quot;</td>
+<td>Nobody confirmed the safety code on the desktop in time. Make a new link, and confirm the code there while the device shows it.</td>
+</tr>
+<tr>
+<td>&quot;Could not reach <em>name</em> before the pairing expired. Check that Flockdeck is running there, then go back and choose Continue pairing with <em>name</em>.&quot;</td>
+<td>Start Flockdeck on that desktop, go back, and choose Continue pairing with <em>name</em>.</td>
+</tr>
+<tr>
+<td>&quot;This is not the machine you paired with&quot;</td>
+<td>The link leads to a different computer from the one this device paired with. Nothing was sent. Make a new link on your desktop and open that one.</td>
+</tr>
+<tr>
+<td>Pairing by email says &quot;Too many tries. Wait a few minutes, then try again.&quot;</td>
+<td>Wait a few minutes before asking for a link or opening one.</td>
+</tr>
+<tr>
+<td>Pairing by email says &quot;Flockdeck Remote could not do that. Try again in a few minutes.&quot;</td>
+<td>Try again in a few minutes.</td>
+</tr>
+<tr>
+<td>Pairing by email says &quot;Pairing by email is not available. Scan the code that Pair a device shows on your desktop instead.&quot;</td>
+<td>Pair with the QR code from Settings, Devices, Pair a device on the desktop.</td>
+</tr>
+<tr>
+<td>Pairing by email says &quot;This desktop did not pair. Check that Flockdeck is running on it, then ask for a new link.&quot;</td>
+<td>Start Flockdeck on that desktop, then ask for a new link.</td>
+</tr>
+<tr>
+<td>&quot;Flockdeck was updated since this page opened. Reload the page to open this view.&quot;</td>
+<td>Press Reload. The page loads the new version.</td>
+</tr>
+<tr>
+<td>A phone or browser says &quot;Update Flockdeck on <em>name</em> to answer in your own words.&quot; or &quot;Update Flockdeck on <em>name</em> to read files outside the project.&quot;</td>
+<td>The device runs a newer Flockdeck than that desktop, and the desktop's version lacks the feature. Update Flockdeck on the desktop. Until then the device hides or turns off what the desktop cannot do.</td>
+</tr>
+<tr>
 <td>&quot;Update failed&quot;</td>
 <td>Nothing was changed. Press &quot;Check now&quot; and try again.</td>
 </tr>
@@ -181,16 +243,61 @@ it.</p>
 <td>Flockdeck doesn't run git in a folder whose .git file points to a network location. Work in a checkout whose repository is on this computer.</td>
 </tr>
 <tr>
-<td>&quot;Claude Code was not found on PATH&quot;</td>
-<td>Install Claude Code, or add its directory to the PATH of whatever starts the host, then restart the host. The host reads PATH once, when it starts.</td>
+<td>&quot;This computer has <em>X</em> GB free. Each Claude Code session uses about <em>Y</em> MB.&quot;</td>
+<td>Starting another session would leave less than 1.5 GB of memory free. End a session you no longer need, or close other programs, and start it again. Start anyway starts it now. &quot;Ask before starting a session when memory is low&quot;, in Settings, General, turns the question off.</td>
+</tr>
+<tr>
+<td>&quot;Claude Code was not found&quot;</td>
+<td>Install Claude Code and choose Check again. Flockdeck looks in <code>~/.local/bin</code>, where Claude Code's installer puts it, as well as on its PATH. For an install elsewhere, add its directory to the PATH of whatever starts the host, then restart the host, which reads PATH when it starts.</td>
 </tr>
 </tbody>
 </table>
+<h2 id="common-questions">Common questions</h2>
+<p><strong>What do I need?</strong> git, and Claude Code 2.1.269 or later on your PATH,
+signed in. Flockdeck doesn't install Claude Code. See
+<a href="first-run.html#what-you-need">what you need</a>.</p>
+<p><strong>Do I need an API key?</strong> No. Claude Code uses the sign-in it already has.
+To use a key instead, save one in Settings, &quot;Claude and API keys&quot;. See
+<a href="first-run.html#signing-in">signing in</a>.</p>
+<p><strong>Where do a session's changes go?</strong> Into a branch of its own, in a worktree
+folder beside the project, unless you chose the project folder when you
+started it. Nothing reaches the project's branch until you merge. See
+<a href="sessions.html#worktrees">worktrees</a>.</p>
+<p><strong>How do I know a session needs me?</strong> Its state says waiting, the status bar
+counts the sessions waiting, and Alt+J (Cmd+Option+] on a Mac) goes to the
+next one. Needs you, in Search, lists them with Allow and Deny. See
+<a href="sessions.html#follow-your-sessions">follow your sessions</a>.</p>
+<p><strong>Can a session start other sessions?</strong> Yes, when its role can start
+helpers, as manager can. Flockdeck asks you first, with Start helper and
+Refuse. See <a href="sessions.html#roles-and-helpers">roles and helpers</a>.</p>
+<p><strong>Two branches changed the same file. What now?</strong> The merge card says so
+before you merge. Rebase the branch onto the project's branch from its row
+in Worktrees, or merge and resolve each file in the merge editor. Abort merge
+puts the project's branch back. See
+<a href="review.html#when-git-stops-for-conflicts">when git stops for conflicts</a>.</p>
+<p><strong>Do sessions keep running when I close the window?</strong> Yes. The desktop app
+stays in the tray, and the host and its sessions keep running. Quitting ends
+their current turns, and the next start resumes each conversation. See
+<a href="first-run.html#stop">stop</a>.</p>
+<p><strong>Why can't my phone change anything?</strong> A newly paired device joins as
+Watch, which can look. Make it an Owner with Make Owner... on its row in
+Settings, &quot;Devices&quot;. A device paired by email needs its safety code compared
+at the computer first. See <a href="pairing.html">pairing and roles</a>.</p>
+<p><strong>Does my code leave my computer?</strong> Flockdeck runs on your computer and
+doesn't collect your code. Claude Code talks to its provider as it does in a
+terminal. Traffic to a paired phone is encrypted end to end, so the relay
+can't read it. See <a href="security.html">security and encryption</a>.</p>
+<p><strong>Is Flockdeck free?</strong> The app is, for good: it's free, with its source
+available for noncommercial use. Reaching it from your phone through
+Flockdeck's shared relay has a free trial, then a subscription; see the
+<a href="https://flockdeck.ai/#faq">questions on flockdeck.ai</a>. To subscribe, press
+Billing in Settings, &quot;Remote and account&quot;. See
+<a href="first-run.html#subscribe">subscribe</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-14">Flockdeck v1.0.14</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-15">Flockdeck v1.0.15</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/security.html"><span class="eyebrow">Previous</span> Security and encryption</a>
-      <a class="next" href="/ide/release-notes.html"><span class="eyebrow">Next</span> Release notes for v1.0.14</a>
+      <a class="next" href="/ide/release-notes.html"><span class="eyebrow">Next</span> Release notes for v1.0.15</a>
     </nav>
   </article>
 </main>
