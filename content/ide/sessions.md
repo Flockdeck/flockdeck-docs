@@ -15,6 +15,12 @@ Worktrees page where you review, merge and remove their branches.
   starts as `session-1`, or the next number no branch has yet; type over it
   to use another name. The phone's Start does the same. The other choice, the project's name with
   "(shared)", runs the session in the project folder itself.
+- Also work in. In a folder of repositories, a box for each other
+  repository. Each one ticked gets the same branch in its own worktree, in a
+  worktree set, and each repository's branch is reviewed and merged on its
+  own. A worktree in a set is named by the set's folder and its repository,
+  such as `orchard-login/api`, in Worktrees, in Review on the phone and when
+  it is removed. The phone's Start has Also work in too.
 - Name, shown on the session's tab and in the lists. Left empty, the session
   takes the start of its first message, or else its branch.
 - Role. See [roles and helpers](#roles-and-helpers).
@@ -46,24 +52,37 @@ state:
 | waiting | Claude needs your answer, to a permission request or a question. The row says what for. A question Claude asks before the session starts, such as whether to trust the folder, shows as "waiting: a startup prompt in its pane". |
 | finished | Claude ended its turn. |
 | exited | The process has stopped. |
+| starting again | Flockdeck is starting the session again after a restart, resuming its conversation. |
 
 Sessions lists them by project, with a helper a step in under the session
 that started it. A project's heading says how many sessions it has and how
-many wait; click it to fold them, and the window keeps it folded. With five
-or more sessions, All, Waiting, Working and Finished show those in each
-state, with their counts, and the field below filters by name, folder or
-state. Finished lists sessions whose turn ended and those that exited. End
+many wait; click it to fold them, and the window keeps it folded. Fold all
+and Unfold all fold every group at once. With five or more sessions, All,
+Waiting, Working and Finished show those in each state, with their counts,
+and the field below filters by name, folder, state or project name.
+Finished lists sessions whose turn ended and those that exited.
+
+Group by, beside them, lists the sessions by Project or by State: Waiting
+first, with the session that has waited longest at the top, then Working,
+Idle and Finished. Grouped by state, each row names its project, Alt+Shift+J
+goes through the sessions in that order, and the window keeps the choice. A
+waiting session's row says how long it has waited, such as "waiting:
+question, 4 min ago". End
 finished... ends every finished session the list shows, after one
 confirmation that names them; each conversation can be resumed from Earlier.
 
-The status bar counts the sessions waiting, and Alt+J and Alt+K (Cmd+Option+]
+The status bar counts the sessions waiting, and the Sessions button, Next
+waiting, the tab's title and the desktop app's badge show the same number,
+including a session of a closed project. In a browser, the tab's title starts
+with it, such as "(2) Flockdeck". Alt+J and Alt+K (Cmd+Option+]
 and Cmd+Option+[ on a Mac) go to the next and previous one that needs you.
 Alt+Shift+J and Alt+Shift+K (Cmd+Option+9 and Cmd+Option+8 on a Mac) go to
 the next and previous session in the order Sessions lists them, pinned ones
 first, from a terminal too. Both are in Search and can be changed in Settings.
 Next waiting, at the top of Sessions, shows how many sessions wait.
 
-Needs you, in Search, lists each session waiting for you, with Open. A
+Needs you, in Search, lists each session waiting for you, with its project
+and folder, and Open. A
 session's permission prompt is answered there, with Allow, Deny and a reason,
 as on the phone. A Watch device has Open only.
 Under Notifications in Settings you can have the browser tell you when a
@@ -75,7 +94,7 @@ notice, such as "3 sessions have finished: api, web and docs", which opens
 the first of them, and one system notification.
 
 Interrupt, in a session's header, sends Esc to Claude, which stops its
-turn.
+turn. While Claude is not working, Interrupt is dimmed and says so.
 
 Queue prompt, in a session's header, its menu and Search, takes your next
 instruction while Claude works. Flockdeck types it into the session once Claude
@@ -105,9 +124,17 @@ links to this list once the session has edited more than one file.
 Earlier, at the top of Sessions, lists this project's earlier Claude Code
 conversations, including ones you had outside Flockdeck. Resume carries one
 on as a session; Fork starts a new session from it and leaves the conversation
-as it was. Search conversations, above the list, finds words in what you or
-Claude said in them, with a few lines around each match, marked with who said
-them. A conversation a session holds opens that session. Export saves a
+as it was. Read opens one in a tab without resuming it: what you and Claude
+said, under a heading for each turn, with the tools Claude used, a page at a
+time as you scroll. Resume, Fork and Export are at the top of it, and Open
+session once a session holds the conversation. On the phone, Read is in
+Start's Earlier.
+
+Search conversations, above the list, finds words in what you or Claude said
+in them, with a few lines around each match, marked with who said them, and
+Read on each result. A conversation a session holds opens that session.
+Session info lists the session's earlier conversations, with Read, Resume,
+Fork and Export. Export saves a
 conversation as a Markdown file.
 
 Closing the window leaves the sessions running. The sessions and helpers
@@ -116,7 +143,15 @@ stopped it: an update, Quit Flockdeck in Settings, Ctrl+C where
 `flockdeck serve` runs, stopping its service, signing out, shutting down the
 computer or a crash. They start one at a time, each resuming its conversation
 in the permission mode it was last in, so a session can still reach its
-helpers. A session you ended, or whose Claude exited by itself, stays stopped.
+helpers. Until it starts, a session says "Flockdeck is starting this session
+again" in place of its terminal, on the desktop and the phone, and its state
+reads "starting again". A session you ended stays stopped.
+
+A session whose Claude Code ends unexpectedly, as when it crashes or its
+process is killed, starts again by itself, resuming its conversation, and its
+notice says why. One that ends four times in ten minutes is left stopped, and
+says so; Resume starts it again. Ending Claude Code with /exit leaves the
+session stopped.
 One waiting at a question, such as Claude's question about trusting a folder,
 does not hold up the others.
 
