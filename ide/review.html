@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.bf96719028.json" hidden>
+  <div class="search" role="search" data-index="/search.1425391b76.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.16</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.17</a></li>
       
     </ol>
   </div>
@@ -573,6 +573,10 @@ go.sum or Cargo.lock, minified <code>.min.js</code> and <code>.min.css</code> fi
 generated protocol buffer code. Each shows its counts and &quot;Generated file, not
 shown.&quot; with Open it in Compare, and its lines do not count towards the
 256 KB, so the files after it show their changes.</p>
+<p>Tick &quot;Hide whitespace changes&quot;, above the diff, to leave out lines that
+differ only in whitespace, as <code>git diff --ignore-all-space</code> does. Files
+changed only in whitespace are then not listed. While it is ticked, &quot;Undo this change...&quot; and line comments are not
+offered; untick it to use them. The device keeps the choice for every review.</p>
 <p>Confirm merge, beside the diff, says how many commits and files the merge
 takes, lists those commits under &quot;Commits to merge&quot;, newest first, and has
 the branch's merge card with Merge..., Ask for changes and, once merged,
@@ -581,12 +585,41 @@ other repositories, each merged on its own card. When the merge would
 conflict, the merge card also has
 &quot;Rebase onto <em>branch</em>...&quot;, which replays the branch on the branch it merges
 into, so the conflicts are resolved in the worktree and the project folder is
-not left mid-merge. A session's Merge... opens it too, and
-Ctrl+Enter (Cmd+Enter on a Mac) there opens the merge confirmation.</p>
+not left mid-merge, and &quot;Ask <em>session</em> to resolve them&quot;, which queues a
+prompt for the session that made the branch: rebase it onto the branch it
+merges into, resolve each conflict in its own worktree, run the tests and
+commit. The prompt names the conflicting files. A session's Merge... opens
+the card too, and Ctrl+Enter (Cmd+Enter on a Mac) there opens the merge
+confirmation.</p>
+<p>If a merge from the card stops on conflicts, the first conflicting file opens
+in the conflict editor, and the card lists every conflicting file with Open
+beside it (see <a href="#when-git-stops-for-conflicts">When git stops for
+conflicts</a>).</p>
 <p>To remove the worktree once it is merged, tick &quot;Remove the worktree and its
-branch after merging&quot; in the confirmation. Each project remembers the choice.
-A worktree with a session running in it, or with unsaved edits, stays, and
-Flockdeck says why.</p>
+branch after merging&quot; in the confirmation, or press Remove worktree... on the
+card afterwards. Each project remembers the choice. A worktree with a session
+running in it, or with unsaved edits, stays, and Flockdeck says why.</p>
+<h3 id="merge-a-worktree-set">Merge a worktree set</h3>
+<p>The merge card of a worktree in a worktree set has Merge all.... It reads
+each repository's branch, then asks once, listing each branch with the
+branch it merges into and its number of commits. Merge all merges them in
+that order, each into its own repository's project folder, and stops at the
+first that fails. The card then names the branches merged, the one it
+stopped at and why, and those not merged. When that one stopped on
+conflicts, the card lists its conflicting files with Open.</p>
+<p>When a branch in the set is blocked or would conflict, Merge all says which
+and merges nothing. Merge each branch on its own card, where its conflicts
+can be resolved. A branch with no commits to merge is left out.</p>
+<h3 id="discard-a-branchs-work">Discard a branch's work</h3>
+<p>A worktree that Flockdeck made, whose branch has commits not merged or whose
+folder has changes not committed, has Discard work... on its merge card, in
+place of Remove... on its row in Worktrees, and on the phone's Review. The
+confirmation names the folder and the branch, counts the commits not merged
+and the files not committed, says the work is deleted, not merged, and names
+the sessions running there, which end first. Discard work then deletes the
+folder and the branch.</p>
+<p>A worktree you made yourself with git is never discarded; remove it with git.
+Discarding needs an Owner device.</p>
 <h3 id="keys-in-the-diff">Keys in the diff</h3>
 <p>Ctrl+F7 and Ctrl+Shift+F7 (Cmd+F7 and Cmd+Shift+F7 on a Mac) go to the next
 and previous change, as in the conflict editor, and Alt+Down and Alt+Up go to
@@ -638,6 +671,8 @@ the session's branch that the project folder's branch does not have yet:</p>
 <li>how the checks went on the branch's latest commit, or which commit they ran on
 when it is an earlier one.</li>
 </ul>
+<p>Click a file's name to open the branch's diff under Review at that file. On
+the phone, the Branch screen's files do the same.</p>
 <p>Review opens the whole diff under Review, and Merge... opens the merge beside
 it. A session in another project switches the window to that project first. A
 Watch device sees the summary, but not Review or Merge..., which need an Owner
@@ -673,7 +708,7 @@ comment is listed above the diff as outdated, and the prompt says those lines
 have changed. Removing the worktree deletes its comments. Comments need an Owner
 device.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-16">Flockdeck v1.0.16</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-17">Flockdeck v1.0.17</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/editor.html"><span class="eyebrow">Previous</span> Editing</a>
       <a class="next" href="/ide/language-servers.html"><span class="eyebrow">Next</span> Language servers</a>

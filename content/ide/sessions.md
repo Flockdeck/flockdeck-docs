@@ -296,6 +296,11 @@ table and press Create worktree, or Enter. Each row has:
   branch, and "Remove, keep branch" leaves it. The dialog names any ignored
   files that go with the folder, since git keeps no copy of them. A worktree a
   session is using says why it is kept.
+- Discard work..., in place of Remove, for a worktree Flockdeck made whose
+  branch has commits not merged or whose folder has changes not committed.
+  It deletes the folder and the branch with that work, after a confirmation
+  that counts what goes and names the sessions that end first. See [discard
+  a branch's work](review.md#discard-a-branchs-work).
 
 When a worktree's folder has been deleted by hand, "Prune N stale...", under
 the table, drops git's record of it.
@@ -325,7 +330,8 @@ and what blocks it, such as uncommitted changes in the project folder. Before
 a merge it lists where it would conflict: each region's file and line, with
 what each branch has there. Then "Rebase onto *branch*..." on the card replays
 the branch on the project's branch first, so the conflicts are resolved in
-the worktree. It runs the project's own checks once you have
+the worktree, and "Ask *session* to resolve them" has the session that made
+the branch do that rebase in its own worktree. It runs the project's own checks once you have
 allowed them, and counts those that passed, failed, are running and have not
 run. Merge... shows the exact
 commit and the commit it goes into before anything is merged.
@@ -337,7 +343,14 @@ a line with no merge commit. Merge always adds a merge commit. Whenever the
 branch is merged, the card offers Remove worktree..., which removes the
 worktree and its branch after the usual confirmation. Once you merge from the
 card, it also offers End session... for the sessions still running in that
-worktree, and Merge is no longer its main button.
+worktree, and Merge is no longer its main button. A merge that stops on
+conflicts lists the conflicting files on the card, each with Open.
+
+A worktree in a worktree set has Merge all... on its card, which merges every
+repository's branch of the set after one confirmation (see [merge a worktree
+set](review.md#merge-a-worktree-set)). A branch you don't want has Discard
+work... on its card, which deletes its worktree and branch without merging
+(see [discard a branch's work](review.md#discard-a-branchs-work)).
 
 Ask for changes..., on the merge card, sends what to change to the session
 working in that worktree, a helper before any other. It is queued as Queue

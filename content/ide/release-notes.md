@@ -1,4 +1,42 @@
-# Release notes for v1.0.16
+# Release notes for v1.0.17
+
+A merge card can [discard a branch's work](sessions.md#review-a-branch) you
+don't want, [ask the session that made the branch](review.md#review-an-agents-branch)
+to resolve its conflicts, and merge a whole worktree set at once. The review
+diff can [hide whitespace changes](review.md#review-an-agents-branch). It is a
+normal update from v1.0.16.
+
+## Review and merge
+
+- A worktree Flockdeck made that still holds work, commits not merged or
+  changes not committed, can be discarded from its merge card, its row in
+  Worktrees and the phone's Review. The confirmation names the branch, counts
+  the commits and files that go, and names the sessions that end first. Only
+  the owner can discard. A worktree made by hand is never discarded.
+- A merge card that predicts conflicts offers to ask the session that made
+  the branch to resolve them. The session gets a prompt to rebase onto the
+  branch it merges into and resolve the conflicts in its own worktree.
+- After a merge that conflicts, the merge card lists each conflicting file
+  with Open.
+- A worktree set's merge card has Merge all. After one confirmation it merges
+  each repository's branch into its own project folder, and stops at the
+  first that fails, naming the ones not merged. A set with a branch that is
+  blocked or would conflict is merged card by card.
+- The files in a branch's summary, on the desktop and the phone, open the
+  review diff at that file.
+
+## Review diff
+
+- The review diff can hide whitespace changes. Files changed only in
+  whitespace are then not listed, and undo and line comments wait until
+  whitespace is shown again. The choice is kept on the device.
+
+## Smaller changes
+
+- Removing a worktree right after merging it reads it again first, so it is
+  no longer kept as not merged.
+
+## v1.0.16
 
 [Read](sessions.md#follow-your-sessions) opens an earlier conversation without
 resuming it. The Sessions list can [group sessions by
@@ -9,7 +47,7 @@ Code ends unexpectedly starts again by itself. The [phone](phone.md) gains
 Read, project names in a mixed list and the desktop's waiting count. It is a
 normal update from v1.0.15.
 
-## Reading earlier conversations
+### Reading earlier conversations
 
 - Read opens an earlier conversation in a tab without resuming it: what you
   and Claude said, under a heading for each turn, with the tools Claude used.
@@ -19,7 +57,7 @@ normal update from v1.0.15.
 - Read is in Earlier, in its search results and in Session info.
 - Session info's earlier conversations have Fork and Export as well as Resume.
 
-## Sessions list
+### Sessions list
 
 - The Sessions list can group sessions by state as well as by project: Waiting
   first, with the one that has waited longest at the top, then Working, Idle
@@ -40,7 +78,7 @@ normal update from v1.0.15.
   that project's sessions.
 - Fold all and Unfold all fold every group of the Sessions list at once.
 
-## Several repositories in one session
+### Several repositories in one session
 
 - In a folder of repositories, New session and the phone's Start have Also
   work in, with a box for each other repository. A session started with some
@@ -52,7 +90,7 @@ normal update from v1.0.15.
 - A session's worktrees in a set are listed in the order of their
   repositories' paths, as a helper's are.
 
-## Sessions that come back
+### Sessions that come back
 
 - A session whose Claude Code ends unexpectedly, as when it crashes or its
   process is killed, starts again by itself, resuming its conversation, and
@@ -66,7 +104,7 @@ normal update from v1.0.15.
 - A session in a folder reached through a symbolic link resumes its
   conversation, and Earlier, Read and search find that folder's conversations.
 
-## Phone
+### Phone
 
 - Read in Start's Earlier opens a conversation over the list, a page at a
   time, with Resume, Fork and Export, as on the desktop.
@@ -77,7 +115,7 @@ normal update from v1.0.15.
 - A session that Flockdeck is starting again is listed with the working
   sessions and says "starting again".
 
-## Smaller changes
+### Smaller changes
 
 - Restarting a session that is waiting for an answer says the question goes
   unanswered.

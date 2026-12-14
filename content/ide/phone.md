@@ -21,7 +21,8 @@ with the project folder's branch, says so under its name. Branch, beside a
 session, shows what it did on its branch, as described in [git and
 review](review.md#what-a-session-did-on-its-branch), and Review there opens that
 worktree's review. For a session in a worktree of its own, the Branch screen
-also has the branch's merge card, with Merge and Ask for changes. Show diff,
+also has the branch's merge card, with Merge and Ask for changes, and a file
+in its summary opens that file in Review's diff of the branch. Show diff,
 beside a file it edited, opens Review with that file's diff. A session's
 screen has Rename..., Pin to top and End session.... Back at the top, or the
 phone's back gesture or button, closes the screen that is open. On the
@@ -71,8 +72,12 @@ the project's branch replays the worktree's commits on top of it. With a session
 the worktree, it asks a second time, since the files change under the session.
 Remove... deletes the worktree's folder and says which ignored files, which git
 does not keep, go with it. For a merged branch it offers Remove with branch, or
-Remove, keep branch. These are the same confirmations as on the computer, and
-need an Owner device. Below the list, name a new branch and press Create
+Remove, keep branch. A worktree Flockdeck made that still holds work, commits
+not merged or changes not committed, has Discard work... in place of
+Remove..., which deletes the folder and the branch with that work, as
+described in [discard a branch's work](review.md#discard-a-branchs-work).
+These are the same confirmations as on the computer, and need an Owner
+device. Below the list, name a new branch and press Create
 worktree to make one, "Prune *N* stale..." drops git's record of worktrees
 whose folders are gone, and "Remove *N* merged..." removes every merged
 worktree nothing keeps, with its branch.
@@ -84,9 +89,13 @@ under it, opens the branch's diff as the computer has it: mark files viewed,
 comment on lines, and undo a change, as described in
 [reviewing an agent's branch](review.md#review-an-agents-branch). A file too
 large to show there has Open it in Compare, and Back to the diff returns to it.
+Hide whitespace changes, above the diff, works as on the computer.
 The merge card has the computer's Merge, with Fast-forward when the project's
 branch has not moved, Ask for changes for the session in the worktree, and
-Remove worktree once the branch is merged. When a helper finishes, Review on
+Remove worktree once the branch is merged. As on the computer, a branch that
+would conflict has "Ask *session* to resolve them", a worktree set has Merge
+all..., and a worktree Flockdeck made that still holds work has Discard
+work.... When a helper finishes, Review on
 its notice opens Review for the helper's folder.
 
 A conflicted file in Review has Resolve conflict, which shows each block of the

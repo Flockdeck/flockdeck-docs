@@ -95,7 +95,8 @@ Refuse. See [roles and helpers](sessions.md#roles-and-helpers).
 
 **Two branches changed the same file. What now?** The merge card says so
 before you merge. Rebase the branch onto the project's branch from its row
-in Worktrees, or merge and resolve each file in the merge editor. Abort merge
+in Worktrees, ask the session that made it to resolve them from the card, or
+merge and resolve each file in the merge editor. Abort merge
 puts the project's branch back. See
 [when git stops for conflicts](review.md#when-git-stops-for-conflicts).
 

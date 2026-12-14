@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.bf96719028.json" hidden>
+  <div class="search" role="search" data-index="/search.1425391b76.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.16</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.17</a></li>
       
     </ol>
   </div>
@@ -389,6 +389,11 @@ branch&quot; deletes the branch too, since its commits are in the project's
 branch, and &quot;Remove, keep branch&quot; leaves it. The dialog names any ignored
 files that go with the folder, since git keeps no copy of them. A worktree a
 session is using says why it is kept.</li>
+<li>Discard work..., in place of Remove, for a worktree Flockdeck made whose
+branch has commits not merged or whose folder has changes not committed.
+It deletes the folder and the branch with that work, after a confirmation
+that counts what goes and names the sessions that end first. See <a href="review.html#discard-a-branchs-work">discard
+a branch's work</a>.</li>
 </ul>
 <p>When a worktree's folder has been deleted by hand, &quot;Prune N stale...&quot;, under
 the table, drops git's record of it.</p>
@@ -413,7 +418,8 @@ and what blocks it, such as uncommitted changes in the project folder. Before
 a merge it lists where it would conflict: each region's file and line, with
 what each branch has there. Then &quot;Rebase onto <em>branch</em>...&quot; on the card replays
 the branch on the project's branch first, so the conflicts are resolved in
-the worktree. It runs the project's own checks once you have
+the worktree, and &quot;Ask <em>session</em> to resolve them&quot; has the session that made
+the branch do that rebase in its own worktree. It runs the project's own checks once you have
 allowed them, and counts those that passed, failed, are running and have not
 run. Merge... shows the exact
 commit and the commit it goes into before anything is merged.</p>
@@ -424,7 +430,13 @@ a line with no merge commit. Merge always adds a merge commit. Whenever the
 branch is merged, the card offers Remove worktree..., which removes the
 worktree and its branch after the usual confirmation. Once you merge from the
 card, it also offers End session... for the sessions still running in that
-worktree, and Merge is no longer its main button.</p>
+worktree, and Merge is no longer its main button. A merge that stops on
+conflicts lists the conflicting files on the card, each with Open.</p>
+<p>A worktree in a worktree set has Merge all... on its card, which merges every
+repository's branch of the set after one confirmation (see <a href="review.html#merge-a-worktree-set">merge a worktree
+set</a>). A branch you don't want has Discard
+work... on its card, which deletes its worktree and branch without merging
+(see <a href="review.html#discard-a-branchs-work">discard a branch's work</a>).</p>
 <p>Ask for changes..., on the merge card, sends what to change to the session
 working in that worktree, a helper before any other. It is queued as Queue
 prompt queues a prompt: Claude gets it at once if it waits at its prompt, or
@@ -432,7 +444,7 @@ when its turn ends, and a prompt already queued stays ahead of it. A worktree
 whose session has ended says to resume the session first.
 <a href="first-run.html#try-it">First run</a> walks through one merge.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-16">Flockdeck v1.0.16</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-17">Flockdeck v1.0.17</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/first-hour.html"><span class="eyebrow">Previous</span> Your first hour</a>
       <a class="next" href="/ide/headless.html"><span class="eyebrow">Next</span> Running on a machine with no screen</a>

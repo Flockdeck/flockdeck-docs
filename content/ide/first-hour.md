@@ -107,15 +107,17 @@ Before you merge, it lists where the merge would conflict, with each file and
 line and what each branch has there. To keep the project's branch clean, you
 can avoid the conflict first: **Rebase onto *branch*...**, on the merge card
 or in the worktree's row menu in Worktrees, replays the branch on the
-project's branch, and the conflicts are resolved in the worktree instead. **Ask for
-changes...** can have the session do it.
+project's branch, and the conflicts are resolved in the worktree instead.
+**Ask *session* to resolve them**, on the same card, has the session that
+made the branch do it.
 
 Confirm merge, beside the diff, lists the commits the merge takes in. Press
 **Merge...**. The dialog shows the exact commit and the commit it goes into,
 and **Merge** does it. If git stops on a conflict:
 
 1. The first conflicting file opens in the merge editor: yours on the left,
-   the result in the middle, theirs on the right.
+   the result in the middle, theirs on the right. The merge card lists
+   every conflicting file, each with **Open**.
 2. For each block, take yours, theirs or both with **Take yours**, **Take
    theirs** or **Keep both**, or edit the result. Ctrl+F7 (Cmd+F7) goes to
    the next block.

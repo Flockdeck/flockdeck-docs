@@ -541,6 +541,11 @@ generated protocol buffer code. Each shows its counts and "Generated file, not
 shown." with Open it in Compare, and its lines do not count towards the
 256 KB, so the files after it show their changes.
 
+Tick "Hide whitespace changes", above the diff, to leave out lines that
+differ only in whitespace, as `git diff --ignore-all-space` does. Files
+changed only in whitespace are then not listed. While it is ticked, "Undo this change..." and line comments are not
+offered; untick it to use them. The device keeps the choice for every review.
+
 Confirm merge, beside the diff, says how many commits and files the merge
 takes, lists those commits under "Commits to merge", newest first, and has
 the branch's merge card with Merge..., Ask for changes and, once merged,
@@ -549,13 +554,49 @@ other repositories, each merged on its own card. When the merge would
 conflict, the merge card also has
 "Rebase onto *branch*...", which replays the branch on the branch it merges
 into, so the conflicts are resolved in the worktree and the project folder is
-not left mid-merge. A session's Merge... opens it too, and
-Ctrl+Enter (Cmd+Enter on a Mac) there opens the merge confirmation.
+not left mid-merge, and "Ask *session* to resolve them", which queues a
+prompt for the session that made the branch: rebase it onto the branch it
+merges into, resolve each conflict in its own worktree, run the tests and
+commit. The prompt names the conflicting files. A session's Merge... opens
+the card too, and Ctrl+Enter (Cmd+Enter on a Mac) there opens the merge
+confirmation.
+
+If a merge from the card stops on conflicts, the first conflicting file opens
+in the conflict editor, and the card lists every conflicting file with Open
+beside it (see [When git stops for
+conflicts](#when-git-stops-for-conflicts)).
 
 To remove the worktree once it is merged, tick "Remove the worktree and its
-branch after merging" in the confirmation. Each project remembers the choice.
-A worktree with a session running in it, or with unsaved edits, stays, and
-Flockdeck says why.
+branch after merging" in the confirmation, or press Remove worktree... on the
+card afterwards. Each project remembers the choice. A worktree with a session
+running in it, or with unsaved edits, stays, and Flockdeck says why.
+
+### Merge a worktree set
+
+The merge card of a worktree in a worktree set has Merge all.... It reads
+each repository's branch, then asks once, listing each branch with the
+branch it merges into and its number of commits. Merge all merges them in
+that order, each into its own repository's project folder, and stops at the
+first that fails. The card then names the branches merged, the one it
+stopped at and why, and those not merged. When that one stopped on
+conflicts, the card lists its conflicting files with Open.
+
+When a branch in the set is blocked or would conflict, Merge all says which
+and merges nothing. Merge each branch on its own card, where its conflicts
+can be resolved. A branch with no commits to merge is left out.
+
+### Discard a branch's work
+
+A worktree that Flockdeck made, whose branch has commits not merged or whose
+folder has changes not committed, has Discard work... on its merge card, in
+place of Remove... on its row in Worktrees, and on the phone's Review. The
+confirmation names the folder and the branch, counts the commits not merged
+and the files not committed, says the work is deleted, not merged, and names
+the sessions running there, which end first. Discard work then deletes the
+folder and the branch.
+
+A worktree you made yourself with git is never discarded; remove it with git.
+Discarding needs an Owner device.
 
 ### Keys in the diff
 
@@ -617,6 +658,9 @@ the session's branch that the project folder's branch does not have yet:
 - each file it changed, with the lines added and removed;
 - how the checks went on the branch's latest commit, or which commit they ran on
   when it is an earlier one.
+
+Click a file's name to open the branch's diff under Review at that file. On
+the phone, the Branch screen's files do the same.
 
 Review opens the whole diff under Review, and Merge... opens the merge beside
 it. A session in another project switches the window to that project first. A
