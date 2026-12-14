@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.17 | Flockdeck docs</title>
-<meta name="description" content="A merge card can discard a branch&#39;s work you don&#39;t want, ask the session that made the branch to resolve its conflicts, and merge a whole worktree set at once. The review diff can hide whitespace changes. It is a normal update from v1.0.16.">
+<title>Release notes for v1.0.18 | Flockdeck docs</title>
+<meta name="description" content="Sessions can run on a local model or another Anthropic-compatible server, and Flockdeck tells you when Claude&#39;s usage runs out and offers to carry on locally. The phone can do both. It is a normal update from v1.0.17.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.17 | Flockdeck docs">
-<meta property="og:description" content="A merge card can discard a branch&#39;s work you don&#39;t want, ask the session that made the branch to resolve its conflicts, and merge a whole worktree set at once. The review diff can hide whitespace changes. It is a normal update from v1.0.16.">
+<meta property="og:title" content="Release notes for v1.0.18 | Flockdeck docs">
+<meta property="og:description" content="Sessions can run on a local model or another Anthropic-compatible server, and Flockdeck tells you when Claude&#39;s usage runs out and offers to carry on locally. The phone can do both. It is a normal update from v1.0.17.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.1425391b76.json" hidden>
+  <div class="search" role="search" data-index="/search.537efbf068.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.17</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.18</a></li>
       
     </ol>
   </div>
@@ -91,19 +91,20 @@
 
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
-<h1 id="release-notes-for-v1017">Release notes for v1.0.17</h1>
-<p class="doc-lede">A merge card can <a href="sessions.html#review-a-branch">discard a branch's work</a> you
-don't want, <a href="review.html#review-an-agents-branch">ask the session that made the branch</a>
-to resolve its conflicts, and merge a whole worktree set at once. The review
-diff can <a href="review.html#review-an-agents-branch">hide whitespace changes</a>. It is a
-normal update from v1.0.16.</p>
+<h1 id="release-notes-for-v1018">Release notes for v1.0.18</h1>
+<p class="doc-lede">Sessions can run on a local model or another Anthropic-compatible server, and
+Flockdeck tells you when Claude's usage runs out and offers to carry on
+locally. The <a href="phone.html">phone</a> can do both. It is a normal update from
+v1.0.17.</p>
 
     <nav class="page-toc" aria-label="On this page">
       <p class="eyebrow">On this page</p>
       <ol>
-        <li><a href="#review-and-merge">Review and merge</a></li>
-        <li><a href="#review-diff">Review diff</a></li>
+        <li><a href="#providers">Providers</a></li>
+        <li><a href="#when-claude-runs-out">When Claude runs out</a></li>
+        <li><a href="#phone">Phone</a></li>
         <li><a href="#smaller-changes">Smaller changes</a></li>
+        <li><a href="#v1017">v1.0.17</a></li>
         <li><a href="#v1016">v1.0.16</a></li>
         <li><a href="#v1015">v1.0.15</a></li>
         <li><a href="#v1014">v1.0.14</a></li>
@@ -113,7 +114,57 @@ normal update from v1.0.16.</p>
       </ol>
     </nav>
 
-<h2 id="review-and-merge">Review and merge</h2>
+<h2 id="providers">Providers</h2>
+<ul>
+<li><a href="settings.html">Settings</a> has a Providers page. A provider is a server Claude
+Code runs against in place of Anthropic: a local Ollama, or an
+Anthropic-compatible service. Its token stays on the host and is not shown
+again. Test says whether the server answers.</li>
+<li>A new session, a role and a project can each name a provider. The session's
+choice comes first, then the role's, then the project's. On another
+provider you type the model by name, with the models its server lists
+offered as you type.</li>
+<li>For a local provider, Flockdeck runs Ollama on a port of its own with the
+context length and cache settings you choose. It loads the model only when
+the whole model fits in GPU memory, and stops the server once its sessions
+have ended and it has been idle a while. Download model fetches the model
+when you click it. Ollama itself is not installed by Flockdeck.</li>
+<li>Sessions on another provider show its name in the Sessions list and the
+session's header, and don't need Claude Code signed in to Anthropic. A
+session that starts a helper can name the provider it runs on.</li>
+</ul>
+<h2 id="when-claude-runs-out">When Claude runs out</h2>
+<ul>
+<li>A session whose turn stops because Claude's usage limit or credit has run
+out says so, with the reset time when Flockdeck knows it. It offers
+Continue locally, which starts the session again on another provider and
+resumes its conversation, and Wait. Nothing moves on its own.</li>
+<li>Once the limit resets, Sessions offers to move those sessions back to
+Anthropic.</li>
+<li>New session warns before starting on Anthropic while the limit is reached.</li>
+<li>Push has a new kind, Out of Claude usage, on by default. Desktop notices say
+so too, and a helper that runs out reports to the session that started it.</li>
+</ul>
+<h2 id="phone">Phone</h2>
+<ul>
+<li>The phone can pick a provider and model on Start, shows provider names on
+sessions, and on an owner device lists, adds, edits, tests and downloads
+providers in More.</li>
+<li>The phone shows a session that ran out, offers Continue locally and Wait,
+and offers the way back once the limit resets.</li>
+</ul>
+<h2 id="smaller-changes">Smaller changes</h2>
+<ul>
+<li>The browser client asks the browser to keep its paired desktops, so the
+browser does not clear them to free space.</li>
+</ul>
+<h2 id="v1017">v1.0.17</h2>
+<p>A merge card can <a href="sessions.html#review-a-branch">discard a branch's work</a> you
+don't want, <a href="review.html#review-an-agents-branch">ask the session that made the branch</a>
+to resolve its conflicts, and merge a whole worktree set at once. The review
+diff can <a href="review.html#review-an-agents-branch">hide whitespace changes</a>. It is a
+normal update from v1.0.16.</p>
+<h3 id="review-and-merge">Review and merge</h3>
 <ul>
 <li>A worktree Flockdeck made that still holds work, commits not merged or
 changes not committed, can be discarded from its merge card, its row in
@@ -132,13 +183,13 @@ blocked or would conflict is merged card by card.</li>
 <li>The files in a branch's summary, on the desktop and the phone, open the
 review diff at that file.</li>
 </ul>
-<h2 id="review-diff">Review diff</h2>
+<h3 id="review-diff">Review diff</h3>
 <ul>
 <li>The review diff can hide whitespace changes. Files changed only in
 whitespace are then not listed, and undo and line comments wait until
 whitespace is shown again. The choice is kept on the device.</li>
 </ul>
-<h2 id="smaller-changes">Smaller changes</h2>
+<h3 id="smaller-changes-1">Smaller changes</h3>
 <ul>
 <li>Removing a worktree right after merging it reads it again first, so it is
 no longer kept as not merged.</li>
@@ -209,7 +260,7 @@ reads &quot;starting again&quot;.</li>
 <li>A session in a folder reached through a symbolic link resumes its
 conversation, and Earlier, Read and search find that folder's conversations.</li>
 </ul>
-<h3 id="phone">Phone</h3>
+<h3 id="phone-1">Phone</h3>
 <ul>
 <li>Read in Start's Earlier opens a conversation over the list, a page at a
 time, with Resume, Fork and Export, as on the desktop.</li>
@@ -220,7 +271,7 @@ in a closed project, and its waited times move with the desktop's.</li>
 <li>A session that Flockdeck is starting again is listed with the working
 sessions and says &quot;starting again&quot;.</li>
 </ul>
-<h3 id="smaller-changes-1">Smaller changes</h3>
+<h3 id="smaller-changes-2">Smaller changes</h3>
 <ul>
 <li>Restarting a session that is waiting for an answer says the question goes
 unanswered.</li>
@@ -318,7 +369,7 @@ conversation to resume.</li>
 <li>On the first screen, Connect to another machine says it opens
 app.flockdeck.ai in your browser.</li>
 </ul>
-<h3 id="phone-1">Phone</h3>
+<h3 id="phone-2">Phone</h3>
 <ul>
 <li>The sessions list offers to notify the phone when a session needs you,
 under &quot;Know when Claude needs you&quot;, with Turn on notifications and Not now.
@@ -791,7 +842,7 @@ one value are gone. Switches whose effect is not obvious say what they do.</li>
 relay moves to the end of that page.</li>
 <li>Search finds the words each page shows.</li>
 </ul>
-<h3 id="phone-2">Phone</h3>
+<h3 id="phone-3">Phone</h3>
 <ul>
 <li>With one session's cards answered, Next opens the session that has waited
 longest for an answer.</li>
@@ -1182,7 +1233,7 @@ the roles load.</li>
 <p>The full list is in
 <a href="https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md">the changes file</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-17">Flockdeck v1.0.17</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-18">Flockdeck v1.0.18</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/troubleshooting.html"><span class="eyebrow">Previous</span> Troubleshooting</a>
       
