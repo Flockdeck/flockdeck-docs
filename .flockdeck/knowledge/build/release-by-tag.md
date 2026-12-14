@@ -8,7 +8,7 @@ timestamp: 2026-10-19T00:00:00Z
 code_paths: [.github/workflows/autotag.yml, .github/workflows/ci.yml, .github/scripts/autotag.sh, Dockerfile]
 ---
 1. A PR merges to main. [CI](/ci/ci.md) runs on the push: checks, image build, served-image checks, then pushes `latest` and `sha-<short>`. Neither deploys.
-2. [Auto-tag](/ci/autotag.md) runs when CI completes on main (also hourly at minute 17, and on manual dispatch). [autotag.sh](/cli/autotag-sh.md) tags the commit `vX.Y.(Z+1)` if CI passed and something that ships changed.
+2. [Auto-tag](/ci/autotag.md) runs when CI completes on main (also daily at 06:17 UTC, and on manual dispatch). [autotag.sh](/cli/autotag-sh.md) tags the commit `vX.Y.(Z+1)` if CI passed and something that ships changed.
 3. The tag push starts CI again, which pushes the bare semver image tag ([image tags](/build/image-tags.md)).
 4. A Flux image policy in another repository (named in comments only) watches for the new semver tag and rolls it out. Nothing in this repository performs that step, so it is not verified here.
 

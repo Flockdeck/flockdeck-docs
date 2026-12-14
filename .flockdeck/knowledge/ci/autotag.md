@@ -7,7 +7,7 @@ tags: [ci, release]
 timestamp: 2026-10-19T00:00:00Z
 code_paths: [.github/workflows/autotag.yml, .github/scripts/autotag.sh]
 ---
-Triggers: `workflow_run` of "CI" completed on main; hourly cron `17 * * * *` as a safety net for missed events or re-run CI; `workflow_dispatch`. Concurrency group `autotag`, never cancelled (a waiting run is replaced by a newer one, which is harmless because the newer commit contains the older). Top-level `permissions: {}`.
+Triggers: `workflow_run` of "CI" completed on main; daily cron `17 6 * * *` as a safety net for missed events or re-run CI; `workflow_dispatch`. Concurrency group `autotag`, never cancelled (a waiting run is replaced by a newer one, which is harmless because the newer commit contains the older). Top-level `permissions: {}`.
 
 Job `tag` (10-minute timeout, environment `release`, permissions `contents: read`, `actions: read`). It runs only if the event is not `workflow_run`, or the run concluded `success`, was a `push`, and its head repository is this repository.
 

@@ -33,10 +33,11 @@ on:
     branches: [main]
   # A safety net for a run this missed, an event that never came or a CI run
   # that was started again and passed later: whatever is on main's tip, if it
-  # is green and untagged and ships, is tagged. It is cheap, and says why when
-  # it has nothing to do.
+  # is green and untagged and ships, is tagged. Daily, since workflow_run does
+  # the work; run it by hand to tag sooner. It says why when it has nothing to
+  # do.
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 # One at a time, none cancelled. Two merges close together are two runs, the
