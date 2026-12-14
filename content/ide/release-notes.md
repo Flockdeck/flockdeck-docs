@@ -1,4 +1,55 @@
-# Release notes for v1.0.17
+# Release notes for v1.0.18
+
+Sessions can run on a local model or another Anthropic-compatible server, and
+Flockdeck tells you when Claude's usage runs out and offers to carry on
+locally. The [phone](phone.md) can do both. It is a normal update from
+v1.0.17.
+
+## Providers
+
+- [Settings](settings.md) has a Providers page. A provider is a server Claude
+  Code runs against in place of Anthropic: a local Ollama, or an
+  Anthropic-compatible service. Its token stays on the host and is not shown
+  again. Test says whether the server answers.
+- A new session, a role and a project can each name a provider. The session's
+  choice comes first, then the role's, then the project's. On another
+  provider you type the model by name, with the models its server lists
+  offered as you type.
+- For a local provider, Flockdeck runs Ollama on a port of its own with the
+  context length and cache settings you choose. It loads the model only when
+  the whole model fits in GPU memory, and stops the server once its sessions
+  have ended and it has been idle a while. Download model fetches the model
+  when you click it. Ollama itself is not installed by Flockdeck.
+- Sessions on another provider show its name in the Sessions list and the
+  session's header, and don't need Claude Code signed in to Anthropic. A
+  session that starts a helper can name the provider it runs on.
+
+## When Claude runs out
+
+- A session whose turn stops because Claude's usage limit or credit has run
+  out says so, with the reset time when Flockdeck knows it. It offers
+  Continue locally, which starts the session again on another provider and
+  resumes its conversation, and Wait. Nothing moves on its own.
+- Once the limit resets, Sessions offers to move those sessions back to
+  Anthropic.
+- New session warns before starting on Anthropic while the limit is reached.
+- Push has a new kind, Out of Claude usage, on by default. Desktop notices say
+  so too, and a helper that runs out reports to the session that started it.
+
+## Phone
+
+- The phone can pick a provider and model on Start, shows provider names on
+  sessions, and on an owner device lists, adds, edits, tests and downloads
+  providers in More.
+- The phone shows a session that ran out, offers Continue locally and Wait,
+  and offers the way back once the limit resets.
+
+## Smaller changes
+
+- The browser client asks the browser to keep its paired desktops, so the
+  browser does not clear them to free space.
+
+## v1.0.17
 
 A merge card can [discard a branch's work](sessions.md#review-a-branch) you
 don't want, [ask the session that made the branch](review.md#review-an-agents-branch)
@@ -6,7 +57,7 @@ to resolve its conflicts, and merge a whole worktree set at once. The review
 diff can [hide whitespace changes](review.md#review-an-agents-branch). It is a
 normal update from v1.0.16.
 
-## Review and merge
+### Review and merge
 
 - A worktree Flockdeck made that still holds work, commits not merged or
   changes not committed, can be discarded from its merge card, its row in
@@ -25,13 +76,13 @@ normal update from v1.0.16.
 - The files in a branch's summary, on the desktop and the phone, open the
   review diff at that file.
 
-## Review diff
+### Review diff
 
 - The review diff can hide whitespace changes. Files changed only in
   whitespace are then not listed, and undo and line comments wait until
   whitespace is shown again. The choice is kept on the device.
 
-## Smaller changes
+### Smaller changes
 
 - Removing a worktree right after merging it reads it again first, so it is
   no longer kept as not merged.
