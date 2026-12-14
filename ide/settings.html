@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.537efbf068.json" hidden>
+  <div class="search" role="search" data-index="/search.d7e9f6cdac.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -102,6 +102,7 @@ Terminal, are each device's own, and a Watch device changes them too.</p>
     <nav class="page-toc" aria-label="On this page">
       <p class="eyebrow">On this page</p>
       <ol>
+        <li><a href="#providers">Providers</a></li>
         <li><a href="#screen-reader-mode">Screen reader mode</a></li>
         <li><a href="#updates-and-restart">Updates and restart</a></li>
         <li><a href="#whats-new">What&#39;s new</a></li>
@@ -151,7 +152,7 @@ this device, so each device has its own.</p>
 </tr>
 <tr>
 <td>This project</td>
-<td>For the open project, kept by the host for every device: the model for new sessions (Claude's own default is the model Claude Code picks for your account, or the one its own settings name, and sessions already running keep theirs), whether to ask before a session starts a helper, whether saving a file reformats it with the language server, and whether saving a file runs the latest tests again. With no project open, it has Open a project.</td>
+<td>For the open project, kept by the host for every device: the <a href="#providers">provider</a> for new sessions, the model for new sessions (Claude's own default is the model Claude Code picks for your account, or the one its own settings name, and sessions already running keep theirs), whether to ask before a session starts a helper, whether saving a file reformats it with the language server, and whether saving a file runs the latest tests again. With no project open, it has Open a project.</td>
 </tr>
 <tr>
 <td>Live templates</td>
@@ -162,8 +163,12 @@ this device, so each device has its own.</p>
 <td>The Claude Code sign-in and update, and API keys.</td>
 </tr>
 <tr>
+<td>Providers</td>
+<td>The servers sessions can run on besides Anthropic: a local Ollama, or an Anthropic-compatible service. See <a href="#providers">providers</a>.</td>
+</tr>
+<tr>
 <td>Notifications</td>
-<td>Notices in the page and from the browser, or in the desktop app from the system, when a session waits or finishes its turn or a helper finishes, and push to paired devices. &quot;Notifications&quot; in the status bar also lists the last 30 notices the window showed.</td>
+<td>Notices in the page and from the browser, or in the desktop app from the system, when a session waits or finishes its turn or a helper finishes, and push to paired devices, including &quot;Out of Claude usage&quot; for a session that <a href="sessions.html#when-claude-runs-out">ran out</a>. &quot;Notifications&quot; in the status bar also lists the last 30 notices the window showed.</td>
 </tr>
 <tr>
 <td>Remote and account</td>
@@ -187,6 +192,113 @@ this device, so each device has its own.</p>
 </tr>
 </tbody>
 </table>
+<h2 id="providers">Providers</h2>
+<p>A provider is a server Claude Code runs against in place of Anthropic.
+Sessions run on Anthropic, which is Claude Code as it is set up on the
+computer, unless a session, its role or its project names another provider
+(see <a href="sessions.html#choose-a-provider">choose a provider</a>). Settings, Providers
+lists them, with what each runs, its status, and Test, Download model, Edit
+and Remove.... The list is the host's, the same in every project and every
+window, and changing it needs an Owner device.</p>
+<p>To add one, choose a kind under Add and press Add provider...:</p>
+<ul>
+<li>Local (Ollama): a model on this computer. Flockdeck runs the Ollama server
+for it.</li>
+<li>Anthropic-compatible service: any server that speaks Anthropic's Messages
+API, at an address you give.</li>
+</ul>
+<p>Each provider has a name and a model, the model id its server knows. &quot;List
+the server's models&quot;, under Model, reads the models the server lists and
+offers them as you type; it works once the provider is saved. Other variables
+takes lines of <code>NAME=value</code> added to Claude Code's environment. A name starts
+with <code>ANTHROPIC_</code> or <code>CLAUDE_CODE_</code>, or is <code>MAX_THINKING_TOKENS</code>,
+<code>API_TIMEOUT_MS</code> or <code>DISABLE_TELEMETRY</code>. A name ending in <code>_TOKEN</code>, <code>_KEY</code> or
+<code>_SECRET</code> is refused, as are the variables for the address and the sign-in:
+those come from the provider's own fields.</p>
+<p>Test makes the provider ready as a session would, then lets it go, and says
+&quot;Reachable&quot; or why not. Remove... asks first; sessions running on the
+provider keep running. A provider that a project or a role names is not
+removed until they name another.</p>
+<h3 id="add-a-local-model-with-ollama">Add a local model with Ollama</h3>
+<ol>
+<li>Install Ollama on the computer that runs Flockdeck. Flockdeck finds the
+<code>ollama</code> program on the PATH, or on Windows where the Ollama installer
+puts it, and never installs it.</li>
+<li>In Settings, Providers, choose &quot;Local (Ollama)&quot; under Add and press Add
+provider....</li>
+<li>Type the model's name in Model, as Ollama names it, such as
+<code>qwen3-coder</code>. Pick a model that fits wholly in your GPU's memory at the
+context length you set, with room for its cache.</li>
+<li>Save.</li>
+<li>Press Download model. The status shows the download as it goes. Nothing
+is downloaded until you press it, and a Test or a session before then
+says the model is not downloaded.</li>
+<li>Press Test. Flockdeck starts Ollama, loads the model, and says
+&quot;Reachable&quot; once it is ready.</li>
+</ol>
+<p>Flockdeck runs its own <code>ollama serve</code> for each local provider, on
+<code>127.0.0.1</code> at the provider's port, apart from the Ollama app's own server
+on 11434, which a provider cannot use. The form has:</p>
+<ul>
+<li>Context length, in tokens, 65536 at first and 2048 to 1048576. Claude Code
+needs about 64k.</li>
+<li>KV cache type: <code>q8_0</code> at first, <code>f16</code> or <code>q4_0</code>.</li>
+<li>Parallel requests, 1 at first, up to 8. Each one holds its own cache in
+GPU memory; with 1, helpers on the same provider take turns.</li>
+<li>Stop the server after, 10m at first, up to 24h: how long the server runs
+after its last session ends, and how long Ollama keeps the model loaded
+between requests.</li>
+<li>Port, 11435 at first, 1024 to 65535. Two providers cannot share one.</li>
+</ul>
+<p>The server starts with the first session on the provider, keeps one model
+loaded, and stops once its sessions have ended and it has been idle for the
+time set. The status line says what it is doing: &quot;Stopped. It starts with
+the first session.&quot;, &quot;Starting Ollama...&quot;, &quot;Downloading the model&quot;,
+&quot;Loading the model into GPU memory...&quot;, &quot;Ready, using&quot; and the GPU memory
+the model takes, or &quot;Not running:&quot; and the reason.</p>
+<p>A session on a local provider does not start, and the status says why, when:</p>
+<ul>
+<li>Ollama is not installed;</li>
+<li>the model is not downloaded yet, or is downloading;</li>
+<li>the model does not fit wholly in GPU memory at the context length set.
+Flockdeck unloads it again and says &quot;This model doesn't fit in GPU memory
+at this context length&quot;, with how much fit. Choose a smaller model or a
+shorter context length;</li>
+<li>less than 6 GB of the computer's memory is free;</li>
+<li>another program uses the port.</li>
+</ul>
+<p>After you change a provider's settings, its server keeps the old ones while
+sessions run on it, and a new session is refused until they have ended. If the Ollama app has a model of its own loaded, the status
+warns that both models are using GPU memory.</p>
+<h3 id="add-an-anthropic-compatible-service">Add an Anthropic-compatible service</h3>
+<p>Choose &quot;Anthropic-compatible service&quot; under Add, then give:</p>
+<ul>
+<li>Address, without <code>/v1</code>, such as <code>http://127.0.0.1:8080</code>. Claude Code adds
+the rest.</li>
+<li>Model, the model id the server knows.</li>
+<li>Token, optional, sent to the server as a bearer token. It is stored on the
+computer and is not shown again. When you edit the provider, leave Token
+empty to keep it, or press &quot;Remove the kept token&quot;. Changing the address,
+the models address or the other variables removes the kept token, since it
+was given for the old server; enter it again to keep using it.</li>
+<li>Models address, optional, where the server lists its models when not at
+<code>/v1/models</code>.</li>
+</ul>
+<h3 id="what-a-session-on-another-provider-gets">What a session on another provider gets</h3>
+<p>A session on a provider other than Anthropic starts without Claude Code's
+ways of signing in to Anthropic: <code>ANTHROPIC_API_KEY</code>,
+<code>CLAUDE_CODE_OAUTH_TOKEN</code>, <code>ANTHROPIC_CUSTOM_HEADERS</code> and the cloud provider
+settings are cleared, so your Anthropic key never reaches that server, and
+the session doesn't need Claude Code signed in to Anthropic. Every model
+Claude Code asks for, the main one, its subagents' and its background
+calls', is the provider's model. Extended thinking is off and a reply is at
+most 16000 tokens. A provider's other variables come last and can change
+these.</p>
+<p>Claude Code works best with a model built for tool use. How well a local
+model calls tools, edits files and follows long instructions differs from
+model to model, so try a model on a small task first. A conversation started
+on Claude, continued on another model, is resumed as it is; if a model
+cannot take it up, start a new session on that provider.</p>
 <h2 id="screen-reader-mode">Screen reader mode</h2>
 <p>&quot;Screen reader mode&quot;, in Settings, Terminal, gives a screen reader the
 terminals' text as lines it can read. Each device keeps its own, so turning

@@ -29,15 +29,133 @@ this device, so each device has its own.
 | Editor | Fold markers, sticky lines and inlay hints; the [TODO](editor.md#todo) words; and where js-debug is. |
 | Terminal | The terminal's font size, cursor, scrollback and screen reader mode. |
 | Keys | The [keyboard shortcuts](keys.md). |
-| This project | For the open project, kept by the host for every device: the model for new sessions (Claude's own default is the model Claude Code picks for your account, or the one its own settings name, and sessions already running keep theirs), whether to ask before a session starts a helper, whether saving a file reformats it with the language server, and whether saving a file runs the latest tests again. With no project open, it has Open a project. |
+| This project | For the open project, kept by the host for every device: the [provider](#providers) for new sessions, the model for new sessions (Claude's own default is the model Claude Code picks for your account, or the one its own settings name, and sessions already running keep theirs), whether to ask before a session starts a helper, whether saving a file reformats it with the language server, and whether saving a file runs the latest tests again. With no project open, it has Open a project. |
 | Live templates | Your [live templates](editor.md#live-templates), and the editor's own. |
 | Claude and API keys | The Claude Code sign-in and update, and API keys. |
-| Notifications | Notices in the page and from the browser, or in the desktop app from the system, when a session waits or finishes its turn or a helper finishes, and push to paired devices. "Notifications" in the status bar also lists the last 30 notices the window showed. |
+| Providers | The servers sessions can run on besides Anthropic: a local Ollama, or an Anthropic-compatible service. See [providers](#providers). |
+| Notifications | Notices in the page and from the browser, or in the desktop app from the system, when a session waits or finishes its turn or a helper finishes, and push to paired devices, including "Out of Claude usage" for a session that [ran out](sessions.md#when-claude-runs-out). "Notifications" in the status bar also lists the last 30 notices the window showed. |
 | Remote and account | Remote access, an optional join code or invite, your relay account and billing, the [desktops on the account](pairing.md#desktops-on-your-account), a join code for another desktop, [deleting the account](pairing.md#deleting-the-account), and at the end the relay, which you change only for one you host. |
 | Devices | "Pair a device", paired devices and their roles, and whether a device can pair by email. |
 | Audit log | Changes to paired devices, and who made them. |
 | Updates | The version, "Check now", "Check once a day", "Install a version" and "Restart Flockdeck". At the computer only, under "This computer": "Detach" and "Quit Flockdeck". |
 | Help and logs | This documentation, the version, What's new, the host's log, with its last lines folded under "Last lines of the host log", "Check this computer" and a link to install Flockdeck on another machine. |
+
+## Providers
+
+A provider is a server Claude Code runs against in place of Anthropic.
+Sessions run on Anthropic, which is Claude Code as it is set up on the
+computer, unless a session, its role or its project names another provider
+(see [choose a provider](sessions.md#choose-a-provider)). Settings, Providers
+lists them, with what each runs, its status, and Test, Download model, Edit
+and Remove.... The list is the host's, the same in every project and every
+window, and changing it needs an Owner device.
+
+To add one, choose a kind under Add and press Add provider...:
+
+- Local (Ollama): a model on this computer. Flockdeck runs the Ollama server
+  for it.
+- Anthropic-compatible service: any server that speaks Anthropic's Messages
+  API, at an address you give.
+
+Each provider has a name and a model, the model id its server knows. "List
+the server's models", under Model, reads the models the server lists and
+offers them as you type; it works once the provider is saved. Other variables
+takes lines of `NAME=value` added to Claude Code's environment. A name starts
+with `ANTHROPIC_` or `CLAUDE_CODE_`, or is `MAX_THINKING_TOKENS`,
+`API_TIMEOUT_MS` or `DISABLE_TELEMETRY`. A name ending in `_TOKEN`, `_KEY` or
+`_SECRET` is refused, as are the variables for the address and the sign-in:
+those come from the provider's own fields.
+
+Test makes the provider ready as a session would, then lets it go, and says
+"Reachable" or why not. Remove... asks first; sessions running on the
+provider keep running. A provider that a project or a role names is not
+removed until they name another.
+
+### Add a local model with Ollama
+
+1. Install Ollama on the computer that runs Flockdeck. Flockdeck finds the
+   `ollama` program on the PATH, or on Windows where the Ollama installer
+   puts it, and never installs it.
+2. In Settings, Providers, choose "Local (Ollama)" under Add and press Add
+   provider....
+3. Type the model's name in Model, as Ollama names it, such as
+   `qwen3-coder`. Pick a model that fits wholly in your GPU's memory at the
+   context length you set, with room for its cache.
+4. Save.
+5. Press Download model. The status shows the download as it goes. Nothing
+   is downloaded until you press it, and a Test or a session before then
+   says the model is not downloaded.
+6. Press Test. Flockdeck starts Ollama, loads the model, and says
+   "Reachable" once it is ready.
+
+Flockdeck runs its own `ollama serve` for each local provider, on
+`127.0.0.1` at the provider's port, apart from the Ollama app's own server
+on 11434, which a provider cannot use. The form has:
+
+- Context length, in tokens, 65536 at first and 2048 to 1048576. Claude Code
+  needs about 64k.
+- KV cache type: `q8_0` at first, `f16` or `q4_0`.
+- Parallel requests, 1 at first, up to 8. Each one holds its own cache in
+  GPU memory; with 1, helpers on the same provider take turns.
+- Stop the server after, 10m at first, up to 24h: how long the server runs
+  after its last session ends, and how long Ollama keeps the model loaded
+  between requests.
+- Port, 11435 at first, 1024 to 65535. Two providers cannot share one.
+
+The server starts with the first session on the provider, keeps one model
+loaded, and stops once its sessions have ended and it has been idle for the
+time set. The status line says what it is doing: "Stopped. It starts with
+the first session.", "Starting Ollama...", "Downloading the model",
+"Loading the model into GPU memory...", "Ready, using" and the GPU memory
+the model takes, or "Not running:" and the reason.
+
+A session on a local provider does not start, and the status says why, when:
+
+- Ollama is not installed;
+- the model is not downloaded yet, or is downloading;
+- the model does not fit wholly in GPU memory at the context length set.
+  Flockdeck unloads it again and says "This model doesn't fit in GPU memory
+  at this context length", with how much fit. Choose a smaller model or a
+  shorter context length;
+- less than 6 GB of the computer's memory is free;
+- another program uses the port.
+
+After you change a provider's settings, its server keeps the old ones while
+sessions run on it, and a new session is refused until they have ended. If the Ollama app has a model of its own loaded, the status
+warns that both models are using GPU memory.
+
+### Add an Anthropic-compatible service
+
+Choose "Anthropic-compatible service" under Add, then give:
+
+- Address, without `/v1`, such as `http://127.0.0.1:8080`. Claude Code adds
+  the rest.
+- Model, the model id the server knows.
+- Token, optional, sent to the server as a bearer token. It is stored on the
+  computer and is not shown again. When you edit the provider, leave Token
+  empty to keep it, or press "Remove the kept token". Changing the address,
+  the models address or the other variables removes the kept token, since it
+  was given for the old server; enter it again to keep using it.
+- Models address, optional, where the server lists its models when not at
+  `/v1/models`.
+
+### What a session on another provider gets
+
+A session on a provider other than Anthropic starts without Claude Code's
+ways of signing in to Anthropic: `ANTHROPIC_API_KEY`,
+`CLAUDE_CODE_OAUTH_TOKEN`, `ANTHROPIC_CUSTOM_HEADERS` and the cloud provider
+settings are cleared, so your Anthropic key never reaches that server, and
+the session doesn't need Claude Code signed in to Anthropic. Every model
+Claude Code asks for, the main one, its subagents' and its background
+calls', is the provider's model. Extended thinking is off and a reply is at
+most 16000 tokens. A provider's other variables come last and can change
+these.
+
+Claude Code works best with a model built for tool use. How well a local
+model calls tools, edits files and follows long instructions differs from
+model to model, so try a model on a small task first. A conversation started
+on Claude, continued on another model, is resumed as it is; if a model
+cannot take it up, start a new session on that provider.
 
 ## Screen reader mode
 

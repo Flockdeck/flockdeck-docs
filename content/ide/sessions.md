@@ -24,8 +24,12 @@ Worktrees page where you review, merge and remove their branches.
 - Name, shown on the session's tab and in the lists. Left empty, the session
   takes the start of its first message, or else its branch.
 - Role. See [roles and helpers](#roles-and-helpers).
+- Provider, under Options, once a provider besides Anthropic is set up. See
+  [choose a provider](#choose-a-provider).
 - Model, Permission mode and Effort. "Claude's own default" and "Your
-  setting" leave them to your Claude Code settings.
+  setting" leave them to your Claude Code settings. On another provider,
+  type the model's id, or leave it empty for the model the provider is set
+  to.
 - First message, sent to Claude as the session starts, with any images you
   attach.
 
@@ -181,7 +185,9 @@ told once.
 ## Roles and helpers
 
 A role is a name, a model, a briefing given to each session that has the role,
-and whether it "Can start helpers". Flockdeck comes with three: manager, which
+and whether it "Can start helpers". Once a provider besides Anthropic is set
+up, a role can name a provider too; its sessions then run the model that
+provider is set to. Flockdeck comes with three: manager, which
 can start helpers, worker and reviewer. Change them, or add your own, under
 Roles on the Team page (Alt+5, or Cmd+Option+5 on a Mac).
 
@@ -189,7 +195,7 @@ A session whose role can start helpers gets three tools from Flockdeck:
 
 - `spawn` starts a helper session on a task, in a worktree of its own if the
   session asks for one. Flockdeck asks you first, showing the task, worktree,
-  model, role and permission mode, with Start helper, Refuse and Later. With
+  model, role, provider and permission mode, with Start helper, Refuse and Later. With
   more than one waiting, it says how many more wait for an answer, and has
   Start all and Refuse all, which list the helpers and ask once. Later, or
   Esc, leaves the helper waiting in Team; only Refuse refuses it. "Ask before a
@@ -209,7 +215,9 @@ A session whose role can start helpers gets three tools from Flockdeck:
   in any of the repositories, nothing is made. The helper's result names
   each commit and file by its repository, such as `api: 1a2b3c4 Check the
   session cookie` and `web/login.ts`.
-- `wait` waits until one of its helpers finishes, needs you or exits.
+- `wait` waits until one of its helpers finishes, runs out of Claude usage,
+  needs you or exits. A helper that ran out reports what ran out and when it
+  resets.
 - `result` reads a helper's state, final answer, branch, commits and changed
   files.
 
@@ -252,6 +260,72 @@ removing the last of them removes the set's folder. To
 hand a larger piece of work to a manager, describe it under "Start a team" and
 press "Start manager session". If no role can start helpers, the button says
 to tick "Can start helpers" on one under Roles.
+
+## Choose a provider
+
+Sessions run on Anthropic unless something names another
+[provider](settings.md#providers). A session runs on the first provider named
+by:
+
+1. the session itself: Provider, under Options in New session or the phone's
+   Start;
+2. its role: Provider in the role, under Roles on the Team page;
+3. its project: "Provider for new sessions", in Settings, This project.
+
+The model is the one the session names. Without one, a session on another
+provider runs the model that provider is set to, since a Claude model name
+means nothing to its server. A session on Anthropic runs its role's model,
+or else its project's.
+
+A helper runs on the provider `spawn`'s `provider` names, by name or id,
+else its role's, else the provider of the session that started it.
+
+A session on another provider has the provider's name beside it in the
+Sessions list and in its tab's header. For a local provider, New session
+shows what its Ollama server is doing. A session whose server does not
+answer, or whose model cannot load, is refused with the reason.
+
+## When Claude runs out
+
+When a session's turn on Anthropic stops because Claude's usage limit is
+reached or its credit has run out, its state reads "out of Claude usage",
+with the reset time when known, and it counts with the sessions waiting for
+you. Flockdeck says so in a notice: "*name* is out of Claude usage: continue it locally or
+wait". The session's tab shows "Claude's usage limit is reached" or
+"Claude's credit has run out", with the time it resets when Flockdeck knows
+it. Flockdeck knows it from Claude Code's status line, once "Read limits from
+the status line" is on (see [usage](#usage)); a five-hour or seven-day window
+at 100% counts as the limit reached too.
+
+The tab offers to continue on another provider meanwhile:
+
+- Continue locally starts the session again on another provider and resumes
+  its conversation. With one provider besides Anthropic the button names it,
+  as "Continue on Local (Ollama)"; with several, pick one under "Continue
+  on". The project's provider comes first, else the first local one.
+- Wait leaves the session as it is.
+- With no other provider, Add a provider opens Settings, Providers.
+
+Nothing moves a session unless you choose to. A session that ran out
+stays so, after a restart too, until the limit resets, you send it a prompt,
+or you move it.
+
+Once the limit resets, the Sessions list says "Claude's usage limit has
+reset" and names the sessions still on another provider, with "Move *N*
+sessions back", which starts each again on Anthropic, resuming its
+conversation, and Not now.
+
+While the limit is reached, New session and the phone's Start warn that a
+session on Anthropic would stop at its first prompt, and suggest another
+provider under Options.
+
+A session started with an API key has no usage limit to wait for, so a rate
+limit on it, which passes in moments, does not mark it out of usage, unless
+Claude's limit is already known to be reached. A session
+on another provider that reaches that server's limit is not marked either.
+
+The push to paired devices, in Settings, Notifications, has an "Out of
+Claude usage" column, on for every device until you turn it off.
 
 ## Usage
 

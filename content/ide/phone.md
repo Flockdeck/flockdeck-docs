@@ -115,6 +115,21 @@ session starts, as is what you type to Claude under a terminal until it is
 sent. Both are still there if the browser reloads the page while you are in
 another app.
 
+Once a provider besides Anthropic is set up, Start's Options have Provider
+and Model, as New session does on the computer (see [choose a
+provider](sessions.md#choose-a-provider)), and say what a local provider's
+Ollama server is doing. A session on another provider has its name beside
+it in Sessions, Team and the session's header. More lists the
+[providers](settings.md#providers); on an Owner device, tap one for Test,
+Download model, Edit and Remove..., or add one under Add.
+
+A session that ran out of Claude usage offers to continue on another
+provider, and Wait,
+and Start warns while the limit is reached, as on the computer (see [when
+Claude runs out](sessions.md#when-claude-runs-out)). With no provider set
+up, Add a provider opens More. Once the limit resets, Sessions offers to
+move the sessions back to Anthropic.
+
 Earlier, on Start, lists the project's earlier conversations to resume or
 fork. Read opens one over the list, a page at a time, with Resume, Fork and
 Export, and Back to Earlier. Search conversations finds words in what you or

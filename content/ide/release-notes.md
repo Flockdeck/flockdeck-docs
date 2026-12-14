@@ -1,13 +1,13 @@
 # Release notes for v1.0.18
 
-Sessions can run on a local model or another Anthropic-compatible server, and
-Flockdeck tells you when Claude's usage runs out and offers to carry on
-locally. The [phone](phone.md) can do both. It is a normal update from
-v1.0.17.
+Sessions can run on a [local model or another Anthropic-compatible
+server](settings.md#providers), and Flockdeck tells you [when Claude's usage
+runs out](sessions.md#when-claude-runs-out) and offers to carry on locally.
+The [phone](phone.md) can do both. It is a normal update from v1.0.17.
 
 ## Providers
 
-- [Settings](settings.md) has a Providers page. A provider is a server Claude
+- Settings has a Providers page. A provider is a server Claude
   Code runs against in place of Anthropic: a local Ollama, or an
   Anthropic-compatible service. Its token stays on the host and is not shown
   again. Test says whether the server answers.
