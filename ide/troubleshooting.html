@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.d7e9f6cdac.json" hidden>
+  <div class="search" role="search" data-index="/search.b54cf05f91.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -250,6 +250,34 @@ it.</p>
 <td>&quot;Claude Code was not found&quot;</td>
 <td>Install Claude Code and choose Check again. Flockdeck looks in <code>~/.local/bin</code>, where Claude Code's installer puts it, as well as on its PATH. For an install elsewhere, add its directory to the PATH of whatever starts the host, then restart the host, which reads PATH when it starts.</td>
 </tr>
+<tr>
+<td>A local provider says &quot;Not running: Ollama is not installed&quot;</td>
+<td>Install Ollama on the computer that runs Flockdeck. Flockdeck looks for <code>ollama</code> on the host's PATH and, on Windows, where the Ollama installer puts it. For an install elsewhere, add its folder to the PATH of whatever starts the host, then restart the host. See <a href="settings.html#add-a-local-model-with-ollama">add a local model with Ollama</a>.</td>
+</tr>
+<tr>
+<td>A local provider says &quot;the model is not downloaded&quot;</td>
+<td>Press Download model on the provider in Settings, Providers, or in More on the phone, and wait for the download to finish.</td>
+</tr>
+<tr>
+<td>A local provider says &quot;This model doesn't fit in GPU memory at this context length&quot;</td>
+<td>Flockdeck loads a model only when all of it fits in GPU memory. Edit the provider and lower Context length, choose a smaller KV cache type, or name a smaller model.</td>
+</tr>
+<tr>
+<td>A local provider says &quot;not enough free memory to load a model&quot;</td>
+<td>Less than 6 GB of the computer's memory is free. Close programs or end sessions you no longer need, then start the session again.</td>
+</tr>
+<tr>
+<td>A local provider says &quot;port <em>N</em> is already in use by another program&quot;</td>
+<td>Edit the provider and choose another Port.</td>
+</tr>
+<tr>
+<td>&quot;Ollama is running with this provider's earlier settings; end its sessions to use the new ones&quot;</td>
+<td>You changed the provider while sessions run on it. End those sessions, or wait for them to end, then start the new one.</td>
+</tr>
+<tr>
+<td>A session says &quot;Claude's usage limit is reached&quot; or &quot;Claude's credit has run out&quot;</td>
+<td>Continue it on another provider, or wait for the reset. See <a href="sessions.html#when-claude-runs-out">when Claude runs out</a>.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="common-questions">Common questions</h2>
@@ -258,7 +286,9 @@ signed in. Flockdeck doesn't install Claude Code. See
 <a href="first-run.html#what-you-need">what you need</a>.</p>
 <p><strong>Do I need an API key?</strong> No. Claude Code uses the sign-in it already has.
 To use a key instead, save one in Settings, &quot;Claude and API keys&quot;. See
-<a href="first-run.html#signing-in">signing in</a>.</p>
+<a href="first-run.html#signing-in">signing in</a>. Sessions can also run on a local model
+or another Anthropic-compatible server, which need no Anthropic sign-in; see
+<a href="settings.html#providers">providers</a>.</p>
 <p><strong>Where do a session's changes go?</strong> Into a branch of its own, in a worktree
 folder beside the project, unless you chose the project folder when you
 started it. Nothing reaches the project's branch until you merge. See
@@ -285,8 +315,10 @@ Watch, which can look. Make it an Owner with Make Owner... on its row in
 Settings, &quot;Devices&quot;. A device paired by email needs its safety code compared
 at the computer first. See <a href="pairing.html">pairing and roles</a>.</p>
 <p><strong>Does my code leave my computer?</strong> Flockdeck runs on your computer and
-doesn't collect your code. Claude Code talks to its provider as it does in a
-terminal. Traffic to a paired phone is encrypted end to end, so the relay
+doesn't collect your code. Claude Code talks to Anthropic as it does in a
+terminal. A session on a <a href="settings.html#providers">local provider</a> sends its
+requests to the Ollama server Flockdeck runs on this computer, and one on
+another service sends them to that service. Traffic to a paired phone is encrypted end to end, so the relay
 can't read it. See <a href="security.html">security and encryption</a>.</p>
 <p><strong>Is Flockdeck free?</strong> The app is, for good: it's free, with its source
 available for noncommercial use. Reaching it from your phone through
