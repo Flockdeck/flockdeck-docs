@@ -10,6 +10,8 @@ merged branch, with a helper, a review and a phone.
 - git. Version 2.43 works.
 - Claude Code 2.1.269 or later on your PATH, signed in. Permission cards on
   the phone need 2.1.336 or later and a host on Windows.
+  Sessions on a [local model or another server](settings.md#providers) need
+  no sign-in.
 - A browser.
 
 ## Download

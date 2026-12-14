@@ -68,6 +68,13 @@ it.
 | "this folder's .git file points to a network location, so Flockdeck does not run git here" | Flockdeck doesn't run git in a folder whose .git file points to a network location. Work in a checkout whose repository is on this computer. |
 | "This computer has *X* GB free. Each Claude Code session uses about *Y* MB." | Starting another session would leave less than 1.5 GB of memory free. End a session you no longer need, or close other programs, and start it again. Start anyway starts it now. "Ask before starting a session when memory is low", in Settings, General, turns the question off. |
 | "Claude Code was not found" | Install Claude Code and choose Check again. Flockdeck looks in `~/.local/bin`, where Claude Code's installer puts it, as well as on its PATH. For an install elsewhere, add its directory to the PATH of whatever starts the host, then restart the host, which reads PATH when it starts. |
+| A local provider says "Not running: Ollama is not installed" | Install Ollama on the computer that runs Flockdeck. Flockdeck looks for `ollama` on the host's PATH and, on Windows, where the Ollama installer puts it. For an install elsewhere, add its folder to the PATH of whatever starts the host, then restart the host. See [add a local model with Ollama](settings.md#add-a-local-model-with-ollama). |
+| A local provider says "the model is not downloaded" | Press Download model on the provider in Settings, Providers, or in More on the phone, and wait for the download to finish. |
+| A local provider says "This model doesn't fit in GPU memory at this context length" | Flockdeck loads a model only when all of it fits in GPU memory. Edit the provider and lower Context length, choose a smaller KV cache type, or name a smaller model. |
+| A local provider says "not enough free memory to load a model" | Less than 6 GB of the computer's memory is free. Close programs or end sessions you no longer need, then start the session again. |
+| A local provider says "port *N* is already in use by another program" | Edit the provider and choose another Port. |
+| "Ollama is running with this provider's earlier settings; end its sessions to use the new ones" | You changed the provider while sessions run on it. End those sessions, or wait for them to end, then start the new one. |
+| A session says "Claude's usage limit is reached" or "Claude's credit has run out" | Continue it on another provider, or wait for the reset. See [when Claude runs out](sessions.md#when-claude-runs-out). |
 
 ## Common questions
 
@@ -77,7 +84,9 @@ signed in. Flockdeck doesn't install Claude Code. See
 
 **Do I need an API key?** No. Claude Code uses the sign-in it already has.
 To use a key instead, save one in Settings, "Claude and API keys". See
-[signing in](first-run.md#signing-in).
+[signing in](first-run.md#signing-in). Sessions can also run on a local model
+or another Anthropic-compatible server, which need no Anthropic sign-in; see
+[providers](settings.md#providers).
 
 **Where do a session's changes go?** Into a branch of its own, in a worktree
 folder beside the project, unless you chose the project folder when you
@@ -111,8 +120,10 @@ Settings, "Devices". A device paired by email needs its safety code compared
 at the computer first. See [pairing and roles](pairing.md).
 
 **Does my code leave my computer?** Flockdeck runs on your computer and
-doesn't collect your code. Claude Code talks to its provider as it does in a
-terminal. Traffic to a paired phone is encrypted end to end, so the relay
+doesn't collect your code. Claude Code talks to Anthropic as it does in a
+terminal. A session on a [local provider](settings.md#providers) sends its
+requests to the Ollama server Flockdeck runs on this computer, and one on
+another service sends them to that service. Traffic to a paired phone is encrypted end to end, so the relay
 can't read it. See [security and encryption](security.md).
 
 **Is Flockdeck free?** The app is, for good: it's free, with its source
