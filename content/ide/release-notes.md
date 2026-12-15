@@ -1,7 +1,9 @@
 # Release notes for v1.0.32
 
-Git's actions are in Search, and a project folder that is not a git
-repository can become one from Changes. It is a normal update from v1.0.31.
+Git's actions are in Search, a project folder that is not a git repository
+can become one from Changes, and a repository a stopped git left locked can
+be unlocked. Long conversations page and search faster. It is a normal update
+from v1.0.31.
 
 ## Search
 
@@ -38,6 +40,37 @@ repository can become one from Changes. It is a normal update from v1.0.31.
   session works in the project folder: a new worktree starts from a commit
   and would have none of the files. Commit them first to give sessions
   worktrees of their own." Before, it got a worktree with none of the files.
+- When a git command that stopped part way, by a crash or a closed terminal,
+  left the repository locked, Changes and the phone's Review say "The
+  repository is locked": "A git command that stopped part way left this
+  repository locked, so commits and other git actions fail. No git is running
+  now, so the lock can be removed safely." Unlock removes the lock. It is
+  offered only to an Owner device, and only while no git runs on the
+  computer.
+- A git action on a full disk says "The disk is full; free some space, then
+  try again.", with git's own words as the detail.
+- A change to a checkout's git configuration is seen by the next git action,
+  not up to 2 s later.
+
+## Sessions
+
+- New session's first message and Ask for changes' text are kept on the
+  device for each project and checkout, so a restart or a reloaded window no
+  longer loses them. They go once sent.
+- When a session on screen starts waiting, finishes or runs out of usage, a
+  screen reader is told, with no notice drawn. Sessions that do so together
+  are told in one line.
+
+## Performance
+
+- Each page after the first of a long conversation loads in 30 ms instead of
+  256 to 340 ms.
+- Searching conversations parses only the lines that may hold the query: a
+  185 MB transcript is read in 420 to 440 ms instead of 670 to 770 ms,
+  allocating 4 to 6 MB instead of 53 MB.
+- Windows that ask for the worktree list at the same time share one read.
+- A repeat forecast of 11 worktrees runs git's merge-tree 5 times instead of
+  50.
 
 ## v1.0.31
 

@@ -47,7 +47,9 @@ Worktrees page where you review, merge and remove their branches.
   to.
 - First message, sent to Claude as the session starts, with any images you
   attach. Start session waits, with "Waiting for the image to upload", until
-  each image has uploaded.
+  each image has uploaded. What you type is kept on the device for each
+  project and checkout until it is sent, so a restart or a reloaded window
+  does not lose it. Ask for changes keeps its text the same way.
 
 The form shows the exact `claude` command it will run. Start session, or
 Ctrl+Enter (Cmd+Enter on a Mac), starts it. Start session stays grey, and says
