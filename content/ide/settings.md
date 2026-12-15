@@ -98,7 +98,9 @@ running.
    size, such as `qwen3-coder:30b`. Pick a model that fits wholly in your GPU's memory at the
    context length you set, with room for its cache.
 4. Save.
-5. Press Download model. The status shows the download as it goes. Nothing
+5. Press Download model. The status shows the download as it goes, such as
+   "Downloading the model: 2.0 GB of 19.0 GB, about 17 minutes left"; the
+   time left shows after about ten seconds, from the speed so far. Nothing
    is downloaded until you press it, and a Test or a session before then
    says the model is not downloaded.
 6. Press Test. Flockdeck starts Ollama, loads the model, and says
@@ -110,7 +112,9 @@ on 11434, which a provider cannot use. The form has:
 
 - Context length, in tokens, 65536 at first and 2048 to 1048576. Claude Code
   needs about 64k. A longer context takes more GPU memory.
-- KV cache type: `q8_0` at first, `f16` or `q4_0`.
+- KV cache type: `q8_0` at first, `f16` or `q4_0`: how the context is kept
+  in GPU memory. `q8_0` takes half the memory of `f16`, and `q4_0` a quarter,
+  with answers a little less good.
 - Parallel requests, 1 at first, up to 8. Each one holds its own cache in
   GPU memory; with 1, helpers on the same provider take turns.
 - Stop the server after, 10m at first, up to 24h: how long the server runs

@@ -70,6 +70,12 @@ conflict. It is a normal update from v1.0.36.
   other sessions, it refuses the session's model by name, since Ollama loads
   one model at a time and would swap them every turn. A model that is not
   downloaded points to ollama pull.
+- A model download says how long it has left, as in "Downloading the model:
+  2.0 GB of 19.0 GB, about 17 minutes left", reckoned from its speed once it
+  has run ten seconds. Before, it showed only how much had come down.
+- The Ollama form's KV cache type has a hint: how the context is kept in GPU
+  memory. `q8_0` takes half the memory of `f16`, and `q4_0` a quarter, with
+  answers a little less good.
 - Once Claude's usage limit resets, "Move *N* sessions back" moves only
   sessions between turns, and names the others as offered once their turn
   ends.
