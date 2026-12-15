@@ -59,6 +59,20 @@ update from v1.0.35.
 - Deleting a shelf says its changes are lost and it cannot be undone.
   Revoking a device says it can come back only by pairing again.
 
+## Team
+
+- A finished helper's tab says "Finished. Its answer went back to
+  *manager*.", and a helper with a worktree of its own offers Review its
+  branch there. Before, the tab read idle, with Queue prompt and Interrupt.
+- The Team tool's summary line, such as "1 helper: 1 finished", has Show in
+  Team, which opens the Team tab with the helpers' answers and Review branch.
+- Asked to start a helper with no worktree of its own, the question says it
+  works on the same files as its manager, by the manager's name. Before, it
+  said "shares this folder".
+- Review with no checks says each check is a name and a command, and Create
+  checks.json makes the file with one check to fill in and opens it. Until
+  its command is filled in, Checks says what each check needs.
+
 ## Accessibility
 
 - Closing a tab with Delete leaves the focus on the tab shown next. Before,

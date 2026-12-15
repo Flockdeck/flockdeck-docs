@@ -251,7 +251,9 @@ A session whose role can start helpers gets three tools from Flockdeck:
   session asks for one. Flockdeck asks you first, showing the task, worktree,
   model, role, provider and permission mode, with Start helper, Refuse and Later. With
   more than one waiting, it says how many more wait for an answer, and has
-  Start all and Refuse all, which list the helpers and ask once. Later, or
+  Start all and Refuse all, which list the helpers and ask once. For a helper
+  with no worktree of its own, the Worktree line says "none, so it works on
+  the same files as *manager*". Later, or
   Esc, leaves the helper waiting in Team; only Refuse refuses it. "Ask before a
   session starts a helper", in Settings, "This project", turns the question
   off for that project, and the question says so. In a project folder that holds several repositories,
@@ -290,7 +292,9 @@ usage, "which only you can answer", with Open to go to it and Show in Team.
 The lead's screen on the phone has the same line.
 
 When a helper finishes, its final answer goes back to the session that
-started it. There is no other messaging between sessions.
+started it. There is no other messaging between sessions. The helper's tab
+says "Finished. Its answer went back to *manager*.", with Review its branch
+when it has a worktree of its own.
 
 A helper finishing is also told to you, in the window and by the browser's
 notification or the desktop app's system notification where that is on, even
@@ -328,7 +332,8 @@ helper's branch, and then Next finished opens the next, with "Reviewing 1 of
 3 finished" and the branch's name beside it. Right-click a session in Team
 for its menu: Rename, Session info, Review its branch, Merge its branch and
 the rest. In the Team tool window, a helper that has ended opens the Team
-page with it picked and what it returned. Under each
+page with it picked and what it returned, and Show in Team, beside the
+summary line such as "1 helper: 1 finished", opens the Team page. Under each
 session, three or more helpers that have ended fold into one row, such as
 "4 ended helpers"; click it to show them, and "Fold 4 ended helpers" to fold
 them again.
