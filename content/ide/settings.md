@@ -49,7 +49,7 @@ settings, the layout and screen reader mode, stay as they are.
 | Devices | "Pair a device", paired devices and their roles, and whether a device can pair by email. |
 | Audit log | What was done and by whom: pairing and device changes, remote access, updates, merges and branches, API keys, providers, roles, helpers, runs, tests and the debugger. Filter it by action. |
 | Updates | The version, "Check now", "Check once a day", "Install a version" and "Restart Flockdeck". At the computer only, under "This computer": "Detach" and "Quit Flockdeck". |
-| Help and logs | This documentation, the version, What's new, the host's log, with its last lines folded under "Last lines of the host log", "Check this computer" and a link to install Flockdeck on another machine. |
+| Help and logs | This documentation, the version, What's new, the Flockdeck log, with its last lines folded under "Last lines of the Flockdeck log", "Check this machine" and a link to install Flockdeck on another machine. |
 
 ## Providers
 
@@ -232,11 +232,11 @@ the same from a terminal. A paired Owner device can turn it off, and only the
 computer itself can turn it on. [First run](first-run.md#start-at-sign-in)
 says where each system keeps the entry.
 
-## Check this computer
+## Check this machine
 
-"Check this computer", in Help and logs, checks the host's computer as
+"Check this machine", in Help and logs, checks the host's computer as
 `flockdeck doctor` does: Claude Code, git, the host, start at sign-in, the
 relay, disk space, updates, and each project's folder and language servers.
 Each line says OK, Warning or Problem, and what to do about each warning and
-problem. [Troubleshooting](troubleshooting.md#check-this-computer) lists the
+problem. [Troubleshooting](troubleshooting.md#check-this-machine) lists the
 checks. A Watch device does not show it.

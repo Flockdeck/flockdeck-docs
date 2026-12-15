@@ -70,7 +70,7 @@ names the device and offers Remove. Settings, under "Devices", marks it
 device shows the same safety code, tick The codes match and press Confirm. It
 stays Watch, and a device can't confirm another. If the codes differ, remove
 it. On a browser paired by email, the desktop stays unconfirmed until you
-compare the codes there and press The codes match. To give it full control, make it an Owner at the computer, with
+compare the codes there and press The codes match. To give it full control, make it an Owner at the machine, with
 "Compare codes, then make Owner..." on its row or with the command. The
 command shows the device's safety code and asks you to compare it, so run it
 in a terminal; it will not take its answer from a pipe:

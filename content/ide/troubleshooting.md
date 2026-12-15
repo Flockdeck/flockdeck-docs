@@ -1,12 +1,12 @@
 # Troubleshooting
 
-The host's log is under Settings, "Help and logs". The file is `logs/host.log`
+The Flockdeck log is under Settings, "Help and logs". The file is `logs/host.log`
 in the state directory: `%APPDATA%\flockdeck-ide` on Windows,
 `~/.config/flockdeck-ide` on Linux and
 `~/Library/Application Support/flockdeck-ide` on macOS.
 [First run](first-run.md#troubleshooting) has more on starting the host.
 
-## Check this computer
+## Check this machine
 
 `flockdeck doctor` checks the computer Flockdeck runs on and prints a line for
 each check, marked `ok`, `warn` or `fail`. Under each warn and fail is what to
@@ -29,7 +29,7 @@ do. It exits 1 when a check fails. It looks at:
   downloaded and waiting to be installed.
 - Background work: any of the host's background work, such as the file
   watcher or the update check, that failed five times running and was left
-  stopped. Each failure is in the host log, and each piece starts again on
+  stopped. Each failure is in the Flockdeck log, and each piece starts again on
   its own until then.
 - Each project: whether its folder is there, whether it is a git repository or
   a folder of repositories, whether an API key is saved for it, and the
@@ -40,7 +40,7 @@ The relay is the only computer it asks over the network, and only when remote
 access is on. The report has folder paths and project names, and no token,
 credential or account email.
 
-"Check this computer", in Settings > Help and logs, shows the same report for
+"Check this machine", in Settings > Help and logs, shows the same report for
 the host's computer, marked OK, Warning or Problem. Only an Owner device shows
 it.
 
@@ -84,10 +84,10 @@ it.
 | "The disk is full; free some space, then try again." | git could not write. Free some space on the disk that holds the repository, then try again. git's own words are under the message. |
 | "git was not allowed to use *path*. Check its permissions, then try again." | The system refused git a file or the `.git` folder. Give the account that runs Flockdeck access to it, then try again. git's own words are under the message. |
 | "Couldn't refresh the worktrees, so these are as last read" | git did not answer, as on a loaded computer or with a lock held. Worktrees shows the forecast it last read, and reads again on the next change. A worktree whose status cannot be read says "its state cannot be read". |
-| "Flockdeck stopped following this session's screen; restart the session to follow it again." | The part of the host that follows the session's screen failed, so the session's waiting and finished states no longer change. Restart the session. The failure is in the host log. |
+| "Flockdeck stopped following this session's screen; restart the session to follow it again." | The part of the host that follows the session's screen failed, so the session's waiting and finished states no longer change. Restart the session. The failure is in the Flockdeck log. |
 | "The file or folder is in use: another program may have it open, such as a virus scanner, the search indexer, an editor or a build. Close it or wait a moment, then try again." | On Windows, another program held the file for longer than the second Flockdeck waits. Close the program that has it open, or wait for the scan or build to finish, then try again. |
 | "git was not found" | Install git and make sure it is on the PATH of whatever starts the host, then restart Flockdeck. |
-| "Something went wrong on *machine*. Try again. If it happens again, the host log, under Settings, Help and logs, has error *id*" | Try again. If it happens again, open the host log in Settings > Help and logs and find the lines with that id: they say what failed. |
+| "Something went wrong on *machine*. Try again. If it happens again, the Flockdeck log, under Settings, Help and logs, has error *id*" | Try again. If it happens again, open the Flockdeck log in Settings > Help and logs and find the lines with that id: they say what failed. |
 | "*name* was not found. Install it and make sure it is on PATH, then restart Flockdeck." | A program Flockdeck runs, such as a language server or a debugger, is not on the PATH of whatever starts the host. Install it or add its folder to that PATH, then restart Flockdeck. |
 | "Flockdeck is not allowed to read *path*" or "Flockdeck is not allowed to change *path*" | The file's permissions refuse the host's user. Check them, then try again. |
 | The desktop app says "Flockdeck's host did not start" | The error under it says why. Put that right; the app keeps trying and shows Flockdeck once the host starts. Run `flockdeck doctor` for more. |

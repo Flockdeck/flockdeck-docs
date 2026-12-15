@@ -3,8 +3,8 @@
 Scrolling down a long branch diff draws the files below again. Find in files
 groups its results by file and says where it searches, and a search pattern
 with a mistake says what is wrong in words. The phone redraws far less while
-sessions work, and a fault in one piece of background work no longer ends the
-host. It is a normal update from v1.0.34.
+sessions work, and a fault in one piece of background work no longer ends
+Flockdeck. It is a normal update from v1.0.34.
 
 ## Search
 
@@ -17,7 +17,7 @@ host. It is a normal update from v1.0.34.
   across files, and a screen reader hears each match with its file and line.
 - The phone's text search in Files says where it searches, groups its results
   by file the same way, and says "More than 500 results. Narrow the search."
-  when the host stops at 500. Before, it said nothing.
+  when the machine stops at 500. Before, it said nothing.
 - A search pattern that is not valid says what is wrong with it as you typed
   it, such as "the pattern is not valid: a ( has no ) to close it" or "* has
   nothing before it to repeat; write \* to find the character itself".
@@ -48,12 +48,12 @@ host. It is a normal update from v1.0.34.
   It lists the files that differ from the older commit to the newer, and each
   file opens with the older on the left and the newer on the right. On the
   phone, commits are picked with "Add to selection" in a row's menu, now on a
-  Watch device too, which can compare but not cherry-pick or revert. A host
-  before this release does not offer it.
+  Watch device too, which can compare but not cherry-pick or revert. A
+  machine running a version before v1.0.35 does not offer it.
 - Shelving reverts only the files that did not change while it shelved, and
   names any it left: "*file* changed while shelving, so it was left as it
   is." Before, a write in between was reverted without being on the shelf. A
-  host before this release does not name them.
+  machine running a version before v1.0.35 does not name them.
 - A merge commit's line in the git log and in Compare branches starts "Merge
   of 2 branches".
 - Restoring a version from local history has Undo, which puts the file back
@@ -109,13 +109,13 @@ host. It is a normal update from v1.0.34.
   open, such as a virus scanner, the search indexer, an editor or a build.
   Close it or wait a moment, then try again." Before, these failed at once,
   and removing a worktree could leave its folder behind.
-- A fault in one piece of the host's background work no longer ends the host
-  and every session with it. It is written to the host log, and the work
-  starts again after a second, then twice as long each time up to a minute:
-  the file watcher, the history sweep, the branch and worktree watcher, the
-  stuck-session watch, the daily update check, the relay watch and the
-  language servers. After five tries it stays stopped, and Check this
-  computer names it under the new Background work check.
+- A fault in one piece of Flockdeck's background work no longer ends
+  Flockdeck and every session with it. It is written to the Flockdeck log,
+  and the work starts again after a second, then twice as long each time up
+  to a minute: the file watcher, the history sweep, the branch and worktree
+  watcher, the stuck-session watch, the daily update check, the relay watch
+  and the language servers. After five tries it stays stopped, and Check this
+  machine names it under the new Background work check.
 - Ending a session with a prompt queued for it says "The prompt queued for
   *session* is not sent."
 - A session whose screen Flockdeck can no longer follow says "Flockdeck

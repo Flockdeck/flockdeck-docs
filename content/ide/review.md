@@ -530,10 +530,10 @@ A pull or push that fails says why, with what to do:
 - "The remote has commits you do not have. Pull them, then push." Only this
   push offers Pull, then push.
 - "Git could not sign in to the remote. Sign in with git in a terminal on the
-  host, through your credential helper or SSH key, then try again."
+  machine running Flockdeck, through your credential helper or SSH key, then try again."
 - "The remote was not found, or this account cannot see it. Check the
   remote's address in Git settings."
-- "The remote could not be reached. Check the host's network connection, then
+- "The remote could not be reached. Check that machine's network connection, then
   try again."
 
 Flockdeck runs every git command with its messages in English, so these

@@ -430,7 +430,7 @@ The TODO view lists these words." Each is letters, digits or `_`.
 A run configuration is a named command for a project, such as the tests or the
 dev server. Open "Run configurations" from Search (Ctrl+P) to list them, and
 press New run configuration to add one: a name, the command, and optionally
-"Folder to run in, inside the checkout". The command is one line, as you would
+"Folder to run in, from the top of the project". The command is one line, as you would
 type it in the terminal. Editing a configuration offers Save as new, which
 saves what is in the dialog as a new configuration, named "*name* copy"
 unless you renamed it, and leaves the one you edited as it was. As you type it, the dialog says whether the command
