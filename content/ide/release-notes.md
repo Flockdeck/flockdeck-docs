@@ -58,8 +58,8 @@ say what to do next. It is a normal update from v1.0.28.
 - A connection that has not said hello within 30 seconds is closed, and a
   stream opened as its connection ended can no longer hold the connection
   open.
-- On Windows, a file name with < > " | ? * or a control character is refused
-  with a plain message.
+- On Windows, a file name with < > " | ? * or a control character is refused:
+  "A name cannot contain < > " | ? * or a control character".
 
 ## v1.0.28
 
