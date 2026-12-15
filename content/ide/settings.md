@@ -14,6 +14,9 @@ many more. It finds a keyboard shortcut by its action too, such as Go to
 symbol, and opens Keys on its row. It finds the names and headings each page
 shows, and other words for a setting: theme finds Accent, keybindings finds
 Keyboard shortcuts, and format on save finds the project's reformat setting.
+It also finds a setting by what it does: blink finds the terminal's Cursor,
+parameter names finds Inlay hints, lost phone finds Revoke, and release notes
+finds What's new.
 Pick a setting, or press Enter for the first, and the page opens on it, marks
 it a moment and puts the focus on it. Within a page, the settings most people
 change come first.
@@ -25,6 +28,11 @@ this device, so each device has its own. A setting chosen from a list marks
 its default, such as "30 days (default)", so a changed one can be put back.
 Each switch says "On by default." or "Off by default." after its hint, and
 the default accent colour is marked "(default)".
+
+General, Editor and Terminal each have "Restore this page's defaults", which
+puts back the computer's settings the page shows and says "Defaults restored,
+on every device that reaches *machine*.", with Undo. Each device's own
+settings, the layout and screen reader mode, stay as they are.
 
 | Section | What is there |
 | --- | --- |
@@ -73,6 +81,11 @@ Test makes the provider ready as a session would, then lets it go, and says
 "Reachable" or why not. Remove... asks first; sessions running on the
 provider keep running. A provider that a project or a role names is not
 removed until they name another.
+
+A provider's edit form says "Sessions started after you save use these
+settings; running ones keep theirs until they restart." Flockdeck's Ollama
+server starts again with its new settings once none of its sessions are
+running.
 
 ### Add a local model with Ollama
 

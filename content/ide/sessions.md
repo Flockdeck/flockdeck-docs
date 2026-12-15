@@ -365,7 +365,21 @@ else its role's, else the provider of the session that started it.
 A session on another provider has the provider's name beside it in the
 Sessions list and in its tab's header. For a local provider, New session
 shows what its Ollama server is doing. A session whose server does not
-answer, or whose model cannot load, is refused with the reason.
+answer, or whose model cannot load, is refused with the reason. In Team on
+the computer and on the phone, a helper on another provider has its badge too.
+
+A model's download can be stopped with Cancel download, on the provider's
+page in Settings and on the phone; what came down is kept, so downloading it
+again goes on from there. At the first size Ollama gives, Flockdeck stops a
+download the disk has no room for, such as "*model* needs about 11.8 GB more,
+and the disk that holds *folder* has 5.0 GB free", and one larger than the
+computer's GPU memory, such as "*model* is about 18.0 GB, more than this
+computer's 8.0 GB of GPU memory, so it would download and then not load".
+Each says what to do. A disk that fills during the download is said so.
+
+When Ollama stops by itself, it is started again for the sessions still using
+it, once a minute at most. If it stops again within the minute, its sessions
+cannot go on: check Ollama, then restart them.
 
 ## When Claude runs out
 
