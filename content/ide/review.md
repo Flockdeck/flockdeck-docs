@@ -163,10 +163,15 @@ annotated tag's message. Filter narrows them too. Pick a tag to:
 
 - start a new branch from it;
 - Push tag, which sends it to the remote the branch pushes to;
-- Delete..., which deletes it here only. If the tag was pushed, the remote
-  keeps it. "Delete here and on the remote..." asks a second time, since
-  anyone who fetched the tag keeps it and anything that points at it, such
-  as a release, loses it.
+- Delete, which deletes it here only, at once. The notice "Deleted the tag
+  *name*." offers Undo, which puts it back. If the tag was pushed, the remote
+  keeps it.
+- "Delete here and on the remote...", which asks "Delete *name* on the remote
+  too?" first, since anyone who fetched the tag keeps it and anything that
+  points at it, such as a release, loses it. This cannot be undone.
+
+A machine running a version before v1.0.36 asks before deleting a tag here,
+and the question says this cannot be undone.
 
 The git log shows each tag beside the commit it is on. "New tag here..." in a
 commit's menu asks for a name, checked as a branch name is, and an optional
@@ -338,8 +343,10 @@ Stashes, beside it, opens a tab listing the stashes, newest first:
 
 - Pop brings the changes back and deletes the stash.
 - Apply brings them back and keeps the stash.
-- Drop... deletes the stash after a question. Its changes are lost, and this
-  cannot be undone.
+- Drop deletes the stash at once. The notice "Dropped the stash *line*."
+  offers Undo, which brings the stash back. A machine running a version
+  before v1.0.36 shows Drop..., which asks first and says this cannot be
+  undone.
 
 With no stashes, the tab says what a stash is and has Open Changes, where
 you stash files.
