@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.b5701ff535.json" hidden>
+  <div class="search" role="search" data-index="/search.a56e75e5f5.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -102,11 +102,13 @@ normal update from v1.0.21.</p>
     <nav class="page-toc" aria-label="On this page">
       <p class="eyebrow">On this page</p>
       <ol>
+        <li><a href="#security">Security</a></li>
         <li><a href="#phone">Phone</a></li>
         <li><a href="#empty-lists">Empty lists</a></li>
         <li><a href="#notifications">Notifications</a></li>
         <li><a href="#performance">Performance</a></li>
         <li><a href="#macos">macOS</a></li>
+        <li><a href="#accessibility">Accessibility</a></li>
         <li><a href="#fixes">Fixes</a></li>
         <li><a href="#v1021">v1.0.21</a></li>
         <li><a href="#v1020">v1.0.20</a></li>
@@ -122,6 +124,11 @@ normal update from v1.0.21.</p>
       </ol>
     </nav>
 
+<h2 id="security">Security</h2>
+<ul>
+<li>Flockdeck is built with Go 1.27.5, which fixes known problems in the HTTP,
+TLS, certificate, JSON and HTML template code it uses.</li>
+</ul>
 <h2 id="phone">Phone</h2>
 <ul>
 <li>More has a section under the project's name with the project's provider
@@ -173,6 +180,14 @@ about 80 KB instead of 1.9 MB.</li>
 <ul>
 <li>Ending a session ends every process in its terminal's session, including
 jobs a closed pane's shell left running after the shell had gone.</li>
+</ul>
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+<li>Secondary text on a selected row, such as a picked commit's author line or
+the current debug frame's file and line, is light enough to read against
+the selection.</li>
+<li>A screen reader hears a session's state once (&quot;working&quot;, then &quot;waiting:
+Bash&quot;) instead of every tool it runs.</li>
 </ul>
 <h2 id="fixes">Fixes</h2>
 <ul>
@@ -233,7 +248,7 @@ says errors in plain words with what to do next, loads the phone and the
 desktop faster, and makes <a href="settings.html#add-a-local-model-with-ollama">local models</a>
 easier to set up. On macOS it fixes a check that kept pairing links out of
 Flockdeck's terminals. It is a normal update from v1.0.19.</p>
-<h3 id="security">Security</h3>
+<h3 id="security-1">Security</h3>
 <ul>
 <li>On macOS, the check that keeps pairing links and join codes out of
 Flockdeck's own terminals always found no Flockdeck terminal, so a session
@@ -614,7 +629,7 @@ one after another. Flockdeck <a href="sessions.html#start-a-session">asks before
 would leave the computer short of memory, and the <a href="phone.html">phone</a> offers
 notifications, shows how long each session has waited and takes a typed
 answer on a question card. It is a normal update from v1.0.14.</p>
-<h3 id="security-1">Security</h3>
+<h3 id="security-2">Security</h3>
 <ul>
 <li>A Watch device comparing files reads only files inside the project, not
 the rest of its repository. A file outside the project that a language
@@ -1524,7 +1539,7 @@ machine on the Remote account a desktop too.</li>
 <li>After the host starts again, a phone page with the old access token asks for
 the new address, as the desk's window does.</li>
 </ul>
-<h3 id="accessibility">Accessibility</h3>
+<h3 id="accessibility-1">Accessibility</h3>
 <ul>
 <li>A screen reader hears a session's state as it changes, and the toolbar's
 project and branch pickers say what they are and that they open a menu.</li>

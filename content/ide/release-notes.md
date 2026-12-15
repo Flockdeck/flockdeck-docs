@@ -7,6 +7,11 @@ does no work, and phones download much less after an update. On macOS,
 ending a session also ends what a closed pane's shell left running. It is a
 normal update from v1.0.21.
 
+## Security
+
+- Flockdeck is built with Go 1.27.5, which fixes known problems in the HTTP,
+  TLS, certificate, JSON and HTML template code it uses.
+
 ## Phone
 
 - More has a section under the project's name with the project's provider
@@ -58,6 +63,14 @@ normal update from v1.0.21.
 
 - Ending a session ends every process in its terminal's session, including
   jobs a closed pane's shell left running after the shell had gone.
+
+## Accessibility
+
+- Secondary text on a selected row, such as a picked commit's author line or
+  the current debug frame's file and line, is light enough to read against
+  the selection.
+- A screen reader hears a session's state once ("working", then "waiting:
+  Bash") instead of every tool it runs.
 
 ## Fixes
 
