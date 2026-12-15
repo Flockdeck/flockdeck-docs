@@ -120,9 +120,10 @@ the list?" or "Move *N* sessions to *provider*?", names the sessions, and
 says which are left out and why, such as "Left out: Gone has exited: remove
 it from the list instead." End leaves out sessions whose Claude has exited,
 Remove leaves out sessions that still run, and
-Move leaves out exited sessions and those already on that provider. A moved
-session starts again there and resumes its conversation; a running turn is
-lost.
+Move leaves out exited sessions, those already on that provider, and those
+in a turn, which can move once their turn ends, as "Left out: Lead is in a
+turn: it can move once its turn ends." A moved session starts again there
+and resumes its conversation.
 
 The status bar counts the sessions waiting, and the Sessions button, Next
 waiting, the tab's title and the desktop app's badge show the same number,
