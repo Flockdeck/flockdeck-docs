@@ -707,7 +707,10 @@ A review of more than 1,500 lines draws each file's name and Viewed box at
 once, and a file's lines as it comes near while you scroll. Every file's
 name stays in the page, so a screen reader lists them, and the keys between
 files and changes draw a file when they reach it. Ctrl+F draws the whole
-review first, so the browser's find reads all of it.
+review first, so the browser's find reads all of it. Changes not yet
+committed are drawn the same way. A file of more than 1,000 lines is folded,
+saying "A large file: 4,000 lines.", with Show its lines; the change keys and
+a comment's link draw it too.
 
 ### Viewed files
 

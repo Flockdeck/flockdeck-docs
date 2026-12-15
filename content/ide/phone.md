@@ -181,6 +181,9 @@ The search at the top of Files finds file names and text. File names are
 found on the computer as you type, so every file in the project is reached. The File mask field
 under it keeps the search to some files, with the same globs as the
 computer's [search](editor.md#replace-in-files), such as `*.go, !vendor/`.
+It says where it searches, and lists each file once with its match count and
+its matches under it by line. Past 500 results it says "More than 500
+results. Narrow the search."
 
 A file opened from Files has three buttons at the top. Local history lists the
 versions the host kept of it, as [local history](editor.md#local-history) does

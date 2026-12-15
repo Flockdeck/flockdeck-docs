@@ -355,7 +355,9 @@ backreferences are not supported.
 
 Choose Match case, Whole word or Regex beside the field. They stay as you
 left them, here and in Replace in files. Above the results, Search says how
-many matches it found, in how many files. The file mask chooses
+many matches it found, in how many files. Each file is listed once, with its
+path and match count, and its matches under it by line. The arrow keys move
+from one match to the next, across files. The file mask chooses
 which files are read: globs split by commas, such as `*.go, !vendor/`. A glob
 that starts with `!` leaves files out. One with a `/` is matched against the
 path from the top of the project, and one that ends in `/`, such as
