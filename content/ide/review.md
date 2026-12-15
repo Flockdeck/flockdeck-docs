@@ -73,7 +73,8 @@ Git log, next to Review under the commit box in Changes, lists the commits of
 the open checkout. Git log in a worktree's menu lists that worktree's
 commits. For one file, "Show git history" is in the editor's menu,
 the file's tab menu, the file tree and the menu of a row in Changes. A file's
-log follows it through renames.
+log follows it through renames. A merge commit's line starts "Merge of 2
+branches", in the log and in Compare branches.
 
 Branch, above the commits, picks whose commits to list: "This folder", or
 one of the project's local branches, the one with the newest commit first. A branch's log
@@ -134,13 +135,18 @@ when it has commits that the branch checked out does not.
 
 Pick a branch to see what you can do with it:
 
-- Check out. Changes you have not committed come along, unless the other
-  branch changes the same files. Then git refuses, and Flockdeck asks "Stash
-  your changes and check out *branch*?": Stash and check out stashes them as
-  "Before checking out *branch*" and checks the branch out. The stash waits
-  in Stashes, to apply on either branch. A remote
-  branch is checked out as a new local branch of the same name that tracks
-  it. A branch checked out in another worktree cannot be checked out here.
+- Check out. With changes you have not committed, Flockdeck asks first:
+  "Check out *branch* with your uncommitted changes?", with Bring them, Stash
+  and check out, and Cancel. Bring them carries the changes across,
+  uncommitted. Stash and check out stashes them as "Before checking out
+  *branch*" and checks the branch out clean; the stash waits in Stashes, to
+  apply on either branch. If git refuses to carry them, because the other
+  branch changes the same files, Flockdeck offers the stash. A remote branch
+  is checked out as a new local branch of the same name that tracks it. A
+  branch checked out in another worktree cannot be checked out here: the
+  message names the worktree, and says to open it or make a new branch from
+  the branch. Deleting such a branch says to remove that worktree, or check
+  out another branch there, first.
 - New branch from here, which asks for a name and checks the new branch out.
 - Merge into the branch checked out, or rebase the branch checked out onto it.
 - Compare with the branch checked out (see [Git log](#git-log)).

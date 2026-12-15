@@ -709,7 +709,9 @@ session's name. The newest version is shown beside the file as it is now. Choose
 to compare that one.
 
 "Restore this version" puts the version back. The file as it was is kept
-first, so a restore can be undone the same way. A Watch device can look at the
+first, and the notice has Undo, which puts it back as it was before the
+restore. If the file was written since, as by a session, Undo is refused and
+says so. A Watch device can look at the
 history but cannot restore.
 
 "Show history for this folder", in the file tree's menu on a folder or on the

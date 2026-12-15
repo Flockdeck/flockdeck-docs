@@ -25,6 +25,24 @@ host. It is a normal update from v1.0.34.
   Before, the message quoted Go's parser on a pattern you never typed, such
   as "missing closing ): `(?i)(?:f()`".
 
+## Git
+
+- Checking out a branch with uncommitted changes asks first: "Check out
+  *branch* with your uncommitted changes?", with Bring them, Stash and check
+  out, or Cancel, and says after which it did. Before, the changes were
+  carried across without a word.
+- A branch checked out in a session's worktree is refused by name. Checking
+  it out says "*branch* is checked out in the worktree *name*, and a branch
+  can be checked out in one place only. Open that worktree, or make a new
+  branch from *branch*". Deleting it says to remove that worktree, or check
+  out another branch there, first. Before, git's own "already used by
+  worktree" line showed.
+- A merge commit's line in the git log and in Compare branches starts "Merge
+  of 2 branches".
+- Restoring a version from local history has Undo, which puts the file back
+  as it was before the restore. If the file was written since, as by a
+  session, Undo is refused and says so.
+
 ## Review
 
 - Scrolling down a long branch diff draws the files below. Before, files that
@@ -157,7 +175,8 @@ Team says when a lead is at its helper limit and lets you end its finished
 helpers there, and a lead's tab names a helper waiting for you. Review
 comments are numbered, the session is asked which it changed, and the
 comments bar follows what the session does with them. It is a normal update
-from v1.0.32.
+from v1.0.31, and brings the v1.0.32 changes too, as v1.0.32 had no release
+of its own.
 
 ### Helpers
 
