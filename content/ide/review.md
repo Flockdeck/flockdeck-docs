@@ -653,6 +653,14 @@ marked viewed, commented on or undone. If the worktree's git settings would
 run a program to read its files, such as a filter's clean command, the group
 names the setting instead of showing the changes.
 
+### Large reviews
+
+A review of more than 1,500 lines draws each file's name and Viewed box at
+once, and a file's lines as it comes near while you scroll. Every file's
+name stays in the page, so a screen reader lists them, and the keys between
+files and changes draw a file when they reach it. Ctrl+F draws the whole
+review first, so the browser's find reads all of it.
+
 ### Viewed files
 
 Tick Viewed on a file once you have read it. The file folds away, and the top
@@ -730,7 +738,17 @@ many comments as the host keeps, a new draft takes the place of the oldest
 resolved one.
 
 Comments are kept by the host, so the desktop and the phone show the same ones, and
-closing the window loses none. When lines change after you comment on them, the
-comment is listed above the diff as outdated, and the prompt says those lines
-have changed. Removing the worktree deletes its comments. Comments need an Owner
+closing the window loses none. When a commit only moves the lines you
+commented on, such as when an agent adds lines above them, the comment
+follows them and is sent with the lines where they are now. When the lines
+themselves change or go, the comment is listed above the diff as outdated,
+and the prompt says those lines have changed. A draft on a file that is no
+longer among the branch's changes is listed as outdated too.
+
+The comments bar has Previous comment and Next comment, and Alt+Shift+Down
+and Alt+Shift+Up (Option+Shift+Down and Option+Shift+Up on a Mac) do the same
+in the branch's diff. They go in the order the review lists the lines,
+outdated comments last, focus the comment, and say where it is, such as
+"Comment 2 of 5, on src/a.ts:12.", or that there is no more that way. On the
+phone, the file the comment is in opens. Removing the worktree deletes its comments. Comments need an Owner
 device.

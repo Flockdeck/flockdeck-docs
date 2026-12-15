@@ -1,4 +1,42 @@
-# Release notes for v1.0.28
+# Release notes for v1.0.29
+
+A large review opens in a fraction of the time, and its comments stay on
+their lines when a commit only moves them. Previous comment and Next comment
+step through a review on the computer and the phone. A folder of repositories
+opens faster, and the window finds its host sooner after a restart. It is a
+normal update from v1.0.28.
+
+## Reviews
+
+- A review of more than 1,500 lines draws each file's name and Viewed box at
+  once, and a file's lines as it comes near. A review of 1,000 files opens in
+  0.7 s instead of 3.4 s. Every file's name stays in the page, so a screen
+  reader lists them, and the keys between files and changes work as before,
+  drawing a file when they reach it. Ctrl+F draws the whole review first, so
+  the browser's find reads all of it.
+- A comment follows its lines when a commit only moves them, such as when an
+  agent adds lines above, and is sent to the session with the lines where
+  they are now. It shows as outdated only when its lines changed or went.
+- A draft comment on a file that is no longer among the branch's changes is
+  listed as outdated with the rest. Before, it was dropped from the page
+  though it was still sent.
+- The comments bar has Previous comment and Next comment, with "Comment 2 of
+  5" once one is reached, and Alt+Shift+Down and Alt+Shift+Up do the same in
+  the branch's diff. Each says where it went, such as "Comment 2 of 5, on
+  src/a.ts:12.", and outdated comments come last. On the phone, the file the
+  comment is in opens.
+
+## Starting up
+
+- A folder of repositories reads each repository without asking git which one
+  a folder belongs to. With 20 projects of 5 folders of 4 repositories, the
+  first screen came in about 800 ms instead of about 950 ms, with 22 git runs
+  instead of 30.
+- After the host restarts or updates, the window on the same computer tries
+  it again at 0.25 s, 0.5 s and 1 s, instead of 1 s, 2 s and 4 s. A host back
+  after 1.2 s is reached at 1.75 s instead of 3 s.
+
+## v1.0.28
 
 Permission mode starts on your own Claude Code setting and names each mode in
 words. The phone no longer buzzes for a session you are answering at the
@@ -7,7 +45,7 @@ large files and long session lists are faster, merges run fewer git commands,
 and a merge refuses if the project's branch moved after you reviewed it. It
 is a normal update from v1.0.27.
 
-## Permission mode
+### Permission mode
 
 - New session and the phone's Start show "Your setting (recommended)", with a
   line on what it means: "Starts as your Claude Code settings say. With
@@ -20,7 +58,7 @@ is a normal update from v1.0.27.
   does, such as "A model checks each action that would ask you, and allows or
   blocks it in your place."
 
-## Notifications
+### Notifications
 
 - While an Owner window has the focus, a push to the phone waits 30 seconds,
   and is not sent if the session was answered or came on screen meanwhile.
@@ -30,7 +68,7 @@ is a normal update from v1.0.27.
   and Linux; Windows has no way to take one back, so there it stays until
   dismissed.
 
-## Performance
+### Performance
 
 - Marking one file of a 1,000-file review as viewed takes 11 renders and 7
   ms, where it took 23,000 renders and 185 ms. Starting a comment takes 7
@@ -46,7 +84,7 @@ is a normal update from v1.0.27.
   instead of 9. A merge no longer reads its merge summary twice. On Windows
   each git command costs about 130 ms.
 
-## Merging safely
+### Merging safely
 
 - A merge reads the project checkout's commit again just before merging, and
   refuses if it moved since the review. Before, a commit made there in the
@@ -55,7 +93,7 @@ is a normal update from v1.0.27.
   already holds conflict markers: "One of the versions already has conflict
   markers, so they cannot be merged here. Compare them instead".
 
-## Keyboard and screen readers
+### Keyboard and screen readers
 
 - A screen reader in the editor hears "Tab indents. Press Escape, then Tab,
   to move on from the editor. F6 moves to the next part of the window." The
@@ -63,7 +101,7 @@ is a normal update from v1.0.27.
 - The focus ring shows on a picked line in a diff and on the chosen accent
   colour. Before, their own outline hid it.
 
-## Fixes
+### Fixes
 
 - The Sessions list indents helpers of helpers two steps at most, as the
   phone does, so a deep team leaves room for the names.
