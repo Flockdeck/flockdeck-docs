@@ -1,6 +1,6 @@
 # Pairing and roles
 
-Remote access is off until you turn it on at the computer: Settings, "Remote
+Remote access is off until you turn it on at the machine: Settings, "Remote
 and account", "Remote access", or `flockdeck remote enable`. If the relay asks
 for a join code or an invite, enter it there, or set `FLOCKDECK_REMOTE_JOIN` or
 `FLOCKDECK_REMOTE_INVITE` for the command. See
@@ -14,7 +14,7 @@ for a join code or an invite, enter it there, or set `FLOCKDECK_REMOTE_JOIN` or
 2. Scan the code with the other device's camera, or open the link there, and
    name the device. It shows a 40 digit safety code: when it matches the one
    shown at the machine, the device is yours.
-3. At the computer, check the code. The Settings dialog moves on to it by
+3. At the machine, check the code. The Settings dialog moves on to it by
    itself once the device has opened the link; from a terminal, run
    `flockdeck remote verify`. Answer yes only if every digit matches. The
    device joins as Watch. In Settings, the dialog then moves on to "Make
@@ -45,12 +45,12 @@ device it added. A removed device disconnects at once, and can come back only
 by pairing again. Settings has the same list under "Devices", and what the
 devices did under "Audit log".
 
-Some things work only at the computer itself, among them turning remote access
-on, changing the relay and quitting the host.
+Some things work only at the machine itself, among them turning remote access
+on, changing the relay and quitting Flockdeck.
 
 ## Pairing by email
 
-A phone or browser can also pair without a link from the computer. On the
+A phone or browser can also pair without a link from the machine. On the
 remote page, open "Other ways to pair", enter your account's email address
 and press "Email me a link". The link works once, for 10 minutes, and only on the
 device that asked for it. Asking again, because the first email is slow, does
@@ -89,12 +89,12 @@ flockdeck remote email-pairing off
 ```
 
 An Owner device can turn it off too. Turning it back on happens only at the
-computer, with the switch or `flockdeck remote email-pairing on`.
+machine, with the switch or `flockdeck remote email-pairing on`.
 `flockdeck remote email-pairing` on its own says whether it is on.
 
 ## Desktops on your account
 
-Each computer that runs Flockdeck with remote access on is a desktop on your
+Each machine that runs Flockdeck with remote access on is a desktop on your
 relay account. Settings, "Remote and account", lists them under Desktops, each
 with its state: "This desktop", "Online", "Last seen" and a date, or "Not seen
 yet". From the command line:
@@ -106,7 +106,7 @@ flockdeck remote desktops
 prints one line for each desktop: its id, its name and its state, with "(this
 desktop)" after this one's name.
 
-To put another computer on the same account, press "Create code" under "Join
+To put another machine on the same account, press "Create code" under "Join
 code for another desktop". It shows a code that works once, when it expires,
 and the command to run on the other desktop:
 
@@ -134,8 +134,8 @@ and its relay credential is deleted. Paired devices are kept, and
 `flockdeck remote enable` joins an account again. `remote remove` cannot be run
 inside Claude Code.
 
-Removing the computer you are connected to from a phone or browser ends that
-connection. Only someone at that computer can turn remote access on again.
+Removing the machine you are connected to from a phone or browser ends that
+connection. Only someone at that machine can turn remote access on again.
 
 ## Working in a remote window
 
