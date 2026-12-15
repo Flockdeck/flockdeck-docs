@@ -108,6 +108,13 @@ conflict. It is a normal update from v1.0.36.
 - A window that connects again to Flockdeck on a new version says "Flockdeck
   was updated to *version*. Reload this window to use the new version." It
   never reloads by itself.
+- A prompt queued from one device is no longer replaced unseen by one queued
+  from another. The second is told the queue changed and to look again.
+  Before, a prompt already sent could even be sent again.
+- Merging a branch another device has just merged says it is already merged.
+  Before, it said the branch had new commits.
+- Discarding a worktree another device is discarding says the worktree is
+  already gone. Before, both could fail part way on git's locks.
 
 ## Performance
 
