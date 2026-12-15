@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.35 | Flockdeck docs</title>
-<meta name="description" content="Scrolling down a long branch diff draws the files below again. Find in files groups its results by file and says where it searches, and a search pattern with a mistake says what is wrong in words. The phone redraws far less while sessions work, and a fault in one piece of background work no longer ends Flockdeck. It is a normal update from v1.0.34.">
+<title>Release notes for v1.0.36 | Flockdeck docs</title>
+<meta name="description" content="A view that cannot read what it shows says why and offers Try again, and empty lists say what is missing and how to get back. The keyboard keeps its place when you close a tab, dismiss a notice or delete a row. It is a normal update from v1.0.35.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.35 | Flockdeck docs">
-<meta property="og:description" content="Scrolling down a long branch diff draws the files below again. Find in files groups its results by file and says where it searches, and a search pattern with a mistake says what is wrong in words. The phone redraws far less while sessions work, and a fault in one piece of background work no longer ends Flockdeck. It is a normal update from v1.0.34.">
+<meta property="og:title" content="Release notes for v1.0.36 | Flockdeck docs">
+<meta property="og:description" content="A view that cannot read what it shows says why and offers Try again, and empty lists say what is missing and how to get back. The keyboard keeps its place when you close a tab, dismiss a notice or delete a row. It is a normal update from v1.0.35.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.a018a8cd6a.json" hidden>
+  <div class="search" role="search" data-index="/search.c43f76d488.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.35</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.36</a></li>
       
     </ol>
   </div>
@@ -91,23 +91,22 @@
 
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
-<h1 id="release-notes-for-v1035">Release notes for v1.0.35</h1>
-<p class="doc-lede">Scrolling down a long branch diff draws the files below again. Find in files
-groups its results by file and says where it searches, and a search pattern
-with a mistake says what is wrong in words. The phone redraws far less while
-sessions work, and a fault in one piece of background work no longer ends
-Flockdeck. It is a normal update from v1.0.34.</p>
+<h1 id="release-notes-for-v1036">Release notes for v1.0.36</h1>
+<p class="doc-lede">A view that cannot read what it shows says why and offers Try again, and
+empty lists say what is missing and how to get back. The keyboard keeps its
+place when you close a tab, dismiss a notice or delete a row. It is a normal
+update from v1.0.35.</p>
 
     <nav class="page-toc" aria-label="On this page">
       <p class="eyebrow">On this page</p>
       <ol>
-        <li><a href="#search">Search</a></li>
-        <li><a href="#git">Git</a></li>
-        <li><a href="#terminal">Terminal</a></li>
-        <li><a href="#review">Review</a></li>
+        <li><a href="#views">Views</a></li>
+        <li><a href="#undo">Undo</a></li>
+        <li><a href="#team">Team</a></li>
         <li><a href="#accessibility">Accessibility</a></li>
         <li><a href="#fixes">Fixes</a></li>
         <li><a href="#performance">Performance</a></li>
+        <li><a href="#v1035">v1.0.35</a></li>
         <li><a href="#v1034">v1.0.34</a></li>
         <li><a href="#v1033">v1.0.33</a></li>
         <li><a href="#v1032">v1.0.32</a></li>
@@ -135,7 +134,166 @@ Flockdeck. It is a normal update from v1.0.34.</p>
       </ol>
     </nav>
 
-<h2 id="search">Search</h2>
+<h2 id="views">Views</h2>
+<ul>
+<li>A view whose first read fails, such as the git log, branches, stashes,
+push, shelves, the compare tabs, history, Structure, roles, devices or
+bisect, shows why with Try again. Try again is left out where reading again
+would get the same answer, as for a push with no remote, and the message
+says what to change.</li>
+<li>A read with no answer after 10 seconds says &quot;Still waiting for the
+machine.&quot; and offers Try again, which starts a fresh read. The first read
+is not cut off. Before, the loading text showed for ever.</li>
+<li>In Team, what a helper returned that could not be read says so, with Try
+again, on the desktop and the phone. Before, it looked as if the helper had
+returned nothing.</li>
+<li>On the phone, a devices list on More or a file's changes in Review that
+could not be read says so with Try again. Before, the devices list showed a
+bare banner, and a file's changes turned into a toast and a file with no
+hunks.</li>
+<li>The phone's Queue has a line beside it: &quot;Queue sends what you typed once
+Claude waits at its prompt, not while it works.&quot; Before, it had only a
+tooltip, which a touch screen does not show.</li>
+<li>Pairing a device says the safety code is how you know the device is yours:
+when it matches the one shown here, the device is yours.</li>
+<li>New session's folded Options reads &quot;your settings&quot; when nothing is changed,
+on the desktop and the phone. Before, it read &quot;defaults&quot;.</li>
+<li>The git views in a folder without git say &quot;This folder is not a git
+repository&quot; and offer Create a git repository, as Changes does.</li>
+<li>Branches with nothing filtered say &quot;No remote branches.&quot; and &quot;No tags.&quot;
+instead of &quot;No remote branch matches.&quot; and &quot;No tag matches.&quot;. A filter that
+leaves nothing offers Clear filter, and a session list filtered to nothing
+offers Show all sessions.</li>
+<li>Test history that could not be read says &quot;The earlier runs could not be
+read.&quot; with Try again. Before, it said to press History again.</li>
+<li>Runs with no configurations says &quot;No run configurations yet. A run
+configuration is a command to run in the project, such as a build or a
+server. Add one with New run configuration.&quot;</li>
+<li>Every button that tried a connection or a read again says Try again.
+Before, connections said Retry.</li>
+</ul>
+<h2 id="undo">Undo</h2>
+<ul>
+<li>Deleting a file offers Undo, which writes back the version local history
+kept. A deleted folder's notice opens its local history. The question no
+longer says git can restore a file only if it was committed: it says &quot;Local
+history keeps it if it is text under 1 MB, and Undo brings it back.&quot;</li>
+<li>Deleting a merged branch no longer asks first, and the notice offers Undo,
+which makes the branch again at the commit it was at. A branch git finds
+not merged is still asked about, and the question says Undo puts it back.
+Before, the notice gave a git command with nothing to press.</li>
+<li>A reset offers Undo, which moves the branch back to where it was, in the
+same mode, while the branch is still where the reset left it. For a hard
+reset that drops uncommitted changes, the question says those come back
+only from local history.</li>
+<li>Dropping a stash and deleting a local tag happen at once, and the notice
+offers Undo. A stash comes back at the top of the list, and a tag with its
+message and tagger. &quot;Delete here and on the remote...&quot; is its own item on a
+tag, and still asks, as nothing puts the remote's tag back. A machine
+running a version before v1.0.36 asks first, and says this cannot be
+undone.</li>
+<li>Deleting a shelf says its changes are lost and it cannot be undone.
+Revoking a device says it can come back only by pairing again.</li>
+</ul>
+<h2 id="team">Team</h2>
+<ul>
+<li>A finished helper's tab says &quot;Finished. Its answer went back to
+<em>manager</em>.&quot;, and a helper with a worktree of its own offers Review its
+branch there. Before, the tab read idle, with Queue prompt and Interrupt.</li>
+<li>The Team tool's summary line, such as &quot;1 helper: 1 finished&quot;, has Show in
+Team, which opens the Team tab with the helpers' answers and Review branch.</li>
+<li>Asked to start a helper with no worktree of its own, the question says it
+works on the same files as its manager, by the manager's name. Before, it
+said &quot;shares this folder&quot;.</li>
+<li>Review with no checks says each check is a name and a command in
+.flockdeck/checks.json, and Create checks.json makes the file in the
+project folder with one check to fill in and opens it. Under a helper's
+review it says &quot;A branch has its checks once it has the committed file.&quot;,
+as each branch reads its checks from its own copy. Until its command is
+filled in, Checks says what each check needs.</li>
+<li>Team with no helpers says a manager is a session whose role can start
+helpers.</li>
+</ul>
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+<li>Closing a tab with Delete leaves the focus on the tab shown next. Before,
+it went to the page, where Tab starts again from the top.</li>
+<li>Dismissing a notice or a toast moves the focus to the nearest control left,
+and deleting a bookmark, breakpoint or watch row with Delete moves it to
+the nearest row left.</li>
+<li>Keyboard shortcuts now lists Shift+F10 and the Menu key for the focused
+item's menu, the arrows along a tab strip, and Delete for closing a tab and
+removing a bookmark.</li>
+<li>A screen reader reads a session's state once. Before, the tab's header read
+it twice, as in &quot;idle idle&quot;.</li>
+</ul>
+<h2 id="fixes">Fixes</h2>
+<ul>
+<li>Taking a hunk, saving an attachment, a git status poll, and reading a
+version kept in local history no longer read a whole file into memory,
+whatever its size. A hunk's file is hashed as it is read. An uploads folder
+.gitignore of another size than Flockdeck's is refused without being read.
+A repository's configuration file over 1 MB is not kept between polls, and
+git is asked each time. A kept version larger than local history ever
+writes is refused.</li>
+<li>On Windows, an update stopped between moving the running program aside and
+putting the new one in could leave nothing under the program's name, and
+when it was the desktop app, the next start removed both copies. The next
+start now puts the new program in place, or the old one back, before it
+cleans up.</li>
+<li>A commit of staged changes stopped partway could leave a committed file
+looking staged back to its old content, so the next commit would undo it.
+The file is now staged before git commits, so what is staged agrees with
+the commit at any point, and a commit that fails takes it back out.</li>
+<li>A worktree that Flockdeck stopped while creating, alone or as one of a set,
+is still Flockdeck's, and Discard work removes it as usual. Before,
+Flockdeck took it for one made by hand and would not discard it. The
+worktree is now recorded before git makes it, and the record is kept or
+dropped at the next start.</li>
+<li>The git log and the stash list of a project's main folder read again after
+a commit, a stash or a drop there. Before, they stayed as they were.</li>
+<li>A clock set forward and back again no longer makes Flockdeck delete
+discarded work or local history at once. Something past its age goes only
+once a check at least 12 hours earlier found it past its age too.</li>
+<li>Waking the machine from sleep no longer marks sessions as stuck or notifies
+the phone: the time it slept does not count as a session's quiet time.</li>
+<li>A usage limit that reset while the machine slept ends on waking. Before, it
+could stay shown for hours.</li>
+<li>A device waiting to be verified, added at a time the clock has not yet
+reached, lapses, so a clock put back does not keep it waiting.</li>
+<li>On macOS, a file whose accented name is stored decomposed is listed by the
+name git gives it, in the file tree, find, search and watching. Its change
+mark shows in the tree, and it no longer opens in two tabs.</li>
+<li>On Windows, a file named CON, NUL, COM1 or another name Windows keeps for a
+device is refused with &quot;Windows keeps the name <em>name</em> for a device&quot;.
+Before, it said the file was not inside the project.</li>
+<li>A connected device can no longer make the machine set aside up to 1 MB of
+memory for each message by announcing a large message and not sending it.
+The memory for a message now grows with what arrives.</li>
+</ul>
+<h2 id="performance">Performance</h2>
+<ul>
+<li>The desktop window's first load is 134.1 KB compressed instead of 141.5 KB.
+The language status, the session's branch tab and the review tab's title no
+longer bring in the results views and the review's model before they are
+needed.</li>
+<li>In a repository of 100,000 files on Windows, the file tree's first level
+opens in 18 ms instead of 4.7 s.</li>
+<li>With 5,000 branches, the branch list takes 0.25 to 0.36 s instead of 2.1 to
+2.4 s, as Flockdeck asks git for upstreams only of the branches that have
+one.</li>
+<li>Find in files in a repository of 100,000 files takes 2.2 s instead of 32.6
+s, as it reads unchanged files from git's index.</li>
+<li>The list of worktrees with several large changed checkouts finishes its
+conflict forecast. Before, it could give up at git's time limit.</li>
+</ul>
+<h2 id="v1035">v1.0.35</h2>
+<p>Scrolling down a long branch diff draws the files below again. Find in files
+groups its results by file and says where it searches, and a search pattern
+with a mistake says what is wrong in words. The phone redraws far less while
+sessions work, and a fault in one piece of background work no longer ends
+Flockdeck. It is a normal update from v1.0.34.</p>
+<h3 id="search">Search</h3>
 <ul>
 <li>Find in files and Replace in files say where they search, such as &quot;In
 orchard, all 3 repositories. Files git ignores, binary files and links are
@@ -154,7 +312,7 @@ Lookahead, lookbehind and backreferences are said to be unsupported.
 Before, the message quoted Go's parser on a pattern you never typed, such
 as &quot;missing closing ): <code>(?i)(?:f()</code>&quot;.</li>
 </ul>
-<h2 id="git">Git</h2>
+<h3 id="git">Git</h3>
 <ul>
 <li>Checking out a branch with uncommitted changes asks first: &quot;Check out
 <em>branch</em> with your uncommitted changes?&quot;, with Bring them, Stash and check
@@ -191,7 +349,7 @@ of 2 branches&quot;.</li>
 as it was before the restore. If the file was written since, as by a
 session, Undo is refused and says so.</li>
 </ul>
-<h2 id="terminal">Terminal</h2>
+<h3 id="terminal">Terminal</h3>
 <ul>
 <li>A large paste into a terminal goes in pieces, one at a time, waiting while
 the program reads slowly, so it is no longer lost and arrives whole.
@@ -203,7 +361,7 @@ the search.&quot; instead of &quot;0 of 1000&quot;. With no match it says how fa
 looked, such as &quot;No matches in the last 10,000 lines&quot;. On the computer and
 the phone.</li>
 </ul>
-<h2 id="review">Review</h2>
+<h3 id="review">Review</h3>
 <ul>
 <li>Scrolling down a long branch diff draws the files below. Before, files that
 were waiting when the diff opened could stay blank.</li>
@@ -214,7 +372,7 @@ are. In the test, 300 uncommitted files drew 330 lines at open instead of
 lines.&quot;, with Show its lines. The change keys, a comment's link and Show
 draw it.</li>
 </ul>
-<h2 id="accessibility">Accessibility</h2>
+<h3 id="accessibility-1">Accessibility</h3>
 <ul>
 <li>In a window under 900 pixels wide, such as 1280 wide at 200% zoom, the
 toolbar cuts names to 14 characters and the search field gives way, so New
@@ -224,7 +382,7 @@ highlight, the compare's changed lines take a bar and changed words an
 underline, and a chosen control's focus ring takes the page's text colour.
 Before, each was shown by a fill the theme takes away.</li>
 </ul>
-<h2 id="fixes">Fixes</h2>
+<h3 id="fixes-1">Fixes</h3>
 <ul>
 <li>On a slow connection, a second click or key before a button showed it was
 busy could run its action again: two sessions started, a confirmed merge
@@ -269,7 +427,7 @@ exists, against the repository picked before.</li>
 starting, as on a busy computer, now ends with its exit code. Before, it
 ended with &quot;the debugger has ended&quot; and no exit code.</li>
 </ul>
-<h2 id="performance">Performance</h2>
+<h3 id="performance-1">Performance</h3>
 <ul>
 <li>The phone redraws only what changes while sessions work. With 10 sessions
 working, a session's screen drew 900 times instead of 9,000 in the test,
@@ -345,7 +503,7 @@ settings; running ones keep theirs until they restart.&quot; For a local
 provider it adds &quot;Flockdeck's Ollama server starts again with its new
 settings once none of its sessions are running.&quot;</li>
 </ul>
-<h3 id="fixes-1">Fixes</h3>
+<h3 id="fixes-2">Fixes</h3>
 <ul>
 <li>When git does not answer, as on a loaded computer or with a lock held, the
 conflict forecast, the merge order and the merge preview no longer read it
@@ -364,7 +522,7 @@ commits cannot be read.</li>
 <li>A file's local history no longer takes its committed versions for none when
 git did not give them.</li>
 </ul>
-<h3 id="performance-1">Performance</h3>
+<h3 id="performance-2">Performance</h3>
 <ul>
 <li>With 10 sessions at work, the Sessions list redraws only the row of a
 session that changes: in the test, 4,524 renders became 1,124.</li>
@@ -414,7 +572,7 @@ with Resolve all 3. Comments on lines as they were are left to you.</li>
 session changed since you marked it viewed, at its Viewed box, on the
 computer and in the phone's branch diff.</li>
 </ul>
-<h3 id="fixes-2">Fixes</h3>
+<h3 id="fixes-3">Fixes</h3>
 <ul>
 <li>After one slow look for file changes, such as 4.8 s on Windows with eight
 sessions starting, changes on disk are reported within 10 s instead of 48
@@ -501,7 +659,7 @@ no files, and a folder's own changes could be taken for none when a helper
 started in it, because all the git runs that read the changes shared one 3
 s limit. Each git run now has its own limit.</li>
 </ul>
-<h3 id="performance-2">Performance</h3>
+<h3 id="performance-3">Performance</h3>
 <ul>
 <li>Each page after the first of a long conversation loads in 30 ms instead of
 256 to 340 ms.</li>
@@ -575,7 +733,7 @@ KB instead of 3 MB.</li>
 <li>A phone that changes network or wakes from sleep checks its connection
 once, not three times.</li>
 </ul>
-<h3 id="performance-3">Performance</h3>
+<h3 id="performance-4">Performance</h3>
 <ul>
 <li>The phone reads git's status only in Review. With three sessions writing a
 file every 2 s, a phone on its session list made 30 status reads a minute
@@ -628,7 +786,7 @@ keeps its own Find.</li>
 <li>With Screen reader mode off, a screen reader on a terminal hears &quot;To have
 its output read, turn on Screen reader mode in Settings, Terminal.&quot;</li>
 </ul>
-<h3 id="performance-4">Performance</h3>
+<h3 id="performance-5">Performance</h3>
 <ul>
 <li>The first script every window loads is 35.1 KB compressed instead of 42.2
 KB, and the phone's first load 50.7 KB instead of 53.8 KB.</li>
@@ -684,7 +842,7 @@ Watch device's refusal says &quot;Only an Owner device can do this&quot;.</li>
 <li>Text typed into a session whose Enter did not arrive says to press Enter
 there.</li>
 </ul>
-<h3 id="fixes-3">Fixes</h3>
+<h3 id="fixes-4">Fixes</h3>
 <ul>
 <li>A host started with <code>GIT_DIR</code>, <code>GIT_WORK_TREE</code> or <code>GIT_COMMON_DIR</code> set, as
 from a git hook or a shell inside a rebase, no longer runs its git commands
@@ -728,7 +886,7 @@ answered, on the computer or the phone. So does the desktop app's on macOS
 and Linux; Windows has no way to take one back, so there it stays until
 dismissed.</li>
 </ul>
-<h3 id="performance-5">Performance</h3>
+<h3 id="performance-6">Performance</h3>
 <ul>
 <li>Marking one file of a 1,000-file review as viewed takes 11 renders and 7
 ms, where it took 23,000 renders and 185 ms. Starting a comment takes 7
@@ -761,7 +919,7 @@ shortcuts list has &quot;Escape, then Tab&quot;.</li>
 <li>The focus ring shows on a picked line in a diff and on the chosen accent
 colour. Before, their own outline hid it.</li>
 </ul>
-<h3 id="fixes-4">Fixes</h3>
+<h3 id="fixes-5">Fixes</h3>
 <ul>
 <li>The Sessions list indents helpers of helpers two steps at most, as the
 phone does, so a deep team leaves room for the names.</li>
@@ -823,7 +981,7 @@ forgets that project's checks and their logs, its last test run and its
 debugger state. Before, they stayed on disk and in memory for as long as
 the host ran.</li>
 </ul>
-<h3 id="performance-6">Performance</h3>
+<h3 id="performance-7">Performance</h3>
 <ul>
 <li>The phone's first load is 52.6 KB compressed instead of 55.6 KB, and the
 first script every window loads is 41.6 KB instead of 44.4 KB.</li>
@@ -836,7 +994,7 @@ their answers. The desktop window opens where it was, and says when it is
 still running in the tray. On Windows, files in OneDrive are read as files,
 without downloading a whole online-only folder, and a project folder too long
 for Windows says so. It is a normal update from v1.0.25.</p>
-<h3 id="team">Team</h3>
+<h3 id="team-1">Team</h3>
 <ul>
 <li>A running session's detail in Team has a message box, &quot;Message to <em>name</em>&quot;,
 with Send. What you send is typed into its session as soon as it waits at
@@ -1118,7 +1276,7 @@ Abort merge... on its card, beside the list of files, on the computer and
 the phone. Abort merge puts the project folder back as it was before the
 merge.</li>
 </ul>
-<h3 id="performance-7">Performance</h3>
+<h3 id="performance-8">Performance</h3>
 <ul>
 <li><a href="editor.html#find-in-files">Find in files</a> opens each folder once instead of
 once for every file below it. In a project of 100,000 files, reading every
@@ -1126,7 +1284,7 @@ file took 1 min 19 s instead of 2 min 7 s, and a search with no match
 1 min 11 s instead of 1 min 34 s. Each file is read into one buffer, so a
 search allocates about 205 MB as it goes instead of 820 MB.</li>
 </ul>
-<h3 id="fixes-5">Fixes</h3>
+<h3 id="fixes-6">Fixes</h3>
 <ul>
 <li>Changes with more than 10,000 changed files says &quot;Too many changed files
 to list: commit or ignore some to see them here&quot;. Before, from about
@@ -1184,7 +1342,7 @@ question.</li>
 <li>Helpers finishing within a few seconds of each other sound the desktop
 app's notice once.</li>
 </ul>
-<h3 id="performance-8">Performance</h3>
+<h3 id="performance-9">Performance</h3>
 <ul>
 <li>A window hidden for 10 seconds, such as a background tab or a phone with
 its screen off, gets only the events its title, badge and notifications
@@ -1200,7 +1358,7 @@ about 80 KB instead of 1.9 MB.</li>
 <li>Ending a session ends every process in its terminal's session, including
 jobs a closed pane's shell left running after the shell had gone.</li>
 </ul>
-<h3 id="accessibility-1">Accessibility</h3>
+<h3 id="accessibility-2">Accessibility</h3>
 <ul>
 <li>Secondary text on a selected row, such as a picked commit's author line or
 the current debug frame's file and line, is light enough to read against
@@ -1208,7 +1366,7 @@ the selection.</li>
 <li>A screen reader hears a session's state once (&quot;working&quot;, then &quot;waiting:
 Bash&quot;) instead of every tool it runs.</li>
 </ul>
-<h3 id="fixes-6">Fixes</h3>
+<h3 id="fixes-7">Fixes</h3>
 <ul>
 <li>A session that started while the session list was being read again no
 longer goes missing from the list until the next read.</li>
@@ -1318,7 +1476,7 @@ more changes that way.</li>
 <li>On the phone, an open diff in Review has Previous change, Next change,
 Previous file and Next file, also in a folder of repositories.</li>
 </ul>
-<h3 id="performance-9">Performance</h3>
+<h3 id="performance-10">Performance</h3>
 <ul>
 <li>The phone's first load is 58.8 KB, down from 60.3 KB. The panes, tab
 layouts and dock shells load only in the desktop window.</li>
@@ -1333,7 +1491,7 @@ of 4.1 s.</li>
 sessions were left out of both.</li>
 <li>Ending a debug session on macOS stops the debug adapter and the program.</li>
 </ul>
-<h3 id="fixes-7">Fixes</h3>
+<h3 id="fixes-8">Fixes</h3>
 <ul>
 <li>A merge whose worktree could not be removed afterwards says that it merged
 and that the worktree is still there, and the dialog closes.</li>
@@ -1430,7 +1588,7 @@ transcript again only when it changes.</li>
 share one run of git. In a large repository whose files were just touched,
 statuses are fast again once its sessions are idle.</li>
 </ul>
-<h3 id="fixes-8">Fixes</h3>
+<h3 id="fixes-9">Fixes</h3>
 <ul>
 <li>New session no longer starts while an attached image is still uploading:
 Start waits, with &quot;Waiting for the image to upload&quot;. Attach image on the
@@ -2558,7 +2716,7 @@ machine on the Remote account a desktop too.</li>
 <li>After the host starts again, a phone page with the old access token asks for
 the new address, as the desk's window does.</li>
 </ul>
-<h3 id="accessibility-2">Accessibility</h3>
+<h3 id="accessibility-3">Accessibility</h3>
 <ul>
 <li>A screen reader hears a session's state as it changes, and the toolbar's
 project and branch pickers say what they are and that they open a menu.</li>
@@ -2572,7 +2730,7 @@ each row's buttons name the project.</li>
 says Search finds the other entries. A conflict's buttons say &quot;for conflict
 N&quot;, as the page counts them.</li>
 </ul>
-<h3 id="fixes-9">Fixes</h3>
+<h3 id="fixes-10">Fixes</h3>
 <ul>
 <li>Replace in files no longer sends its replace, or its undo, to another
 project or worktree when the window moves there with the preview open.</li>
@@ -2596,7 +2754,7 @@ the roles load.</li>
 <p>The full list is in
 <a href="https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md">the changes file</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-35">Flockdeck v1.0.35</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-36">Flockdeck v1.0.36</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/troubleshooting.html"><span class="eyebrow">Previous</span> Troubleshooting</a>
       

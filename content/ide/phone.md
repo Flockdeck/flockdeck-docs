@@ -20,7 +20,7 @@ relay, "this computer" for a page opened on the host's own computer, "this
 network" when the phone reaches the computer over your local network, and
 "offline" while the connection is down. A first connection that takes more
 than 10 seconds says to check that Flockdeck is running on the computer and
-that it is online, with Retry to try again straight away. Sessions lists what needs you and opens
+that it is online, with "Try again" to try straight away. Sessions lists what needs you and opens
 each session's terminal, with pinned sessions first in each group. With five
 or more sessions, Find a session narrows the list by name, folder, state and
 project. A session whose worktree git predicts will conflict with another's, or
@@ -219,7 +219,8 @@ sends the prompt. New line starts a new line in it, as Ctrl+J does on a
 keyboard. Ctrl applies to the next letter typed in the field, so Ctrl then R
 sends Ctrl+R. While Claude is starting, working or asking, Queue, next to
 Send, keeps what you typed and Flockdeck sends it once Claude waits at its
-prompt; it shows under the field, with Clear, until then. One prompt is
+prompt, not while it works, as the line beside it says. It shows under the
+field, with Clear, until then. One prompt is
 queued at a time: with one queued, the button reads Replace queued. After you send, the terminal scrolls to the
 newest output. When
 you have scrolled back, Latest takes you there.
@@ -274,8 +275,8 @@ connects again at once and shows what changed. When the connection drops,
 the phone keeps the screen it was on, and the line at the top says
 "offline". A drop that lasts more than 4 seconds also shows a band above it
 that says the
-computer cannot be reached, when the page last heard from it, and Retry to try
-again straight away. It says when the connection is back. Send and Queue say
+computer cannot be reached, when the page last heard from it, and "Try again"
+to try straight away. It says when the connection is back. Send and Queue say
 why they are off: nothing typed, or no connection.
 
 The phone layout works either way up. On its side, the top line moves into

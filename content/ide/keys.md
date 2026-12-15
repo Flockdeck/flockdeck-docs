@@ -168,7 +168,7 @@ tabs, files, Changes rows, worktrees, sessions, projects, terminals and text
 fields. From the keyboard, press the Menu key or Shift+F10 to open the menu for
 what has the focus. In a terminal Shift+F10 goes to the program, so use the
 Menu key there. The arrow keys move through the menu, Enter chooses, and Esc or
-Tab closes it.
+Tab closes it. Keyboard shortcuts (F1) lists these keys too.
 
 On a touch screen, a long press opens the same menus: on a button, tab or row,
 the menu of that item; in a text field, Cut, Copy, Paste and Select all; on a
@@ -247,7 +247,11 @@ on from the editor. F6 moves to the next part of the window."
 Each tab strip, the tool window bar, the file tree and Structure is one Tab
 stop. The arrow keys move inside it, Home and End go to the first and last
 item, and in a tree, Right and Left open and close a folder and typing
-letters goes to the next name that starts with them. Delete closes the tab in focus. The arrow keys
+letters goes to the next name that starts with them. Delete closes the tab in
+focus and leaves the focus on the tab shown next. Delete on a bookmark,
+breakpoint or watch row removes it and moves the focus to the nearest row
+left, and dismissing a notice or a toast moves it to the nearest control. The
+arrow keys
 move a splitter between panes, and Enter puts it back. A floating pane's
 Options has Move and Resize, which move or size it with the arrow keys
 (see [Arranging panes](editor.md#arranging-panes)).

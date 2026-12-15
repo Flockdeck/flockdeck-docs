@@ -12,7 +12,8 @@ for a join code or an invite, enter it there, or set `FLOCKDECK_REMOTE_JOIN` or
    once, and the dialog counts down its 10 minutes, even if the relay
    restarts meanwhile. Once it has expired, New link makes another.
 2. Scan the code with the other device's camera, or open the link there, and
-   name the device. It shows a 40 digit safety code.
+   name the device. It shows a 40 digit safety code: when it matches the one
+   shown at the machine, the device is yours.
 3. At the computer, check the code. The Settings dialog moves on to it by
    itself once the device has opened the link; from a terminal, run
    `flockdeck remote verify`. Answer yes only if every digit matches. The
@@ -40,7 +41,8 @@ this". Change the role with Make Owner... or Make Watch... on the device's row i
 Settings, under "Devices", or with
 `flockdeck remote role <device> owner|watch`. `flockdeck remote list` shows
 the devices, and `flockdeck remote revoke <device>` removes one along with any
-device it added. Settings has the same list under "Devices", and what the
+device it added. A removed device disconnects at once, and can come back only
+by pairing again. Settings has the same list under "Devices", and what the
 devices did under "Audit log".
 
 Some things work only at the computer itself, among them turning remote access
@@ -181,6 +183,6 @@ be deleted once the period you paid for has ended.
 A phone or browser paired with a desktop whose account has no trial or
 subscription left can't connect to it. It says "Flockdeck Remote's trial or
 subscription has ended for this account" and to subscribe in Flockdeck on your
-desktop, under Settings > Remote and account. It has no Retry button: it keeps
+desktop, under Settings > Remote and account. It has no Try again button: it keeps
 trying by itself, and connects once the account has a trial or subscription
 again. Choose another machine goes back to your list.

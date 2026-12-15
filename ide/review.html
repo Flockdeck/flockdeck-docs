@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.a018a8cd6a.json" hidden>
+  <div class="search" role="search" data-index="/search.c43f76d488.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.35</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.36</a></li>
       
     </ol>
   </div>
@@ -122,9 +122,9 @@ commit box and Fetch, Pull and Push.</p>
       </ol>
     </nav>
 
-<p>In a project folder that is not a git repository, Changes, Worktrees and the
-phone's Review say &quot;This folder is not a git repository&quot; and offer Create a
-git repository. It makes the folder a repository with git's own first
+<p>In a project folder that is not a git repository, Changes, Worktrees, the
+git log, branches and the phone's Review say &quot;This folder is not a git
+repository&quot; and offer Create a git repository. It makes the folder a repository with git's own first
 branch, commits nothing, and lists the folder's files as changes for your
 first commit. Files, the editor and Claude work either way.
 Review shows a worktree's checks, its
@@ -251,8 +251,10 @@ out another branch there, first.</li>
 <li>Merge into the branch checked out, or rebase the branch checked out onto it.</li>
 <li>Compare with the branch checked out (see <a href="#git-log">Git log</a>).</li>
 <li>Rename.</li>
-<li>Delete, which asks first. A branch with commits that are not merged
-anywhere asks a second time, since deleting it can lose them.</li>
+<li>Delete, which deletes a merged branch at once; the notice offers Undo,
+which makes the branch again at the commit it was at. A branch with
+commits that are not merged anywhere asks &quot;Delete <em>name</em> anyway?&quot; first,
+since deleting it can lose them, and Undo puts it back too.</li>
 </ul>
 <h3 id="tags">Tags</h3>
 <p>Branches also lists the tags, newest first, with the commit each is on and an
@@ -260,11 +262,15 @@ annotated tag's message. Filter narrows them too. Pick a tag to:</p>
 <ul>
 <li>start a new branch from it;</li>
 <li>Push tag, which sends it to the remote the branch pushes to;</li>
-<li>Delete..., which deletes it here only. If the tag was pushed, the remote
-keeps it. &quot;Delete here and on the remote...&quot; asks a second time, since
-anyone who fetched the tag keeps it and anything that points at it, such
-as a release, loses it.</li>
+<li>Delete, which deletes it here only, at once. The notice &quot;Deleted the tag
+<em>name</em>.&quot; offers Undo, which puts it back. If the tag was pushed, the remote
+keeps it.</li>
+<li>&quot;Delete here and on the remote...&quot;, which asks &quot;Delete <em>name</em> on the remote
+too?&quot; first, since anyone who fetched the tag keeps it and anything that
+points at it, such as a release, loses it. This cannot be undone.</li>
 </ul>
+<p>A machine running a version before v1.0.36 asks before deleting a tag here,
+and the question says this cannot be undone.</p>
 <p>The git log shows each tag beside the commit it is on. &quot;New tag here...&quot; in a
 commit's menu asks for a name, checked as a branch name is, and an optional
 message. With a message the tag is annotated; without one it is lightweight.</p>
@@ -307,9 +313,11 @@ commits made unstaged.</li>
 <li>Hard makes your files as they were at that commit. The changes those
 commits made are dropped, and so are uncommitted changes, which the dialog
 names file by file. <a href="editor.html#local-history">Local history</a> keeps a copy
-of each file it changes.</li>
+of each file it changes, and those changes come back only from there.</li>
 </ul>
-<p>If a commit was made after the log was shown, the reset is refused.</p>
+<p>Once the reset is done, the notice offers Undo, which moves the branch back
+to where it was, in the same mode, while the branch is still where the reset
+left it. If a commit was made after the log was shown, the reset is refused.</p>
 <h3 id="interactive-rebase">Interactive rebase</h3>
 <p>The rebase dialog lists the commits after the one you picked, oldest first.
 Move a commit with Up and Down, and choose what happens to each:</p>
@@ -410,7 +418,10 @@ them. Files not yet in git stay where they are.</p>
 <ul>
 <li>Pop brings the changes back and deletes the stash.</li>
 <li>Apply brings them back and keeps the stash.</li>
-<li>Drop deletes the stash after a question.</li>
+<li>Drop deletes the stash at once. The notice &quot;Dropped the stash <em>line</em>.&quot;
+offers Undo, which brings the stash back. A machine running a version
+before v1.0.36 shows Drop..., which asks first and says this cannot be
+undone.</li>
 </ul>
 <p>With no stashes, the tab says what a stash is and has Open Changes, where
 you stash files.</p>
@@ -446,7 +457,8 @@ Otherwise git merges it three ways: a conflict is marked in the file, to
 resolve as for a merge, and the shelf is kept. The message names the
 files that did not apply cleanly.</li>
 <li>Diff shows the shelf's changes below it.</li>
-<li>Delete deletes the shelf after a question.</li>
+<li>Delete deletes the shelf after a question. Its changes are lost, and this
+cannot be undone.</li>
 </ul>
 <p>In a project with several repositories, each repository has its own shelf,
 and Changes shows the one of the repository picked. A repository's worktrees
@@ -701,6 +713,8 @@ is kept, for 30 days, so they can be got back. If they cannot be kept, nothing i
 folder and the branch. A prompt queued for a session that ends is not sent,
 and the confirmation says so.</p>
 <p>A worktree you made yourself with git is never discarded; remove it with git.
+One Flockdeck was creating when it stopped is still Flockdeck's, and discards
+as usual.
 Discarding needs an Owner device.</p>
 <h3 id="keys-in-the-diff">Keys in the diff</h3>
 <p>Ctrl+F7 and Ctrl+Shift+F7 (Cmd+F7 and Cmd+Shift+F7 on a Mac) go to the next
@@ -822,7 +836,7 @@ outdated comments last, focus the comment, and say where it is, such as
 phone, the file the comment is in opens. Removing the worktree deletes its comments. Comments need an Owner
 device.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-35">Flockdeck v1.0.35</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-36">Flockdeck v1.0.36</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/editor.html"><span class="eyebrow">Previous</span> Editing</a>
       <a class="next" href="/ide/language-servers.html"><span class="eyebrow">Next</span> Language servers</a>

@@ -3,9 +3,9 @@
 Changes (Alt+3) lists the uncommitted files of the open checkout, with the
 commit box and Fetch, Pull and Push.
 
-In a project folder that is not a git repository, Changes, Worktrees and the
-phone's Review say "This folder is not a git repository" and offer Create a
-git repository. It makes the folder a repository with git's own first
+In a project folder that is not a git repository, Changes, Worktrees, the
+git log, branches and the phone's Review say "This folder is not a git
+repository" and offer Create a git repository. It makes the folder a repository with git's own first
 branch, commits nothing, and lists the folder's files as changes for your
 first commit. Files, the editor and Claude work either way.
  Review shows a worktree's checks, its
@@ -151,8 +151,10 @@ Pick a branch to see what you can do with it:
 - Merge into the branch checked out, or rebase the branch checked out onto it.
 - Compare with the branch checked out (see [Git log](#git-log)).
 - Rename.
-- Delete, which asks first. A branch with commits that are not merged
-  anywhere asks a second time, since deleting it can lose them.
+- Delete, which deletes a merged branch at once; the notice offers Undo,
+  which makes the branch again at the commit it was at. A branch with
+  commits that are not merged anywhere asks "Delete *name* anyway?" first,
+  since deleting it can lose them, and Undo puts it back too.
 
 ### Tags
 
@@ -161,10 +163,15 @@ annotated tag's message. Filter narrows them too. Pick a tag to:
 
 - start a new branch from it;
 - Push tag, which sends it to the remote the branch pushes to;
-- Delete..., which deletes it here only. If the tag was pushed, the remote
-  keeps it. "Delete here and on the remote..." asks a second time, since
-  anyone who fetched the tag keeps it and anything that points at it, such
-  as a release, loses it.
+- Delete, which deletes it here only, at once. The notice "Deleted the tag
+  *name*." offers Undo, which puts it back. If the tag was pushed, the remote
+  keeps it.
+- "Delete here and on the remote...", which asks "Delete *name* on the remote
+  too?" first, since anyone who fetched the tag keeps it and anything that
+  points at it, such as a release, loses it. This cannot be undone.
+
+A machine running a version before v1.0.36 asks before deleting a tag here,
+and the question says this cannot be undone.
 
 The git log shows each tag beside the commit it is on. "New tag here..." in a
 commit's menu asks for a name, checked as a branch name is, and an optional
@@ -211,9 +218,11 @@ those are on no other branch or tag. Choose how your files are left:
 - Hard makes your files as they were at that commit. The changes those
   commits made are dropped, and so are uncommitted changes, which the dialog
   names file by file. [Local history](editor.md#local-history) keeps a copy
-  of each file it changes.
+  of each file it changes, and those changes come back only from there.
 
-If a commit was made after the log was shown, the reset is refused.
+Once the reset is done, the notice offers Undo, which moves the branch back
+to where it was, in the same mode, while the branch is still where the reset
+left it. If a commit was made after the log was shown, the reset is refused.
 
 ### Interactive rebase
 
@@ -334,7 +343,10 @@ Stashes, beside it, opens a tab listing the stashes, newest first:
 
 - Pop brings the changes back and deletes the stash.
 - Apply brings them back and keeps the stash.
-- Drop deletes the stash after a question.
+- Drop deletes the stash at once. The notice "Dropped the stash *line*."
+  offers Undo, which brings the stash back. A machine running a version
+  before v1.0.36 shows Drop..., which asks first and says this cannot be
+  undone.
 
 With no stashes, the tab says what a stash is and has Open Changes, where
 you stash files.
@@ -376,7 +388,8 @@ newest first:
   resolve as for a merge, and the shelf is kept. The message names the
   files that did not apply cleanly.
 - Diff shows the shelf's changes below it.
-- Delete deletes the shelf after a question.
+- Delete deletes the shelf after a question. Its changes are lost, and this
+  cannot be undone.
 
 In a project with several repositories, each repository has its own shelf,
 and Changes shows the one of the repository picked. A repository's worktrees
@@ -689,6 +702,8 @@ folder and the branch. A prompt queued for a session that ends is not sent,
 and the confirmation says so.
 
 A worktree you made yourself with git is never discarded; remove it with git.
+One Flockdeck was creating when it stopped is still Flockdeck's, and discards
+as usual.
 Discarding needs an Owner device.
 
 ### Keys in the diff

@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.a018a8cd6a.json" hidden>
+  <div class="search" role="search" data-index="/search.c43f76d488.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.35</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.36</a></li>
       
     </ol>
   </div>
@@ -328,7 +328,8 @@ something that never answers. Flockdeck marks a working session &quot;may be
 stuck&quot;, with the waiting dot, when for 7 minutes it writes nothing to its
 terminal, sends no hook events, and its processes use no CPU and start or
 end none. A long think or a long build keeps Claude's spinner moving, so it
-is not marked.</p>
+is not marked. Time the machine spends asleep does not count, so waking it
+marks nothing.</p>
 <p>The session's tab and the phone show &quot;This session may be stuck&quot; with
 Restart and End, each asked about first. Restart resumes its conversation.
 After 10 minutes marked, the desktop app lists the session under Needs you
@@ -367,7 +368,9 @@ Roles on the Team page (Alt+5, or Cmd+Option+5 on a Mac).</p>
 session asks for one. Flockdeck asks you first, showing the task, worktree,
 model, role, provider and permission mode, with Start helper, Refuse and Later. With
 more than one waiting, it says how many more wait for an answer, and has
-Start all and Refuse all, which list the helpers and ask once. Later, or
+Start all and Refuse all, which list the helpers and ask once. For a helper
+with no worktree of its own, the Worktree line says &quot;none, so it works on
+the same files as <em>manager</em>&quot;. Later, or
 Esc, leaves the helper waiting in Team; only Refuse refuses it. &quot;Ask before a
 session starts a helper&quot;, in Settings, &quot;This project&quot;, turns the question
 off for that project, and the question says so. In a project folder that holds several repositories,
@@ -403,7 +406,9 @@ helper's line says what it has cost.</p>
 usage, &quot;which only you can answer&quot;, with Open to go to it and Show in Team.
 The lead's screen on the phone has the same line.</p>
 <p>When a helper finishes, its final answer goes back to the session that
-started it. There is no other messaging between sessions.</p>
+started it. There is no other messaging between sessions. The helper's tab
+says &quot;Finished. Its answer went back to <em>manager</em>.&quot;, with Review its branch
+when it has a worktree of its own.</p>
 <p>A helper finishing is also told to you, in the window and by the browser's
 notification or the desktop app's system notification where that is on, even
 if &quot;Also when a session finishes its turn&quot; is off. The desktop app tells it
@@ -438,7 +443,8 @@ helper's branch, and then Next finished opens the next, with &quot;Reviewing 1 o
 3 finished&quot; and the branch's name beside it. Right-click a session in Team
 for its menu: Rename, Session info, Review its branch, Merge its branch and
 the rest. In the Team tool window, a helper that has ended opens the Team
-page with it picked and what it returned. Under each
+page with it picked and what it returned, and Show in Team, beside the
+summary line such as &quot;1 helper: 1 finished&quot;, opens the Team page. Under each
 session, three or more helpers that have ended fold into one row, such as
 &quot;4 ended helpers&quot;; click it to show them, and &quot;Fold 4 ended helpers&quot; to fold
 them again.
@@ -597,6 +603,12 @@ the branch do that rebase in its own worktree. It runs the project's own checks 
 allowed them, and counts those that passed, failed, are running and have not
 run. Merge... shows the exact
 commit and the commit it goes into before anything is merged.</p>
+<p>Checks are commands, such as tests or a linter, that run before a merge. Each
+is a name and a command in <code>.flockdeck/checks.json</code>, which each branch reads
+from its own copy. With none, Review's Checks offers Create checks.json, which
+makes the file in the project folder with one check to fill in and opens it.
+Under a branch's review it says &quot;Made .flockdeck/checks.json in the project
+folder. A branch has its checks once it has the committed file.&quot;</p>
 <p>The History line of that dialog says whether the project's branch has moved
 since the branch started. If it has not, Fast-forward sits next to Merge: it
 moves the project's branch to the branch's last commit, so the history stays
@@ -619,7 +631,7 @@ when its turn ends, and a prompt already queued stays ahead of it. A worktree
 whose session has ended says to resume the session first.
 <a href="first-run.html#try-it">First run</a> walks through one merge.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-35">Flockdeck v1.0.35</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-36">Flockdeck v1.0.36</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/first-hour.html"><span class="eyebrow">Previous</span> Your first hour</a>
       <a class="next" href="/ide/headless.html"><span class="eyebrow">Next</span> Running on a machine with no screen</a>
