@@ -403,8 +403,8 @@ not. Files that git ignores are left
 out, as they are in a text search. The view lists up to 500 items.
 
 Change the words in Settings, Editor, under TODO. Type
-them separated by spaces or commas, then press Save words. Each is letters,
-digits or `_`.
+them separated by spaces or commas, then press Save words, which says "Saved.
+The TODO view lists these words." Each is letters, digits or `_`.
 
 ## Run configurations
 
@@ -531,7 +531,9 @@ these ways:
   unpacked it to, then press Save path. Flockdeck runs it with `node`, so
   Node.js has to be on the PATH.
 - Install a package that puts `js-debug-adapter` on the PATH, and leave the
-  path in Settings empty.
+  path in Settings empty, or press Use the PATH to go back to it.
+
+Saving the path says "Saved. The next debug session uses it."
 
 Settings says which js-debug Flockdeck found, or what it is missing.
 
