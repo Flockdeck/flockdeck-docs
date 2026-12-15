@@ -73,6 +73,11 @@ conflict. It is a normal update from v1.0.36.
 - A model download says how long it has left, as in "Downloading the model:
   2.0 GB of 19.0 GB, about 17 minutes left", reckoned from its speed once it
   has run ten seconds. Before, it showed only how much had come down.
+- While Ollama is not installed, Download model is off, with "Install Ollama
+  from ollama.com first", on the desktop layout and the phone. The status
+  links to ollama.com and says "Flockdeck looks for it again at the next Test
+  or session, with no restart." Before, Download model was offered and failed
+  when pressed.
 - The Ollama form's KV cache type has a hint: how the context is kept in GPU
   memory. `q8_0` takes half the memory of `f16`, and `q4_0` a quarter, with
   answers a little less good.

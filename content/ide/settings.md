@@ -132,8 +132,9 @@ the model takes, or "Not running:" and the reason.
 A session on a local provider does not start, and the status says why and
 what to do, when:
 
-- Ollama is not installed. The status says to get it from ollama.com, as a
-  link;
+- Ollama is not installed. The status says to install it from ollama.com,
+  as a link, and Download model stays off until it is. There is no need to
+  restart Flockdeck afterwards: the next Test or session looks for it again;
 - the model is not downloaded yet, or is downloading. Download model stays
   the main button until the model is there. A download that fails says to
   check the model name at ollama.com/library and the connection. If Ollama
