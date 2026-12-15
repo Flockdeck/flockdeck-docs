@@ -99,9 +99,13 @@ Under Notifications in Settings you can have the browser tell you when a
 session waits or finishes. The desktop app does this with the system's
 notifications, also with its window closed, and its tray icon lists the
 sessions that need you (see [The desktop app](first-run.md#the-desktop-app)).
-Sessions that wait or finish within a few seconds of each other share one
-notice, such as "3 sessions have finished: api, web and docs", which opens
-the first of them, and one system notification.
+A notice says what a waiting session needs, as its row does, such as
+"Fixes asked a question", "Fixes wants a plan approved" or "Fixes wants to
+use Bash". Sessions that wait or finish within a few seconds of each other
+share one notice, such as "3 sessions have finished: api, web and docs",
+which opens the first of them, and one system notification, which sounds
+once. The desktop app's notice, badge and tray also count a session that ran
+out of Claude usage, under the same switch as a waiting session.
 
 Attach image..., in a session's header, says Uploading... until the picture
 is in Claude's input. Interrupt, in a session's header, sends Esc to Claude, which stops its

@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.21 | Flockdeck docs</title>
-<meta name="description" content="Phones and browsers draw their first screen sooner, a busy terminal keeps up on a slow link, and Search finds every action and row menu, also by the other words people use for them. It is a normal update from v1.0.20.">
+<title>Release notes for v1.0.22 | Flockdeck docs</title>
+<meta name="description" content="An Owner phone can set what the project and its roles run on, empty lists offer the way back, notifications say what a session needs and stay off the phone while you watch the session at the desk, a hidden window does no work, and phones download much less after an update. On macOS, ending a session also ends what a closed pane&#39;s shell left running. It is a normal update from v1.0.21.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.21 | Flockdeck docs">
-<meta property="og:description" content="Phones and browsers draw their first screen sooner, a busy terminal keeps up on a slow link, and Search finds every action and row menu, also by the other words people use for them. It is a normal update from v1.0.20.">
+<meta property="og:title" content="Release notes for v1.0.22 | Flockdeck docs">
+<meta property="og:description" content="An Owner phone can set what the project and its roles run on, empty lists offer the way back, notifications say what a session needs and stay off the phone while you watch the session at the desk, a hidden window does no work, and phones download much less after an update. On macOS, ending a session also ends what a closed pane&#39;s shell left running. It is a normal update from v1.0.21.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.cc4fc534bf.json" hidden>
+  <div class="search" role="search" data-index="/search.a56e75e5f5.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.21</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.22</a></li>
       
     </ol>
   </div>
@@ -91,18 +91,26 @@
 
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
-<h1 id="release-notes-for-v1021">Release notes for v1.0.21</h1>
-<p class="doc-lede">Phones and browsers draw their first screen sooner, a busy terminal keeps up
-on a slow link, and <a href="keys.html">Search</a> finds every action and row menu, also
-by the other words people use for them. It is a normal update from v1.0.20.</p>
+<h1 id="release-notes-for-v1022">Release notes for v1.0.22</h1>
+<p class="doc-lede">An Owner <a href="phone.html">phone</a> can set what the project and its roles run on,
+empty lists offer the way back, notifications say what a session needs and
+stay off the phone while you watch the session at the desk, a hidden window
+does no work, and phones download much less after an update. On macOS,
+ending a session also ends what a closed pane's shell left running. It is a
+normal update from v1.0.21.</p>
 
     <nav class="page-toc" aria-label="On this page">
       <p class="eyebrow">On this page</p>
       <ol>
-        <li><a href="#faster-first-screen">Faster first screen</a></li>
-        <li><a href="#terminals-on-a-slow-link">Terminals on a slow link</a></li>
-        <li><a href="#finding-things">Finding things</a></li>
+        <li><a href="#security">Security</a></li>
         <li><a href="#phone">Phone</a></li>
+        <li><a href="#empty-lists">Empty lists</a></li>
+        <li><a href="#notifications">Notifications</a></li>
+        <li><a href="#performance">Performance</a></li>
+        <li><a href="#macos">macOS</a></li>
+        <li><a href="#accessibility">Accessibility</a></li>
+        <li><a href="#fixes">Fixes</a></li>
+        <li><a href="#v1021">v1.0.21</a></li>
         <li><a href="#v1020">v1.0.20</a></li>
         <li><a href="#v1019">v1.0.19</a></li>
         <li><a href="#v1018">v1.0.18</a></li>
@@ -116,7 +124,81 @@ by the other words people use for them. It is a normal update from v1.0.20.</p>
       </ol>
     </nav>
 
-<h2 id="faster-first-screen">Faster first screen</h2>
+<h2 id="security">Security</h2>
+<ul>
+<li>Flockdeck is built with Go 1.27.5, which fixes known problems in the HTTP,
+TLS, certificate, JSON and HTML template code it uses.</li>
+</ul>
+<h2 id="phone">Phone</h2>
+<ul>
+<li>More has a section under the project's name with the project's provider
+and model for new sessions, and a row for each role that opens the role's
+provider and model. They work as the desktop's do.</li>
+<li>A Watch device sees what new sessions run on, and &quot;Only an Owner device can
+do this: change what it runs on.&quot;</li>
+</ul>
+<h2 id="empty-lists">Empty lists</h2>
+<ul>
+<li>When a filter or search leaves the git log, Problems, TODO items, the file
+structure, the audit log or the conversation search empty, a button beside
+the message brings everything back: Clear filters, Show every kind, Show
+the whole project, Clear filter or Clear search.</li>
+<li>Empty Stashes says what a stash is, with Open Changes. Empty checks say what
+a check is and that they are listed in .flockdeck/checks.json. An empty
+project history says when a version is kept.</li>
+<li>The phone's Review in a folder that isn't a git repository says that Review
+needs git and that sessions and files still work.</li>
+<li>Problems with nothing to show says what it lists.</li>
+</ul>
+<h2 id="notifications">Notifications</h2>
+<ul>
+<li>A notice about a waiting session says what it needs, as its row does:
+&quot;Fixes asked a question&quot;, &quot;Fixes wants a plan approved&quot; or &quot;Fixes wants to
+use Bash&quot;, instead of naming the tool.</li>
+<li>A phone gets no push about a session you have on screen at the computer or
+in an Owner window, whatever the kind. Before, only the waiting push was
+held back.</li>
+<li>The desktop app's notice, badge and tray count a session that ran out of
+Claude usage as needing you, under the same switch as a waiting session.</li>
+<li>Tapping a push that a session ran out of usage opens that session at its
+question.</li>
+<li>Helpers finishing within a few seconds of each other sound the desktop
+app's notice once.</li>
+</ul>
+<h2 id="performance">Performance</h2>
+<ul>
+<li>A window hidden for 10 seconds, such as a background tab or a phone with
+its screen off, gets only the events its title, badge and notifications
+show. It draws no views, writes no terminal output and stops its clocks
+until it is shown again, then reads everything in one round trip. With 10
+busy sessions, a hidden window makes no requests and no renders, where
+before it made 54 requests and about 13,000 renders a minute.</li>
+<li>After an update that leaves the encrypted channel alone, a phone downloads
+about 80 KB instead of 1.9 MB.</li>
+</ul>
+<h2 id="macos">macOS</h2>
+<ul>
+<li>Ending a session ends every process in its terminal's session, including
+jobs a closed pane's shell left running after the shell had gone.</li>
+</ul>
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+<li>Secondary text on a selected row, such as a picked commit's author line or
+the current debug frame's file and line, is light enough to read against
+the selection.</li>
+<li>A screen reader hears a session's state once (&quot;working&quot;, then &quot;waiting:
+Bash&quot;) instead of every tool it runs.</li>
+</ul>
+<h2 id="fixes">Fixes</h2>
+<ul>
+<li>A session that started while the session list was being read again no
+longer goes missing from the list until the next read.</li>
+</ul>
+<h2 id="v1021">v1.0.21</h2>
+<p>Phones and browsers draw their first screen sooner, a busy terminal keeps up
+on a slow link, and <a href="keys.html">Search</a> finds every action and row menu, also
+by the other words people use for them. It is a normal update from v1.0.20.</p>
+<h3 id="faster-first-screen">Faster first screen</h3>
 <ul>
 <li>A phone or browser asks for its first reads together with its first
 message to the computer, a round trip sooner. On a link with 100 ms round
@@ -124,7 +206,7 @@ trips, the first screen draws in 251 ms instead of 377 ms.</li>
 <li>One that connects to an older Flockdeck asks again as before. A Watch
 device asks for nothing early that only an Owner device can read.</li>
 </ul>
-<h2 id="terminals-on-a-slow-link">Terminals on a slow link</h2>
+<h3 id="terminals-on-a-slow-link">Terminals on a slow link</h3>
 <ul>
 <li>A busy terminal sends its output at most once every 16 ms, and the first
 output after a quiet spell goes at once, so typing is not held back.</li>
@@ -138,7 +220,7 @@ get all of it.</li>
 second stays 1.7 s behind instead of falling more than 20 s behind, and a
 busy terminal is live in 0.6 s instead of 4.9 s.</li>
 </ul>
-<h2 id="finding-things">Finding things</h2>
+<h3 id="finding-things">Finding things</h3>
 <ul>
 <li>Every action with a key is in Search, with its key, by the name the key
 has in Help and Settings. Save, Split right and the shortcut list are among
@@ -153,7 +235,7 @@ view is on screen.</li>
 <li>A button with a key shows the key when you hover over it, as the tool
 stripe's buttons do.</li>
 </ul>
-<h2 id="phone">Phone</h2>
+<h3 id="phone-1">Phone</h3>
 <ul>
 <li>More has an All settings row, which says what the desktop layout's
 Settings has and opens it there.</li>
@@ -166,7 +248,7 @@ says errors in plain words with what to do next, loads the phone and the
 desktop faster, and makes <a href="settings.html#add-a-local-model-with-ollama">local models</a>
 easier to set up. On macOS it fixes a check that kept pairing links out of
 Flockdeck's terminals. It is a normal update from v1.0.19.</p>
-<h3 id="security">Security</h3>
+<h3 id="security-1">Security</h3>
 <ul>
 <li>On macOS, the check that keeps pairing links and join codes out of
 Flockdeck's own terminals always found no Flockdeck terminal, so a session
@@ -217,7 +299,7 @@ more changes that way.</li>
 <li>On the phone, an open diff in Review has Previous change, Next change,
 Previous file and Next file, also in a folder of repositories.</li>
 </ul>
-<h3 id="performance">Performance</h3>
+<h3 id="performance-1">Performance</h3>
 <ul>
 <li>The phone's first load is 58.8 KB, down from 60.3 KB. The panes, tab
 layouts and dock shells load only in the desktop window.</li>
@@ -226,13 +308,13 @@ burst of diagnostics is applied in one go: 3,000 files take 79 ms instead
 of 4.1 s.</li>
 <li>Review counts a diff's hunks once.</li>
 </ul>
-<h3 id="macos">macOS</h3>
+<h3 id="macos-1">macOS</h3>
 <ul>
 <li>Session CPU and memory and the stuck mark work on macOS. Before, macOS
 sessions were left out of both.</li>
 <li>Ending a debug session on macOS stops the debug adapter and the program.</li>
 </ul>
-<h3 id="fixes">Fixes</h3>
+<h3 id="fixes-1">Fixes</h3>
 <ul>
 <li>A merge whose worktree could not be removed afterwards says that it merged
 and that the worktree is still there, and the dialog closes.</li>
@@ -288,7 +370,7 @@ page in your browser to enter your email address.</li>
 device</a>. Devices shows a banner with a Remote and account
 button while remote access is off.</li>
 </ul>
-<h3 id="phone-1">Phone</h3>
+<h3 id="phone-2">Phone</h3>
 <ul>
 <li>Tapping a push about a permission request opens the session on its Allow
 and Deny card, even on a slow connection.</li>
@@ -329,7 +411,7 @@ transcript again only when it changes.</li>
 share one run of git. In a large repository whose files were just touched,
 statuses are fast again once its sessions are idle.</li>
 </ul>
-<h3 id="fixes-1">Fixes</h3>
+<h3 id="fixes-2">Fixes</h3>
 <ul>
 <li>New session no longer starts while an attached image is still uploading:
 Start waits, with &quot;Waiting for the image to upload&quot;. Attach image on the
@@ -407,7 +489,7 @@ Anthropic.</li>
 <li>Push has a new kind, Out of Claude usage, on by default. Desktop notices say
 so too, and a helper that runs out reports to the session that started it.</li>
 </ul>
-<h3 id="phone-2">Phone</h3>
+<h3 id="phone-3">Phone</h3>
 <ul>
 <li>The phone can pick a provider and model on Start, shows provider names on
 sessions, and on an owner device lists, adds, edits, tests and downloads
@@ -522,7 +604,7 @@ reads &quot;starting again&quot;.</li>
 <li>A session in a folder reached through a symbolic link resumes its
 conversation, and Earlier, Read and search find that folder's conversations.</li>
 </ul>
-<h3 id="phone-3">Phone</h3>
+<h3 id="phone-4">Phone</h3>
 <ul>
 <li>Read in Start's Earlier opens a conversation over the list, a page at a
 time, with Resume, Fork and Export, as on the desktop.</li>
@@ -547,7 +629,7 @@ one after another. Flockdeck <a href="sessions.html#start-a-session">asks before
 would leave the computer short of memory, and the <a href="phone.html">phone</a> offers
 notifications, shows how long each session has waited and takes a typed
 answer on a question card. It is a normal update from v1.0.14.</p>
-<h3 id="security-1">Security</h3>
+<h3 id="security-2">Security</h3>
 <ul>
 <li>A Watch device comparing files reads only files inside the project, not
 the rest of its repository. A file outside the project that a language
@@ -631,7 +713,7 @@ conversation to resume.</li>
 <li>On the first screen, Connect to another machine says it opens
 app.flockdeck.ai in your browser.</li>
 </ul>
-<h3 id="phone-4">Phone</h3>
+<h3 id="phone-5">Phone</h3>
 <ul>
 <li>The sessions list offers to notify the phone when a session needs you,
 under &quot;Know when Claude needs you&quot;, with Turn on notifications and Not now.
@@ -1104,7 +1186,7 @@ one value are gone. Switches whose effect is not obvious say what they do.</li>
 relay moves to the end of that page.</li>
 <li>Search finds the words each page shows.</li>
 </ul>
-<h3 id="phone-5">Phone</h3>
+<h3 id="phone-6">Phone</h3>
 <ul>
 <li>With one session's cards answered, Next opens the session that has waited
 longest for an answer.</li>
@@ -1457,7 +1539,7 @@ machine on the Remote account a desktop too.</li>
 <li>After the host starts again, a phone page with the old access token asks for
 the new address, as the desk's window does.</li>
 </ul>
-<h3 id="accessibility">Accessibility</h3>
+<h3 id="accessibility-1">Accessibility</h3>
 <ul>
 <li>A screen reader hears a session's state as it changes, and the toolbar's
 project and branch pickers say what they are and that they open a menu.</li>
@@ -1471,7 +1553,7 @@ each row's buttons name the project.</li>
 says Search finds the other entries. A conflict's buttons say &quot;for conflict
 N&quot;, as the page counts them.</li>
 </ul>
-<h3 id="fixes-2">Fixes</h3>
+<h3 id="fixes-3">Fixes</h3>
 <ul>
 <li>Replace in files no longer sends its replace, or its undo, to another
 project or worktree when the window moves there with the preview open.</li>
@@ -1495,7 +1577,7 @@ the roles load.</li>
 <p>The full list is in
 <a href="https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md">the changes file</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-21">Flockdeck v1.0.21</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-22">Flockdeck v1.0.22</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/troubleshooting.html"><span class="eyebrow">Previous</span> Troubleshooting</a>
       

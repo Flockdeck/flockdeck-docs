@@ -128,7 +128,9 @@ Settings, Editor. They are off by default.
 The Problems window, Alt+6 or the triangle in the tool window bar, lists every error,
 warning and note the language servers have reported for the checkout, grouped
 by file. Tick Errors, Warnings or Information to choose what it shows; errors
-and warnings are shown at first. Click a problem to open the file at its line.
+and warnings are shown at first. When the kinds ticked leave nothing to
+show, Show every kind ticks them all again. Click a problem to open the file
+at its line.
 In the editor, F2 goes to the next problem in the file and Shift+F2 to the
 previous one, round from the end to the start.
 

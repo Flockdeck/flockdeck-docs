@@ -316,6 +316,9 @@ Stashes, beside it, opens a tab listing the stashes, newest first:
 - Apply brings them back and keeps the stash.
 - Drop deletes the stash after a question.
 
+With no stashes, the tab says what a stash is and has Open Changes, where
+you stash files.
+
 If the changes conflict with the files now, the conflicts open as they do for
 a merge, and a popped stash is kept until you pop or drop it again.
 

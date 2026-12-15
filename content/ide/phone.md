@@ -12,8 +12,8 @@ session opens it. More has What's new, the release notes of the version the
 computer runs, with its Back button at the bottom, and Open the desktop layout;
 Phone layout, in its status bar, comes back. More has the settings a phone
 uses, notifications and providers. Its All settings row says what the desktop
-layout's Settings has (appearance, editor, terminal, keys, this project,
-Claude and the account) and opens it there. On a Watch device, More says
+layout's Settings has (appearance, editor, terminal, keys, the project's
+other settings, Claude and the account) and opens it there. On a Watch device, More says
 "Only an Owner device can do this: pair devices, change providers, update
 Flockdeck." The line at the very top says "encrypted" through the
 relay, "this computer" for a page opened on the host's own computer, "this
@@ -133,6 +133,14 @@ Ollama server is doing. A session on another provider has its name beside
 it in Sessions, Team and the session's header. More lists the
 [providers](settings.md#providers); on an Owner device, tap one for Test,
 Download model, Edit and Remove..., or add one under Add.
+
+On an Owner device, More also has a section under the project's name with
+"Provider for new sessions" and "Model for new sessions", as in Settings, This
+project on the computer, and a row for each [role](sessions.md#roles-and-helpers)
+that opens the role's Provider and Model. A role left on "The project's"
+provider uses the project's. On a Watch device the section says what new
+sessions run on, such as "New sessions run on Anthropic, Claude's own default
+model.", and "Only an Owner device can do this: change what it runs on."
 
 A session that ran out of Claude usage offers to continue on another
 provider, and Wait,
@@ -264,7 +272,9 @@ there.
 
 Each paired computer sends its own notifications, so a phone paired with
 several can have push on for some and off for others. Tapping a notification
-opens the computer that sent it, on the one session waiting there. A
+opens the computer that sent it, on the one session waiting there. A session
+that ran out of Claude usage counts as waiting, so tapping its notification
+opens it where it asks whether to continue on another provider or wait. A
 notification that a device was added by email goes to every Owner device with
 push on, whatever its switches say, and tapping it opens the device list,
 where the new device has Remove. With none
@@ -275,5 +285,6 @@ phone stops its notifications.
 
 A computer sends a device at most one notification of each kind a minute. One
 that comes sooner is sent when the minute is up, and a "waiting" one only if a
-session still waits by then. No "waiting" notification is sent for a session
-open on a screen that is in view.
+session still waits by then. No notification of any kind is sent about a
+session that is open and in view in an Owner window or on the computer
+itself, since you are watching it there.

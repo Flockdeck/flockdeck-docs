@@ -357,7 +357,8 @@ the tool window bar, the TODO tab beside Problems, or "TODO" in Search (Ctrl+P).
 a line to open the file there. While the view is open, it updates when files
 change on disk. Above the list, choose Project, Current file or Changed
 files to list the items of every file, the file on screen, or the files git
-reports as changed.
+reports as changed. When the file on screen or the changed files have none,
+Show the whole project goes back to Project.
 
 A word counts when it is a whole word in the same letter case, after the start
 of a comment on its line: `//`, `/*`, `#`, `--` or `<!--`, or a line of a block

@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.cc4fc534bf.json" hidden>
+  <div class="search" role="search" data-index="/search.a56e75e5f5.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.21</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.22</a></li>
       
     </ol>
   </div>
@@ -235,9 +235,13 @@ Under Notifications in Settings you can have the browser tell you when a
 session waits or finishes. The desktop app does this with the system's
 notifications, also with its window closed, and its tray icon lists the
 sessions that need you (see <a href="first-run.html#the-desktop-app">The desktop app</a>).
-Sessions that wait or finish within a few seconds of each other share one
-notice, such as &quot;3 sessions have finished: api, web and docs&quot;, which opens
-the first of them, and one system notification.</p>
+A notice says what a waiting session needs, as its row does, such as
+&quot;Fixes asked a question&quot;, &quot;Fixes wants a plan approved&quot; or &quot;Fixes wants to
+use Bash&quot;. Sessions that wait or finish within a few seconds of each other
+share one notice, such as &quot;3 sessions have finished: api, web and docs&quot;,
+which opens the first of them, and one system notification, which sounds
+once. The desktop app's notice, badge and tray also count a session that ran
+out of Claude usage, under the same switch as a waiting session.</p>
 <p>Attach image..., in a session's header, says Uploading... until the picture
 is in Claude's input. Interrupt, in a session's header, sends Esc to Claude, which stops its
 turn. While Claude is not working, Interrupt is dimmed and says so.</p>
@@ -547,7 +551,7 @@ when its turn ends, and a prompt already queued stays ahead of it. A worktree
 whose session has ended says to resume the session first.
 <a href="first-run.html#try-it">First run</a> walks through one merge.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-21">Flockdeck v1.0.21</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-22">Flockdeck v1.0.22</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/first-hour.html"><span class="eyebrow">Previous</span> Your first hour</a>
       <a class="next" href="/ide/headless.html"><span class="eyebrow">Next</span> Running on a machine with no screen</a>
