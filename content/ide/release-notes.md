@@ -138,6 +138,9 @@ update from v1.0.35.
 - On Windows, a file named CON, NUL, COM1 or another name Windows keeps for a
   device is refused with "Windows keeps the name *name* for a device".
   Before, it said the file was not inside the project.
+- A connected device can no longer make the machine set aside up to 1 MB of
+  memory for each message by announcing a large message and not sending it.
+  The memory for a message now grows with what arrives.
 
 ## Performance
 
