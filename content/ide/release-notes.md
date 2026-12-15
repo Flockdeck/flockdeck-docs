@@ -65,6 +65,11 @@ update from v1.0.35.
   looking staged back to its old content, so the next commit would undo it.
   The file is now staged before git commits, so what is staged agrees with
   the commit at any point, and a commit that fails takes it back out.
+- A worktree that Flockdeck stopped while creating, alone or as one of a set,
+  is still Flockdeck's, and Discard work removes it as usual. Before,
+  Flockdeck took it for one made by hand and would not discard it. The
+  worktree is now recorded before git makes it, and the record is kept or
+  dropped at the next start.
 
 ## Performance
 

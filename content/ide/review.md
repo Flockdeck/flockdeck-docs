@@ -689,6 +689,8 @@ folder and the branch. A prompt queued for a session that ends is not sent,
 and the confirmation says so.
 
 A worktree you made yourself with git is never discarded; remove it with git.
+One Flockdeck was creating when it stopped is still Flockdeck's, and discards
+as usual.
 Discarding needs an Owner device.
 
 ### Keys in the diff
