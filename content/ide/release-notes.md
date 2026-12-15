@@ -52,8 +52,10 @@ Flockdeck. It is a normal update from v1.0.34.
   machine running a version before v1.0.35 does not offer it.
 - Shelving reverts only the files that did not change while it shelved, and
   names any it left: "*file* changed while shelving, so it was left as it
-  is." Before, a write in between was reverted without being on the shelf. A
-  machine running a version before v1.0.35 does not name them.
+  is." Before, a write in between was reverted without being on the shelf.
+  Shelving reads each file a piece at a time, so a very large file no longer
+  takes its size in memory. A machine running a version before v1.0.35 does
+  not name them.
 - A merge commit's line in the git log and in Compare branches starts "Merge
   of 2 branches".
 - Restoring a version from local history has Undo, which puts the file back
@@ -62,7 +64,8 @@ Flockdeck. It is a normal update from v1.0.34.
 
 ## Terminal
 
-- A large paste into a terminal goes in pieces, so it is no longer lost.
+- A large paste into a terminal goes in pieces, one at a time, waiting while
+  the program reads slowly, so it is no longer lost and arrives whole.
   Before, a paste over 1 MB failed whole. A paste over 100,000 characters
   asks first, "Paste this much?", saying how large it is and that it goes in
   as typed, all of it.
