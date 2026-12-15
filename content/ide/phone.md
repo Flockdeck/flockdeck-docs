@@ -116,9 +116,9 @@ Under an open diff, Previous change, Next change, Previous file and Next file
 move through the branch's changes and say where they landed, as the
 computer's keys do. In a folder of repositories, where Review groups the
 changes by repository, they go through each repository's own files.
-The merge card has the desktop's Merge, with Fast-forward when the project's
+The merge card has the same Merge as on the machine, with Fast-forward when the project's
 branch has not moved, Ask for changes for the session in the worktree, and
-Remove worktree once the branch is merged. As on the desktop, a branch that
+Remove worktree once the branch is merged. As on the machine, a branch that
 would conflict has "Ask *session* to resolve them", a worktree set has Merge
 all..., and a worktree Flockdeck made that still holds work has Discard
 work.... When a helper finishes, Review on
@@ -132,7 +132,7 @@ conflicts](review.md#when-git-stops-for-conflicts). Back to Review returns.
 A merge from a session's branch screen that stops on conflicts opens the
 first conflicting file over the branch, with Back to the branch. The
 branch's card lists the files still in conflict, with Abort merge..., and
-Commit merge once none are left, as on the desktop.
+Commit merge once none are left, as on the machine.
 While a merge, cherry-pick, revert or rebase is under way, Review shows it
 as Changes does on the computer: where it stopped, Abort, and for a rebase,
 cherry-pick or revert, Continue and Skip commit. A merge whose conflicts you resolved to your side lists no file and

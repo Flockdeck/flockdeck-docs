@@ -308,7 +308,7 @@ this file, so it has a conflict." Resolve conflict opens it, and so does a
 merge that stops on a conflict. On a Watch device, it says an Owner device
 can resolve it, or you can at the machine. In place of the merge editor,
 each block shows its sides one under another, each with Keep, and Keep both
-below them. Take whole and Apply work as on the desktop, and so do the
+below them. Take whole and Apply work as on a larger screen, and so do the
 buttons for a file with no text to merge. To edit the result by hand, or to
 resolve a block whose sides git wrote unclearly, open it on a larger screen.
 
