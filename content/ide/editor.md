@@ -346,9 +346,18 @@ one folder, right-click it in the file tree and choose "Find in folder...",
 which starts the search with that folder as the file mask. The project's
 usual mask comes back the next time, unless you change the field.
 
+Search and Replace in files say where they look, such as "In orchard, all 3
+repositories. Files git ignores, binary files and links are not searched." In
+a worktree they name it and the session working there, and say it is not the
+project folder. A Regex pattern that is not valid says what is wrong with it
+as you typed it, such as "a ( has no ) to close it". Lookahead, lookbehind and
+backreferences are not supported.
+
 Choose Match case, Whole word or Regex beside the field. They stay as you
 left them, here and in Replace in files. Above the results, Search says how
-many matches it found, in how many files. The file mask chooses
+many matches it found, in how many files. Each file is listed once, with its
+path and match count, and its matches under it by line. The arrow keys move
+from one match to the next, across files. The file mask chooses
 which files are read: globs split by commas, such as `*.go, !vendor/`. A glob
 that starts with `!` leaves files out. One with a `/` is matched against the
 path from the top of the project, and one that ends in `/`, such as
@@ -421,7 +430,7 @@ The TODO view lists these words." Each is letters, digits or `_`.
 A run configuration is a named command for a project, such as the tests or the
 dev server. Open "Run configurations" from Search (Ctrl+P) to list them, and
 press New run configuration to add one: a name, the command, and optionally
-"Folder to run in, inside the checkout". The command is one line, as you would
+"Folder to run in, from the top of the project". The command is one line, as you would
 type it in the terminal. Editing a configuration offers Save as new, which
 saves what is in the dialog as a new configuration, named "*name* copy"
 unless you renamed it, and leaves the one you edited as it was. As you type it, the dialog says whether the command
@@ -700,7 +709,9 @@ session's name. The newest version is shown beside the file as it is now. Choose
 to compare that one.
 
 "Restore this version" puts the version back. The file as it was is kept
-first, so a restore can be undone the same way. A Watch device can look at the
+first, and the notice has Undo, which puts it back as it was before the
+restore. If the file was written since, as by a session, Undo is refused and
+says so. A Watch device can look at the
 history but cannot restore.
 
 "Show history for this folder", in the file tree's menu on a folder or on the

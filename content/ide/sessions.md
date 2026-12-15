@@ -280,7 +280,7 @@ At the limit, the lead's line in Team says so, such as "4 of 4 helpers
 running, the most at once: end *names*, finished, to start another", and
 "End 2 finished helpers" ends them in one. A lead asking for another is told
 which finished helpers to ask you to end. When the computer's limit is the one
-reached, Team says "8 of 8 helpers on this computer, the most at once: another
+reached, Team says "8 of 8 helpers on this machine, the most at once: another
 starts when one is ended". Each running helper has End in Team, and each
 helper's line says what it has cost.
 

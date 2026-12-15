@@ -181,6 +181,9 @@ The search at the top of Files finds file names and text. File names are
 found on the computer as you type, so every file in the project is reached. The File mask field
 under it keeps the search to some files, with the same globs as the
 computer's [search](editor.md#replace-in-files), such as `*.go, !vendor/`.
+It says where it searches, and lists each file once with its match count and
+its matches under it by line. Past 500 results it says "More than 500
+results. Narrow the search."
 
 A file opened from Files has three buttons at the top. Local history lists the
 versions the host kept of it, as [local history](editor.md#local-history) does
@@ -227,7 +230,8 @@ such as src/app.ts:12, to open the file on Files at that line.
 Below the terminal:
 
 - Find searches the terminal's output, shows "2 of 5" for the match you are
-  on, and steps between matches.
+  on, and steps between matches. Past 1,000 matches it says to narrow the
+  search, and with none it says how many lines it looked through.
 - Select makes a drag select text instead of scrolling. Copy then copies it.
 - Text size steps through the sizes, and the phone keeps your choice.
 - Attach photo sends a picture to Claude, and says Uploading... until it is

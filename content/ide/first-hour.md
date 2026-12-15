@@ -165,8 +165,8 @@ its row at the computer.
 
 Run `flockdeck doctor` in a terminal. It checks Claude Code, git, the host,
 the data folder, the relay and each project, and says what to do under each
-warning. **Check this computer**, in Settings, **Help and logs**, shows the
-same report, and that page also opens the host's log.
+warning. **Check this machine**, in Settings, **Help and logs**, shows the
+same report, and that page also opens the Flockdeck log.
 
 [Troubleshooting](troubleshooting.md) lists common messages and what to do
 about each, and [common questions](troubleshooting.md#common-questions)

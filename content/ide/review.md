@@ -73,7 +73,8 @@ Git log, next to Review under the commit box in Changes, lists the commits of
 the open checkout. Git log in a worktree's menu lists that worktree's
 commits. For one file, "Show git history" is in the editor's menu,
 the file's tab menu, the file tree and the menu of a row in Changes. A file's
-log follows it through renames.
+log follows it through renames. A merge commit's line starts "Merge of 2
+branches", in the log and in Compare branches.
 
 Branch, above the commits, picks whose commits to list: "This folder", or
 one of the project's local branches, the one with the newest commit first. A branch's log
@@ -134,13 +135,18 @@ when it has commits that the branch checked out does not.
 
 Pick a branch to see what you can do with it:
 
-- Check out. Changes you have not committed come along, unless the other
-  branch changes the same files. Then git refuses, and Flockdeck asks "Stash
-  your changes and check out *branch*?": Stash and check out stashes them as
-  "Before checking out *branch*" and checks the branch out. The stash waits
-  in Stashes, to apply on either branch. A remote
-  branch is checked out as a new local branch of the same name that tracks
-  it. A branch checked out in another worktree cannot be checked out here.
+- Check out. With changes you have not committed, Flockdeck asks first:
+  "Check out *branch* with your uncommitted changes?", with Bring them, Stash
+  and check out, and Cancel. Bring them carries the changes across,
+  uncommitted. Stash and check out stashes them as "Before checking out
+  *branch*" and checks the branch out clean; the stash waits in Stashes, to
+  apply on either branch. If git refuses to carry them, because the other
+  branch changes the same files, Flockdeck offers the stash. A remote branch
+  is checked out as a new local branch of the same name that tracks it. A
+  branch checked out in another worktree cannot be checked out here: the
+  message names the worktree, and says to open it or make a new branch from
+  the branch. Deleting such a branch says to remove that worktree, or check
+  out another branch there, first.
 - New branch from here, which asks for a name and checks the new branch out.
 - Merge into the branch checked out, or rebase the branch checked out onto it.
 - Compare with the branch checked out (see [Git log](#git-log)).
@@ -182,7 +188,11 @@ To cherry-pick or revert several commits at once, Ctrl+click (Cmd+click on
 a Mac) each one, or click one and Shift+click another to take every commit
 between them. "Add to selection" in a commit's menu does the same where
 there is no keyboard. The log says how many are selected. The menu on any of
-them then has "Cherry-pick N commits" and "Revert N commits". A cherry-pick
+them then has "Cherry-pick N commits" and "Revert N commits". With exactly
+two picked, it also has "Compare these two", which lists the files that differ
+from the older commit to the newer; each opens with the older on the left and
+the newer on the right. A Watch device can pick commits and compare them, but
+not cherry-pick or revert. A cherry-pick
 applies them oldest first, and a revert undoes them newest first, so each
 applies on top of the one before. A commit whose changes are already on the
 branch is passed over. If one of them conflicts, git stops there, and the
@@ -354,7 +364,9 @@ files not yet in git, and nothing of it is in git.
 
 Each asks for a name, then saves the shelf and reverts what it holds. A whole
 file is shelved as it differs from the last commit, staged and unstaged
-changes together. Local history keeps each file first.
+changes together. Local history keeps each file first. A file that changed
+while it was being shelved, as by a session writing it, is not reverted, and
+Flockdeck says "*file* changed while shelving, so it was left as it is."
 
 The Shelf list, under the changed files, has the repository's shelves,
 newest first:
@@ -518,10 +530,10 @@ A pull or push that fails says why, with what to do:
 - "The remote has commits you do not have. Pull them, then push." Only this
   push offers Pull, then push.
 - "Git could not sign in to the remote. Sign in with git in a terminal on the
-  host, through your credential helper or SSH key, then try again."
+  machine running Flockdeck, through your credential helper or SSH key, then try again."
 - "The remote was not found, or this account cannot see it. Check the
   remote's address in Git settings."
-- "The remote could not be reached. Check the host's network connection, then
+- "The remote could not be reached. Check that machine's network connection, then
   try again."
 
 Flockdeck runs every git command with its messages in English, so these
@@ -669,8 +681,12 @@ folder has changes not committed, has Discard work... on its merge card, in
 place of Remove... on its row in Worktrees, and on the phone's Review. The
 confirmation names the folder and the branch, counts the commits not merged
 and the files not committed, says the work is deleted, not merged, and names
-the sessions running there, which end first. Discard work then deletes the
-folder and the branch.
+the sessions running there, which end first. Discard work first keeps the
+files not committed, every one git does not ignore, as a commit that moves no
+branch, and the audit log names it as "discard uncommitted work", with where it
+is kept, for 30 days, so they can be got back. If they cannot be kept, nothing is discarded. It then deletes the
+folder and the branch. A prompt queued for a session that ends is not sent,
+and the confirmation says so.
 
 A worktree you made yourself with git is never discarded; remove it with git.
 Discarding needs an Owner device.
@@ -707,7 +723,10 @@ A review of more than 1,500 lines draws each file's name and Viewed box at
 once, and a file's lines as it comes near while you scroll. Every file's
 name stays in the page, so a screen reader lists them, and the keys between
 files and changes draw a file when they reach it. Ctrl+F draws the whole
-review first, so the browser's find reads all of it.
+review first, so the browser's find reads all of it. Changes not yet
+committed are drawn the same way. A file of more than 1,000 lines is folded,
+saying "A large file: 4,000 lines.", with Show its lines; the change keys and
+a comment's link draw it too.
 
 ### Viewed files
 

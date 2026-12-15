@@ -1,12 +1,12 @@
 # Troubleshooting
 
-The host's log is under Settings, "Help and logs". The file is `logs/host.log`
+The Flockdeck log is under Settings, "Help and logs". The file is `logs/host.log`
 in the state directory: `%APPDATA%\flockdeck-ide` on Windows,
 `~/.config/flockdeck-ide` on Linux and
 `~/Library/Application Support/flockdeck-ide` on macOS.
 [First run](first-run.md#troubleshooting) has more on starting the host.
 
-## Check this computer
+## Check this machine
 
 `flockdeck doctor` checks the computer Flockdeck runs on and prints a line for
 each check, marked `ok`, `warn` or `fail`. Under each warn and fail is what to
@@ -27,6 +27,10 @@ do. It exits 1 when a check fails. It looks at:
   warn, and more than five minutes a fail.
 - Updates: the version, whether a later release is out, and whether one is
   downloaded and waiting to be installed.
+- Background work: any of the host's background work, such as the file
+  watcher or the update check, that failed five times running and was left
+  stopped. Each failure is in the Flockdeck log, and each piece starts again on
+  its own until then.
 - Each project: whether its folder is there, whether it is a git repository or
   a folder of repositories, whether an API key is saved for it, and the
   language server for each language it holds.
@@ -36,7 +40,7 @@ The relay is the only computer it asks over the network, and only when remote
 access is on. The report has folder paths and project names, and no token,
 credential or account email.
 
-"Check this computer", in Settings > Help and logs, shows the same report for
+"Check this machine", in Settings > Help and logs, shows the same report for
 the host's computer, marked OK, Warning or Problem. Only an Owner device shows
 it.
 
@@ -46,7 +50,7 @@ it.
 | --- | --- |
 | "Open the address Flockdeck printed" | The page has no access token. Use the address `flockdeck serve` printed, or run `flockdeck` with no command, which opens the page with its token. |
 | `serve` says a host is already running | One host runs per user. Run `flockdeck` with no command to open it, or stop it first. |
-| `flockdeck remote status` says "Remote access is off, or the host is not running" while it is on | The command and the host use different config directories. Set `XDG_CONFIG_HOME` the same for both. |
+| `flockdeck remote status` says "Remote access is off, or Flockdeck is not running" while it is on | The command and the host use different config directories. Set `XDG_CONFIG_HOME` the same for both. |
 | Remote shows "Not connected to the relay" | Read the reason shown with it. If the relay wants a join code or an invite, enter it when you turn remote access on. |
 | The desktop says "Sign in again to reach *name* from your devices" | The relay no longer accepts this desktop's sign-in, as after the relay is restored from a backup. Press Sign in again and confirm your email address. Paired devices connect again by themselves, without pairing again. |
 | A phone or browser says "*name* isn't available right now" | The desktop turned the device away, as while it signs in to the relay again. The device keeps trying, every 30 seconds after the first two minutes, and connects by itself once the desktop is back. From two minutes on it also offers Forget *name*, and says "If *name* was signed out of Flockdeck Remote or remote access was turned off, turn it on there. If this device was removed from *name*, forget *name* here and pair again." |
@@ -68,7 +72,7 @@ it.
 | A phone or browser says "Update Flockdeck on *name* to answer in your own words." or "Update Flockdeck on *name* to read files outside the project." | The device runs a newer Flockdeck than that desktop, and the desktop's version lacks the feature. Update Flockdeck on the desktop. Until then the device hides or turns off what the desktop cannot do. |
 | "Update failed" | Nothing was changed. Press "Check now" and try again. |
 | "this folder's .git file points to a network location, so Flockdeck does not run git here" | Flockdeck doesn't run git in a folder whose .git file points to a network location. Work in a checkout whose repository is on this computer. |
-| "This computer has *X* GB free. Each Claude Code session uses about *Y* MB." | Starting another session would leave less than 1.5 GB of memory free. End a session you no longer need, or close other programs, and start it again. Start anyway starts it now. "Ask before starting a session when memory is low", in Settings, General, turns the question off. |
+| "This machine has *X* GB free. Each Claude Code session uses about *Y* MB." | Starting another session would leave less than 1.5 GB of memory free. End a session you no longer need, or close other programs, and start it again. Start anyway starts it now. "Ask before starting a session when memory is low", in Settings, General, turns the question off. |
 | "Claude Code isn't installed" or "Claude Code was not found" | Install Claude Code and choose Check again. Flockdeck looks in `~/.local/bin`, where Claude Code's installer puts it, as well as on its PATH. For an install elsewhere, add its directory to the PATH of whatever starts the host, then restart the host, which reads PATH when it starts. |
 | "Your session list was damaged and has been reset." (or another list or setting) | The host could not read that file, so it moved it aside and started without it. The notice says where the old file is kept; Open folder, on the computer, shows it. Open the old file if you need what it held, then delete it, and press Dismiss. `flockdeck doctor` names every file moved aside. |
 | "Cannot reach *computer*" with "Check that it is on, awake and online. Still trying." | The computer did not answer. Wake it or bring it online; the page connects by itself once it answers. "Last seen" gives the time, and the day when it was not today. |
@@ -80,8 +84,10 @@ it.
 | "The disk is full; free some space, then try again." | git could not write. Free some space on the disk that holds the repository, then try again. git's own words are under the message. |
 | "git was not allowed to use *path*. Check its permissions, then try again." | The system refused git a file or the `.git` folder. Give the account that runs Flockdeck access to it, then try again. git's own words are under the message. |
 | "Couldn't refresh the worktrees, so these are as last read" | git did not answer, as on a loaded computer or with a lock held. Worktrees shows the forecast it last read, and reads again on the next change. A worktree whose status cannot be read says "its state cannot be read". |
+| "Flockdeck stopped following this session's screen; restart the session to follow it again." | The part of the host that follows the session's screen failed, so the session's waiting and finished states no longer change. Restart the session. The failure is in the Flockdeck log. |
+| "The file or folder is in use: another program may have it open, such as a virus scanner, the search indexer, an editor or a build. Close it or wait a moment, then try again." | On Windows, another program held the file for longer than the second Flockdeck waits. Close the program that has it open, or wait for the scan or build to finish, then try again. |
 | "git was not found" | Install git and make sure it is on the PATH of whatever starts the host, then restart Flockdeck. |
-| "Something went wrong on *machine*. Try again. If it happens again, the host log, under Settings, Help and logs, has error *id*" | Try again. If it happens again, open the host log in Settings > Help and logs and find the lines with that id: they say what failed. |
+| "Something went wrong on *machine*. Try again. If it happens again, the Flockdeck log, under Settings, Help and logs, has error *id*" | Try again. If it happens again, open the Flockdeck log in Settings > Help and logs and find the lines with that id: they say what failed. |
 | "*name* was not found. Install it and make sure it is on PATH, then restart Flockdeck." | A program Flockdeck runs, such as a language server or a debugger, is not on the PATH of whatever starts the host. Install it or add its folder to that PATH, then restart Flockdeck. |
 | "Flockdeck is not allowed to read *path*" or "Flockdeck is not allowed to change *path*" | The file's permissions refuse the host's user. Check them, then try again. |
 | The desktop app says "Flockdeck's host did not start" | The error under it says why. Put that right; the app keeps trying and shows Flockdeck once the host starts. Run `flockdeck doctor` for more. |
@@ -92,7 +98,7 @@ it.
 | "*host* refused the connection" | Nothing answers at that address. Check that the server is running and the address is right, then try again. |
 | A session reads "may be stuck" | It has written nothing, sent no events and used no CPU for 7 minutes. Restart it to resume its conversation, or End it. See [a session that may be stuck](sessions.md#a-session-that-may-be-stuck). |
 | A debug session ends with "the debugger stopped unexpectedly" | The debug adapter, such as Delve or js-debug, crashed. Start the debug session again. |
-| A local provider says "Not running: Ollama is not installed. Get it from ollama.com, then try again.", or a start or move says "Ollama is not installed on this computer. Get it from ollama.com, then start the session again." (or "move the session again") | Install Ollama from ollama.com on the computer that runs Flockdeck. Flockdeck looks for `ollama` on the host's PATH and, on Windows, where the Ollama installer puts it. For an install elsewhere, add its folder to the PATH of whatever starts the host, then restart the host. See [add a local model with Ollama](settings.md#add-a-local-model-with-ollama). |
+| A local provider says "Not running: Ollama is not installed. Get it from ollama.com, then try again.", or a start or move says "Ollama is not installed on this machine. Get it from ollama.com, then start the session again." (or "move the session again") | Install Ollama from ollama.com on the computer that runs Flockdeck. Flockdeck looks for `ollama` on the host's PATH and, on Windows, where the Ollama installer puts it. For an install elsewhere, add its folder to the PATH of whatever starts the host, then restart the host. See [add a local model with Ollama](settings.md#add-a-local-model-with-ollama). |
 | A local provider says "the model is not downloaded" | Press Download model on the provider in Settings, Providers, or in More on the phone, and wait for the download to finish. |
 | A local provider says "This model doesn't fit in GPU memory at this context length" | Flockdeck loads a model only when all of it fits in GPU memory. Edit the provider and lower Context length, choose a smaller KV cache type, or name a smaller model. |
 | A local provider says "not enough free memory to load a model" | Less than 6 GB of the computer's memory is free. Close programs or end sessions you no longer need, then start the session again. |
