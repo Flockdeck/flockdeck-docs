@@ -1,10 +1,76 @@
-# Release notes for v1.0.21
+# Release notes for v1.0.22
+
+An Owner [phone](phone.md) can set what the project and its roles run on,
+empty lists offer the way back, notifications say what a session needs and
+stay off the phone while you watch the session at the desk, a hidden window
+does no work, and phones download much less after an update. On macOS,
+ending a session also ends what a closed pane's shell left running. It is a
+normal update from v1.0.21.
+
+## Phone
+
+- More has a section under the project's name with the project's provider
+  and model for new sessions, and a row for each role that opens the role's
+  provider and model. They work as the desktop's do.
+- A Watch device sees what new sessions run on, and "Only an Owner device can
+  do this: change what it runs on."
+
+## Empty lists
+
+- When a filter or search leaves the git log, Problems, TODO items, the file
+  structure, the audit log or the conversation search empty, a button beside
+  the message brings everything back: Clear filters, Show every kind, Show
+  the whole project, Clear filter or Clear search.
+- Empty Stashes says what a stash is, with Open Changes. Empty checks say what
+  a check is and that they are listed in .flockdeck/checks.json. An empty
+  project history says when a version is kept.
+- The phone's Review in a folder that isn't a git repository says that Review
+  needs git and that sessions and files still work.
+- Problems with nothing to show says what it lists.
+
+## Notifications
+
+- A notice about a waiting session says what it needs, as its row does:
+  "Fixes asked a question", "Fixes wants a plan approved" or "Fixes wants to
+  use Bash", instead of naming the tool.
+- A phone gets no push about a session you have on screen at the computer or
+  in an Owner window, whatever the kind. Before, only the waiting push was
+  held back.
+- The desktop app's notice, badge and tray count a session that ran out of
+  Claude usage as needing you, under the same switch as a waiting session.
+- Tapping a push that a session ran out of usage opens that session at its
+  question.
+- Helpers finishing within a few seconds of each other sound the desktop
+  app's notice once.
+
+## Performance
+
+- A window hidden for 10 seconds, such as a background tab or a phone with
+  its screen off, gets only the events its title, badge and notifications
+  show. It draws no views, writes no terminal output and stops its clocks
+  until it is shown again, then reads everything in one round trip. With 10
+  busy sessions, a hidden window makes no requests and no renders, where
+  before it made 54 requests and about 13,000 renders a minute.
+- After an update that leaves the encrypted channel alone, a phone downloads
+  about 80 KB instead of 1.9 MB.
+
+## macOS
+
+- Ending a session ends every process in its terminal's session, including
+  jobs a closed pane's shell left running after the shell had gone.
+
+## Fixes
+
+- A session that started while the session list was being read again no
+  longer goes missing from the list until the next read.
+
+## v1.0.21
 
 Phones and browsers draw their first screen sooner, a busy terminal keeps up
 on a slow link, and [Search](keys.md) finds every action and row menu, also
 by the other words people use for them. It is a normal update from v1.0.20.
 
-## Faster first screen
+### Faster first screen
 
 - A phone or browser asks for its first reads together with its first
   message to the computer, a round trip sooner. On a link with 100 ms round
@@ -12,7 +78,7 @@ by the other words people use for them. It is a normal update from v1.0.20.
 - One that connects to an older Flockdeck asks again as before. A Watch
   device asks for nothing early that only an Owner device can read.
 
-## Terminals on a slow link
+### Terminals on a slow link
 
 - A busy terminal sends its output at most once every 16 ms, and the first
   output after a quiet spell goes at once, so typing is not held back.
@@ -26,7 +92,7 @@ by the other words people use for them. It is a normal update from v1.0.20.
   second stays 1.7 s behind instead of falling more than 20 s behind, and a
   busy terminal is live in 0.6 s instead of 4.9 s.
 
-## Finding things
+### Finding things
 
 - Every action with a key is in Search, with its key, by the name the key
   has in Help and Settings. Save, Split right and the shortcut list are among
@@ -41,7 +107,7 @@ by the other words people use for them. It is a normal update from v1.0.20.
 - A button with a key shows the key when you hover over it, as the tool
   stripe's buttons do.
 
-## Phone
+### Phone
 
 - More has an All settings row, which says what the desktop layout's
   Settings has and opens it there.
