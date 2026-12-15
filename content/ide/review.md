@@ -604,7 +604,9 @@ Discarding needs an Owner device.
 
 Ctrl+F7 and Ctrl+Shift+F7 (Cmd+F7 and Cmd+Shift+F7 on a Mac) go to the next
 and previous change, as in the conflict editor, and Alt+Down and Alt+Up go to
-the next and previous file. Tab stops once at each change, on its first line
+the next and previous file. Each move says where it landed, such as
+"Change 2 of 5, in a.go." or "File 3 of 4: b.go.", and at the first or last
+change it says there are no more that way. Tab stops once at each change, on its first line
 number; Down and Up move from line to line, and Enter on a line number starts
 a comment there, as a click does. The keyboard shortcuts list, F1, has these
 keys.

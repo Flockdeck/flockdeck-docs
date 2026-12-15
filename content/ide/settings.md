@@ -78,8 +78,8 @@ removed until they name another.
    puts it, and never installs it.
 2. In Settings, Providers, choose "Local (Ollama)" under Add and press Add
    provider....
-3. Type the model's name in Model, as Ollama names it, such as
-   `qwen3-coder`. Pick a model that fits wholly in your GPU's memory at the
+3. Type the model's name in Model, as ollama.com/library names it, with its
+   size, such as `qwen3-coder:30b`. Pick a model that fits wholly in your GPU's memory at the
    context length you set, with room for its cache.
 4. Save.
 5. Press Download model. The status shows the download as it goes. Nothing
@@ -93,7 +93,7 @@ Flockdeck runs its own `ollama serve` for each local provider, on
 on 11434, which a provider cannot use. The form has:
 
 - Context length, in tokens, 65536 at first and 2048 to 1048576. Claude Code
-  needs about 64k.
+  needs about 64k. A longer context takes more GPU memory.
 - KV cache type: `q8_0` at first, `f16` or `q4_0`.
 - Parallel requests, 1 at first, up to 8. Each one holds its own cache in
   GPU memory; with 1, helpers on the same provider take turns.
@@ -109,16 +109,21 @@ the first session.", "Starting Ollama...", "Downloading the model",
 "Loading the model into GPU memory...", "Ready, using" and the GPU memory
 the model takes, or "Not running:" and the reason.
 
-A session on a local provider does not start, and the status says why, when:
+A session on a local provider does not start, and the status says why and
+what to do, when:
 
-- Ollama is not installed;
-- the model is not downloaded yet, or is downloading;
+- Ollama is not installed. The status says to get it from ollama.com;
+- the model is not downloaded yet, or is downloading. Download model stays
+  the main button until the model is there. A download that fails says to
+  check the model name at ollama.com/library and the connection;
 - the model does not fit wholly in GPU memory at the context length set.
   Flockdeck unloads it again and says "This model doesn't fit in GPU memory
-  at this context length", with how much fit. Choose a smaller model or a
-  shorter context length;
-- less than 6 GB of the computer's memory is free;
-- another program uses the port.
+  at this context length", with how much fit, and to lower the context
+  length or choose a smaller model;
+- less than 6 GB of the computer's memory is free. The status says to close
+  programs that use a lot of memory;
+- another program, or another Ollama provider, uses the port. The status
+  says to choose another port in Settings > Providers.
 
 After you change a provider's settings, its server keeps the old ones while
 sessions run on it, and a new session is refused until they have ended. If the Ollama app has a model of its own loaded, the status

@@ -138,7 +138,8 @@ TypeScript](editor.md#debugging-nodejs-and-typescript) have more.
 
 In a diff, a branch's or one file's from Changes, Ctrl+F7 and Ctrl+Shift+F7
 (Cmd on a Mac) go to the next and previous change, and Alt+Down and Alt+Up
-(Option on a Mac) to the next and previous file.
+(Option on a Mac) to the next and previous file. Each says which change or
+file it reached, of how many, for screen readers too.
 [Keys in the diff](review.md#keys-in-the-diff) has the rest.
 
 ## Menus

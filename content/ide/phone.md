@@ -92,6 +92,10 @@ comment on lines, and undo a change, as described in
 [reviewing an agent's branch](review.md#review-an-agents-branch). A file too
 large to show there has Open it in Compare, and Back to the diff returns to it.
 Hide whitespace changes, above the diff, works as on the computer.
+Under an open diff, Previous change, Next change, Previous file and Next file
+move through the branch's changes and say where they landed, as the
+computer's keys do. In a folder of repositories, where Review groups the
+changes by repository, they go through each repository's own files.
 The merge card has the computer's Merge, with Fast-forward when the project's
 branch has not moved, Ask for changes for the session in the worktree, and
 Remove worktree once the branch is merged. As on the computer, a branch that
