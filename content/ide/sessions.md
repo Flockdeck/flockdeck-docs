@@ -519,6 +519,13 @@ allowed them, and counts those that passed, failed, are running and have not
 run. Merge... shows the exact
 commit and the commit it goes into before anything is merged.
 
+Checks are commands, such as tests or a linter, that run before a merge. Each
+is a name and a command in `.flockdeck/checks.json`, which each branch reads
+from its own copy. With none, Review's Checks offers Create checks.json, which
+makes the file in the project folder with one check to fill in and opens it.
+Under a branch's review it says "Made .flockdeck/checks.json in the project
+folder. A branch has its checks once it has the committed file."
+
 The History line of that dialog says whether the project's branch has moved
 since the branch started. If it has not, Fast-forward sits next to Merge: it
 moves the project's branch to the branch's last commit, so the history stays

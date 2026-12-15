@@ -219,7 +219,8 @@ sends the prompt. New line starts a new line in it, as Ctrl+J does on a
 keyboard. Ctrl applies to the next letter typed in the field, so Ctrl then R
 sends Ctrl+R. While Claude is starting, working or asking, Queue, next to
 Send, keeps what you typed and Flockdeck sends it once Claude waits at its
-prompt; it shows under the field, with Clear, until then. One prompt is
+prompt, not while it works, as the line beside it says. It shows under the
+field, with Clear, until then. One prompt is
 queued at a time: with one queued, the button reads Replace queued. After you send, the terminal scrolls to the
 newest output. When
 you have scrolled back, Latest takes you there.

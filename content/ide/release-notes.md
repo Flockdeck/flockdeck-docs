@@ -22,6 +22,13 @@ update from v1.0.35.
   could not be read says so with Try again. Before, the devices list showed a
   bare banner, and a file's changes turned into a toast and a file with no
   hunks.
+- The phone's Queue has a line beside it: "Queue sends what you typed once
+  Claude waits at its prompt, not while it works." Before, it had only a
+  tooltip, which a touch screen does not show.
+- Pairing a device says the safety code is how you know the device is yours:
+  when it matches the one shown here, the device is yours.
+- New session's folded Options reads "your settings" when nothing is changed,
+  on the desktop and the phone. Before, it read "defaults".
 - The git views in a folder without git say "This folder is not a git
   repository" and offer Create a git repository, as Changes does.
 - Branches with nothing filtered say "No remote branches." and "No tags."
@@ -69,9 +76,14 @@ update from v1.0.35.
 - Asked to start a helper with no worktree of its own, the question says it
   works on the same files as its manager, by the manager's name. Before, it
   said "shares this folder".
-- Review with no checks says each check is a name and a command, and Create
-  checks.json makes the file with one check to fill in and opens it. Until
-  its command is filled in, Checks says what each check needs.
+- Review with no checks says each check is a name and a command in
+  .flockdeck/checks.json, and Create checks.json makes the file in the
+  project folder with one check to fill in and opens it. Under a helper's
+  review it says "A branch has its checks once it has the committed file.",
+  as each branch reads its checks from its own copy. Until its command is
+  filled in, Checks says what each check needs.
+- Team with no helpers says a manager is a session whose role can start
+  helpers.
 
 ## Accessibility
 
@@ -83,6 +95,8 @@ update from v1.0.35.
 - Keyboard shortcuts now lists Shift+F10 and the Menu key for the focused
   item's menu, the arrows along a tab strip, and Delete for closing a tab and
   removing a bookmark.
+- A screen reader reads a session's state once. Before, the tab's header read
+  it twice, as in "idle idle".
 
 ## Fixes
 

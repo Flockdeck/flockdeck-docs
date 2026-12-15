@@ -12,7 +12,8 @@ for a join code or an invite, enter it there, or set `FLOCKDECK_REMOTE_JOIN` or
    once, and the dialog counts down its 10 minutes, even if the relay
    restarts meanwhile. Once it has expired, New link makes another.
 2. Scan the code with the other device's camera, or open the link there, and
-   name the device. It shows a 40 digit safety code.
+   name the device. It shows a 40 digit safety code: when it matches the one
+   shown at the machine, the device is yours.
 3. At the computer, check the code. The Settings dialog moves on to it by
    itself once the device has opened the link; from a terminal, run
    `flockdeck remote verify`. Answer yes only if every digit matches. The
