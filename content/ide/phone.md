@@ -121,8 +121,9 @@ all..., and a worktree Flockdeck made that still holds work has Discard
 work.... When a helper finishes, Review on
 its notice opens Review for the helper's folder.
 
-A conflicted file in Review has Resolve conflict, which shows each block of the
-conflict with Keep for yours and theirs, and Keep both, then Apply, as
+A conflicted file in Review says both sides changed it, and has Resolve
+conflict, which shows each block of the conflict with Keep for each side,
+named by its branch or commit, and Keep both, then Apply, as
 described in [when git stops for
 conflicts](review.md#when-git-stops-for-conflicts). Back to Review returns.
 A merge from a session's branch screen that stops on conflicts opens the

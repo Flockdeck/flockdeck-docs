@@ -1,11 +1,37 @@
-# Release notes for v1.0.36
+# Release notes for v1.0.37
+
+A conflict names each side by its branch or commit, an unshelve that
+conflicts says where to resolve it, and the phone says when a file has a
+conflict. It is a normal update from v1.0.36.
+
+## Conflicts
+
+- The merge editor, the phone's blocks and the take-whole questions name each
+  side by its branch, or by the commit being picked or reverted, instead of
+  yours and theirs. The panes are titled with those names, and the buttons
+  read, for example, "Take main", "Keep both" and "Take readme". Before, a
+  merge showed "Yours, HEAD".
+- In a rebase the sides are "the new base" and "your commit *id*", with a
+  line saying which is which. Before, "Take yours" took the new base, which
+  git calls ours.
+- Merging unsaved text with the file on disk names the sides "your unsaved
+  text" and "the file on disk".
+- An unshelve that leaves conflicts says which files and to resolve them in
+  Changes, keeps the shelf to delete once you are done, and offers Resolve,
+  which opens the first. When git took none of the shelf, it says nothing was
+  changed. Before, one sentence covered both cases, as an error.
+- On the phone, a conflicted file in Review says both sides changed it, and
+  that Resolve conflict keeps a side for each block. Before, it said "No
+  differences to show."
+
+## v1.0.36
 
 A view that cannot read what it shows says why and offers Try again, and
 empty lists say what is missing and how to get back. The keyboard keeps its
 place when you close a tab, dismiss a notice or delete a row. It is a normal
 update from v1.0.35.
 
-## Views
+### Views
 
 - A view whose first read fails, such as the git log, branches, stashes,
   push, shelves, the compare tabs, history, Structure, roles, devices or
@@ -43,7 +69,7 @@ update from v1.0.35.
 - Every button that tried a connection or a read again says Try again.
   Before, connections said Retry.
 
-## Undo
+### Undo
 
 - Deleting a file offers Undo, which writes back the version local history
   kept. A deleted folder's notice opens its local history. The question no
@@ -66,7 +92,7 @@ update from v1.0.35.
 - Deleting a shelf says its changes are lost and it cannot be undone.
   Revoking a device says it can come back only by pairing again.
 
-## Team
+### Team
 
 - A finished helper's tab says "Finished. Its answer went back to
   *manager*.", and a helper with a worktree of its own offers Review its
@@ -85,7 +111,7 @@ update from v1.0.35.
 - Team with no helpers says a manager is a session whose role can start
   helpers.
 
-## Accessibility
+### Accessibility
 
 - Closing a tab with Delete leaves the focus on the tab shown next. Before,
   it went to the page, where Tab starts again from the top.
@@ -98,7 +124,7 @@ update from v1.0.35.
 - A screen reader reads a session's state once. Before, the tab's header read
   it twice, as in "idle idle".
 
-## Fixes
+### Fixes
 
 - Taking a hunk, saving an attachment, a git status poll, and reading a
   version kept in local history no longer read a whole file into memory,
@@ -142,7 +168,7 @@ update from v1.0.35.
   memory for each message by announcing a large message and not sending it.
   The memory for a message now grows with what arrives.
 
-## Performance
+### Performance
 
 - The desktop window's first load is 134.1 KB compressed instead of 141.5 KB.
   The language status, the session's branch tab and the review tab's title no

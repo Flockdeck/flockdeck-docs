@@ -133,7 +133,8 @@ disk version. The same notice shows on the phone.
   lines are both kept, and the result stays unsaved, with "Merged your
   unsaved text with the disk version. Check it, then save" and Undo. Where
   both changed the same lines differently, the tab shows the merge view git
-  conflicts use, with "Your unsaved text", "As you opened it" and "On disk";
+  conflicts use, with "your unsaved text", "As you opened it" and "the file on
+  disk";
   on the phone, its list of blocks. Done gives the file back to the editor
   once no conflict markers are left, and Cancel merge puts your unsaved text
   back. Until then, saving says "Finish the merge first: Done takes you back

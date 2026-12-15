@@ -256,31 +256,39 @@ A merge, rebase, cherry-pick or revert that conflicts opens the first
 conflicting file in a conflict tab, and Changes shows a card for what is
 under way.
 
-The conflict tab is a merge editor with three panes: yours, the result and
-theirs. The result is the file with git's conflict markers, and you can edit
-it. Yours and theirs are the result with each block still in conflict taken
-as that side, so outside those blocks all three read the same. As one pane
-scrolls, the others keep the same block beside it.
+The conflict tab is a merge editor with three panes: one side, the result and
+the other side. Each side is named for what it is: in a merge, the branch
+checked out and the branch being merged, such as main and readme; in a
+cherry-pick or revert, the commit being picked or reverted. A rebase replays
+your commits one at a time onto the new base, so its sides are "the new base"
+and "your commit *id*", and a line above the panes says which is which.
+
+The side panes are titled with those names, and the middle one is "Result,
+editable": the file with git's conflict markers, which you can edit. The side
+panes are the result with each block still in conflict taken as that side,
+so outside those blocks all three read the same. As one pane scrolls, the
+others keep the same block beside it.
 
 Each block in conflict is marked in all three panes, and the gutter beside
-its first line has buttons: » in yours takes your lines into the result, «
-in theirs takes their lines, and + in the result keeps both, yours first.
-Take yours, Keep both and Take theirs above the panes, or the Keep buttons
-in the columns below when they are shown, do the same for the block the caret is in.
+its first line has buttons: » in the left pane takes its side into the
+result, « in the right pane takes the other, and + in the result keeps both,
+the left side first. Take *main*, Keep both and Take *readme* above the
+panes, or the Keep buttons in the columns below when they are shown, do the
+same for the block the caret is in.
 Ctrl+F7 and Ctrl+Shift+F7 (Cmd+F7 and Cmd+Shift+F7 on a Mac), or Next and
 Previous above the panes, go to the next and previous block. F7 alone is
 the debugger's.
 
 When git wrote what both sides started from, the block the caret is in also
-shows above the panes in three columns: yours, "Before both changes" and
-theirs, each with Keep. Flockdeck asks git for it in every merge, rebase,
+shows above the panes in three columns: one side, "Before both changes" and
+the other, each with Keep. Flockdeck asks git for it in every merge, rebase,
 cherry-pick, revert and stash it runs.
 
 Apply saves the result and marks the file resolved. It cannot be pressed
-while a conflict marker is left. "Take yours whole..." and "Take theirs
-whole..." resolve the file with one side as it was before; the other side's
-changes to the file are dropped, including those git merged without a
-conflict. Once a file is resolved, the next conflicting file opens in its
+while a conflict marker is left. "Take *main* whole..." and "Take *readme*
+whole..." resolve the file with one side as it was before, after asking, for
+example, "Take a.txt whole from readme?"; the other side's changes to the
+file are dropped, including those git merged without a conflict. Once a file is resolved, the next conflicting file opens in its
 place. With none left Flockdeck says so, and for a merge the notice has
 Commit merge. The card in Changes has Commit merge too once no conflicting
 file is left: it commits the merge with git's message, or with the message
@@ -289,12 +297,14 @@ you typed in Changes.
 A file that has no text to merge shows buttons in place of the panes. That is
 a file one side deleted and the other changed, a file that is not text or is
 too large to show, or a submodule that both sides moved to different commits.
-Keep yours keeps your side, or your commit for a submodule, and Keep theirs
-keeps theirs. Each shows only where that side still has the file. For a file,
+A Keep button for each side, named for it, keeps that side, or its commit
+for a submodule. Each shows only where that side still has the file. For a file,
 Delete the file is there too.
 
-On the [phone](phone.md), Resolve conflict on a conflicted file in Review opens
-it, and so does a merge that stops on a conflict. In place of the merge editor,
+On the [phone](phone.md), a conflicted file in Review says "Both sides changed
+this file, so it has a conflict." Resolve conflict opens it, and so does a
+merge that stops on a conflict. On a Watch device, it says an Owner device
+can resolve it. In place of the merge editor,
 each block shows its sides one under another, each with Keep, and Keep both
 below them. Take whole and Apply work as on the computer, and so do the
 buttons for a file with no text to merge. To edit the result by hand, or to
@@ -384,9 +394,10 @@ The Shelf list, under the changed files, has the repository's shelves,
 newest first:
 
 - Unshelve applies the shelf. When it applies cleanly the shelf is deleted.
-  Otherwise git merges it three ways: a conflict is marked in the file, to
-  resolve as for a merge, and the shelf is kept. The message names the
-  files that did not apply cleanly.
+  Otherwise git merges it three ways and the shelf is kept. A file left in
+  conflict is named, with Resolve, which opens it to resolve as for a merge;
+  delete the shelf once you are done. When git could not apply the shelf to
+  the files as they are, the message says nothing was changed.
 - Diff shows the shelf's changes below it.
 - Delete deletes the shelf after a question. Its changes are lost, and this
   cannot be undone.
