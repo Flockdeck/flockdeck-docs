@@ -134,6 +134,7 @@ These keys work while the editor has the focus, and cannot be changed.
 | Next or previous conflict, in the merge editor | Ctrl+F7 or Ctrl+Shift+F7 | Cmd+F7 or Cmd+Shift+F7 |
 | Next or previous change, in a diff | Ctrl+F7 or Ctrl+Shift+F7 | Cmd+F7 or Cmd+Shift+F7 |
 | Next or previous changed file, in a diff | Alt+Down or Alt+Up | Option+Down or Option+Up |
+| Next or previous comment, in a branch's diff | Alt+Shift+Down or Alt+Shift+Up | Option+Shift+Down or Option+Shift+Up |
 | Next or previous line that can be picked, in one file's diff | Down or Up | Down or Up |
 | Pick a line, or every line from the last one picked, in one file's diff | Space or Shift+Space | Space or Shift+Space |
 

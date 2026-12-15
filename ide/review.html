@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.289c1af458.json" hidden>
+  <div class="search" role="search" data-index="/search.39aa4c5fc2.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.28</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.29</a></li>
       
     </ol>
   </div>
@@ -668,6 +668,12 @@ They show for reading only: they may change at any moment, so they cannot be
 marked viewed, commented on or undone. If the worktree's git settings would
 run a program to read its files, such as a filter's clean command, the group
 names the setting instead of showing the changes.</p>
+<h3 id="large-reviews">Large reviews</h3>
+<p>A review of more than 1,500 lines draws each file's name and Viewed box at
+once, and a file's lines as it comes near while you scroll. Every file's
+name stays in the page, so a screen reader lists them, and the keys between
+files and changes draw a file when they reach it. Ctrl+F draws the whole
+review first, so the browser's find reads all of it.</p>
 <h3 id="viewed-files">Viewed files</h3>
 <p>Tick Viewed on a file once you have read it. The file folds away, and the top
 of the diff counts &quot;3 of 8 files viewed&quot;. When the agent
@@ -734,12 +740,21 @@ counts the sent comments still open beside the drafts. When a worktree has as
 many comments as the host keeps, a new draft takes the place of the oldest
 resolved one.</p>
 <p>Comments are kept by the host, so the desktop and the phone show the same ones, and
-closing the window loses none. When lines change after you comment on them, the
-comment is listed above the diff as outdated, and the prompt says those lines
-have changed. Removing the worktree deletes its comments. Comments need an Owner
+closing the window loses none. When a commit only moves the lines you
+commented on, such as when an agent adds lines above them, the comment
+follows them and is sent with the lines where they are now. When the lines
+themselves change or go, the comment is listed above the diff as outdated,
+and the prompt says those lines have changed. A draft on a file that is no
+longer among the branch's changes is listed as outdated too.</p>
+<p>The comments bar has Previous comment and Next comment, and Alt+Shift+Down
+and Alt+Shift+Up (Option+Shift+Down and Option+Shift+Up on a Mac) do the same
+in the branch's diff. They go in the order the review lists the lines,
+outdated comments last, focus the comment, and say where it is, such as
+&quot;Comment 2 of 5, on src/a.ts:12.&quot;, or that there is no more that way. On the
+phone, the file the comment is in opens. Removing the worktree deletes its comments. Comments need an Owner
 device.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-28">Flockdeck v1.0.28</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-29">Flockdeck v1.0.29</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/editor.html"><span class="eyebrow">Previous</span> Editing</a>
       <a class="next" href="/ide/language-servers.html"><span class="eyebrow">Next</span> Language servers</a>
