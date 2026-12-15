@@ -145,6 +145,10 @@ Flockdeck. It is a normal update from v1.0.34.
 - A key typed in a terminal no longer makes the browser lay the page out
   again before the key is sent. In the test, 50 keys measured the terminal 3
   times instead of 52.
+- With no window open, as when Flockdeck starts at sign-in, the machine
+  running it wakes 6 times a minute instead of 119. Watching files, branches
+  and the relay waits until a window is open, and the language servers' clock
+  waits while none runs.
 
 ## v1.0.34
 
