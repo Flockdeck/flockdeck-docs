@@ -346,6 +346,13 @@ one folder, right-click it in the file tree and choose "Find in folder...",
 which starts the search with that folder as the file mask. The project's
 usual mask comes back the next time, unless you change the field.
 
+Search and Replace in files say where they look, such as "In orchard, all 3
+repositories. Files git ignores, binary files and links are not searched." In
+a worktree they name it and the session working there, and say it is not the
+project folder. A Regex pattern that is not valid says what is wrong with it
+as you typed it, such as "a ( has no ) to close it". Lookahead, lookbehind and
+backreferences are not supported.
+
 Choose Match case, Whole word or Regex beside the field. They stay as you
 left them, here and in Replace in files. Above the results, Search says how
 many matches it found, in how many files. The file mask chooses

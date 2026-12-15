@@ -1,4 +1,23 @@
-# Release notes for v1.0.34
+# Release notes for v1.0.35
+
+Find in files and Replace in files say where they search and what they leave
+out, and a search pattern with a mistake says what is wrong in words. It is a
+normal update from v1.0.34.
+
+## Search
+
+- Find in files and Replace in files say where they search, such as "In
+  orchard, all 3 repositories. Files git ignores, binary files and links are
+  not searched." In a worktree they name it and the session working there,
+  and say it is not the project folder.
+- A search pattern that is not valid says what is wrong with it as you typed
+  it, such as "the pattern is not valid: a ( has no ) to close it" or "* has
+  nothing before it to repeat; write \* to find the character itself".
+  Lookahead, lookbehind and backreferences are said to be unsupported.
+  Before, the message quoted Go's parser on a pattern you never typed, such
+  as "missing closing ): `(?i)(?:f()`".
+
+## v1.0.34
 
 A local model's download can be cancelled, and is checked against the disk
 and the GPU before it comes down. Ollama is started again when it stops
@@ -7,7 +26,7 @@ Settings search finds a setting by what it does. When git does not answer,
 the conflict forecast and the merge preview say so instead of "no conflicts".
 It is a normal update from v1.0.33.
 
-## Local models
+### Local models
 
 - A model's download has Cancel download on the provider's page in Settings
   and on the phone. Flockdeck then says "The download of *model* was
@@ -34,7 +53,7 @@ It is a normal update from v1.0.33.
 - In Team on the computer, a helper moved to a local model has the provider's
   badge, as it has in the session list and the phone's Team.
 
-## Flockdeck Remote
+### Flockdeck Remote
 
 - Something only the machine's own window may do, refused in a remote window,
   now says "Only a window on *machine* itself can do this". Before, "This can
@@ -49,7 +68,7 @@ It is a normal update from v1.0.33.
 - The Remote chip says on hover "Leave *machine* and choose another machine",
   which is what clicking it does.
 
-## Settings
+### Settings
 
 - General, Editor and Terminal each have "Restore this page's defaults", with
   Undo. It restores the settings the page shows from the computer and says
@@ -63,7 +82,7 @@ It is a normal update from v1.0.33.
   provider it adds "Flockdeck's Ollama server starts again with its new
   settings once none of its sessions are running."
 
-## Fixes
+### Fixes
 
 - When git does not answer, as on a loaded computer or with a lock held, the
   conflict forecast, the merge order and the merge preview no longer read it
@@ -82,7 +101,7 @@ It is a normal update from v1.0.33.
 - A file's local history no longer takes its committed versions for none when
   git did not give them.
 
-## Performance
+### Performance
 
 - With 10 sessions at work, the Sessions list redraws only the row of a
   session that changes: in the test, 4,524 renders became 1,124.
