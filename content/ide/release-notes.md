@@ -101,6 +101,14 @@ host. It is a normal update from v1.0.34.
   "Merging... 7 s", so a slow action can be told from a stuck one.
 - Team says "Loading the team..." until the sessions are read. Before, on a
   slow connection it said "No helpers yet" and then drew the team.
+- On Windows, when another program holds a file open for a moment, Flockdeck
+  waits up to a second and tries again before moving or deleting it in the
+  file tree, discarding a new file, dropping a shelf, removing a worktree's
+  folder, or staging with git. If it is still held, the message names the
+  likely cause: "The file or folder is in use: another program may have it
+  open, such as a virus scanner, the search indexer, an editor or a build.
+  Close it or wait a moment, then try again." Before, these failed at once,
+  and removing a worktree could leave its folder behind.
 - A fault in one piece of the host's background work no longer ends the host
   and every session with it. It is written to the host log, and the work
   starts again after a second, then twice as long each time up to a minute:
