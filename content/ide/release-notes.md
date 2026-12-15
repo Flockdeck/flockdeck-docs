@@ -1,12 +1,23 @@
 # Release notes for v1.0.31
 
-The commit message you are writing is kept for each checkout, the commit box
-warns when a session is still writing in the same checkout, the phone can
-undo the last commit, and a phone takes no output from terminals it is not
-showing. It is a normal update from v1.0.30.
+Commit takes only the staged parts of a partly staged file, and the phone can
+stage hunks and undo the last commit. The commit message you are writing is
+kept for each checkout, and the commit box says when a session is writing in
+the same checkout. A phone takes no output from terminals it is not showing
+and reads git's status only in Review. It is a normal update from v1.0.30.
 
 ## Commits
 
+- When a checked file is partly staged, Commit commits only its staged parts.
+  The button reads "Commit staged parts" (or "Amend with staged parts"), with
+  "Commit whole files" beside it. Before, a hunk or lines staged in the diff
+  went into the commit with the rest of the file, with nothing said. The
+  unstaged changes stay in the working tree, and anything else staged stays
+  staged and out of the commit. A commit git refuses, as by a failing
+  pre-commit hook, leaves what is staged as it was.
+- Against a host before this release, Commit takes the file whole, and a note
+  says so: "*file* is partly staged, and Commit takes it whole. To commit
+  only the staged parts, update Flockdeck on *machine*."
 - The commit message being written is kept on the device for each project,
   checkout and repository, so it is back after going to another worktree and
   back, or after the phone reloads the page. A committed or cleared message
@@ -25,8 +36,22 @@ showing. It is a normal update from v1.0.30.
   session.
 - These hints show on the computer and the phone.
 
+## Merges
+
+- A merge blocked by the project folder, by its uncommitted changes, a merge
+  under way there or an untracked file the merge would replace, offers "Show
+  changes in *branch*". It opens the project folder's Changes, where you can
+  commit, stash, or finish or abort the merge.
+- When Rebase onto *branch*... stops on conflicts, the worktree's Changes
+  opens with its first conflict, and Flockdeck says "The rebase of *worktree*
+  stopped on *n* conflicts. Resolve them in its Changes, then continue the
+  rebase there."
+
 ## Phone
 
+- Under an open file's diff in Review, "Stage hunks" lists its changes not
+  staged, each hunk with Stage, and those staged, each with Unstage. A partly
+  staged file then commits as on the computer.
 - Review has Undo last commit..., with the same confirmation as on the
   computer, saying whether the commit is already pushed. The branch goes back
   one commit with its changes staged and its message back in the box.
@@ -37,6 +62,18 @@ showing. It is a normal update from v1.0.30.
   KB instead of 3 MB.
 - A phone that changes network or wakes from sleep checks its connection
   once, not three times.
+
+## Performance
+
+- The phone reads git's status only in Review. With three sessions writing a
+  file every 2 s, a phone on its session list made 30 status reads a minute
+  and now makes none.
+- On the computer, while changes keep coming, git's status is read at most
+  every 2 s, and the last change is always read. With three agents each
+  writing a file every 2 s, the host ran git 99 times a minute instead of
+  270. Saving, focusing the window and opening a review read it at once.
+- The window's entry script is 33.2 KB instead of 35.1 KB, and the phone's
+  first load 49.5 KB instead of 50.7 KB.
 
 ## v1.0.30
 
