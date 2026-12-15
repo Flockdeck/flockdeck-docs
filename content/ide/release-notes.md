@@ -1,4 +1,21 @@
-# Release notes for v1.0.35
+# Release notes for v1.0.36
+
+The keyboard keeps its place when you close a tab, dismiss a notice or delete
+a row, and Keyboard shortcuts lists the menu key and what Delete does. It is
+a normal update from v1.0.35.
+
+## Accessibility
+
+- Closing a tab with Delete leaves the focus on the tab shown next. Before,
+  it went to the page, where Tab starts again from the top.
+- Dismissing a notice or a toast moves the focus to the nearest control left,
+  and deleting a bookmark, breakpoint or watch row with Delete moves it to
+  the nearest row left.
+- Keyboard shortcuts now lists Shift+F10 and the Menu key for the focused
+  item's menu, the arrows along a tab strip, and Delete for closing a tab and
+  removing a bookmark.
+
+## v1.0.35
 
 Scrolling down a long branch diff draws the files below again. Find in files
 groups its results by file and says where it searches, and a search pattern
@@ -6,7 +23,7 @@ with a mistake says what is wrong in words. The phone redraws far less while
 sessions work, and a fault in one piece of background work no longer ends
 Flockdeck. It is a normal update from v1.0.34.
 
-## Search
+### Search
 
 - Find in files and Replace in files say where they search, such as "In
   orchard, all 3 repositories. Files git ignores, binary files and links are
@@ -25,7 +42,7 @@ Flockdeck. It is a normal update from v1.0.34.
   Before, the message quoted Go's parser on a pattern you never typed, such
   as "missing closing ): `(?i)(?:f()`".
 
-## Git
+### Git
 
 - Checking out a branch with uncommitted changes asks first: "Check out
   *branch* with your uncommitted changes?", with Bring them, Stash and check
@@ -62,7 +79,7 @@ Flockdeck. It is a normal update from v1.0.34.
   as it was before the restore. If the file was written since, as by a
   session, Undo is refused and says so.
 
-## Terminal
+### Terminal
 
 - A large paste into a terminal goes in pieces, one at a time, waiting while
   the program reads slowly, so it is no longer lost and arrives whole.
@@ -74,7 +91,7 @@ Flockdeck. It is a normal update from v1.0.34.
   looked, such as "No matches in the last 10,000 lines". On the computer and
   the phone.
 
-## Review
+### Review
 
 - Scrolling down a long branch diff draws the files below. Before, files that
   were waiting when the diff opened could stay blank.
@@ -85,7 +102,7 @@ Flockdeck. It is a normal update from v1.0.34.
   lines.", with Show its lines. The change keys, a comment's link and Show
   draw it.
 
-## Accessibility
+### Accessibility
 
 - In a window under 900 pixels wide, such as 1280 wide at 200% zoom, the
   toolbar cuts names to 14 characters and the search field gives way, so New
@@ -95,7 +112,7 @@ Flockdeck. It is a normal update from v1.0.34.
   underline, and a chosen control's focus ring takes the page's text colour.
   Before, each was shown by a fill the theme takes away.
 
-## Fixes
+### Fixes
 
 - On a slow connection, a second click or key before a button showed it was
   busy could run its action again: two sessions started, a confirmed merge
@@ -140,7 +157,7 @@ Flockdeck. It is a normal update from v1.0.34.
   starting, as on a busy computer, now ends with its exit code. Before, it
   ended with "the debugger has ended" and no exit code.
 
-## Performance
+### Performance
 
 - The phone redraws only what changes while sessions work. With 10 sessions
   working, a session's screen drew 900 times instead of 9,000 in the test,
