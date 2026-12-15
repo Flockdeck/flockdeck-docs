@@ -3,7 +3,8 @@
 Scrolling down a long branch diff draws the files below again. Find in files
 groups its results by file and says where it searches, and a search pattern
 with a mistake says what is wrong in words. The phone redraws far less while
-sessions work. It is a normal update from v1.0.34.
+sessions work, and a fault in one piece of background work no longer ends the
+host. It is a normal update from v1.0.34.
 
 ## Search
 
@@ -34,6 +35,24 @@ sessions work. It is a normal update from v1.0.34.
 - A file of more than 1,000 lines is folded, saying "A large file: 4,000
   lines.", with Show its lines. The change keys, a comment's link and Show
   draw it.
+
+## Fixes
+
+- A fault in one piece of the host's background work no longer ends the host
+  and every session with it. It is written to the host log, and the work
+  starts again after a second, then twice as long each time up to a minute:
+  the file watcher, the history sweep, the branch and worktree watcher, the
+  stuck-session watch, the daily update check, the relay watch and the
+  language servers. After five tries it stays stopped, and Check this
+  computer names it under the new Background work check.
+- A session whose screen Flockdeck can no longer follow says "Flockdeck
+  stopped following this session's screen; restart the session to follow it
+  again."
+- A branch name check that git did not answer no longer reads as "not a
+  branch name".
+- A JavaScript debug session whose program ends while the debugger is still
+  starting, as on a busy computer, now ends with its exit code. Before, it
+  ended with "the debugger has ended" and no exit code.
 
 ## Performance
 

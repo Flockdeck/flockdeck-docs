@@ -27,6 +27,10 @@ do. It exits 1 when a check fails. It looks at:
   warn, and more than five minutes a fail.
 - Updates: the version, whether a later release is out, and whether one is
   downloaded and waiting to be installed.
+- Background work: any of the host's background work, such as the file
+  watcher or the update check, that failed five times running and was left
+  stopped. Each failure is in the host log, and each piece starts again on
+  its own until then.
 - Each project: whether its folder is there, whether it is a git repository or
   a folder of repositories, whether an API key is saved for it, and the
   language server for each language it holds.
@@ -80,6 +84,7 @@ it.
 | "The disk is full; free some space, then try again." | git could not write. Free some space on the disk that holds the repository, then try again. git's own words are under the message. |
 | "git was not allowed to use *path*. Check its permissions, then try again." | The system refused git a file or the `.git` folder. Give the account that runs Flockdeck access to it, then try again. git's own words are under the message. |
 | "Couldn't refresh the worktrees, so these are as last read" | git did not answer, as on a loaded computer or with a lock held. Worktrees shows the forecast it last read, and reads again on the next change. A worktree whose status cannot be read says "its state cannot be read". |
+| "Flockdeck stopped following this session's screen; restart the session to follow it again." | The part of the host that follows the session's screen failed, so the session's waiting and finished states no longer change. Restart the session. The failure is in the host log. |
 | "git was not found" | Install git and make sure it is on the PATH of whatever starts the host, then restart Flockdeck. |
 | "Something went wrong on *machine*. Try again. If it happens again, the host log, under Settings, Help and logs, has error *id*" | Try again. If it happens again, open the host log in Settings > Help and logs and find the lines with that id: they say what failed. |
 | "*name* was not found. Install it and make sure it is on PATH, then restart Flockdeck." | A program Flockdeck runs, such as a language server or a debugger, is not on the PATH of whatever starts the host. Install it or add its folder to that PATH, then restart Flockdeck. |
