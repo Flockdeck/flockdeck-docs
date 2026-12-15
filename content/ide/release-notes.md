@@ -37,6 +37,20 @@ for Windows says so. It is a normal update from v1.0.25.
   approval. It works in the project folder." and turns New worktree off, as
   Start a team does on the computer.
 
+## Phone accessibility
+
+- A notice that a session needs you is read by VoiceOver and TalkBack when it
+  appears. Before, a screen reader could miss it.
+- Under a high-contrast setting, the chosen project filter, tab, Ctrl key and
+  selected rows show in the system's highlight colour, and the waiting,
+  finished and failed dots keep their colours, ringed in the system's text
+  colour. Before, they all looked alike.
+- Lines grow with a larger text setting, so they no longer run into each
+  other, and on a phone held sideways the title has room beside the status
+  words.
+- In the team, a screen reader hears "started by *name*" for each helper, at
+  every level. Before, the first two levels sounded like one flat list.
+
 ## Desktop app
 
 - The window opens where it was last, maximised or not, in the same run or

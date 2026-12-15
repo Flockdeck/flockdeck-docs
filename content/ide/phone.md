@@ -313,3 +313,13 @@ that comes sooner is sent when the minute is up, and a "waiting" one only if a
 session still waits by then. No notification of any kind is sent about a
 session that is open and in view in an Owner window or on the computer
 itself, since you are watching it there.
+
+## Accessibility
+
+VoiceOver and TalkBack read a notice that a session needs you as it appears.
+In the team, each helper is read with "started by *name*", at every level.
+Lines grow with the phone's text size, and on a phone held sideways the
+title keeps room beside the status words. Under a high-contrast setting, the
+chosen project filter, tab, Ctrl key and selected rows show in the system's
+highlight colour, and the waiting, finished and failed dots keep their
+colours, ringed in the system's text colour.
