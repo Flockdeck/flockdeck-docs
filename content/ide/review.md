@@ -261,7 +261,9 @@ the other side. Each side is named for what it is: in a merge, the branch
 checked out and the branch being merged, such as main and readme; in a
 cherry-pick or revert, the commit being picked or reverted. A rebase replays
 your commits one at a time onto the new base, so its sides are "the new base"
-and "your commit *id*", and a line above the panes says which is which.
+and "your commit *id*", and a line above the panes says which is which. A
+shelf or stash put back with conflicts has "your files" and "the shelf" or
+"the stash", with buttons such as Take the shelf.
 
 The side panes are titled with those names, and the middle one is "Result,
 editable": the file with git's conflict markers, which you can edit. The side
@@ -304,11 +306,11 @@ Delete the file is there too.
 On the [phone](phone.md), a conflicted file in Review says "Both sides changed
 this file, so it has a conflict." Resolve conflict opens it, and so does a
 merge that stops on a conflict. On a Watch device, it says an Owner device
-can resolve it. In place of the merge editor,
+can resolve it, or you can at the machine. In place of the merge editor,
 each block shows its sides one under another, each with Keep, and Keep both
-below them. Take whole and Apply work as on the computer, and so do the
+below them. Take whole and Apply work as on the desktop, and so do the
 buttons for a file with no text to merge. To edit the result by hand, or to
-resolve a block whose sides git wrote unclearly, use a computer.
+resolve a block whose sides git wrote unclearly, open it on a larger screen.
 
 For a rebase, or a cherry-pick or revert, the card says which commit git
 stopped at, with its subject. For a rebase it gives the step, such as
@@ -672,12 +674,16 @@ on *n* conflicts. Resolve them in its Changes, then continue the rebase
 there."
 
 If a merge from the card stops on conflicts, the first conflicting file opens
-in the conflict editor, and the card lists every conflicting file with Open
-beside it (see [When git stops for
-conflicts](#when-git-stops-for-conflicts)). The card also has "Ask *session*
-to resolve them", which names the conflicting files to the branch's session,
-and Abort merge..., which asks "Abort the merge?" and puts the project
-folder back as it was before the merge; resolutions made so far are lost.
+in the conflict editor, and the card lists each file still in conflict with
+Open beside it (see [When git stops for
+conflicts](#when-git-stops-for-conflicts)), dropping each as it is resolved.
+With none left, it says "No conflicts are left: commit the merge to finish
+it." and has Commit merge, then "The merge is committed." If the merge ends
+elsewhere, it says the merge is no longer under way. Abort merge... asks
+"Abort the merge?" and puts the project folder back as it was before the
+merge; resolutions made so far are lost. After that, "Ask *session* to
+resolve them" names the files the merge stopped on to the branch's session,
+which resolves them in its own worktree.
 
 To remove the worktree once it is merged, tick "Remove the worktree and its
 branch after merging" in the confirmation, or press Remove worktree... on the

@@ -16,13 +16,26 @@ conflict. It is a normal update from v1.0.36.
   git calls ours.
 - Merging unsaved text with the file on disk names the sides "your unsaved
   text" and "the file on disk".
+- A shelf or stash put back with conflicts names the sides "your files" and
+  "the shelf" or "the stash", with buttons such as Take the shelf. Before,
+  they were the branch and git's "theirs".
+- After a merge from a branch's card stops on conflicts, the card drops each
+  file as it is resolved. With none left it says "No conflicts are left:
+  commit the merge to finish it." and has Commit merge. Before, it kept every
+  file it stopped on and had no way to finish.
+- "Ask *helper* to resolve them" shows on that card once the merge is
+  aborted, as the helper's worktree cannot resolve a merge stopped in the
+  project folder.
+- On the phone, Sessions is headed by a merge or rebase stopped on conflicts,
+  such as "Merge in progress on main", with how many files are in conflict,
+  and a tap goes to Review.
 - An unshelve that leaves conflicts says which files and to resolve them in
   Changes, keeps the shelf to delete once you are done, and offers Resolve,
   which opens the first. When git took none of the shelf, it says nothing was
   changed. Before, one sentence covered both cases, as an error.
 - On the phone, a conflicted file in Review says both sides changed it, and
-  that Resolve conflict keeps a side for each block. Before, it said "No
-  differences to show."
+  that Resolve conflict keeps a side for each block; to edit by hand, open it
+  on a larger screen. Before, it said "No differences to show."
 
 ## Fixes
 

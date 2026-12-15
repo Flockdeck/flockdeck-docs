@@ -21,7 +21,10 @@ network" when the phone reaches the computer over your local network, and
 "offline" while the connection is down. A first connection that takes more
 than 10 seconds says to check that Flockdeck is running on the computer and
 that it is online, with "Try again" to try straight away. Sessions lists what needs you and opens
-each session's terminal, with pinned sessions first in each group. With five
+each session's terminal, with pinned sessions first in each group. A merge or
+rebase stopped on conflicts heads the list, such as "Merge in progress on
+main" with "1 file in conflict: resolve or abort in Review.", or "No
+conflicts are left: finish it in Review."; tap it to go to Review. With five
 or more sessions, Find a session narrows the list by name, folder, state and
 project. A session whose worktree git predicts will conflict with another's, or
 with the project folder's branch, says so under its name. Branch, beside a
@@ -113,9 +116,9 @@ Under an open diff, Previous change, Next change, Previous file and Next file
 move through the branch's changes and say where they landed, as the
 computer's keys do. In a folder of repositories, where Review groups the
 changes by repository, they go through each repository's own files.
-The merge card has the computer's Merge, with Fast-forward when the project's
+The merge card has the desktop's Merge, with Fast-forward when the project's
 branch has not moved, Ask for changes for the session in the worktree, and
-Remove worktree once the branch is merged. As on the computer, a branch that
+Remove worktree once the branch is merged. As on the desktop, a branch that
 would conflict has "Ask *session* to resolve them", a worktree set has Merge
 all..., and a worktree Flockdeck made that still holds work has Discard
 work.... When a helper finishes, Review on
@@ -128,8 +131,8 @@ described in [when git stops for
 conflicts](review.md#when-git-stops-for-conflicts). Back to Review returns.
 A merge from a session's branch screen that stops on conflicts opens the
 first conflicting file over the branch, with Back to the branch. The
-branch's card still lists the files, with "Ask *session* to resolve them"
-and Abort merge..., as on the computer.
+branch's card lists the files still in conflict, with Abort merge..., and
+Commit merge once none are left, as on the desktop.
 While a merge, cherry-pick, revert or rebase is under way, Review shows it
 as Changes does on the computer: where it stopped, Abort, and for a rebase,
 cherry-pick or revert, Continue and Skip commit. A merge whose conflicts you resolved to your side lists no file and
