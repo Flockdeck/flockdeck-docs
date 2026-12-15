@@ -15,6 +15,13 @@ a normal update from v1.0.35.
   item's menu, the arrows along a tab strip, and Delete for closing a tab and
   removing a bookmark.
 
+## Performance
+
+- The desktop window's first load is 134.1 KB compressed instead of 141.5 KB.
+  The language status, the session's branch tab and the review tab's title no
+  longer bring in the results views and the review's model before they are
+  needed.
+
 ## v1.0.35
 
 Scrolling down a long branch diff draws the files below again. Find in files
