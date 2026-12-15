@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.23 | Flockdeck docs</title>
-<meta name="description" content="Search finds the settings a new user asks for in their own words, a Claude Code too old to run has an Update Claude Code button, and a phone just verified is offered Owner in the same step. The phone answers several questions and multi-select questions, with its cards at the bottom of the screen. A window left open offers a reload after an update, and finished helpers no longer keep their worktrees after a merge. It is a normal update from v1.0.22.">
+<title>Release notes for v1.0.24 | Flockdeck docs</title>
+<meta name="description" content="A settings file the host could not read is set aside with a notice that says what was reset and where the old file is. Searching file contents and opening files by name are much faster in large repositories, and Search reaches every file. Debug, Problems and Tests can copy what they show, run configurations can be saved as new ones, the TODO view has a filter, and failed pushes and pulls say why. The phone keeps what you type on a card through a reload. It is a normal update from v1.0.23.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.23 | Flockdeck docs">
-<meta property="og:description" content="Search finds the settings a new user asks for in their own words, a Claude Code too old to run has an Update Claude Code button, and a phone just verified is offered Owner in the same step. The phone answers several questions and multi-select questions, with its cards at the bottom of the screen. A window left open offers a reload after an update, and finished helpers no longer keep their worktrees after a merge. It is a normal update from v1.0.22.">
+<meta property="og:title" content="Release notes for v1.0.24 | Flockdeck docs">
+<meta property="og:description" content="A settings file the host could not read is set aside with a notice that says what was reset and where the old file is. Searching file contents and opening files by name are much faster in large repositories, and Search reaches every file. Debug, Problems and Tests can copy what they show, run configurations can be saved as new ones, the TODO view has a filter, and failed pushes and pulls say why. The phone keeps what you type on a card through a reload. It is a normal update from v1.0.23.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.ef81dd1b40.json" hidden>
+  <div class="search" role="search" data-index="/search.250f2d6470.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.23</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.24</a></li>
       
     </ol>
   </div>
@@ -91,24 +91,25 @@
 
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
-<h1 id="release-notes-for-v1023">Release notes for v1.0.23</h1>
-<p class="doc-lede">Search finds the settings a new user asks for in their own words, a Claude
-Code too old to run has an Update Claude Code button, and a phone just
-verified is offered Owner in the same step. The <a href="phone.html">phone</a> answers
-several questions and multi-select questions, with its cards at the bottom
-of the screen. A window left open offers a reload after an update, and
-finished helpers no longer keep their worktrees after a merge. It is a normal
-update from v1.0.22.</p>
+<h1 id="release-notes-for-v1024">Release notes for v1.0.24</h1>
+<p class="doc-lede">A settings file the host could not read is set aside with a notice that says
+what was reset and where the old file is. Searching file contents and opening
+files by name are much faster in large repositories, and Search reaches every
+file. Debug, Problems and Tests can copy what they show, run configurations
+can be saved as new ones, the TODO view has a filter, and failed pushes and
+pulls say why. The phone keeps what you type on a card through a reload. It
+is a normal update from v1.0.23.</p>
 
     <nav class="page-toc" aria-label="On this page">
       <p class="eyebrow">On this page</p>
       <ol>
-        <li><a href="#getting-started">Getting started</a></li>
+        <li><a href="#damaged-settings-files">Damaged settings files</a></li>
+        <li><a href="#search">Search</a></li>
+        <li><a href="#debug-problems-and-tests">Debug, Problems and Tests</a></li>
+        <li><a href="#run-configurations-and-todo">Run configurations and TODO</a></li>
+        <li><a href="#git">Git</a></li>
         <li><a href="#phone">Phone</a></li>
-        <li><a href="#after-an-update">After an update</a></li>
-        <li><a href="#worktrees-and-helpers">Worktrees and helpers</a></li>
-        <li><a href="#performance">Performance</a></li>
-        <li><a href="#fixes">Fixes</a></li>
+        <li><a href="#v1023">v1.0.23</a></li>
         <li><a href="#v1022">v1.0.22</a></li>
         <li><a href="#v1021">v1.0.21</a></li>
         <li><a href="#v1020">v1.0.20</a></li>
@@ -124,7 +125,85 @@ update from v1.0.22.</p>
       </ol>
     </nav>
 
-<h2 id="getting-started">Getting started</h2>
+<h2 id="damaged-settings-files">Damaged settings files</h2>
+<ul>
+<li>When the host cannot read one of its files, such as the session list or the
+run configurations, it moves the file aside and starts without it, as
+before. Now an Owner window, on the computer or a phone, shows a notice for
+each one: what was lost, such as &quot;Your session list was damaged and has
+been reset.&quot;, and &quot;The old file is kept at <em>path</em>.&quot; On the computer it has
+Open folder; everywhere it has Dismiss. The notice stays until it is
+dismissed, also through a restart.</li>
+<li><code>flockdeck doctor</code> warns about each file moved aside: &quot;Flockdeck started
+without it. Open it if you need what it held, then delete it.&quot;</li>
+<li>The record of which session made each commit, and the desktop app's
+notification settings, are now kept aside when damaged too, instead of
+being written over.</li>
+</ul>
+<h2 id="search">Search</h2>
+<ul>
+<li><a href="editor.html#find-in-files">Find in files</a> asks git which tracked files hold the text, then reads only
+those. In a repository of 100,000 files, a search for text in no file took
+20 s instead of 46 to 72 s, the first hit of a rare text came after 0.2 s
+instead of 5.9 s, and a pattern took 20 s instead of 46 s. The hits are the
+same as before.</li>
+<li>Search (Ctrl+P) finds files on the host as you type, those git tracks
+first, and reaches every file. In a repository of 105,000 files it used to
+stop at 28,872 names after 5 s. Now the first names come after 0.2 s and
+each query after the first takes 60 to 140 ms.</li>
+</ul>
+<h2 id="debug-problems-and-tests">Debug, Problems and Tests</h2>
+<ul>
+<li>A frame in the Debug view has Copy frame and Copy stack in its menu, each
+with the function and its file and line.</li>
+<li>A problem has Go to the problem and Copy problem in its menu. Copy problem
+copies its file, line, column, source and whole message, as a compiler
+prints them. A message of several lines shows whole when you point at the
+row.</li>
+<li>A test in the Tests view has Run again, Go to the test and Copy name in its
+menu.</li>
+<li>Each menu opens by right-click or the menu key.</li>
+</ul>
+<h2 id="run-configurations-and-todo">Run configurations and TODO</h2>
+<ul>
+<li>Editing a run configuration offers Save as new, which saves the dialog as a
+new configuration named &quot;<em>name</em> copy&quot;, unless you renamed it, and leaves
+the original as it was.</li>
+<li>The TODO view has &quot;Filter TODO items&quot;, which keeps the items whose text or
+file has every word typed. &quot;No TODO items match the filter.&quot; comes with
+Clear filter.</li>
+</ul>
+<h2 id="git">Git</h2>
+<ul>
+<li>A failed push or pull says why, with the next step: the remote has commits
+you do not have, git could not sign in, the remote was not found, or it
+could not be reached. Only a push refused for being behind offers Pull,
+then push.</li>
+<li>When git refuses to check out a branch over your uncommitted changes,
+Flockdeck asks &quot;Stash your changes and check out <em>branch</em>?&quot;. Stash and
+check out stashes them as &quot;Before checking out <em>branch</em>&quot; and checks the
+branch out. The stash waits in Stashes, to apply on either branch.</li>
+<li>Ctrl+Enter (Cmd+Enter) anywhere in the list of changed files moves to the
+commit message. A second press commits.</li>
+</ul>
+<h2 id="phone">Phone</h2>
+<ul>
+<li>A card's own answer, its reason for denying, and the own words for each of
+several questions are kept on the phone until the request is answered, so a
+reload after a long sleep or an update no longer loses them.</li>
+<li>When the computer does not answer, the page says &quot;Check that it is on,
+awake and online. Still trying.&quot; Before, it read as if you had to press
+Retry.</li>
+</ul>
+<h2 id="v1023">v1.0.23</h2>
+<p>Search finds the settings a new user asks for in their own words, a Claude
+Code too old to run has an Update Claude Code button, and a phone just
+verified is offered Owner in the same step. The <a href="phone.html">phone</a> answers
+several questions and multi-select questions, with its cards at the bottom
+of the screen. A window left open offers a reload after an update, and
+finished helpers no longer keep their worktrees after a merge. It is a normal
+update from v1.0.22.</p>
+<h3 id="getting-started">Getting started</h3>
 <ul>
 <li><a href="keys.html">Search</a> finds Claude's sign-in by &quot;sign in&quot;, &quot;log in&quot; or &quot;login&quot;,
 which before led to starting Flockdeck at sign-in. &quot;default model&quot; and
@@ -138,7 +217,7 @@ does. On the phone it still names the command to run on the computer.</li>
 with what that allows. Cancel leaves it Watch. Before, it stopped at Watch
 and Make Owner in Settings &gt; Devices asked for the codes again.</li>
 </ul>
-<h2 id="phone">Phone</h2>
+<h3 id="phone-1">Phone</h3>
 <ul>
 <li>A question card with several questions, or one that takes several
 choices, is answered on the phone as one form: each question with its
@@ -156,14 +235,14 @@ the card's Open buttons there did nothing.</li>
 <li>The phone's first load is 53.6 KB compressed instead of 60.0 KB, as its
 dialogs and notices load when the first one is needed.</li>
 </ul>
-<h2 id="after-an-update">After an update</h2>
+<h3 id="after-an-update">After an update</h3>
 <ul>
 <li>A window that comes back into view after Flockdeck was updated says
 &quot;Flockdeck was updated since this page opened. Reload to use the new
 version.&quot; with a Reload button. It never reloads by itself and offers once
 a page.</li>
 </ul>
-<h2 id="worktrees-and-helpers">Worktrees and helpers</h2>
+<h3 id="worktrees-and-helpers">Worktrees and helpers</h3>
 <ul>
 <li>When every session in a worktree has finished its turn, the merge's option
 to remove the worktree names them: &quot;End <em>helper</em>, then remove the worktree
@@ -182,7 +261,7 @@ Abort merge... on its card, beside the list of files, on the computer and
 the phone. Abort merge puts the project folder back as it was before the
 merge.</li>
 </ul>
-<h2 id="performance">Performance</h2>
+<h3 id="performance">Performance</h3>
 <ul>
 <li><a href="editor.html#find-in-files">Find in files</a> opens each folder once instead of
 once for every file below it. In a project of 100,000 files, reading every
@@ -190,7 +269,7 @@ file took 1 min 19 s instead of 2 min 7 s, and a search with no match
 1 min 11 s instead of 1 min 34 s. Each file is read into one buffer, so a
 search allocates about 205 MB as it goes instead of 820 MB.</li>
 </ul>
-<h2 id="fixes">Fixes</h2>
+<h3 id="fixes">Fixes</h3>
 <ul>
 <li>Changes with more than 10,000 changed files says &quot;Too many changed files
 to list: commit or ignore some to see them here&quot;. Before, from about
@@ -212,7 +291,7 @@ normal update from v1.0.21.</p>
 <li>Flockdeck is built with Go 1.27.5, which fixes known problems in the HTTP,
 TLS, certificate, JSON and HTML template code it uses.</li>
 </ul>
-<h3 id="phone-1">Phone</h3>
+<h3 id="phone-2">Phone</h3>
 <ul>
 <li>More has a section under the project's name with the project's provider
 and model for new sessions, and a row for each role that opens the role's
@@ -318,7 +397,7 @@ view is on screen.</li>
 <li>A button with a key shows the key when you hover over it, as the tool
 stripe's buttons do.</li>
 </ul>
-<h3 id="phone-2">Phone</h3>
+<h3 id="phone-3">Phone</h3>
 <ul>
 <li>More has an All settings row, which says what the desktop layout's
 Settings has and opens it there.</li>
@@ -453,7 +532,7 @@ page in your browser to enter your email address.</li>
 device</a>. Devices shows a banner with a Remote and account
 button while remote access is off.</li>
 </ul>
-<h3 id="phone-3">Phone</h3>
+<h3 id="phone-4">Phone</h3>
 <ul>
 <li>Tapping a push about a permission request opens the session on its Allow
 and Deny card, even on a slow connection.</li>
@@ -572,7 +651,7 @@ Anthropic.</li>
 <li>Push has a new kind, Out of Claude usage, on by default. Desktop notices say
 so too, and a helper that runs out reports to the session that started it.</li>
 </ul>
-<h3 id="phone-4">Phone</h3>
+<h3 id="phone-5">Phone</h3>
 <ul>
 <li>The phone can pick a provider and model on Start, shows provider names on
 sessions, and on an owner device lists, adds, edits, tests and downloads
@@ -687,7 +766,7 @@ reads &quot;starting again&quot;.</li>
 <li>A session in a folder reached through a symbolic link resumes its
 conversation, and Earlier, Read and search find that folder's conversations.</li>
 </ul>
-<h3 id="phone-5">Phone</h3>
+<h3 id="phone-6">Phone</h3>
 <ul>
 <li>Read in Start's Earlier opens a conversation over the list, a page at a
 time, with Resume, Fork and Export, as on the desktop.</li>
@@ -796,7 +875,7 @@ conversation to resume.</li>
 <li>On the first screen, Connect to another machine says it opens
 app.flockdeck.ai in your browser.</li>
 </ul>
-<h3 id="phone-6">Phone</h3>
+<h3 id="phone-7">Phone</h3>
 <ul>
 <li>The sessions list offers to notify the phone when a session needs you,
 under &quot;Know when Claude needs you&quot;, with Turn on notifications and Not now.
@@ -1269,7 +1348,7 @@ one value are gone. Switches whose effect is not obvious say what they do.</li>
 relay moves to the end of that page.</li>
 <li>Search finds the words each page shows.</li>
 </ul>
-<h3 id="phone-7">Phone</h3>
+<h3 id="phone-8">Phone</h3>
 <ul>
 <li>With one session's cards answered, Next opens the session that has waited
 longest for an answer.</li>
@@ -1660,7 +1739,7 @@ the roles load.</li>
 <p>The full list is in
 <a href="https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md">the changes file</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-23">Flockdeck v1.0.23</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-24">Flockdeck v1.0.24</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/troubleshooting.html"><span class="eyebrow">Previous</span> Troubleshooting</a>
       
