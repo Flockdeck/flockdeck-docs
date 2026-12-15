@@ -63,16 +63,17 @@ That needs `go` and `gh`, and clones flockdeck itself.
 
 Three guards check the docs against the code. The comparison is
 `tools/docdrift`, a small Go program with its own tests, which the "Drift tool
-tests" job runs on every pull request.
+tests" workflow (`docdrift-tests.yml`) runs on pull requests that change it.
 
 | Guard | When | What it catches |
 | --- | --- | --- |
 | Generated files match (`docs-guards.yml`) | every pull request | A hand edit of `ide/*.html` or `self-hosting/*.html`, or `content/` changed without regenerating. It compares against the stamped flockdeck, not the newest release, so a flockdeck release cannot turn an unrelated pull request red. |
-| Relay flags are documented (`docs-guards.yml`) | every pull request | The relay's `serve -h`, from the snapshot in `tools/docdrift/snapshot`, against `content/self-hosting/configuration.md`. Every flag is documented or listed in `tools/docdrift/allow-relay-flags.txt` with a reason, every documented flag exists, and stated defaults and env vars agree. It fails only on findings the pull request adds, and needs no credential. |
+| Relay flags are documented (`relay-flags.yml`) | pull requests that change `configuration.md` or `tools/docdrift` | The relay's `serve -h`, from the snapshot in `tools/docdrift/snapshot`, against `content/self-hosting/configuration.md`. Every flag is documented or listed in `tools/docdrift/allow-relay-flags.txt` with a reason, every documented flag exists, and stated defaults and env vars agree. It fails only on findings the pull request adds, and needs no credential. |
 | Docs drift (`docs-drift.yml`) | daily, and on demand | The site behind the latest flockdeck release, or the snapshot or configuration page behind the latest relay. It keeps one tracking issue per check and closes it when the docs catch up. |
 
-None of these is a required check. To make one required, add its job name to
-branch protection, and leave `Check the site` as it is.
+Branch protection requires `Check the site` and `Generated files match`, so
+both run on every pull request. To make another guard required, add its job
+name to branch protection and make its workflow run on every pull request.
 
 ### The relay snapshot
 

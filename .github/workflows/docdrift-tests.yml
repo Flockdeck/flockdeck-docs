@@ -1,0 +1,36 @@
+# The drift tool's own tests (tools/docdrift), on pull requests that change it.
+# Split from docs-guards.yml so a pull request that only changes the docs does
+# not run them.
+name: Drift tool tests
+
+on:
+  pull_request:
+    paths:
+      - 'tools/docdrift/**'
+      - '.github/workflows/docdrift-tests.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  tool-tests:
+    name: Drift tool tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: tools/docdrift/go.mod
+      - name: gofmt
+        run: test -z "$(gofmt -l tools/docdrift)" || { gofmt -l tools/docdrift; exit 1; }
+      - name: go vet and test
+        working-directory: tools/docdrift
+        run: |
+          go vet ./...
+          go test ./...
+      - name: Scripts parse
+        run: for f in tools/docdrift/*.sh; do bash -n "$f"; done

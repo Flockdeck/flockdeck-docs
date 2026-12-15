@@ -7,14 +7,15 @@ tags: [ci, docker, nginx]
 timestamp: 2026-12-10T00:00:00Z
 code_paths: [.github/workflows/ci.yml, nginx.conf, Dockerfile]
 ---
-Triggers: push to main, tags `v*`, and pull requests. Concurrency group per workflow and ref, cancel in progress. Permissions: `contents: read`, `packages: write`. No configured secret; the push uses `GITHUB_TOKEN`.
+Triggers: push to main, tags `v*`, and pull requests. Concurrency group per workflow and ref, cancel in progress. Permissions: `contents: read`, `packages: write`, `checks: read`. No configured secret; the push uses `GITHUB_TOKEN`.
 
-## Job `check` ("Check the site")
+## Job `check` ("Check the site"; not on tags)
 - Presence: `index.html` and `docs.css` exist, `index.html` has a `<title>` and the word Flockdeck, `ide/install.html` and `self-hosting/overview.html` exist.
 - Local links resolve: every `href` and `src` in every `*.html` must resolve to a repo file. External (`http:`, `https:`, `//`), `mailto:`, `data:` and fragment-only refs are skipped; `/x` is repo-root relative, other refs are relative to the page's directory; a trailing `/` means `index.html`.
 - HTML parses: `xmllint --html --noout` on every page.
 
-## Job `image` (needs `check`)
+## Job `image` (pull requests, beside `check`, and tags; main builds no image)
+1. On a tag, wait up to 15 minutes for the commit's "Check the site" from its push to main, and fail unless it passed.
 1. Buildx; log in to GHCR unless PR.
 2. Metadata, see [image tags](/build/image-tags.md).
 3. Build into the runner's Docker (`load: true`, `push: false`) with GHA cache.
