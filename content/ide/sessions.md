@@ -59,7 +59,7 @@ When starting a session would leave less than 1.5 GB of memory free,
 Flockdeck asks first, under "Memory is low". It says how much memory is free
 and about how much a Claude Code session uses, measured from the sessions
 running, with Start anyway and Cancel. Resume and Fork in Earlier ask the
-same, on the desktop and the phone, and so does moving a session that ran
+same, on the machine and the phone, and so does moving a session that ran
 out of Claude usage to another provider. A helper a session starts is not asked
 about. "Ask before starting a session when memory is low", in Settings,
 General, turns the question off.
@@ -78,7 +78,7 @@ state:
 | idle | Claude waits at its prompt: it has just started or was interrupted, or it ended its turn while work it started in the background still runs. |
 | finished | Claude ended its turn. |
 | out of Claude usage | Claude's usage limit is reached or its credit has run out, with the time it resets when Flockdeck knows it. See [when Claude runs out](#when-claude-runs-out). |
-| unknown since *time* | The host restarted, and the session has not yet said what it is doing. |
+| unknown since *time* | Flockdeck restarted, and the session has not yet said what it is doing. |
 | exited | The process has stopped. |
 | starting again | Flockdeck is starting the session again after a restart, resuming its conversation. |
 
@@ -133,7 +133,7 @@ Queue prompt, in a session's header, its menu and Search, takes your next
 instruction while Claude works. Flockdeck types it into the session once Claude
 waits at its prompt, with or without a window open. Until then it shows under
 the header, with Clear. A permission request or a question is never answered
-with it, and a queued prompt is kept if the host restarts. It is dropped if the
+with it, and a queued prompt is kept if Flockdeck restarts. It is dropped if the
 session starts another conversation, as after /clear. On the phone, Queue next
 to Send does the same.
 
@@ -171,13 +171,13 @@ Fork and Export. Export saves a
 conversation as a Markdown file.
 
 Closing the window leaves the sessions running. The sessions and helpers
-running when the host stops start again the next time it starts, whatever
+running when Flockdeck stops start again the next time it starts, whatever
 stopped it: an update, Quit Flockdeck in Settings, Ctrl+C where
 `flockdeck serve` runs, stopping its service, signing out, shutting down the
-computer or a crash. They start one at a time, each resuming its conversation
+machine or a crash. They start one at a time, each resuming its conversation
 in the permission mode it was last in, so a session can still reach its
 helpers. Until it starts, a session says "Flockdeck is starting this session
-again" in place of its terminal, on the desktop and the phone, and its state
+again" in place of its terminal, on the machine and the phone, and its state
 reads "starting again". A session you ended stays stopped.
 
 A session whose Claude Code ends unexpectedly, as when it crashes or its
@@ -193,7 +193,7 @@ phone: Claude Code missing or too old, its folder gone, its project closed, or
 a start that failed. A session whose conversation Claude no longer has starts
 a new one and says it started fresh. The notice goes at the next start or the
 next prompt.
-Flockdeck starts when you sign in, so after a restart of the computer the
+Flockdeck starts when you sign in, so after a restart of the machine the
 sessions come back on their own; see [Settings](settings.md#startup).
 
 ### A session that may be stuck
@@ -277,12 +277,12 @@ A session whose role can start helpers gets three tools from Flockdeck:
 - `result` reads a helper's state, final answer, branch, commits and changed
   files.
 
-A session runs at most four helpers at once, and the computer at most eight.
+A session runs at most four helpers at once, and the machine at most eight.
 A helper that has answered keeps running, and its place, until it is ended.
 At the limit, the lead's line in Team says so, such as "4 of 4 helpers
 running, the most at once: end *names*, finished, to start another", and
 "End 2 finished helpers" ends them in one. A lead asking for another is told
-which finished helpers to ask you to end. When the computer's limit is the one
+which finished helpers to ask you to end. When the machine's limit is the one
 reached, Team says "8 of 8 helpers on this machine, the most at once: another
 starts when one is ended". Each running helper has End in Team, and each
 helper's line says what it has cost.
@@ -372,15 +372,15 @@ A session on another provider has the provider's name beside it in the
 Sessions list and in its tab's header. For a local provider, New session
 shows what its Ollama server is doing. A session whose server does not
 answer, or whose model cannot load, is refused with the reason. In Team on
-the computer and on the phone, a helper on another provider has its badge too.
+the machine and on the phone, a helper on another provider has its badge too.
 
 A model's download can be stopped with Cancel download, on the provider's
 page in Settings and on the phone; what came down is kept, so downloading it
 again goes on from there. At the first size Ollama gives, Flockdeck stops a
 download the disk has no room for, such as "*model* needs about 11.8 GB more,
 and the disk that holds *folder* has 5.0 GB free", and one larger than the
-computer's GPU memory, such as "*model* is about 18.0 GB, more than this
-computer's 8.0 GB of GPU memory, so it would download and then not load".
+machine's GPU memory, such as "*model* is about 18.0 GB, more than this
+machine's 8.0 GB of GPU memory, so it would download and then not load".
 Each says what to do. A disk that fills during the download is said so.
 
 When Ollama stops by itself, it is started again for the sessions still using

@@ -1,6 +1,6 @@
 # Running on a machine with no screen
 
-The host needs no screen: you reach it from another device through a relay.
+Flockdeck needs no screen: you reach it from another device through a relay.
 The machine needs git and Claude Code 2.1.269 or later, and you need a shell
 on it, over SSH or at the console. Use the [latest release](https://github.com/Flockdeck/flockdeck/releases/latest).
 
@@ -32,7 +32,7 @@ The `.deb` and `.rpm` packages install `/usr/bin/flockdeck` and a systemd user
 unit that runs it, and start nothing; see [first run](first-run.md#linux). The
 steps below use the archive.
 
-To build the program yourself instead, on a computer with Go and Node, in the
+To build the program yourself instead, on a machine with Go and Node, in the
 repository:
 
 ```sh
@@ -61,7 +61,7 @@ here), `install.sh`, `flockdeck.service`, `LICENSE` and `THIRD-PARTY-NOTICES.md`
 `--no-app` it also copies `flockdeck-app` from beside it, which a machine with
 no screen does not need. It installs `flockdeck.service` in
 `~/.config/systemd/user` (`$XDG_CONFIG_HOME/systemd/user` if that is set),
-starts it, and turns on lingering if it can, so that the host runs with nobody
+starts it, and turns on lingering if it can, so that Flockdeck runs with nobody
 logged in. It downloads nothing. A different program or unit already there is
 kept with `.old` added. `--no-service` installs the program only.
 
@@ -101,21 +101,21 @@ goes into the file.
 
 ## 4. Turn on remote access
 
-With the host running:
+With Flockdeck running:
 
 ```sh
 flockdeck remote enable
 flockdeck remote status
 ```
 
-`status` says `connected` once the host has reached the relay. Both commands
+`status` says `connected` once Flockdeck has reached the relay. Both commands
 end with the remote page's address and, in a terminal, its QR code: scan it
 to open the remote page on your phone.
 
 The first time, the relay needs a verified email address to create an
 account, and `enable` prints three steps and then waits:
 
-1. Open the address it prints, on any computer with a browser, and type your
+1. Open the address it prints, on any device with a browser, and type your
    email address there.
 2. Open the link the relay emails you.
 3. Enter the confirmation code `enable` printed, on the page that opens.
@@ -133,7 +133,7 @@ account) or `FLOCKDECK_REMOTE_INVITE`. Set it for the one command:
 FLOCKDECK_REMOTE_JOIN=... flockdeck remote enable
 ```
 
-The `flockdeck remote` commands find the host through
+The `flockdeck remote` commands find Flockdeck through
 `~/.config/flockdeck-ide`, or `$XDG_CONFIG_HOME/flockdeck-ide`. If your shell
 sets `XDG_CONFIG_HOME` and the service does not, they will not find each other.
 
@@ -187,7 +187,7 @@ folder, in the same terminal. Flockdeck never asks for your Claude password.
 
 ## In a container
 
-`ide/deploy/Dockerfile` builds a host image and `ide/deploy/helm/flockdeck-ide-host`
+`ide/deploy/Dockerfile` builds an image of Flockdeck and `ide/deploy/helm/flockdeck-ide-host`
 installs it. The image opens no port, so turn remote access on and pair from a
 shell in the container:
 
@@ -221,7 +221,7 @@ npm run -s hash:remote -- hashes.txt   # after a second build: does it match?
 
 A relay of your own needs a browser client built for it, hosted on its own
 origin, and the relay run with `-ide-client-origin` set to that origin. Build
-the client with `make web-remote RELAY=wss://relay.example`, then point the host
+the client with `make web-remote RELAY=wss://relay.example`, then point Flockdeck
 at both:
 
 ```sh
