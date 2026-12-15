@@ -87,6 +87,13 @@ conflict. It is a normal update from v1.0.36.
 - Two managers asking for the same new branch at once no longer leave a
   worktree Flockdeck does not recognise: worktrees are made one at a time.
 
+## Performance
+
+- The worktree list's conflict forecast keeps each worktree's snapshot
+  between refreshes, and makes a new one only for a worktree that changed. In
+  a repository of 100,000 files with 5 worktrees, a refresh with nothing
+  changed runs 24 git commands instead of 82.
+
 ## v1.0.36
 
 A view that cannot read what it shows says why and offers Try again, and
