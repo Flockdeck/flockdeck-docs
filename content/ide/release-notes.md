@@ -61,6 +61,11 @@ conflict. It is a normal update from v1.0.36.
   counted them under Working.
 - A session's tab says "may be stuck", marked like a waiting one, or
   "exited", quietly. Before, a tab said only "waiting".
+- Once another open project has a team, the Team tool window has a Show
+  switch, "This project" and "All projects *N*". All projects lists each team
+  under its project's name with its helper counts, and Switch to for a
+  project not open. A helper's row opens its session in its own project.
+  Before, seeing another project's team meant switching project.
 - At the machine's helper limit, Team says so only on sessions that start
   helpers. Before, every running helper's line repeated it.
 

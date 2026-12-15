@@ -363,7 +363,13 @@ helper's branch, and then Next finished opens the next, with "Reviewing 1 of
 for its menu: Rename, Session info, Review its branch, Merge its branch and
 the rest. In the Team tool window, a helper that has ended opens the Team
 page with it picked and what it returned, and Show in Team, beside the
-summary line such as "1 helper: 1 finished", opens the Team page. Under each
+summary line such as "1 helper: 1 finished", opens the Team page. Once
+another project has a team, the Team tool window has a Show switch, "This
+project" and "All projects *N*". All projects lists each team under its
+project's name with its helper count, such as "3 helpers: 1 waiting, 1
+working, 1 finished", and Switch to for a project that is not the one open.
+Clicking a helper opens its session in its own project, and an ended helper
+opens in its project's Team page. Under each
 session, three or more helpers that have ended fold into one row, such as
 "4 ended helpers"; click it to show them, and "Fold 4 ended helpers" to fold
 them again.
