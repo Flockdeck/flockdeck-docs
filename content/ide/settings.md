@@ -36,7 +36,7 @@ this device, so each device has its own.
 | Notifications | Notices in the page and from the browser, or in the desktop app from the system, when a session waits or finishes its turn or a helper finishes, and push to paired devices, including "Out of Claude usage" for a session that [ran out](sessions.md#when-claude-runs-out). "Notifications" in the status bar also lists the last 30 notices the window showed. |
 | Remote and account | Remote access, an optional join code or invite, your relay account and billing, the [desktops on the account](pairing.md#desktops-on-your-account), a join code for another desktop, [deleting the account](pairing.md#deleting-the-account), and at the end the relay, which you change only for one you host. |
 | Devices | "Pair a device", paired devices and their roles, and whether a device can pair by email. |
-| Audit log | Changes to paired devices, and who made them. |
+| Audit log | What was done and by whom: pairing and device changes, remote access, updates, merges and branches, API keys, providers, roles, helpers, runs, tests and the debugger. Filter it by action. |
 | Updates | The version, "Check now", "Check once a day", "Install a version" and "Restart Flockdeck". At the computer only, under "This computer": "Detach" and "Quit Flockdeck". |
 | Help and logs | This documentation, the version, What's new, the host's log, with its last lines folded under "Last lines of the host log", "Check this computer" and a link to install Flockdeck on another machine. |
 

@@ -60,9 +60,15 @@ says so: remove one in Settings, under "Devices", and ask for a new link.
 
 "Allow pairing by email" is on for every desktop by default. With it on, the
 relay can add a device to that desktop from an emailed link. A device paired by
-email joins as Watch. To confirm it, compare the safety code shown on the
-device with the one in Settings, under "Devices", where its Added by column
-says email. To give it full control, make it an Owner at the computer, with
+email joins as Watch, and Flockdeck tells you at once: every Owner device
+with push on gets a notification, whatever its other push switches say, the
+desktop app shows "A device was added by email", and the window's notice
+names the device and offers Remove. Settings, under "Devices", marks it
+"added by email". To confirm it, press Confirm... on its row, check that the
+device shows the same safety code, tick The codes match and press Confirm. It
+stays Watch, and a device can't confirm another. If the codes differ, remove
+it. On a browser paired by email, the desktop stays unconfirmed until you
+compare the codes there and press The codes match. To give it full control, make it an Owner at the computer, with
 "Compare codes, then make Owner..." on its row or with the command. The
 command shows the device's safety code and asks you to compare it, so run it
 in a terminal; it will not take its answer from a pipe:

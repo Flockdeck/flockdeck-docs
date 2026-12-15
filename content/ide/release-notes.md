@@ -1,11 +1,78 @@
-# Release notes for v1.0.18
+# Release notes for v1.0.19
+
+Flockdeck tells you at once when a device is [added by
+email](pairing.md#pairing-by-email), and lets you confirm it at the computer.
+The phone does less work over the relay, and a set of rough edges on the
+desktop and the phone are fixed. It is a normal update from v1.0.18.
+
+## Pairing by email
+
+- When a device is added by email, every Owner device with push on is
+  notified, whatever its other push switches say. The push carries no
+  content, and tapping it opens the phone's device list.
+- The desktop app shows a system notification, "A device was added by
+  email", and the window's notice names the device and offers Remove.
+- Settings, Devices marks the device "added by email" until someone at the
+  computer presses Confirm..., compares its safety code and ticks The codes
+  match. It stays a Watch device. A device can't confirm another.
+- On a browser paired by email, the desktop stays unconfirmed until you check
+  that the safety codes match and press The codes match.
+- `flockdeck remote notices` says "was added by email" for these.
+
+## Remote performance
+
+- The phone is sent only the events it shows. Diagnostics, debugger state,
+  runs, tests, templates and the like no longer reach it until a view that
+  reads them opens.
+- After a phone wakes and reconnects, a list that changed while it was away
+  comes as a patch, not whole. A git status of 10,000 changes takes 106 bytes
+  instead of 770 KB.
+- A session's changes carry its list of touched files only when the list
+  grows, and usage updates go out at most once a second.
+
+## Desktop performance
+
+- The window draws a session's views again only when that session changes,
+  not when any session does.
+- The command box, the first-project page and the usage popover load the
+  first time they show, so the window opens with less to load.
+- With Claude Code 2.1.345 or later, hook events are posted to Flockdeck
+  directly instead of starting a process for each one.
+- The list of earlier conversations keeps the titles it has read and reads a
+  transcript again only when it changes.
+- Session state is written to disk in the background, at most every 300 ms.
+
+## Fixes
+
+- New session no longer starts while an attached image is still uploading:
+  Start waits, with "Waiting for the image to upload". Attach image on the
+  desktop and Attach photo on the phone say Uploading... until the picture
+  reaches Claude.
+- The phone's Interrupt is dimmed while Claude is not working, as the
+  desktop's is.
+- [Rewording a commit](review.md) whose full message could not be read says
+  so, and keeps only what is shown. Choosing reword again tries the read
+  again. Before, the commit's body was dropped without a word.
+- The phone's Changes says why a diff could not be read, instead of showing
+  Reading... indefinitely.
+- On the phone, Sessions narrowed to a project with no sessions says so,
+  naming the project, and its New session starts in that project.
+- New session's first message and Start say that Ctrl+Enter (Cmd+Enter on a
+  Mac) starts it.
+- A session's header wraps in a narrow tab, and a long folder or file name
+  ends in an ellipsis.
+- The audit log's filter covers every action, including providers, helpers,
+  runs, tests, the debugger, branches and the account, and each line is in
+  words.
+
+## v1.0.18
 
 Sessions can run on a [local model or another Anthropic-compatible
 server](settings.md#providers), and Flockdeck tells you [when Claude's usage
 runs out](sessions.md#when-claude-runs-out) and offers to carry on locally.
 The [phone](phone.md) can do both. It is a normal update from v1.0.17.
 
-## Providers
+### Providers
 
 - Settings has a Providers page. A provider is a server Claude
   Code runs against in place of Anthropic: a local Ollama, or an
@@ -24,7 +91,7 @@ The [phone](phone.md) can do both. It is a normal update from v1.0.17.
   session's header, and don't need Claude Code signed in to Anthropic. A
   session that starts a helper can name the provider it runs on.
 
-## When Claude runs out
+### When Claude runs out
 
 - A session whose turn stops because Claude's usage limit or credit has run
   out says so, with the reset time when Flockdeck knows it. It offers
@@ -36,7 +103,7 @@ The [phone](phone.md) can do both. It is a normal update from v1.0.17.
 - Push has a new kind, Out of Claude usage, on by default. Desktop notices say
   so too, and a helper that runs out reports to the session that started it.
 
-## Phone
+### Phone
 
 - The phone can pick a provider and model on Start, shows provider names on
   sessions, and on an owner device lists, adds, edits, tests and downloads
@@ -44,7 +111,7 @@ The [phone](phone.md) can do both. It is a normal update from v1.0.17.
 - The phone shows a session that ran out, offers Continue locally and Wait,
   and offers the way back once the limit resets.
 
-## Smaller changes
+### Smaller changes
 
 - The browser client asks the browser to keep its paired desktops, so the
   browser does not clear them to free space.

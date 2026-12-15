@@ -31,7 +31,8 @@ Worktrees page where you review, merge and remove their branches.
   type the model's id, or leave it empty for the model the provider is set
   to.
 - First message, sent to Claude as the session starts, with any images you
-  attach.
+  attach. Start session waits, with "Waiting for the image to upload", until
+  each image has uploaded.
 
 The form shows the exact `claude` command it will run. Start session, or
 Ctrl+Enter (Cmd+Enter on a Mac), starts it. Start session stays grey, and says
@@ -97,7 +98,8 @@ Sessions that wait or finish within a few seconds of each other share one
 notice, such as "3 sessions have finished: api, web and docs", which opens
 the first of them, and one system notification.
 
-Interrupt, in a session's header, sends Esc to Claude, which stops its
+Attach image..., in a session's header, says Uploading... until the picture
+is in Claude's input. Interrupt, in a session's header, sends Esc to Claude, which stops its
 turn. While Claude is not working, Interrupt is dimmed and says so.
 
 Queue prompt, in a session's header, its menu and Search, takes your next

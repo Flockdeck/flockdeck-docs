@@ -8,7 +8,8 @@ encrypted end to end between the device and the host. The relay sees which
 devices connect and when. A device paired with a link can do nothing until its safety code has
 been compared and it has been verified; see [pairing and roles](pairing.md).
 A device paired by an emailed link joins as Watch, which can look but not
-change anything. To give it full control, use "Compare codes, then make
+change anything, and every Owner device with push on and the desktop app are
+told at once that it was added. To give it full control, use "Compare codes, then make
 Owner..." in Settings, Devices, at the computer, or `flockdeck remote role` in
 a terminal there: either compares its safety code before it becomes an Owner.
 Pairing by email is on by default; `flockdeck remote email-pairing off`, or

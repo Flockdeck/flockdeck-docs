@@ -201,7 +201,9 @@ The rebase dialog lists the commits after the one you picked, oldest first.
 Move a commit with Up and Down, and choose what happens to each:
 
 - Pick keeps it as it is.
-- Reword keeps its changes with a new message, typed in the dialog.
+- Reword keeps its changes with a new message, typed in the dialog. If the
+  commit's whole message can't be read, the dialog says so and keeps only
+  what is shown; choose Reword again to read it again.
 - "Squash into the one above" folds its changes into the commit above it in
   the list, and adds its message to that commit's.
 - "Fix up into the one above" folds its changes in and drops its message.
