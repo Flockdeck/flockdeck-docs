@@ -231,7 +231,9 @@ Tab and Shift+Tab.
 Every control can be reached and used from the keyboard. Tab moves between
 controls, and a blue ring marks the one with the focus. F6 and Shift+F6 move
 between the toolbar, the tool window bar, the panes, the editor, the status
-bar and a notice on screen.
+bar and a notice on screen. In the editor, where Tab indents, Escape then Tab
+moves on; a screen reader hears "Tab indents. Press Escape, then Tab, to move
+on from the editor. F6 moves to the next part of the window."
 
 Each tab strip, the tool window bar, the file tree and Structure is one Tab
 stop. The arrow keys move inside it, Home and End go to the first and last

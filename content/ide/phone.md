@@ -62,7 +62,7 @@ there are and how many have finished. Its Back button is at the bottom, within
 reach of your thumb. It lists each project's sessions that
 started helpers, with their helpers under them, each with what it is doing
 and how many files it has edited. A helper more than two levels down is
-indented no further, and says which session started it, as "started by
+indented no further, on the phone and in the computer's Sessions list, and says which session started it, as "started by
 api". Each helper waiting for an answer is listed
 with Start helper and Refuse, and with two or more, Start all and Refuse all.
 Tap one for Open session, Branch and merge,
@@ -312,7 +312,9 @@ A computer sends a device at most one notification of each kind a minute. One
 that comes sooner is sent when the minute is up, and a "waiting" one only if a
 session still waits by then. No notification of any kind is sent about a
 session that is open and in view in an Owner window or on the computer
-itself, since you are watching it there.
+itself, since you are watching it there. While an Owner window has the
+focus, a push waits 30 seconds, and is not sent if the session was answered
+or came on screen meanwhile.
 
 ## Accessibility
 
