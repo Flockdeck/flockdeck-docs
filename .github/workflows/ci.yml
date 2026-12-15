@@ -44,6 +44,14 @@ jobs:
           test -f ide/install.html || { echo "the 'Using Flockdeck' pages are missing"; exit 1; }
           test -f self-hosting/overview.html || { echo "the self-hosting pages are missing"; exit 1; }
 
+      # No page source or page holds a merge conflict's marker lines, as a
+      # failed cherry-pick once left in the release notes. The script's own
+      # tests run first.
+      - name: No merge conflict markers
+        run: |
+          sh .github/scripts/conflict-markers_test.sh
+          sh .github/scripts/conflict-markers.sh
+
       # Every local href and src of every page resolves to a file in the
       # repository. A ref without a leading slash is relative to its page, as
       # a browser reads it. The page list comes through process substitution,
