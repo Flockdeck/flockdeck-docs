@@ -2,8 +2,10 @@
 
 A local model's download can be cancelled, and is checked against the disk
 and the GPU before it comes down. Ollama is started again when it stops
-mid-turn. When git does not answer, the conflict forecast and the merge
-preview say so instead of "no conflicts". It is a normal update from v1.0.33.
+mid-turn. A Settings page can be put back to its defaults in one, and
+Settings search finds a setting by what it does. When git does not answer,
+the conflict forecast and the merge preview say so instead of "no conflicts".
+It is a normal update from v1.0.33.
 
 ## Local models
 
@@ -46,6 +48,20 @@ preview say so instead of "no conflicts". It is a normal update from v1.0.33.
   by how many sessions wait.
 - The Remote chip says on hover "Leave *machine* and choose another machine",
   which is what clicking it does.
+
+## Settings
+
+- General, Editor and Terminal each have "Restore this page's defaults", with
+  Undo. It restores the settings the page shows from the computer and says
+  "Defaults restored, on every device that reaches *machine*." Each device's
+  own settings, the layout and screen reader mode, stay as they are.
+- Settings search finds a setting by what it does as well as by its label:
+  "blink" finds the terminal's Cursor, "parameter names" finds Inlay hints,
+  "lost phone" finds Revoke, and "release notes" finds What's new.
+- A provider's edit form says "Sessions started after you save use these
+  settings; running ones keep theirs until they restart." For a local
+  provider it adds "Flockdeck's Ollama server starts again with its new
+  settings once none of its sessions are running."
 
 ## Fixes
 
