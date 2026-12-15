@@ -115,6 +115,11 @@ conflict. It is a normal update from v1.0.36.
   between refreshes, and makes a new one only for a worktree that changed. In
   a repository of 100,000 files with 5 worktrees, a refresh with nothing
   changed runs 24 git commands instead of 82.
+- The first load stays the size it was in v1.0.36 despite this release's
+  additions. Compressed, the phone's is 47,685 bytes (48,196 in v1.0.36), the
+  desktop layout's 131,946 (131,944), and the part they share 32,648
+  (32,696). Notices, What's new, provider names and other parts load when
+  they are first needed.
 
 ## v1.0.36
 
