@@ -79,6 +79,13 @@ host. It is a normal update from v1.0.34.
 
 ## Fixes
 
+- On a slow connection, a second click or key before a button showed it was
+  busy could run its action again: two sessions started, a confirmed merge
+  run twice, or a phone prompt typed twice. It now runs once.
+- A busy button counts the seconds once its action passes 5 s, such as
+  "Merging... 7 s", so a slow action can be told from a stuck one.
+- Team says "Loading the team..." until the sessions are read. Before, on a
+  slow connection it said "No helpers yet" and then drew the team.
 - A fault in one piece of the host's background work no longer ends the host
   and every session with it. It is written to the host log, and the work
   starts again after a second, then twice as long each time up to a minute:
@@ -112,6 +119,9 @@ host. It is a normal update from v1.0.34.
 - The phone redraws only what changes while sessions work. With 10 sessions
   working, a session's screen drew 900 times instead of 9,000 in the test,
   the session list 2,200 instead of 8,800, and Team 800 instead of 6,000.
+- A key typed in a terminal no longer makes the browser lay the page out
+  again before the key is sent. In the test, 50 keys measured the terminal 3
+  times instead of 52.
 
 ## v1.0.34
 
