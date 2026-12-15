@@ -36,6 +36,24 @@ update from v1.0.35.
 - Every button that tried a connection or a read again says Try again.
   Before, connections said Retry.
 
+## Undo
+
+- Deleting a file offers Undo, which writes back the version local history
+  kept. A deleted folder's notice opens its local history. The question no
+  longer says git can restore a file only if it was committed: it says "Local
+  history keeps it if it is text under 1 MB, and Undo brings it back."
+- Deleting a merged branch no longer asks first, and the notice offers Undo,
+  which makes the branch again at the commit it was at. A branch git finds
+  not merged is still asked about, and the question says Undo puts it back.
+  Before, the notice gave a git command with nothing to press.
+- A reset offers Undo, which moves the branch back to where it was, in the
+  same mode, while the branch is still where the reset left it. For a hard
+  reset that drops uncommitted changes, the question says those come back
+  only from local history.
+- Dropping a stash and deleting a shelf say their changes are lost and it
+  cannot be undone. Revoking a device says it can come back only by pairing
+  again. The stash's button is now Drop..., as it asks first.
+
 ## Accessibility
 
 - Closing a tab with Delete leaves the focus on the tab shown next. Before,

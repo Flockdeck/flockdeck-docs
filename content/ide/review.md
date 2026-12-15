@@ -151,8 +151,10 @@ Pick a branch to see what you can do with it:
 - Merge into the branch checked out, or rebase the branch checked out onto it.
 - Compare with the branch checked out (see [Git log](#git-log)).
 - Rename.
-- Delete, which asks first. A branch with commits that are not merged
-  anywhere asks a second time, since deleting it can lose them.
+- Delete, which deletes a merged branch at once; the notice offers Undo,
+  which makes the branch again at the commit it was at. A branch with
+  commits that are not merged anywhere asks "Delete *name* anyway?" first,
+  since deleting it can lose them, and Undo puts it back too.
 
 ### Tags
 
@@ -211,9 +213,11 @@ those are on no other branch or tag. Choose how your files are left:
 - Hard makes your files as they were at that commit. The changes those
   commits made are dropped, and so are uncommitted changes, which the dialog
   names file by file. [Local history](editor.md#local-history) keeps a copy
-  of each file it changes.
+  of each file it changes, and those changes come back only from there.
 
-If a commit was made after the log was shown, the reset is refused.
+Once the reset is done, the notice offers Undo, which moves the branch back
+to where it was, in the same mode, while the branch is still where the reset
+left it. If a commit was made after the log was shown, the reset is refused.
 
 ### Interactive rebase
 
@@ -334,7 +338,8 @@ Stashes, beside it, opens a tab listing the stashes, newest first:
 
 - Pop brings the changes back and deletes the stash.
 - Apply brings them back and keeps the stash.
-- Drop deletes the stash after a question.
+- Drop... deletes the stash after a question. Its changes are lost, and this
+  cannot be undone.
 
 With no stashes, the tab says what a stash is and has Open Changes, where
 you stash files.
@@ -376,7 +381,8 @@ newest first:
   resolve as for a merge, and the shelf is kept. The message names the
   files that did not apply cleanly.
 - Diff shows the shelf's changes below it.
-- Delete deletes the shelf after a question.
+- Delete deletes the shelf after a question. Its changes are lost, and this
+  cannot be undone.
 
 In a project with several repositories, each repository has its own shelf,
 and Changes shows the one of the repository picked. A repository's worktrees

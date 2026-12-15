@@ -115,7 +115,10 @@ folder, a Go test file, a TypeScript module, or one of your
 [live templates](#live-templates).
 
 [Local history](#local-history) keeps every file of a folder that is moved,
-copied or deleted, so you can put each one back.
+copied or deleted, so you can put each one back. Deleting a file keeps it in
+local history if it is text under 1 MB, and the notice offers Undo, which
+writes it back. Deleting a folder keeps each text file under 1 MB in it, and
+the notice opens the folder's local history.
 
 ## When a file changes on disk
 

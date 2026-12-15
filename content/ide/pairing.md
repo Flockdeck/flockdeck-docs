@@ -40,7 +40,8 @@ this". Change the role with Make Owner... or Make Watch... on the device's row i
 Settings, under "Devices", or with
 `flockdeck remote role <device> owner|watch`. `flockdeck remote list` shows
 the devices, and `flockdeck remote revoke <device>` removes one along with any
-device it added. Settings has the same list under "Devices", and what the
+device it added. A removed device disconnects at once, and can come back only
+by pairing again. Settings has the same list under "Devices", and what the
 devices did under "Audit log".
 
 Some things work only at the computer itself, among them turning remote access
