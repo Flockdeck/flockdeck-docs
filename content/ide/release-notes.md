@@ -3,8 +3,8 @@
 A large review opens in a fraction of the time, and its comments stay on
 their lines when a commit only moves them. Previous comment and Next comment
 step through a review on the computer and the phone. A folder of repositories
-opens faster, and the window finds its host sooner after a restart. It is a
-normal update from v1.0.28.
+opens faster, the window finds its host sooner after a restart, and errors
+say what to do next. It is a normal update from v1.0.28.
 
 ## Reviews
 
@@ -35,6 +35,31 @@ normal update from v1.0.28.
 - After the host restarts or updates, the window on the same computer tries
   it again at 0.25 s, 0.5 s and 1 s, instead of 1 s, 2 s and 4 s. A host back
   after 1.2 s is reached at 1.75 s instead of 3 s.
+
+## Errors
+
+- A failure on the host says "Something went wrong on *machine*. Try again.
+  If it happens again, the host log, under Settings, Help and logs, has error
+  *id*" in files, search, sessions and terminals, git, review and worktrees,
+  settings, pairing and the debugger. Before, many of these showed "something
+  went wrong" in lower case, with no next step and no word of the log. A
+  Watch device's refusal says "Only an Owner device can do this".
+- Text typed into a session whose Enter did not arrive says to press Enter
+  there.
+
+## Fixes
+
+- A host started with `GIT_DIR`, `GIT_WORK_TREE` or `GIT_COMMON_DIR` set, as
+  from a git hook or a shell inside a rebase, no longer runs its git commands
+  on that other repository.
+
+## Security
+
+- A connection that has not said hello within 30 seconds is closed, and a
+  stream opened as its connection ended can no longer hold the connection
+  open.
+- On Windows, a file name with < > " | ? * or a control character is refused
+  with a plain message.
 
 ## v1.0.28
 
