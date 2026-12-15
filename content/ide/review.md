@@ -3,9 +3,9 @@
 Changes (Alt+3) lists the uncommitted files of the open checkout, with the
 commit box and Fetch, Pull and Push.
 
-In a project folder that is not a git repository, Changes, Worktrees and the
-phone's Review say "This folder is not a git repository" and offer Create a
-git repository. It makes the folder a repository with git's own first
+In a project folder that is not a git repository, Changes, Worktrees, the
+git log, branches and the phone's Review say "This folder is not a git
+repository" and offer Create a git repository. It makes the folder a repository with git's own first
 branch, commits nothing, and lists the folder's files as changes for your
 first commit. Files, the editor and Claude work either way.
  Review shows a worktree's checks, its
