@@ -95,6 +95,15 @@ update from v1.0.35.
   dropped at the next start.
 - The git log and the stash list of a project's main folder read again after
   a commit, a stash or a drop there. Before, they stayed as they were.
+- A clock set forward and back again no longer makes Flockdeck delete
+  discarded work or local history at once. Something past its age goes only
+  once a check at least 12 hours earlier found it past its age too.
+- Waking the machine from sleep no longer marks sessions as stuck or notifies
+  the phone: the time it slept does not count as a session's quiet time.
+- A usage limit that reset while the machine slept ends on waking. Before, it
+  could stay shown for hours.
+- A device waiting to be verified, added at a time the clock has not yet
+  reached, lapses, so a clock put back does not keep it waiting.
 
 ## Performance
 

@@ -203,7 +203,8 @@ something that never answers. Flockdeck marks a working session "may be
 stuck", with the waiting dot, when for 7 minutes it writes nothing to its
 terminal, sends no hook events, and its processes use no CPU and start or
 end none. A long think or a long build keeps Claude's spinner moving, so it
-is not marked.
+is not marked. Time the machine spends asleep does not count, so waking it
+marks nothing.
 
 The session's tab and the phone show "This session may be stuck" with
 Restart and End, each asked about first. Restart resumes its conversation.
