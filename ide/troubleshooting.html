@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.b2fd44e082.json" hidden>
+  <div class="search" role="search" data-index="/search.7381fb3439.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html" aria-current="page">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.31</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.33</a></li>
       
     </ol>
   </div>
@@ -277,6 +277,18 @@ it.</p>
 <td>Flockdeck needs Claude Code 2.1.269 or later. Choose Update Claude Code, which runs <code>claude update</code> in a shell in the dock, then Check again. On the phone, run <code>claude update</code> in a terminal on that computer.</td>
 </tr>
 <tr>
+<td>&quot;The repository is locked&quot;</td>
+<td>A git command that stopped part way, by a crash or a closed terminal, left <code>.git/index.lock</code> behind, so commits and other git actions fail. When no git is running, Changes and the phone's Review offer Unlock, on an Owner device, which removes the lock.</td>
+</tr>
+<tr>
+<td>&quot;The disk is full; free some space, then try again.&quot;</td>
+<td>git could not write. Free some space on the disk that holds the repository, then try again. git's own words are under the message.</td>
+</tr>
+<tr>
+<td>&quot;git was not allowed to use <em>path</em>. Check its permissions, then try again.&quot;</td>
+<td>The system refused git a file or the <code>.git</code> folder. Give the account that runs Flockdeck access to it, then try again. git's own words are under the message.</td>
+</tr>
+<tr>
 <td>&quot;git was not found&quot;</td>
 <td>Install git and make sure it is on the PATH of whatever starts the host, then restart Flockdeck.</td>
 </tr>
@@ -401,10 +413,10 @@ Flockdeck's shared relay has a free trial, then a subscription; see the
 Billing in Settings, &quot;Remote and account&quot;. See
 <a href="first-run.html#subscribe">subscribe</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-31">Flockdeck v1.0.31</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-33">Flockdeck v1.0.33</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/security.html"><span class="eyebrow">Previous</span> Security and encryption</a>
-      <a class="next" href="/ide/release-notes.html"><span class="eyebrow">Next</span> Release notes for v1.0.31</a>
+      <a class="next" href="/ide/release-notes.html"><span class="eyebrow">Next</span> Release notes for v1.0.33</a>
     </nav>
   </article>
 </main>
