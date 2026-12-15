@@ -71,7 +71,8 @@ update from v1.0.22.
 - [Find in files](editor.md#find-in-files) opens each folder once instead of
   once for every file below it. In a project of 100,000 files, reading every
   file took 1 min 19 s instead of 2 min 7 s, and a search with no match
-  1 min 11 s instead of 1 min 34 s.
+  1 min 11 s instead of 1 min 34 s. Each file is read into one buffer, so a
+  search allocates about 205 MB as it goes instead of 820 MB.
 
 ## Fixes
 
