@@ -1,4 +1,73 @@
-# Release notes for v1.0.24
+# Release notes for v1.0.25
+
+A session that ran out of Claude usage can download a local model from its
+own notice, and Wait says what happens next. Git's messages are read the same
+in any language, and a diff's hunks can be staged, unstaged and reverted by
+key. Team says which helpers a manager is waiting on. On Windows, saves and
+merges wait out a virus scanner holding a file, and the host no longer leaks
+a handle for each terminal and session. It is a normal update from v1.0.24.
+
+## Out of Claude usage
+
+- When the provider picked to continue on is local and its model is not
+  downloaded, or its download failed, the notice has Download model and shows
+  the download's progress. Continue waits until the model is there, saying
+  "Download its model first" or "Its model is still downloading".
+- Wait now says "Waiting for Claude's usage to reset at *time*. Send the
+  session a message then to carry on.", with Continue elsewhere instead to
+  choose a provider again.
+- Moving a session to another provider asks first when memory is low, as
+  starting one does, with Start anyway and Cancel.
+- A refusal says what to do next by what you were doing: "Ollama is not
+  installed on this computer. Get it from ollama.com, then move the session
+  again." for a move, and "...then start the session again." for a start.
+  ollama.com is a link, in the move's error and in the provider's status.
+
+## Git
+
+- Every git command Flockdeck runs speaks English, so a failed push, pull,
+  fetch or checkout under a German or French git gets the same plain
+  explanation and next step as in English.
+- Once Ctrl+F7 reaches a hunk in a diff, S stages it, U unstages it and R
+  reverts it, asking first as Revert does. The hunk names its keys on hover
+  and to a screen reader.
+
+## Team and roles
+
+- A session that is not working and has helpers still at work says "waiting
+  on" them by name in the Team view and graph, until each answers or ends.
+  Before, it read as idle.
+- A role's dialog says what "Can start helpers" does ("A session in this role
+  can start helpers to take parts of its task, each with your approval. A
+  manager needs it.") and what the briefing is ("Instructions every session
+  in this role gets before its task, such as what it may change and how it
+  reports back.").
+
+## Settings
+
+- Each list in Settings marks its default, such as "30 days (default)": the
+  terminal font size, cursor and scrollback, and the local history limits.
+
+## Desktop app
+
+- Links to other sites, and links in terminals, open in the system browser.
+  Before, on Windows they opened a bare window with no address bar, and on
+  macOS and Linux they did nothing.
+
+## Phone
+
+- Files search finds names on the host as you type, as Search on the computer
+  does since v1.0.24.
+
+## Windows
+
+- Saving a file, and the merge's rewrite of conflict markers, wait while a
+  virus scanner or indexer has the file open, instead of failing.
+- The host no longer keeps a handle open for each terminal and session it has
+  ended. Before, after 2,000 rounds of opening a window, a session and a
+  terminal, it held 4,331 handles; now the count stays at about 340.
+
+## v1.0.24
 
 A settings file the host could not read is set aside with a notice that says
 what was reset and where the old file is. Searching file contents and opening
@@ -8,7 +77,7 @@ can be saved as new ones, the TODO view has a filter, and failed pushes and
 pulls say why. The phone keeps what you type on a card through a reload. It
 is a normal update from v1.0.23.
 
-## Damaged settings files
+### Damaged settings files
 
 - When the host cannot read one of its files, such as the session list or the
   run configurations, it moves the file aside and starts without it, as
@@ -23,7 +92,7 @@ is a normal update from v1.0.23.
   notification settings, are now kept aside when damaged too, instead of
   being written over.
 
-## Search
+### Search
 
 - [Find in files](editor.md#find-in-files) asks git which tracked files hold the text, then reads only
   those. In a repository of 100,000 files, a search for text in no file took
@@ -35,7 +104,7 @@ is a normal update from v1.0.23.
   stop at 28,872 names after 5 s. Now the first names come after 0.2 s and
   each query after the first takes 60 to 140 ms.
 
-## Debug, Problems and Tests
+### Debug, Problems and Tests
 
 - A frame in the Debug view has Copy frame and Copy stack in its menu, each
   with the function and its file and line.
@@ -47,7 +116,7 @@ is a normal update from v1.0.23.
   menu.
 - Each menu opens by right-click or the menu key.
 
-## Run configurations and TODO
+### Run configurations and TODO
 
 - Editing a run configuration offers Save as new, which saves the dialog as a
   new configuration named "*name* copy", unless you renamed it, and leaves
@@ -56,7 +125,7 @@ is a normal update from v1.0.23.
   file has every word typed. "No TODO items match the filter." comes with
   Clear filter.
 
-## Git
+### Git
 
 - A failed push or pull says why, with the next step: the remote has commits
   you do not have, git could not sign in, the remote was not found, or it
@@ -69,7 +138,7 @@ is a normal update from v1.0.23.
 - Ctrl+Enter (Cmd+Enter) anywhere in the list of changed files moves to the
   commit message. A second press commits.
 
-## Phone
+### Phone
 
 - A card's own answer, its reason for denying, and the own words for each of
   several questions are kept on the phone until the request is answered, so a

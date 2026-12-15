@@ -165,7 +165,8 @@ its full path and press Open, or press Choose folder... to pick it from the
 computer's folders, starting at your home folder. Until then, Review and Files point you there. A
 Watch device can't open one, and its Start says how to become an owner.
 
-The search at the top of Files finds file names and text. The File mask field
+The search at the top of Files finds file names and text. File names are
+found on the computer as you type, so every file in the project is reached. The File mask field
 under it keeps the search to some files, with the same globs as the
 computer's [search](editor.md#replace-in-files), such as `*.go, !vendor/`.
 
