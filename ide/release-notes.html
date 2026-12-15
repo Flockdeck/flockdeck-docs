@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.22 | Flockdeck docs</title>
-<meta name="description" content="An Owner phone can set what the project and its roles run on, empty lists offer the way back, notifications say what a session needs and stay off the phone while you watch the session at the desk, a hidden window does no work, and phones download much less after an update. On macOS, ending a session also ends what a closed pane&#39;s shell left running. It is a normal update from v1.0.21.">
+<title>Release notes for v1.0.23 | Flockdeck docs</title>
+<meta name="description" content="Search finds the settings a new user asks for in their own words, a Claude Code too old to run has an Update Claude Code button, and a phone just verified is offered Owner in the same step. The phone answers several questions and multi-select questions, with its cards at the bottom of the screen. A window left open offers a reload after an update, and finished helpers no longer keep their worktrees after a merge. It is a normal update from v1.0.22.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.22 | Flockdeck docs">
-<meta property="og:description" content="An Owner phone can set what the project and its roles run on, empty lists offer the way back, notifications say what a session needs and stay off the phone while you watch the session at the desk, a hidden window does no work, and phones download much less after an update. On macOS, ending a session also ends what a closed pane&#39;s shell left running. It is a normal update from v1.0.21.">
+<meta property="og:title" content="Release notes for v1.0.23 | Flockdeck docs">
+<meta property="og:description" content="Search finds the settings a new user asks for in their own words, a Claude Code too old to run has an Update Claude Code button, and a phone just verified is offered Owner in the same step. The phone answers several questions and multi-select questions, with its cards at the bottom of the screen. A window left open offers a reload after an update, and finished helpers no longer keep their worktrees after a merge. It is a normal update from v1.0.22.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.a56e75e5f5.json" hidden>
+  <div class="search" role="search" data-index="/search.ef81dd1b40.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.22</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.23</a></li>
       
     </ol>
   </div>
@@ -91,25 +91,25 @@
 
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
-<h1 id="release-notes-for-v1022">Release notes for v1.0.22</h1>
-<p class="doc-lede">An Owner <a href="phone.html">phone</a> can set what the project and its roles run on,
-empty lists offer the way back, notifications say what a session needs and
-stay off the phone while you watch the session at the desk, a hidden window
-does no work, and phones download much less after an update. On macOS,
-ending a session also ends what a closed pane's shell left running. It is a
-normal update from v1.0.21.</p>
+<h1 id="release-notes-for-v1023">Release notes for v1.0.23</h1>
+<p class="doc-lede">Search finds the settings a new user asks for in their own words, a Claude
+Code too old to run has an Update Claude Code button, and a phone just
+verified is offered Owner in the same step. The <a href="phone.html">phone</a> answers
+several questions and multi-select questions, with its cards at the bottom
+of the screen. A window left open offers a reload after an update, and
+finished helpers no longer keep their worktrees after a merge. It is a normal
+update from v1.0.22.</p>
 
     <nav class="page-toc" aria-label="On this page">
       <p class="eyebrow">On this page</p>
       <ol>
-        <li><a href="#security">Security</a></li>
+        <li><a href="#getting-started">Getting started</a></li>
         <li><a href="#phone">Phone</a></li>
-        <li><a href="#empty-lists">Empty lists</a></li>
-        <li><a href="#notifications">Notifications</a></li>
+        <li><a href="#after-an-update">After an update</a></li>
+        <li><a href="#worktrees-and-helpers">Worktrees and helpers</a></li>
         <li><a href="#performance">Performance</a></li>
-        <li><a href="#macos">macOS</a></li>
-        <li><a href="#accessibility">Accessibility</a></li>
         <li><a href="#fixes">Fixes</a></li>
+        <li><a href="#v1022">v1.0.22</a></li>
         <li><a href="#v1021">v1.0.21</a></li>
         <li><a href="#v1020">v1.0.20</a></li>
         <li><a href="#v1019">v1.0.19</a></li>
@@ -124,12 +124,95 @@ normal update from v1.0.21.</p>
       </ol>
     </nav>
 
-<h2 id="security">Security</h2>
+<h2 id="getting-started">Getting started</h2>
+<ul>
+<li><a href="keys.html">Search</a> finds Claude's sign-in by &quot;sign in&quot;, &quot;log in&quot; or &quot;login&quot;,
+which before led to starting Flockdeck at sign-in. &quot;default model&quot; and
+&quot;default provider&quot; find the project's model and provider for new sessions,
+&quot;start at login&quot; finds starting Flockdeck when you sign in, and &quot;sound&quot; or
+&quot;do not disturb&quot; find system notifications.</li>
+<li>When Claude Code is too old for Flockdeck, the banner has Update Claude
+Code, which opens a shell in the dock and runs the update, as Settings
+does. On the phone it still names the command to run on the computer.</li>
+<li>Verifying a phone's safety code moves straight on to making it an Owner,
+with what that allows. Cancel leaves it Watch. Before, it stopped at Watch
+and Make Owner in Settings &gt; Devices asked for the codes again.</li>
+</ul>
+<h2 id="phone">Phone</h2>
+<ul>
+<li>A question card with several questions, or one that takes several
+choices, is answered on the phone as one form: each question with its
+choices, a single choice or your own words for a single-select, any of the
+choices for a multi-select. Send answers waits until every question has an
+answer. Before, such a card sent you to the terminal.</li>
+<li>A host from before this release says &quot;Update Flockdeck on <em>machine</em> to
+answer several questions from here.&quot;</li>
+<li>A session's cards sit at the bottom of the screen, above Show the
+terminal, so Allow and Deny are in reach of the thumb on a tall phone. More
+than a screen of cards still scrolls.</li>
+<li>A merge from a session's branch screen that stops on conflicts opens the
+first conflicting file over the branch, with Back to the branch. Before,
+the card's Open buttons there did nothing.</li>
+<li>The phone's first load is 53.6 KB compressed instead of 60.0 KB, as its
+dialogs and notices load when the first one is needed.</li>
+</ul>
+<h2 id="after-an-update">After an update</h2>
+<ul>
+<li>A window that comes back into view after Flockdeck was updated says
+&quot;Flockdeck was updated since this page opened. Reload to use the new
+version.&quot; with a Reload button. It never reloads by itself and offers once
+a page.</li>
+</ul>
+<h2 id="worktrees-and-helpers">Worktrees and helpers</h2>
+<ul>
+<li>When every session in a worktree has finished its turn, the merge's option
+to remove the worktree names them: &quot;End <em>helper</em>, then remove the worktree
+and its branch after merging&quot;. It ends them and removes the worktree in one
+step. A session still working or waiting is left alone, as before.</li>
+<li>The status bar counts the worktrees Flockdeck made that no session runs
+in, such as a helper's that was ended without merging, and opens
+Worktrees, where each can be merged, removed or discarded. Worktrees made
+by hand are not counted.</li>
+<li>When a merge leaves another worktree predicted to clash with the project
+folder's branch, the notice says to rebase that worktree onto the branch
+and resolve the conflicts there before it merges. Before, it said to merge
+one first, which the base branch cannot do.</li>
+<li>A merge that stops on conflicts has &quot;Ask <em>session</em> to resolve them&quot; and
+Abort merge... on its card, beside the list of files, on the computer and
+the phone. Abort merge puts the project folder back as it was before the
+merge.</li>
+</ul>
+<h2 id="performance">Performance</h2>
+<ul>
+<li><a href="editor.html#find-in-files">Find in files</a> opens each folder once instead of
+once for every file below it. In a project of 100,000 files, reading every
+file took 1 min 19 s instead of 2 min 7 s, and a search with no match
+1 min 11 s instead of 1 min 34 s. Each file is read into one buffer, so a
+search allocates about 205 MB as it goes instead of 820 MB.</li>
+</ul>
+<h2 id="fixes">Fixes</h2>
+<ul>
+<li>Changes with more than 10,000 changed files says &quot;Too many changed files
+to list: commit or ignore some to see them here&quot;. Before, from about
+11,000 changes in a large repository, it said only &quot;The answer is too
+large to send&quot;.</li>
+<li>A few messages say what to do next: a file Flockdeck may not open or
+change says to check its permissions, and resuming a conversation that is
+already open says to switch to it in Sessions.</li>
+</ul>
+<h2 id="v1022">v1.0.22</h2>
+<p>An Owner <a href="phone.html">phone</a> can set what the project and its roles run on,
+empty lists offer the way back, notifications say what a session needs and
+stay off the phone while you watch the session at the desk, a hidden window
+does no work, and phones download much less after an update. On macOS,
+ending a session also ends what a closed pane's shell left running. It is a
+normal update from v1.0.21.</p>
+<h3 id="security">Security</h3>
 <ul>
 <li>Flockdeck is built with Go 1.27.5, which fixes known problems in the HTTP,
 TLS, certificate, JSON and HTML template code it uses.</li>
 </ul>
-<h2 id="phone">Phone</h2>
+<h3 id="phone-1">Phone</h3>
 <ul>
 <li>More has a section under the project's name with the project's provider
 and model for new sessions, and a row for each role that opens the role's
@@ -137,7 +220,7 @@ provider and model. They work as the desktop's do.</li>
 <li>A Watch device sees what new sessions run on, and &quot;Only an Owner device can
 do this: change what it runs on.&quot;</li>
 </ul>
-<h2 id="empty-lists">Empty lists</h2>
+<h3 id="empty-lists">Empty lists</h3>
 <ul>
 <li>When a filter or search leaves the git log, Problems, TODO items, the file
 structure, the audit log or the conversation search empty, a button beside
@@ -150,7 +233,7 @@ project history says when a version is kept.</li>
 needs git and that sessions and files still work.</li>
 <li>Problems with nothing to show says what it lists.</li>
 </ul>
-<h2 id="notifications">Notifications</h2>
+<h3 id="notifications">Notifications</h3>
 <ul>
 <li>A notice about a waiting session says what it needs, as its row does:
 &quot;Fixes asked a question&quot;, &quot;Fixes wants a plan approved&quot; or &quot;Fixes wants to
@@ -165,7 +248,7 @@ question.</li>
 <li>Helpers finishing within a few seconds of each other sound the desktop
 app's notice once.</li>
 </ul>
-<h2 id="performance">Performance</h2>
+<h3 id="performance-1">Performance</h3>
 <ul>
 <li>A window hidden for 10 seconds, such as a background tab or a phone with
 its screen off, gets only the events its title, badge and notifications
@@ -176,12 +259,12 @@ before it made 54 requests and about 13,000 renders a minute.</li>
 <li>After an update that leaves the encrypted channel alone, a phone downloads
 about 80 KB instead of 1.9 MB.</li>
 </ul>
-<h2 id="macos">macOS</h2>
+<h3 id="macos">macOS</h3>
 <ul>
 <li>Ending a session ends every process in its terminal's session, including
 jobs a closed pane's shell left running after the shell had gone.</li>
 </ul>
-<h2 id="accessibility">Accessibility</h2>
+<h3 id="accessibility">Accessibility</h3>
 <ul>
 <li>Secondary text on a selected row, such as a picked commit's author line or
 the current debug frame's file and line, is light enough to read against
@@ -189,7 +272,7 @@ the selection.</li>
 <li>A screen reader hears a session's state once (&quot;working&quot;, then &quot;waiting:
 Bash&quot;) instead of every tool it runs.</li>
 </ul>
-<h2 id="fixes">Fixes</h2>
+<h3 id="fixes-1">Fixes</h3>
 <ul>
 <li>A session that started while the session list was being read again no
 longer goes missing from the list until the next read.</li>
@@ -235,7 +318,7 @@ view is on screen.</li>
 <li>A button with a key shows the key when you hover over it, as the tool
 stripe's buttons do.</li>
 </ul>
-<h3 id="phone-1">Phone</h3>
+<h3 id="phone-2">Phone</h3>
 <ul>
 <li>More has an All settings row, which says what the desktop layout's
 Settings has and opens it there.</li>
@@ -299,7 +382,7 @@ more changes that way.</li>
 <li>On the phone, an open diff in Review has Previous change, Next change,
 Previous file and Next file, also in a folder of repositories.</li>
 </ul>
-<h3 id="performance-1">Performance</h3>
+<h3 id="performance-2">Performance</h3>
 <ul>
 <li>The phone's first load is 58.8 KB, down from 60.3 KB. The panes, tab
 layouts and dock shells load only in the desktop window.</li>
@@ -314,7 +397,7 @@ of 4.1 s.</li>
 sessions were left out of both.</li>
 <li>Ending a debug session on macOS stops the debug adapter and the program.</li>
 </ul>
-<h3 id="fixes-1">Fixes</h3>
+<h3 id="fixes-2">Fixes</h3>
 <ul>
 <li>A merge whose worktree could not be removed afterwards says that it merged
 and that the worktree is still there, and the dialog closes.</li>
@@ -370,7 +453,7 @@ page in your browser to enter your email address.</li>
 device</a>. Devices shows a banner with a Remote and account
 button while remote access is off.</li>
 </ul>
-<h3 id="phone-2">Phone</h3>
+<h3 id="phone-3">Phone</h3>
 <ul>
 <li>Tapping a push about a permission request opens the session on its Allow
 and Deny card, even on a slow connection.</li>
@@ -411,7 +494,7 @@ transcript again only when it changes.</li>
 share one run of git. In a large repository whose files were just touched,
 statuses are fast again once its sessions are idle.</li>
 </ul>
-<h3 id="fixes-2">Fixes</h3>
+<h3 id="fixes-3">Fixes</h3>
 <ul>
 <li>New session no longer starts while an attached image is still uploading:
 Start waits, with &quot;Waiting for the image to upload&quot;. Attach image on the
@@ -489,7 +572,7 @@ Anthropic.</li>
 <li>Push has a new kind, Out of Claude usage, on by default. Desktop notices say
 so too, and a helper that runs out reports to the session that started it.</li>
 </ul>
-<h3 id="phone-3">Phone</h3>
+<h3 id="phone-4">Phone</h3>
 <ul>
 <li>The phone can pick a provider and model on Start, shows provider names on
 sessions, and on an owner device lists, adds, edits, tests and downloads
@@ -604,7 +687,7 @@ reads &quot;starting again&quot;.</li>
 <li>A session in a folder reached through a symbolic link resumes its
 conversation, and Earlier, Read and search find that folder's conversations.</li>
 </ul>
-<h3 id="phone-4">Phone</h3>
+<h3 id="phone-5">Phone</h3>
 <ul>
 <li>Read in Start's Earlier opens a conversation over the list, a page at a
 time, with Resume, Fork and Export, as on the desktop.</li>
@@ -699,7 +782,7 @@ they are first opened.</li>
 The terminals shown most recently keep their scrollback, and one shown
 before them opens again with its recent output.</li>
 </ul>
-<h3 id="getting-started">Getting started</h3>
+<h3 id="getting-started-1">Getting started</h3>
 <ul>
 <li>After installing Claude Code with its installer, <a href="first-run.html#claude-was-not-found">Check
 again</a> finds it without restarting
@@ -713,7 +796,7 @@ conversation to resume.</li>
 <li>On the first screen, Connect to another machine says it opens
 app.flockdeck.ai in your browser.</li>
 </ul>
-<h3 id="phone-5">Phone</h3>
+<h3 id="phone-6">Phone</h3>
 <ul>
 <li>The sessions list offers to notify the phone when a session needs you,
 under &quot;Know when Claude needs you&quot;, with Turn on notifications and Not now.
@@ -1129,7 +1212,7 @@ from a file too.</li>
 each device. Help and logs and the phone's More have What's new to read them
 again.</li>
 </ul>
-<h3 id="getting-started-1">Getting started</h3>
+<h3 id="getting-started-2">Getting started</h3>
 <ul>
 <li>When Claude Code is not installed or not signed in, the first screen, New
 session and the phone's Start say so, with Install Claude Code or Sign in,
@@ -1186,7 +1269,7 @@ one value are gone. Switches whose effect is not obvious say what they do.</li>
 relay moves to the end of that page.</li>
 <li>Search finds the words each page shows.</li>
 </ul>
-<h3 id="phone-6">Phone</h3>
+<h3 id="phone-7">Phone</h3>
 <ul>
 <li>With one session's cards answered, Next opens the session that has waited
 longest for an answer.</li>
@@ -1367,7 +1450,7 @@ Settings, puts the panes back.</li>
 <li>Search as a pane stays open after a result is picked and keeps its query.
 Ctrl+P and Shift twice still open it as a popup.</li>
 </ul>
-<h3 id="getting-started-2">Getting started</h3>
+<h3 id="getting-started-3">Getting started</h3>
 <ul>
 <li><a href="first-run.html#try-it">Choose folder...</a>, beside the folder path, picks a
 project folder instead of typing it. The desktop app opens the system's
@@ -1553,7 +1636,7 @@ each row's buttons name the project.</li>
 says Search finds the other entries. A conflict's buttons say &quot;for conflict
 N&quot;, as the page counts them.</li>
 </ul>
-<h3 id="fixes-3">Fixes</h3>
+<h3 id="fixes-4">Fixes</h3>
 <ul>
 <li>Replace in files no longer sends its replace, or its undo, to another
 project or worktree when the window moves there with the preview open.</li>
@@ -1577,7 +1660,7 @@ the roles load.</li>
 <p>The full list is in
 <a href="https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md">the changes file</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-22">Flockdeck v1.0.22</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-23">Flockdeck v1.0.23</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/troubleshooting.html"><span class="eyebrow">Previous</span> Troubleshooting</a>
       

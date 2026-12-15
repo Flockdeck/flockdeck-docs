@@ -16,7 +16,9 @@ for a join code or an invite, enter it there, or set `FLOCKDECK_REMOTE_JOIN` or
 3. At the computer, check the code. The Settings dialog moves on to it by
    itself once the device has opened the link; from a terminal, run
    `flockdeck remote verify`. Answer yes only if every digit matches. The
-   device joins as Watch; make it an Owner to act from it.
+   device joins as Watch. In Settings, the dialog then moves on to "Make
+   *device* an Owner?", which says what an Owner can do: Grant access makes
+   it one, and Cancel leaves it Watch.
 
 While remote access is off, Devices says so, with a button to Remote and
 account, where it is turned on. Once it is on, "Remote and account" has Pair a

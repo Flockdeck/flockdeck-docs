@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.a56e75e5f5.json" hidden>
+  <div class="search" role="search" data-index="/search.ef81dd1b40.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.22</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.23</a></li>
       
     </ol>
   </div>
@@ -210,6 +210,10 @@ its notice opens Review for the helper's folder.</p>
 conflict with Keep for yours and theirs, and Keep both, then Apply, as
 described in <a href="review.html#when-git-stops-for-conflicts">when git stops for
 conflicts</a>. Back to Review returns.
+A merge from a session's branch screen that stops on conflicts opens the
+first conflicting file over the branch, with Back to the branch. The
+branch's card still lists the files, with &quot;Ask <em>session</em> to resolve them&quot;
+and Abort merge..., as on the computer.
 While a merge, cherry-pick, revert or rebase is under way, Review shows it
 as Changes does on the computer: where it stopped, Abort, and for a rebase,
 cherry-pick or revert, Continue and Skip commit. A merge whose conflicts you resolved to your side lists no file and
@@ -267,8 +271,14 @@ minutes. After that the card says &quot;Timed out&quot;, and you answer in the s
 terminal. A card with one question, where one choice is the answer, has &quot;Or
 your own answer&quot; under its choices, with Send answer: what you type goes to
 Claude as typed, as Other does in the terminal. A question with no choices
-has &quot;Your answer&quot; instead. To answer several questions, or pick several
-choices, use the terminal. A Watch device sees the cards but cannot answer
+has &quot;Your answer&quot; instead. A card with several questions, or a question that
+takes several choices, is one form: each question with its choices, &quot;Pick
+any.&quot; beside one that takes several, and &quot;Or your own answer&quot; under each
+that takes one. Send answers stays off until every question has an answer.
+A host older than v1.0.23 says &quot;Update Flockdeck on <em>computer</em> to answer
+several questions from here.&quot; The cards sit at the bottom of the screen,
+above Show the terminal, in reach of the thumb; more than a screen of them
+scrolls. A Watch device sees the cards but cannot answer
 them.</p>
 <h2 id="the-terminal">The terminal</h2>
 <p>Under a session's terminal is a field to type to Claude and a row of keys:
@@ -360,7 +370,7 @@ session still waits by then. No notification of any kind is sent about a
 session that is open and in view in an Owner window or on the computer
 itself, since you are watching it there.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-22">Flockdeck v1.0.22</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-23">Flockdeck v1.0.23</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/pairing.html"><span class="eyebrow">Previous</span> Pairing and roles</a>
       <a class="next" href="/ide/editor.html"><span class="eyebrow">Next</span> Editing</a>

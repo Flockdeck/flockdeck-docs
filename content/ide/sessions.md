@@ -209,7 +209,9 @@ and at most every 10 seconds while files change.
 When two worktrees become predicted to conflict, a notice says so straight
 away, with the branches and the files, while the sessions in them can still
 change course. Worktrees, on the notice, opens the merge order. Each pair is
-told once.
+told once. When a merge leaves a worktree predicted to conflict with the
+project folder's branch, the notice says to rebase that worktree onto the
+branch, so its conflicts are resolved in the worktree before it merges.
 
 ## Roles and helpers
 
@@ -449,7 +451,8 @@ branch is merged, the card offers Remove worktree..., which removes the
 worktree and its branch after the usual confirmation. Once you merge from the
 card, it also offers End session... for the sessions still running in that
 worktree, and Merge is no longer its main button. A merge that stops on
-conflicts lists the conflicting files on the card, each with Open.
+conflicts lists the conflicting files on the card, each with Open, and
+offers "Ask *session* to resolve them" and Abort merge....
 
 A worktree in a worktree set has Merge all... on its card, which merges every
 repository's branch of the set after one confirmation (see [merge a worktree

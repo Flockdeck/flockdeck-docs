@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.a56e75e5f5.json" hidden>
+  <div class="search" role="search" data-index="/search.ef81dd1b40.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.22</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.23</a></li>
       
     </ol>
   </div>
@@ -129,9 +129,10 @@ cover the other ways, such as a browser tab with <code>flockdeck serve</code>.</
 folder of code and press <strong>Choose this folder</strong>, or type its path in the box
 and press Enter. The folder can be one git repository or a folder that holds
 several.</p>
-<p>If Claude Code is missing or not signed in, the first screen says so, with
-<strong>Install Claude Code</strong> or <strong>Sign in</strong>, and <strong>Check again</strong> once you have
-fixed it.</p>
+<p>If Claude Code is missing, too old or not signed in, the first screen says
+so, with <strong>Install Claude Code</strong>, <strong>Update Claude Code</strong> or <strong>Sign in</strong>, and
+<strong>Check again</strong> once you have fixed it. <strong>Update Claude Code</strong> opens a shell
+in the dock and runs the update there.</p>
 <p>The file tree opens on the left. Alt+1 to Alt+5 (Cmd+Option+1 to
 Cmd+Option+5) open Files, Sessions, Changes, Worktrees and Team, and F1 lists
 every key.</p>
@@ -197,7 +198,9 @@ and <strong>Merge</strong> does it. If git stops on a conflict:</p>
 <ol>
 <li>The first conflicting file opens in the merge editor: yours on the left,
 the result in the middle, theirs on the right. The merge card lists
-every conflicting file, each with <strong>Open</strong>.</li>
+every conflicting file, each with <strong>Open</strong>, and has <strong>Ask <em>session</em> to
+resolve them</strong> and <strong>Abort merge...</strong>, which puts the project folder
+back as it was.</li>
 <li>For each block, take yours, theirs or both with <strong>Take yours</strong>, <strong>Take
 theirs</strong> or <strong>Keep both</strong>, or edit the result. Ctrl+F7 (Cmd+F7) goes to
 the next block.</li>
@@ -220,10 +223,11 @@ email address.</p>
 <p>Then, in Settings, <strong>Devices</strong>, press <strong>Pair a device</strong>. Scan the QR code with
 your phone's camera, or open the link it shows there, and name the phone. The
 phone shows a 40-digit safety code, and the dialog on the computer moves on to
-it: check that every digit matches before you confirm. The phone joins as
-Watch, which can look; to type, change files and commit from it, choose
-<strong>Make Owner...</strong> on its row in Settings, <strong>Devices</strong>. <strong>Make Watch...</strong>
-changes it back.</p>
+it: check that every digit matches before you confirm. The dialog then asks
+whether to make the phone an Owner, which can type, change files and commit
+from it; <strong>Grant access</strong> does it, and Cancel leaves it Watch, which can look.
+<strong>Make Owner...</strong> and <strong>Make Watch...</strong> on its row in Settings, <strong>Devices</strong>,
+change the role later.</p>
 <p>On the phone, Sessions lists what needs you, and a permission prompt comes as
 a card with <strong>Allow</strong> and <strong>Deny</strong>. A phone can also pair without the
 computer's link: under <strong>Other ways to pair</strong>, it asks for a link by email,
@@ -239,7 +243,7 @@ same report, and that page also opens the host's log.</p>
 about each, and <a href="troubleshooting.html#common-questions">common questions</a>
 answers what new users ask most.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-22">Flockdeck v1.0.22</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-23">Flockdeck v1.0.23</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/first-run.html"><span class="eyebrow">Previous</span> First run</a>
       <a class="next" href="/ide/sessions.html"><span class="eyebrow">Next</span> Sessions and worktrees</a>
