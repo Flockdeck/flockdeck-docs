@@ -43,6 +43,14 @@ conflict. It is a normal update from v1.0.36.
   its tab and on the phone, which asks 'Remove "*name*" from the list?' and
   says its conversation can be resumed from Earlier. Before, End session was
   turned off and the session stayed in the list.
+- On the machine, the Sessions list can act on several sessions at once.
+  Ctrl+click (Cmd+click on a Mac), Shift+click or Space and Shift+Up and Down
+  pick sessions without opening them, and a bar over the list offers End...,
+  Remove from list... and Move to a provider. Each asks once, naming the
+  sessions, and says which it leaves out and why, such as "Left out: Gone has
+  exited: remove it from the list instead." A picked session that the Show
+  filter, a search or a folded group hides is dropped, so the actions apply
+  only to sessions in view.
 - End finished... takes exited sessions too, as the Finished filter counts
   them, and says how many only leave the list.
 - Grouped by state, sessions that may be stuck have their own group, "May be

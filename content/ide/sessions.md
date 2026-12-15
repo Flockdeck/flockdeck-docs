@@ -106,6 +106,24 @@ session whose Claude has exited has "Remove from list..." in its menu, on its
 tab and on the phone, which asks 'Remove "*name*" from the list?' and says
 its conversation can be resumed from Earlier.
 
+On the machine, the Sessions list can act on several sessions at once.
+Ctrl+click (Cmd+click on a Mac) or Space picks a session without opening it.
+Shift+click or Shift+Up and Shift+Down pick a run from the last one picked,
+and Ctrl+Shift+click adds a run. A plain click opens a session and lets the
+picks go, and so does Esc. A picked session that the Show filter, a search
+or a folded group hides is dropped from the picks, and showing it again does
+not pick it, so the actions apply only to sessions in view. A screen reader
+hears "selected" with a picked session's name. A bar over the list says "*N* sessions selected",
+with End..., Remove from list..., Move to a provider with Move..., and Clear
+selection. Each asks once, as "End *N* sessions?", "Remove *N* sessions from
+the list?" or "Move *N* sessions to *provider*?", names the sessions, and
+says which are left out and why, such as "Left out: Gone has exited: remove
+it from the list instead." End leaves out sessions whose Claude has exited,
+Remove leaves out sessions that still run, and
+Move leaves out exited sessions and those already on that provider. A moved
+session starts again there and resumes its conversation; a running turn is
+lost.
+
 The status bar counts the sessions waiting, and the Sessions button, Next
 waiting, the tab's title and the desktop app's badge show the same number,
 including a session of a closed project. In a browser, the tab's title starts
