@@ -53,10 +53,14 @@ state:
 
 | State | Meaning |
 | --- | --- |
+| starting | Claude Code is starting. |
 | working | Claude is running. |
 | waiting | Claude needs your answer, to a permission request or a question. The row says what for. A question Claude asks before the session starts, such as whether to trust the folder, shows as "waiting: a startup prompt in its pane". |
 | may be stuck | Claude has written nothing, sent no events and used no CPU for 7 minutes. See [a session that may be stuck](#a-session-that-may-be-stuck). |
+| idle | Claude waits at its prompt: it has just started or was interrupted, or it ended its turn while work it started in the background still runs. |
 | finished | Claude ended its turn. |
+| out of Claude usage | Claude's usage limit is reached or its credit has run out, with the time it resets when Flockdeck knows it. See [when Claude runs out](#when-claude-runs-out). |
+| unknown since *time* | The host restarted, and the session has not yet said what it is doing. |
 | exited | The process has stopped. |
 | starting again | Flockdeck is starting the session again after a restart, resuming its conversation. |
 
