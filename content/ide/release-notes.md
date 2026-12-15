@@ -24,6 +24,19 @@ conflict. It is a normal update from v1.0.36.
   that Resolve conflict keeps a side for each block. Before, it said "No
   differences to show."
 
+## Fixes
+
+- A helper approved after its manager ended, for example from the phone, is
+  not started, and the device that approved it is told nothing starts.
+- A helper's final answer is saved as the helper stops. If the machine stops
+  just then, the answer is stored when the team opens, and the manager gets
+  it.
+- A helper whose folder was deleted under it is reported to its manager with
+  its answer and with why what it changed could not all be read. Before, the
+  reason went only to the log.
+- Two managers asking for the same new branch at once no longer leave a
+  worktree Flockdeck does not recognise: worktrees are made one at a time.
+
 ## v1.0.36
 
 A view that cannot read what it shows says why and offers Try again, and
