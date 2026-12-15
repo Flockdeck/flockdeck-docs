@@ -1,4 +1,63 @@
-# Release notes for v1.0.22
+# Release notes for v1.0.23
+
+Search finds the settings a new user asks for in their own words, a Claude
+Code too old to run has an Update Claude Code button, and a phone just
+verified is offered Owner in the same step. The [phone](phone.md) answers
+several questions and multi-select questions, with its cards at the bottom
+of the screen. A window left open offers a reload after an update, and
+finished helpers no longer keep their worktrees after a merge. It is a normal
+update from v1.0.22.
+
+## Getting started
+
+- [Search](keys.md) finds Claude's sign-in by "sign in", "log in" or "login",
+  which before led to starting Flockdeck at sign-in. "default model" and
+  "default provider" find the project's model and provider for new sessions,
+  "start at login" finds starting Flockdeck when you sign in, and "sound" or
+  "do not disturb" find system notifications.
+- When Claude Code is too old for Flockdeck, the banner has Update Claude
+  Code, which opens a shell in the dock and runs the update, as Settings
+  does. On the phone it still names the command to run on the computer.
+- Verifying a phone's safety code moves straight on to making it an Owner,
+  with what that allows. Cancel leaves it Watch. Before, it stopped at Watch
+  and Make Owner in Settings > Devices asked for the codes again.
+
+## Phone
+
+- A question card with several questions, or one that takes several
+  choices, is answered on the phone as one form: each question with its
+  choices, a single choice or your own words for a single-select, any of the
+  choices for a multi-select. Send answers waits until every question has an
+  answer. Before, such a card sent you to the terminal.
+- A host from before this release says "Update Flockdeck on *machine* to
+  answer several questions from here."
+- A session's cards sit at the bottom of the screen, above Show the
+  terminal, so Allow and Deny are in reach of the thumb on a tall phone. More
+  than a screen of cards still scrolls.
+
+## After an update
+
+- A window that comes back into view after Flockdeck was updated says
+  "Flockdeck was updated since this page opened. Reload to use the new
+  version." with a Reload button. It never reloads by itself and offers once
+  a page.
+
+## Worktrees and helpers
+
+- When every session in a worktree has finished its turn, the merge's option
+  to remove the worktree names them: "End *helper*, then remove the worktree
+  and its branch after merging". It ends them and removes the worktree in one
+  step. A session still working or waiting is left alone, as before.
+- The status bar counts the worktrees Flockdeck made that no session runs
+  in, such as a helper's that was ended without merging, and opens
+  Worktrees, where each can be merged, removed or discarded. Worktrees made
+  by hand are not counted.
+- When a merge leaves another worktree predicted to clash with the project
+  folder's branch, the notice says to rebase that worktree onto the branch
+  and resolve the conflicts there before it merges. Before, it said to merge
+  one first, which the base branch cannot do.
+
+## v1.0.22
 
 An Owner [phone](phone.md) can set what the project and its roles run on,
 empty lists offer the way back, notifications say what a session needs and
@@ -7,12 +66,12 @@ does no work, and phones download much less after an update. On macOS,
 ending a session also ends what a closed pane's shell left running. It is a
 normal update from v1.0.21.
 
-## Security
+### Security
 
 - Flockdeck is built with Go 1.27.5, which fixes known problems in the HTTP,
   TLS, certificate, JSON and HTML template code it uses.
 
-## Phone
+### Phone
 
 - More has a section under the project's name with the project's provider
   and model for new sessions, and a row for each role that opens the role's
@@ -20,7 +79,7 @@ normal update from v1.0.21.
 - A Watch device sees what new sessions run on, and "Only an Owner device can
   do this: change what it runs on."
 
-## Empty lists
+### Empty lists
 
 - When a filter or search leaves the git log, Problems, TODO items, the file
   structure, the audit log or the conversation search empty, a button beside
@@ -33,7 +92,7 @@ normal update from v1.0.21.
   needs git and that sessions and files still work.
 - Problems with nothing to show says what it lists.
 
-## Notifications
+### Notifications
 
 - A notice about a waiting session says what it needs, as its row does:
   "Fixes asked a question", "Fixes wants a plan approved" or "Fixes wants to
@@ -48,7 +107,7 @@ normal update from v1.0.21.
 - Helpers finishing within a few seconds of each other sound the desktop
   app's notice once.
 
-## Performance
+### Performance
 
 - A window hidden for 10 seconds, such as a background tab or a phone with
   its screen off, gets only the events its title, badge and notifications
@@ -59,12 +118,12 @@ normal update from v1.0.21.
 - After an update that leaves the encrypted channel alone, a phone downloads
   about 80 KB instead of 1.9 MB.
 
-## macOS
+### macOS
 
 - Ending a session ends every process in its terminal's session, including
   jobs a closed pane's shell left running after the shell had gone.
 
-## Accessibility
+### Accessibility
 
 - Secondary text on a selected row, such as a picked commit's author line or
   the current debug frame's file and line, is light enough to read against
@@ -72,7 +131,7 @@ normal update from v1.0.21.
 - A screen reader hears a session's state once ("working", then "waiting:
   Bash") instead of every tool it runs.
 
-## Fixes
+### Fixes
 
 - A session that started while the session list was being read again no
   longer goes missing from the list until the next read.

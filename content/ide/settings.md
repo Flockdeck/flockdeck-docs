@@ -194,6 +194,11 @@ device, and not at all on a first install. "What's new", in Help and logs,
 opens the same notes at any time. On the phone they are under More, "What's
 new".
 
+A window left open through an update, when it is shown again, says
+"Flockdeck was updated since this page opened. Reload to use the new
+version." with Reload. It never reloads by itself, since you may be typing,
+and it offers once for each page.
+
 ## Startup
 
 "Start Flockdeck when you sign in", in General, is on from the first start. The

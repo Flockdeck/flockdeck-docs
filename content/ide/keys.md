@@ -50,7 +50,11 @@ keys.
 Search lists every action that has a key, by the name its key has here and in
 Settings, among them each tool window, Go to symbol, Save and Split right,
 and the session menu's items, such as Interrupt, with its keys beside it.
-Settings in Search use the words their pages show.
+Settings in Search use the words their pages show, and the words someone new
+types for them: "sign in", "log in" or "login" finds Claude's Sign-in,
+"default model" and "default provider" find the project's model and provider
+for new sessions, "start at login" finds starting Flockdeck when you sign in,
+and "sound" or "do not disturb" find system notifications.
 
 Search finds an action by other words for it too: "stop" or "kill" finds End
 session, "delete" finds Remove, "preferences" finds Settings, and "shell"

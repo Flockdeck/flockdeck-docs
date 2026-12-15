@@ -257,7 +257,10 @@ It refuses an address other machines could reach.
    Merge... opens a dialog with the exact commit and the commit it goes into;
    Merge does it, and Fast-forward is there too when the branch can
    fast-forward. "Remove the worktree and its branch after merging", in the
-   same dialog, is off at first. If main has uncommitted changes the card
+   same dialog, is off at first. When every session in the worktree has
+   finished its turn, it reads "End *session*, then remove the worktree and
+   its branch after merging", and ends them before removing it; a session
+   still working or waiting keeps the worktree. If main has uncommitted changes the card
    says "Blocked: main has uncommitted changes" until you commit or revert
    them. After a merge the card says "Merged as *commit*", and Remove
    worktree... removes the merged worktree. A commit made outside the IDE, in any of the project's
@@ -271,6 +274,10 @@ It refuses an address other machines could reach.
    2 files." Click that line, or choose Show the conflict forecast in the
    session's menu, to open Worktrees. The status bar counts the predicted
    conflicts, as "1 predicted conflict", and clicking it opens Worktrees too.
+   It also counts the worktrees Flockdeck made that no session runs in, such
+   as a helper's that ended without merging, as "1 worktree with no session",
+   and opens Worktrees, where each can be merged, removed or discarded.
+   Worktrees you made yourself are not counted.
 
    Each row's State says how many commits its branch is behind main, and
    marks it stale at 20 or more. "Rebase onto main" replays the branch's

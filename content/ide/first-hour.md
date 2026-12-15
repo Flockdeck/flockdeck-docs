@@ -32,9 +32,10 @@ folder of code and press **Choose this folder**, or type its path in the box
 and press Enter. The folder can be one git repository or a folder that holds
 several.
 
-If Claude Code is missing or not signed in, the first screen says so, with
-**Install Claude Code** or **Sign in**, and **Check again** once you have
-fixed it.
+If Claude Code is missing, too old or not signed in, the first screen says
+so, with **Install Claude Code**, **Update Claude Code** or **Sign in**, and
+**Check again** once you have fixed it. **Update Claude Code** opens a shell
+in the dock and runs the update there.
 
 The file tree opens on the left. Alt+1 to Alt+5 (Cmd+Option+1 to
 Cmd+Option+5) open Files, Sessions, Changes, Worktrees and Team, and F1 lists
@@ -144,10 +145,11 @@ email address.
 Then, in Settings, **Devices**, press **Pair a device**. Scan the QR code with
 your phone's camera, or open the link it shows there, and name the phone. The
 phone shows a 40-digit safety code, and the dialog on the computer moves on to
-it: check that every digit matches before you confirm. The phone joins as
-Watch, which can look; to type, change files and commit from it, choose
-**Make Owner...** on its row in Settings, **Devices**. **Make Watch...**
-changes it back.
+it: check that every digit matches before you confirm. The dialog then asks
+whether to make the phone an Owner, which can type, change files and commit
+from it; **Grant access** does it, and Cancel leaves it Watch, which can look.
+**Make Owner...** and **Make Watch...** on its row in Settings, **Devices**,
+change the role later.
 
 On the phone, Sessions lists what needs you, and a permission prompt comes as
 a card with **Allow** and **Deny**. A phone can also pair without the

@@ -179,8 +179,14 @@ minutes. After that the card says "Timed out", and you answer in the session's
 terminal. A card with one question, where one choice is the answer, has "Or
 your own answer" under its choices, with Send answer: what you type goes to
 Claude as typed, as Other does in the terminal. A question with no choices
-has "Your answer" instead. To answer several questions, or pick several
-choices, use the terminal. A Watch device sees the cards but cannot answer
+has "Your answer" instead. A card with several questions, or a question that
+takes several choices, is one form: each question with its choices, "Pick
+any." beside one that takes several, and "Or your own answer" under each
+that takes one. Send answers stays off until every question has an answer.
+A host older than v1.0.23 says "Update Flockdeck on *computer* to answer
+several questions from here." The cards sit at the bottom of the screen,
+above Show the terminal, in reach of the thumb; more than a screen of them
+scrolls. A Watch device sees the cards but cannot answer
 them.
 
 ## The terminal

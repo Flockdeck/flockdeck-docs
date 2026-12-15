@@ -209,7 +209,9 @@ and at most every 10 seconds while files change.
 When two worktrees become predicted to conflict, a notice says so straight
 away, with the branches and the files, while the sessions in them can still
 change course. Worktrees, on the notice, opens the merge order. Each pair is
-told once.
+told once. When a merge leaves a worktree predicted to conflict with the
+project folder's branch, the notice says to rebase that worktree onto the
+branch, so its conflicts are resolved in the worktree before it merges.
 
 ## Roles and helpers
 
