@@ -532,8 +532,10 @@ When the first line is longer than 72 characters, the box says "The first
 line is *n* characters. Git log and most tools show about 72; the rest can go
 below a blank line." When a session is working in the checkout, it says
 "*session* is working in this checkout. A file being written now would be
-committed half done: check the diff, or commit once it stops." Commit still
-works. Both show on the computer and the phone.
+committed half done: check the diff, or commit once it stops." A session
+that wrote a file you have checked in the last five minutes is named too,
+even once it has stopped, as "api wrote src/a.ts 40 s ago. Check the diff to
+see that it is finished." Commit still works. Both show on the computer and the phone.
 
 "Undo last commit..." is on the phone's Review too.
 

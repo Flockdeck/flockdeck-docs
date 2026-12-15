@@ -1,8 +1,9 @@
 # Release notes for v1.0.31
 
 The commit message you are writing is kept for each checkout, the commit box
-warns when a session is still writing in the same checkout, and the phone can
-undo the last commit. It is a normal update from v1.0.30.
+warns when a session is still writing in the same checkout, the phone can
+undo the last commit, and a phone takes no output from terminals it is not
+showing. It is a normal update from v1.0.30.
 
 ## Commits
 
@@ -17,6 +18,11 @@ undo the last commit. It is a normal update from v1.0.30.
   names it: "*session* is working in this checkout. A file being written now
   would be committed half done: check the diff, or commit once it stops."
   Commit still works. Sessions in other worktrees are left out.
+- A session that wrote a file you have checked in the last five minutes is
+  named too, even once it has stopped: "api wrote src/a.ts 40 s ago. Check
+  the diff to see that it is finished." A working session also says which
+  checked file it wrote. A host before this release names only a working
+  session.
 - These hints show on the computer and the phone.
 
 ## Phone
@@ -24,6 +30,13 @@ undo the last commit. It is a normal update from v1.0.30.
 - Review has Undo last commit..., with the same confirmation as on the
   computer, saying whether the commit is already pushed. The branch goes back
   one commit with its changes staged and its message back in the box.
+- Over Flockdeck Remote, a terminal the phone is not showing stops taking
+  output. When it is shown again, the latest output comes after "[Skipped
+  ahead to the latest output]". A phone that has looked at busy sessions and
+  gone back to the list no longer streams all their output: in the test, 768
+  KB instead of 3 MB.
+- A phone that changes network or wakes from sleep checks its connection
+  once, not three times.
 
 ## v1.0.30
 

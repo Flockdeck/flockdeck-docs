@@ -249,6 +249,10 @@ carries and the phone falls more than 128 KiB behind, the terminal shows
 "[Skipped ahead to the latest output]" and goes on from the latest output,
 so it stays a second or two behind instead of falling further back.
 
+Over Flockdeck Remote, a terminal the phone is not showing, such as a busy
+session's while you look at the list, takes no output. When you open it
+again, its latest output comes after "[Skipped ahead to the latest output]".
+
 ## Home screen
 
 Add Flockdeck to the home screen from the browser's share or menu button. It
