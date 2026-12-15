@@ -78,7 +78,7 @@ repository shown.
 Review lists the changed files by name, adding the folder when two share
 a name. On Review, tap a line's number in a diff to leave a comment
 for the session, as described in [git and
-review](review.md#comments-for-a-session). Review also has Commit, Push..., Pull
+review](review.md#comments-for-a-session). Review also has Commit, Undo last commit..., Push..., Pull
 and Branches..., where you switch branches and push or delete tags. Once a pull
 has asked whether to merge or rebase, Review says which it does, with Ask again.
 A device with the Watch role cannot answer or type.
@@ -248,6 +248,13 @@ own windows show all of it. When a build prints faster than the connection
 carries and the phone falls more than 128 KiB behind, the terminal shows
 "[Skipped ahead to the latest output]" and goes on from the latest output,
 so it stays a second or two behind instead of falling further back.
+
+The phone reads git's status only while Review is open, so sessions writing
+files cost it nothing on the session list.
+
+Over Flockdeck Remote, a terminal the phone is not showing, such as a busy
+session's while you look at the list, takes no output. When you open it
+again, its latest output comes after "[Skipped ahead to the latest output]".
 
 ## Home screen
 

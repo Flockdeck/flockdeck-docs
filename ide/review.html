@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.95bb6a6ddc.json" hidden>
+  <div class="search" role="search" data-index="/search.b2fd44e082.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.30</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.31</a></li>
       
     </ol>
   </div>
@@ -116,6 +116,7 @@ sending review comments to a session.</p>
         <li><a href="#revert-files">Revert files</a></li>
         <li><a href="#pull">Pull</a></li>
         <li><a href="#push">Push</a></li>
+        <li><a href="#the-commit-box">The commit box</a></li>
         <li><a href="#amend-and-recent-messages">Amend and recent messages</a></li>
         <li><a href="#review-an-agents-branch">Review an agent&#39;s branch</a></li>
         <li><a href="#what-a-session-did-on-its-branch">What a session did on its branch</a></li>
@@ -506,6 +507,17 @@ the lines picked. If the file changed after the diff was shown, the hunk is
 refused. Look at the diff again.
 A file with a merge conflict, a file not yet in git, and a staged rename are
 staged or unstaged whole. A Watch device has none of these buttons.</p>
+<p>When a checked file is partly staged, Commit commits only its staged parts:
+the button reads &quot;Commit staged parts&quot; (&quot;Amend with staged parts&quot; when
+amending), with &quot;Commit whole files&quot; beside it. The unstaged changes stay in
+the working tree, and other staged files stay staged and out of the commit.
+A commit git refuses, as by a failing pre-commit hook, leaves what is staged
+as it was. On a host from before v1.0.31, Commit takes the file whole, and
+the commit box says &quot;<em>file</em> is partly staged, and Commit takes it whole. To
+commit only the staged parts, update Flockdeck on <em>machine</em>.&quot;</p>
+<p>On the phone, &quot;Stage hunks&quot; under an open file's diff in Review lists the
+changes not staged, each hunk with Stage, and the staged ones, each with
+Unstage.</p>
 <h2 id="revert-files">Revert files</h2>
 <p>Revert, on a row in Changes, puts the file back as the last commit has it. A
 file new since the last commit leaves the index and stays on disk, and a file
@@ -558,6 +570,20 @@ replaces them, lists them, and offers only &quot;Force push with lease&quot;. Th
 goes through only if the remote branch is still where your last fetch saw
 it; if someone pushed since, it is refused, and you can fetch and look before
 trying again. A plain force push is never offered.</p>
+<h2 id="the-commit-box">The commit box</h2>
+<p>The message you are writing is kept on the device for each project, checkout
+and repository, so it is still there after you go to another worktree and
+back, or after the phone reloads the page. Committing or clearing it drops
+it. An amend's message is not kept.</p>
+<p>When the first line is longer than 72 characters, the box says &quot;The first
+line is <em>n</em> characters. Git log and most tools show about 72; the rest can go
+below a blank line.&quot; When a session is working in the checkout, it says
+&quot;<em>session</em> is working in this checkout. A file being written now would be
+committed half done: check the diff, or commit once it stops.&quot; A session
+that wrote a file you have checked in the last five minutes is named too,
+even once it has stopped, as &quot;api wrote src/a.ts 40 s ago. Check the diff to
+see that it is finished.&quot; Commit still works. Both show on the computer and the phone.</p>
+<p>&quot;Undo last commit...&quot; is on the phone's Review too.</p>
 <h2 id="amend-and-recent-messages">Amend and recent messages</h2>
 <p>Tick &quot;Amend last commit&quot; under the commit box to replace the last commit
 instead of adding one. An empty box fills with the last commit's message.
@@ -614,6 +640,14 @@ confirmation.</p>
 <p>Just before merging, Flockdeck reads the commit the project's branch is on
 again, and refuses if it moved since the merge was reviewed, so nothing is
 merged into a commit you did not see.</p>
+<p>When the project folder blocks a merge, with uncommitted changes, a merge
+under way or an untracked file the merge would replace, the card offers
+&quot;Show changes in <em>branch</em>&quot;. It opens the project folder's Changes, where you
+commit, stash, or finish or abort the merge.</p>
+<p>If &quot;Rebase onto <em>branch</em>...&quot; stops on conflicts, the worktree's Changes opens
+with its first conflict, and Flockdeck says &quot;The rebase of <em>worktree</em> stopped
+on <em>n</em> conflicts. Resolve them in its Changes, then continue the rebase
+there.&quot;</p>
 <p>If a merge from the card stops on conflicts, the first conflicting file opens
 in the conflict editor, and the card lists every conflicting file with Open
 beside it (see <a href="#when-git-stops-for-conflicts">When git stops for
@@ -754,7 +788,7 @@ outdated comments last, focus the comment, and say where it is, such as
 phone, the file the comment is in opens. Removing the worktree deletes its comments. Comments need an Owner
 device.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-30">Flockdeck v1.0.30</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-31">Flockdeck v1.0.31</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/editor.html"><span class="eyebrow">Previous</span> Editing</a>
       <a class="next" href="/ide/language-servers.html"><span class="eyebrow">Next</span> Language servers</a>

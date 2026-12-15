@@ -458,6 +458,19 @@ refused. Look at the diff again.
 A file with a merge conflict, a file not yet in git, and a staged rename are
 staged or unstaged whole. A Watch device has none of these buttons.
 
+When a checked file is partly staged, Commit commits only its staged parts:
+the button reads "Commit staged parts" ("Amend with staged parts" when
+amending), with "Commit whole files" beside it. The unstaged changes stay in
+the working tree, and other staged files stay staged and out of the commit.
+A commit git refuses, as by a failing pre-commit hook, leaves what is staged
+as it was. On a host from before v1.0.31, Commit takes the file whole, and
+the commit box says "*file* is partly staged, and Commit takes it whole. To
+commit only the staged parts, update Flockdeck on *machine*."
+
+On the phone, "Stage hunks" under an open file's diff in Review lists the
+changes not staged, each hunk with Stage, and the staged ones, each with
+Unstage.
+
 ## Revert files
 
 Revert, on a row in Changes, puts the file back as the last commit has it. A
@@ -520,6 +533,24 @@ replaces them, lists them, and offers only "Force push with lease". That push
 goes through only if the remote branch is still where your last fetch saw
 it; if someone pushed since, it is refused, and you can fetch and look before
 trying again. A plain force push is never offered.
+
+## The commit box
+
+The message you are writing is kept on the device for each project, checkout
+and repository, so it is still there after you go to another worktree and
+back, or after the phone reloads the page. Committing or clearing it drops
+it. An amend's message is not kept.
+
+When the first line is longer than 72 characters, the box says "The first
+line is *n* characters. Git log and most tools show about 72; the rest can go
+below a blank line." When a session is working in the checkout, it says
+"*session* is working in this checkout. A file being written now would be
+committed half done: check the diff, or commit once it stops." A session
+that wrote a file you have checked in the last five minutes is named too,
+even once it has stopped, as "api wrote src/a.ts 40 s ago. Check the diff to
+see that it is finished." Commit still works. Both show on the computer and the phone.
+
+"Undo last commit..." is on the phone's Review too.
 
 ## Amend and recent messages
 
@@ -586,6 +617,16 @@ confirmation.
 Just before merging, Flockdeck reads the commit the project's branch is on
 again, and refuses if it moved since the merge was reviewed, so nothing is
 merged into a commit you did not see.
+
+When the project folder blocks a merge, with uncommitted changes, a merge
+under way or an untracked file the merge would replace, the card offers
+"Show changes in *branch*". It opens the project folder's Changes, where you
+commit, stash, or finish or abort the merge.
+
+If "Rebase onto *branch*..." stops on conflicts, the worktree's Changes opens
+with its first conflict, and Flockdeck says "The rebase of *worktree* stopped
+on *n* conflicts. Resolve them in its Changes, then continue the rebase
+there."
 
 If a merge from the card stops on conflicts, the first conflicting file opens
 in the conflict editor, and the card lists every conflicting file with Open
