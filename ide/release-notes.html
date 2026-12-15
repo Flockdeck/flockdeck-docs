@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.26 | Flockdeck docs</title>
-<meta name="description" content="Team has a message box for each running helper, on the computer and the phone, and the phone can end a helper and offers Team before there is one. A manager that ended or was closed while its helpers worked keeps its place and their answers. The desktop window opens where it was, and says when it is still running in the tray. On Windows, files in OneDrive are read as files, without downloading a whole online-only folder, and a project folder too long for Windows says so. It is a normal update from v1.0.25.">
+<title>Release notes for v1.0.27 | Flockdeck docs</title>
+<meta name="description" content="A file that changed on disk while you had unsaved edits can now be merged with them, and taking the disk version can be undone. A file an agent renames is followed to its new name, and one with unsaved edits says where it went. A host that runs for weeks no longer grows on disk and in memory with the projects it has forgotten. It is a normal update from v1.0.26.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.26 | Flockdeck docs">
-<meta property="og:description" content="Team has a message box for each running helper, on the computer and the phone, and the phone can end a helper and offers Team before there is one. A manager that ended or was closed while its helpers worked keeps its place and their answers. The desktop window opens where it was, and says when it is still running in the tray. On Windows, files in OneDrive are read as files, without downloading a whole online-only folder, and a project folder too long for Windows says so. It is a normal update from v1.0.25.">
+<meta property="og:title" content="Release notes for v1.0.27 | Flockdeck docs">
+<meta property="og:description" content="A file that changed on disk while you had unsaved edits can now be merged with them, and taking the disk version can be undone. A file an agent renames is followed to its new name, and one with unsaved edits says where it went. A host that runs for weeks no longer grows on disk and in memory with the projects it has forgotten. It is a normal update from v1.0.26.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.49820c7533.json" hidden>
+  <div class="search" role="search" data-index="/search.d46fb6930c.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.26</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.27</a></li>
       
     </ol>
   </div>
@@ -91,23 +91,22 @@
 
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
-<h1 id="release-notes-for-v1026">Release notes for v1.0.26</h1>
-<p class="doc-lede">Team has a message box for each running helper, on the computer and the
-phone, and the phone can end a helper and offers Team before there is one. A
-manager that ended or was closed while its helpers worked keeps its place and
-their answers. The desktop window opens where it was, and says when it is
-still running in the tray. On Windows, files in OneDrive are read as files,
-without downloading a whole online-only folder, and a project folder too long
-for Windows says so. It is a normal update from v1.0.25.</p>
+<h1 id="release-notes-for-v1027">Release notes for v1.0.27</h1>
+<p class="doc-lede">A file that changed on disk while you had unsaved edits can now be merged
+with them, and taking the disk version can be undone. A file an agent renames
+is followed to its new name, and one with unsaved edits says where it went. A
+host that runs for weeks no longer grows on disk and in memory with the
+projects it has forgotten. It is a normal update from v1.0.26.</p>
 
     <nav class="page-toc" aria-label="On this page">
       <p class="eyebrow">On this page</p>
       <ol>
-        <li><a href="#team">Team</a></li>
-        <li><a href="#phone">Phone</a></li>
-        <li><a href="#phone-accessibility">Phone accessibility</a></li>
-        <li><a href="#desktop-app">Desktop app</a></li>
-        <li><a href="#windows">Windows</a></li>
+        <li><a href="#files-changed-on-disk">Files changed on disk</a></li>
+        <li><a href="#files-an-agent-moves">Files an agent moves</a></li>
+        <li><a href="#new-session">New session</a></li>
+        <li><a href="#long-running-hosts">Long-running hosts</a></li>
+        <li><a href="#performance">Performance</a></li>
+        <li><a href="#v1026">v1.0.26</a></li>
         <li><a href="#v1025">v1.0.25</a></li>
         <li><a href="#v1024">v1.0.24</a></li>
         <li><a href="#v1023">v1.0.23</a></li>
@@ -126,7 +125,67 @@ for Windows says so. It is a normal update from v1.0.25.</p>
       </ol>
     </nav>
 
-<h2 id="team">Team</h2>
+<h2 id="files-changed-on-disk">Files changed on disk</h2>
+<ul>
+<li>&quot;Changed on disk&quot; (<a href="editor.html#when-a-file-changes-on-disk">when a file changes on
+disk</a>) has Merge beside its other
+choices. It merges your unsaved text with the disk version from the text as
+you opened it: changes to different lines are both kept, and the result
+stays unsaved, with &quot;Merged your unsaved text with the disk version. Check
+it, then save&quot; and Undo.</li>
+<li>Where both changed the same lines differently, the file's tab shows the
+merge view git conflicts use, with &quot;Your unsaved text&quot;, &quot;As you opened it&quot;
+and &quot;On disk&quot;; on the phone, its list of blocks. Done gives the file back
+to the editor once no markers are left, and Cancel merge puts your unsaved
+text back. Until then saving says &quot;Finish the merge first: Done takes you
+back to the file.&quot;, so markers never reach the disk.</li>
+<li>Use disk version now says &quot;Your unsaved text was replaced by the disk
+version&quot;, with Undo, which puts your text back as unsaved edits. Before,
+the text was gone, also on the phone.</li>
+</ul>
+<h2 id="files-an-agent-moves">Files an agent moves</h2>
+<ul>
+<li>When an agent renames an open file with <code>mv</code> or <code>git mv</code> and nothing is
+unsaved, the tab follows it to the new path, with its caret and undo.
+Before, it said &quot;Deleted on disk&quot; and offered to restore the old file.</li>
+<li>A file with unsaved edits says &quot;Moved on disk&quot; and &quot;The file was moved to
+<em>path</em> while you had unsaved edits.&quot;, with Follow it there, which opens the
+file there with your edits still unsaved over it.</li>
+<li>A rename that arrives as a delete and, within 3 seconds, a new file with
+the same text is taken as one rename.</li>
+</ul>
+<h2 id="new-session">New session</h2>
+<ul>
+<li>Role says what a role is: &quot;A role gives the session a briefing to start
+from, and says whether it may start helpers.&quot; Choosing one that can start
+helpers says it starts a team and moves the session to the project folder,
+as Start a team does. Before, on the computer such a role still started in
+a new worktree.</li>
+<li>Effort says what it changes: &quot;How much Claude thinks before it acts. Higher
+is slower and uses more of your usage. Your setting is Claude Code's own.&quot;</li>
+<li>Both are said on the computer's New session and the phone's Start.</li>
+</ul>
+<h2 id="long-running-hosts">Long-running hosts</h2>
+<ul>
+<li>When the host forgets a closed project, past the 100 it keeps, it now also
+forgets that project's checks and their logs, its last test run and its
+debugger state. Before, they stayed on disk and in memory for as long as
+the host ran.</li>
+</ul>
+<h2 id="performance">Performance</h2>
+<ul>
+<li>The phone's first load is 52.6 KB compressed instead of 55.6 KB, and the
+first script every window loads is 41.6 KB instead of 44.4 KB.</li>
+</ul>
+<h2 id="v1026">v1.0.26</h2>
+<p>Team has a message box for each running helper, on the computer and the
+phone, and the phone can end a helper and offers Team before there is one. A
+manager that ended or was closed while its helpers worked keeps its place and
+their answers. The desktop window opens where it was, and says when it is
+still running in the tray. On Windows, files in OneDrive are read as files,
+without downloading a whole online-only folder, and a project folder too long
+for Windows says so. It is a normal update from v1.0.25.</p>
+<h3 id="team">Team</h3>
 <ul>
 <li>A running session's detail in Team has a message box, &quot;Message to <em>name</em>&quot;,
 with Send. What you send is typed into its session as soon as it waits at
@@ -140,7 +199,7 @@ session&quot;, with its helpers under it and their answers where they were.
 Before, the helpers moved to the top as if no one had started them, and
 their answers could not be read.</li>
 </ul>
-<h2 id="phone">Phone</h2>
+<h3 id="phone">Phone</h3>
 <ul>
 <li>Before any helper exists, Team is the last row of the session list, &quot;Start
 a team: a manager session splits the work among helpers&quot;. Its screen has
@@ -155,7 +214,7 @@ the session can start helpers on branches of their own, each with your
 approval. It works in the project folder.&quot; and turns New worktree off, as
 Start a team does on the computer.</li>
 </ul>
-<h2 id="phone-accessibility">Phone accessibility</h2>
+<h3 id="phone-accessibility">Phone accessibility</h3>
 <ul>
 <li>A notice that a session needs you is read by VoiceOver and TalkBack when it
 appears. Before, a screen reader could miss it.</li>
@@ -169,7 +228,7 @@ words.</li>
 <li>In the team, a screen reader hears &quot;started by <em>name</em>&quot; for each helper, at
 every level. Before, the first two levels sounded like one flat list.</li>
 </ul>
-<h2 id="desktop-app">Desktop app</h2>
+<h3 id="desktop-app">Desktop app</h3>
 <ul>
 <li>The window opens where it was last, maximised or not, in the same run or
 after a restart. If that screen has gone, or too little of the title bar
@@ -183,7 +242,7 @@ start&quot;, with the error and &quot;Flockdeck keeps trying to start it, and th
 window shows Flockdeck as soon as it does.&quot; Before, it showed the bare
 error on a white page.</li>
 </ul>
-<h2 id="windows">Windows</h2>
+<h3 id="windows">Windows</h3>
 <ul>
 <li>Files in OneDrive and other cloud folders are read as files. Before,
 wherever Windows marked them, the editor, search, compare, history and the
@@ -408,7 +467,7 @@ Abort merge... on its card, beside the list of files, on the computer and
 the phone. Abort merge puts the project folder back as it was before the
 merge.</li>
 </ul>
-<h3 id="performance">Performance</h3>
+<h3 id="performance-1">Performance</h3>
 <ul>
 <li><a href="editor.html#find-in-files">Find in files</a> opens each folder once instead of
 once for every file below it. In a project of 100,000 files, reading every
@@ -474,7 +533,7 @@ question.</li>
 <li>Helpers finishing within a few seconds of each other sound the desktop
 app's notice once.</li>
 </ul>
-<h3 id="performance-1">Performance</h3>
+<h3 id="performance-2">Performance</h3>
 <ul>
 <li>A window hidden for 10 seconds, such as a background tab or a phone with
 its screen off, gets only the events its title, badge and notifications
@@ -608,7 +667,7 @@ more changes that way.</li>
 <li>On the phone, an open diff in Review has Previous change, Next change,
 Previous file and Next file, also in a folder of repositories.</li>
 </ul>
-<h3 id="performance-2">Performance</h3>
+<h3 id="performance-3">Performance</h3>
 <ul>
 <li>The phone's first load is 58.8 KB, down from 60.3 KB. The panes, tab
 layouts and dock shells load only in the desktop window.</li>
@@ -1886,7 +1945,7 @@ the roles load.</li>
 <p>The full list is in
 <a href="https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md">the changes file</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-26">Flockdeck v1.0.26</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-27">Flockdeck v1.0.27</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/troubleshooting.html"><span class="eyebrow">Previous</span> Troubleshooting</a>
       
