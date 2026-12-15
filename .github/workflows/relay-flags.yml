@@ -1,0 +1,49 @@
+# The relay's flags against configuration.md, on pull requests that change
+# either side: the page, or the snapshot and the tool that compare it. Split
+# from docs-guards.yml so other pull requests do not run it; docs-drift.yml
+# checks the snapshot against the released relay on a schedule.
+name: Relay flags are documented
+
+on:
+  pull_request:
+    paths:
+      - 'content/self-hosting/configuration.md'
+      - 'tools/docdrift/**'
+      - '.github/workflows/relay-flags.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  relay-flags:
+    name: Relay flags are documented
+    runs-on: ubuntu-latest
+    steps:
+      # Two commits: a pull_request checkout is a merge commit whose first
+      # parent is the base branch, which is the docs "before" this PR.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: tools/docdrift/go.mod
+      # The relay image is private (an Enterprise-licensed build), so a pull
+      # request has no way to read the released relay and is given no
+      # credential to try. It compares against tools/docdrift/snapshot, the
+      # relay's `serve -h` as of the version in snapshot/relay.version;
+      # docs-drift.yml, on main only, keeps that snapshot honest.
+      - name: Compare with configuration.md (findings the PR added)
+        run: |
+          (cd tools/docdrift && go build -o "$RUNNER_TEMP/docdrift" .)
+          echo "relay snapshot: $(cat tools/docdrift/snapshot/relay.version)"
+          args=()
+          if git show HEAD^1:content/self-hosting/configuration.md >"$RUNNER_TEMP/base-configuration.md" 2>/dev/null; then
+            args=(-baseline-docs "$RUNNER_TEMP/base-configuration.md")
+          fi
+          "$RUNNER_TEMP/docdrift" relay -help tools/docdrift/snapshot/relay-serve-help.txt \
+            -docs content/self-hosting/configuration.md \
+            -allow tools/docdrift/allow-relay-flags.txt "${args[@]}"

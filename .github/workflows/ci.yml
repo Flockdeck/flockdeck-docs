@@ -1,8 +1,10 @@
 # Check the site, then build the image, serve it, check it and push it to GHCR.
 #
-# Pull requests build the image and push nothing. A push to main publishes
-# `latest` and `sha-<commit>`. A tag like v0.1.0 publishes the bare semver
-# `0.1.0`, which is what Flux's ImagePolicy in k8s-infra deploys. The push uses
+# Pull requests check the site and build the image side by side, and push
+# nothing. A push to main checks the site only, which is what Auto-tag waits
+# for. A tag like v0.1.0 waits for its commit's check from main, then
+# publishes the bare semver `0.1.0`, which is what Flux's ImagePolicy in
+# k8s-infra deploys. The push uses
 # the workflow's own GITHUB_TOKEN.
 name: CI
 
@@ -10,6 +12,7 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+  # Every pull request: Check the site is a required check.
   pull_request:
 
 concurrency:
@@ -19,6 +22,7 @@ concurrency:
 permissions:
   contents: read
   packages: write
+  checks: read
 
 env:
   REGISTRY: ghcr.io
@@ -26,6 +30,7 @@ env:
 jobs:
   check:
     name: Check the site
+    if: github.ref_type != 'tag'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -103,9 +108,30 @@ jobs:
 
   image:
     name: Image
-    needs: [check]
+    # For pull requests, beside the check, and for tags; nothing deploys a
+    # build of main, so main builds no image.
+    if: github.event_name == 'pull_request' || github.ref_type == 'tag'
     runs-on: ubuntu-latest
     steps:
+      # A tag's commit was checked by its push to main, which the tag follows;
+      # rather than check it again, wait for that run's check and refuse a
+      # commit it failed or never saw.
+      - name: The tagged commit passed its check on main
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 45); do
+            got="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?check_name=Check%20the%20site" \
+              --jq '[.check_runs[] | (.conclusion // .status)] | join(" ")')"
+            case " $got " in
+              *" success "*) exit 0 ;;
+              *" queued "*|*" in_progress "*|*" pending "*|*" waiting "*) sleep 20 ;;
+              *) echo "Check the site has not passed on $GITHUB_SHA (${got:-no run}): tag a commit whose CI on main is green"; exit 1 ;;
+            esac
+          done
+          echo "Check the site on $GITHUB_SHA did not finish in 15 minutes"; exit 1
+
       - uses: actions/checkout@v4
 
       - uses: docker/setup-buildx-action@v3
@@ -126,7 +152,6 @@ jobs:
           # The bare semver: k8s-infra's ImagePolicy matches `>=0.0.1`, so a
           # tag with a leading v would never be deployed.
           tags: |
-            type=raw,value=latest,enable={{is_default_branch}}
             type=sha,format=short
             type=semver,pattern={{version}}
             type=ref,event=pr
