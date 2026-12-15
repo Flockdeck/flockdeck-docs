@@ -56,6 +56,15 @@ update from v1.0.35.
   A repository's configuration file over 1 MB is not kept between polls, and
   git is asked each time. A kept version larger than local history ever
   writes is refused.
+- On Windows, an update stopped between moving the running program aside and
+  putting the new one in could leave nothing under the program's name, and
+  when it was the desktop app, the next start removed both copies. The next
+  start now puts the new program in place, or the old one back, before it
+  cleans up.
+- A commit of staged changes stopped partway could leave a committed file
+  looking staged back to its old content, so the next commit would undo it.
+  The file is now staged before git commits, so what is staged agrees with
+  the commit at any point, and a commit that fails takes it back out.
 
 ## Performance
 
