@@ -715,6 +715,8 @@ Tick Viewed on a file once you have read it. The file folds away, and the top
 of the diff counts "3 of 8 files viewed". When the agent
 changes that file again, it unfolds and reads "Changed since viewed", and the
 count says how many have, as "3 of 8 files viewed, 1 changed since it was".
+Next changed, beside the count, goes to the next such file, at its Viewed box,
+on the computer and in the phone's branch diff.
 Marks are kept on this device, at most 500 for a worktree, and go when the
 worktree is removed.
 
@@ -773,7 +775,9 @@ under Review, in a file's diff from Changes, and on the phone's Review screen.
    one first.
 
 The session gets every draft of the worktree as one prompt: each file and line,
-the lines quoted, then your comment. While Claude is starting, working or
+the lines quoted, then your comment. With more than one, the comments are
+numbered, and the session is asked to say by number which it changed, and
+why not for the rest. While Claude is starting, working or
 asking you something, the comments go to the session's queue, after any
 prompt queued there, and Flockdeck types them once Claude waits at its
 prompt. It says "Queued for" and the session's name.
@@ -781,7 +785,12 @@ prompt. It says "Queued for" and the session's name.
 Only drafts are sent. A sent comment stays on its lines, marked "Sent to" the
 session with the time, and can no longer be edited. Press Resolve once the
 session has dealt with it, or Reopen to open it again. The bar above the diff
-counts the sent comments still open beside the drafts. When a worktree has as
+counts the sent comments still open beside the drafts, and says what the
+session is doing with them: it "gets them once it is at its prompt", "is
+working on them", "is waiting for you", or "has finished: read its reply,
+then resolve each one it dealt with". Open comments on lines changed since
+they were written are counted apart, such as "3 open comments are on lines
+changed since they were written", with Resolve all 3. When a worktree has as
 many comments as the host keeps, a new draft takes the place of the oldest
 resolved one.
 

@@ -274,6 +274,20 @@ A session whose role can start helpers gets three tools from Flockdeck:
 - `result` reads a helper's state, final answer, branch, commits and changed
   files.
 
+A session runs at most four helpers at once, and the computer at most eight.
+A helper that has answered keeps running, and its place, until it is ended.
+At the limit, the lead's line in Team says so, such as "4 of 4 helpers
+running, the most at once: end *names*, finished, to start another", and
+"End 2 finished helpers" ends them in one. A lead asking for another is told
+which finished helpers to ask you to end. When the computer's limit is the one
+reached, Team says "8 of 8 helpers on this computer, the most at once: another
+starts when one is ended". Each running helper has End in Team, and each
+helper's line says what it has cost.
+
+A lead's tab says how many helpers run and names each one waiting or out of
+usage, "which only you can answer", with Open to go to it and Show in Team.
+The lead's screen on the phone has the same line.
+
 When a helper finishes, its final answer goes back to the session that
 started it. There is no other messaging between sessions.
 
