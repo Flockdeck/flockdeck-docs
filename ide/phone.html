@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.57ef0a9299.json" hidden>
+  <div class="search" role="search" data-index="/search.a018a8cd6a.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.34</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.35</a></li>
       
     </ol>
   </div>
@@ -270,7 +270,10 @@ Watch device can't open one, and its Start says how to become an owner.</p>
 <p>The search at the top of Files finds file names and text. File names are
 found on the computer as you type, so every file in the project is reached. The File mask field
 under it keeps the search to some files, with the same globs as the
-computer's <a href="editor.html#replace-in-files">search</a>, such as <code>*.go, !vendor/</code>.</p>
+computer's <a href="editor.html#replace-in-files">search</a>, such as <code>*.go, !vendor/</code>.
+It says where it searches, and lists each file once with its match count and
+its matches under it by line. Past 500 results it says &quot;More than 500
+results. Narrow the search.&quot;</p>
 <p>A file opened from Files has three buttons at the top. Local history lists the
 versions the host kept of it, as <a href="editor.html#local-history">local history</a> does
 on the computer. Git history lists the commits that changed it, with the same
@@ -311,7 +314,8 @@ such as src/app.ts:12, to open the file on Files at that line.</p>
 <p>Below the terminal:</p>
 <ul>
 <li>Find searches the terminal's output, shows &quot;2 of 5&quot; for the match you are
-on, and steps between matches.</li>
+on, and steps between matches. Past 1,000 matches it says to narrow the
+search, and with none it says how many lines it looked through.</li>
 <li>Select makes a drag select text instead of scrolling. Copy then copies it.</li>
 <li>Text size steps through the sizes, and the phone keeps your choice.</li>
 <li>Attach photo sends a picture to Claude, and says Uploading... until it is
@@ -400,7 +404,7 @@ chosen project filter, tab, Ctrl key and selected rows show in the system's
 highlight colour, and the waiting, finished and failed dots keep their
 colours, ringed in the system's text colour.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-34">Flockdeck v1.0.34</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-35">Flockdeck v1.0.35</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/pairing.html"><span class="eyebrow">Previous</span> Pairing and roles</a>
       <a class="next" href="/ide/editor.html"><span class="eyebrow">Next</span> Editing</a>

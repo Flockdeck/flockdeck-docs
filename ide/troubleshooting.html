@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Troubleshooting | Flockdeck docs</title>
-<meta name="description" content="The host&#39;s log is under Settings, &#34;Help and logs&#34;. The file is logs/host.log in the state directory: %APPDATA%\flockdeck-ide on Windows, ~/.config/flockdeck-ide on Linux and ~/Library/Application Support/flockdeck-ide on macOS. First run has more on starting the host.">
+<meta name="description" content="The Flockdeck log is under Settings, &#34;Help and logs&#34;. The file is logs/host.log in the state directory: %APPDATA%\flockdeck-ide on Windows, ~/.config/flockdeck-ide on Linux and ~/Library/Application Support/flockdeck-ide on macOS. First run has more on starting the host.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Troubleshooting | Flockdeck docs">
-<meta property="og:description" content="The host&#39;s log is under Settings, &#34;Help and logs&#34;. The file is logs/host.log in the state directory: %APPDATA%\flockdeck-ide on Windows, ~/.config/flockdeck-ide on Linux and ~/Library/Application Support/flockdeck-ide on macOS. First run has more on starting the host.">
+<meta property="og:description" content="The Flockdeck log is under Settings, &#34;Help and logs&#34;. The file is logs/host.log in the state directory: %APPDATA%\flockdeck-ide on Windows, ~/.config/flockdeck-ide on Linux and ~/Library/Application Support/flockdeck-ide on macOS. First run has more on starting the host.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/troubleshooting.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.57ef0a9299.json" hidden>
+  <div class="search" role="search" data-index="/search.a018a8cd6a.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html" aria-current="page">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.34</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.35</a></li>
       
     </ol>
   </div>
@@ -92,7 +92,7 @@
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
 <h1 id="troubleshooting">Troubleshooting</h1>
-<p class="doc-lede">The host's log is under Settings, &quot;Help and logs&quot;. The file is <code>logs/host.log</code>
+<p class="doc-lede">The Flockdeck log is under Settings, &quot;Help and logs&quot;. The file is <code>logs/host.log</code>
 in the state directory: <code>%APPDATA%\flockdeck-ide</code> on Windows,
 <code>~/.config/flockdeck-ide</code> on Linux and
 <code>~/Library/Application Support/flockdeck-ide</code> on macOS.
@@ -101,14 +101,14 @@ in the state directory: <code>%APPDATA%\flockdeck-ide</code> on Windows,
     <nav class="page-toc" aria-label="On this page">
       <p class="eyebrow">On this page</p>
       <ol>
-        <li><a href="#check-this-computer">Check this computer</a></li>
+        <li><a href="#check-this-machine">Check this machine</a></li>
         <li><a href="#common-problems">Common problems</a></li>
         <li><a href="#common-questions">Common questions</a></li>
         
       </ol>
     </nav>
 
-<h2 id="check-this-computer">Check this computer</h2>
+<h2 id="check-this-machine">Check this machine</h2>
 <p><code>flockdeck doctor</code> checks the computer Flockdeck runs on and prints a line for
 each check, marked <code>ok</code>, <code>warn</code> or <code>fail</code>. Under each warn and fail is what to
 do. It exits 1 when a check fails. It looks at:</p>
@@ -128,6 +128,10 @@ computer's clock against the relay's. A clock more than a minute off is a
 warn, and more than five minutes a fail.</li>
 <li>Updates: the version, whether a later release is out, and whether one is
 downloaded and waiting to be installed.</li>
+<li>Background work: any of the host's background work, such as the file
+watcher or the update check, that failed five times running and was left
+stopped. Each failure is in the Flockdeck log, and each piece starts again on
+its own until then.</li>
 <li>Each project: whether its folder is there, whether it is a git repository or
 a folder of repositories, whether an API key is saved for it, and the
 language server for each language it holds.</li>
@@ -136,7 +140,7 @@ language server for each language it holds.</li>
 The relay is the only computer it asks over the network, and only when remote
 access is on. The report has folder paths and project names, and no token,
 credential or account email.</p>
-<p>&quot;Check this computer&quot;, in Settings &gt; Help and logs, shows the same report for
+<p>&quot;Check this machine&quot;, in Settings &gt; Help and logs, shows the same report for
 the host's computer, marked OK, Warning or Problem. Only an Owner device shows
 it.</p>
 <h2 id="common-problems">Common problems</h2>
@@ -157,7 +161,7 @@ it.</p>
 <td>One host runs per user. Run <code>flockdeck</code> with no command to open it, or stop it first.</td>
 </tr>
 <tr>
-<td><code>flockdeck remote status</code> says &quot;Remote access is off, or the host is not running&quot; while it is on</td>
+<td><code>flockdeck remote status</code> says &quot;Remote access is off, or Flockdeck is not running&quot; while it is on</td>
 <td>The command and the host use different config directories. Set <code>XDG_CONFIG_HOME</code> the same for both.</td>
 </tr>
 <tr>
@@ -245,7 +249,7 @@ it.</p>
 <td>Flockdeck doesn't run git in a folder whose .git file points to a network location. Work in a checkout whose repository is on this computer.</td>
 </tr>
 <tr>
-<td>&quot;This computer has <em>X</em> GB free. Each Claude Code session uses about <em>Y</em> MB.&quot;</td>
+<td>&quot;This machine has <em>X</em> GB free. Each Claude Code session uses about <em>Y</em> MB.&quot;</td>
 <td>Starting another session would leave less than 1.5 GB of memory free. End a session you no longer need, or close other programs, and start it again. Start anyway starts it now. &quot;Ask before starting a session when memory is low&quot;, in Settings, General, turns the question off.</td>
 </tr>
 <tr>
@@ -293,12 +297,20 @@ it.</p>
 <td>git did not answer, as on a loaded computer or with a lock held. Worktrees shows the forecast it last read, and reads again on the next change. A worktree whose status cannot be read says &quot;its state cannot be read&quot;.</td>
 </tr>
 <tr>
+<td>&quot;Flockdeck stopped following this session's screen; restart the session to follow it again.&quot;</td>
+<td>The part of the host that follows the session's screen failed, so the session's waiting and finished states no longer change. Restart the session. The failure is in the Flockdeck log.</td>
+</tr>
+<tr>
+<td>&quot;The file or folder is in use: another program may have it open, such as a virus scanner, the search indexer, an editor or a build. Close it or wait a moment, then try again.&quot;</td>
+<td>On Windows, another program held the file for longer than the second Flockdeck waits. Close the program that has it open, or wait for the scan or build to finish, then try again.</td>
+</tr>
+<tr>
 <td>&quot;git was not found&quot;</td>
 <td>Install git and make sure it is on the PATH of whatever starts the host, then restart Flockdeck.</td>
 </tr>
 <tr>
-<td>&quot;Something went wrong on <em>machine</em>. Try again. If it happens again, the host log, under Settings, Help and logs, has error <em>id</em>&quot;</td>
-<td>Try again. If it happens again, open the host log in Settings &gt; Help and logs and find the lines with that id: they say what failed.</td>
+<td>&quot;Something went wrong on <em>machine</em>. Try again. If it happens again, the Flockdeck log, under Settings, Help and logs, has error <em>id</em>&quot;</td>
+<td>Try again. If it happens again, open the Flockdeck log in Settings &gt; Help and logs and find the lines with that id: they say what failed.</td>
 </tr>
 <tr>
 <td>&quot;<em>name</em> was not found. Install it and make sure it is on PATH, then restart Flockdeck.&quot;</td>
@@ -341,7 +353,7 @@ it.</p>
 <td>The debug adapter, such as Delve or js-debug, crashed. Start the debug session again.</td>
 </tr>
 <tr>
-<td>A local provider says &quot;Not running: Ollama is not installed. Get it from ollama.com, then try again.&quot;, or a start or move says &quot;Ollama is not installed on this computer. Get it from ollama.com, then start the session again.&quot; (or &quot;move the session again&quot;)</td>
+<td>A local provider says &quot;Not running: Ollama is not installed. Get it from ollama.com, then try again.&quot;, or a start or move says &quot;Ollama is not installed on this machine. Get it from ollama.com, then start the session again.&quot; (or &quot;move the session again&quot;)</td>
 <td>Install Ollama from ollama.com on the computer that runs Flockdeck. Flockdeck looks for <code>ollama</code> on the host's PATH and, on Windows, where the Ollama installer puts it. For an install elsewhere, add its folder to the PATH of whatever starts the host, then restart the host. See <a href="settings.html#add-a-local-model-with-ollama">add a local model with Ollama</a>.</td>
 </tr>
 <tr>
@@ -417,10 +429,10 @@ Flockdeck's shared relay has a free trial, then a subscription; see the
 Billing in Settings, &quot;Remote and account&quot;. See
 <a href="first-run.html#subscribe">subscribe</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-34">Flockdeck v1.0.34</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-35">Flockdeck v1.0.35</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/security.html"><span class="eyebrow">Previous</span> Security and encryption</a>
-      <a class="next" href="/ide/release-notes.html"><span class="eyebrow">Next</span> Release notes for v1.0.34</a>
+      <a class="next" href="/ide/release-notes.html"><span class="eyebrow">Next</span> Release notes for v1.0.35</a>
     </nav>
   </article>
 </main>
