@@ -16,7 +16,9 @@ network" when the phone reaches the computer over your local network, and
 "offline" while the connection is down. A first connection that takes more
 than 10 seconds says to check that Flockdeck is running on the computer and
 that it is online, with Retry to try again straight away. Sessions lists what needs you and opens
-each session's terminal, with pinned sessions first in each group. A session whose worktree git predicts will conflict with another's, or
+each session's terminal, with pinned sessions first in each group. With five
+or more sessions, Find a session narrows the list by name, folder, state and
+project. A session whose worktree git predicts will conflict with another's, or
 with the project folder's branch, says so under its name. Branch, beside a
 session, shows what it did on its branch, as described in [git and
 review](review.md#what-a-session-did-on-its-branch), and Review there opens that

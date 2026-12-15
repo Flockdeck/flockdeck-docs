@@ -307,9 +307,10 @@ It refuses an address other machines could reach.
 ## Remote access
 
 `flockdeck remote enable`, or Settings, "Remote and account", turns remote
-access on. The first time, Flockdeck shows a link to the relay's page and a
-confirmation code. Enter your email address on that page, open the link the
-relay emails you, and enter the code on the page that opens. The host then
+access on. The first time, Settings opens the relay's page in your browser and
+shows a confirmation code; the command prints both. Enter your email address
+on that page, open the link the relay emails you, and enter the code on the
+page that opens. The host then
 finishes by itself. [A machine with no screen](headless.md#4-turn-on-remote-access)
 has the steps, and [pairing and roles](pairing.md) covers adding a phone or
 another browser.
@@ -380,7 +381,8 @@ has:
 - Open Flockdeck
 - Restart to update, after an update, until the app has restarted
 - under "Needs you", each session that needs you, which opens that session
-- Pair a device, which opens Settings at "Devices"
+- Pair a device, which opens Settings at "Devices", or at "Remote and
+  account" while remote access is off
 - Start at sign-in, the same setting as in Settings, General
 - Quit Flockdeck, which asks first and says what quitting stops
 

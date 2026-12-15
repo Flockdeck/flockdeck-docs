@@ -6,7 +6,7 @@ for a join code or an invite, enter it there, or set `FLOCKDECK_REMOTE_JOIN` or
 `FLOCKDECK_REMOTE_INVITE` for the command. See
 [a machine with no screen](headless.md#4-turn-on-remote-access).
 
-1. In Settings, "Devices", press "Pair a device", or
+1. In Settings, "Remote and account" or "Devices", press "Pair a device", or
    run `flockdeck remote pair`. Settings shows a QR code first, then the link
    with Copy link; the command prints both in a terminal. The link works
    once, and the dialog counts down its 10 minutes, even if the relay
@@ -18,10 +18,10 @@ for a join code or an invite, enter it there, or set `FLOCKDECK_REMOTE_JOIN` or
    `flockdeck remote verify`. Answer yes only if every digit matches. The
    device joins as Watch; make it an Owner to act from it.
 
-While remote access is on, Settings also shows the remote page's address as
-a QR code, "Scan to open on your phone", and `flockdeck remote status` prints
-it. That code only opens the page; pairing is the code from "Pair a device",
-which "Go to Devices" beside it opens. A phone
+While remote access is off, Devices says so, with a button to Remote and
+account, where it is turned on. Once it is on, "Remote and account" has Pair a
+device, with the remote page's address under it, which `flockdeck remote
+status` also prints. A phone
 that opens the remote page with no desktop paired says to scan the code from
 Pair a device with its camera. Pasting a link and pairing by email are under
 "Other ways to pair", which opens by itself after an incomplete link.

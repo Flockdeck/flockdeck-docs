@@ -2,8 +2,10 @@
 
 Flockdeck tells you at once when a device is [added by
 email](pairing.md#pairing-by-email), and lets you confirm it at the computer.
-The phone does less work over the relay, and a set of rough edges on the
-desktop and the phone are fixed. It is a normal update from v1.0.18.
+Setting up remote access and pairing a phone take fewer steps, and the first
+run says what is missing and how to fix it. The phone does less work over the
+relay and loads faster, and a set of rough edges on the desktop and the phone
+are fixed. It is a normal update from v1.0.18.
 
 ## Pairing by email
 
@@ -12,12 +14,43 @@ desktop and the phone are fixed. It is a normal update from v1.0.18.
   content, and tapping it opens the phone's device list.
 - The desktop app shows a system notification, "A device was added by
   email", and the window's notice names the device and offers Remove.
-- Settings, Devices marks the device "added by email" until someone at the
+- Settings > Devices marks the device "added by email" until someone at the
   computer presses Confirm..., compares its safety code and ticks The codes
   match. It stays a Watch device. A device can't confirm another.
 - On a browser paired by email, the desktop stays unconfirmed until you check
   that the safety codes match and press The codes match.
 - `flockdeck remote notices` says "was added by email" for these.
+
+## First run
+
+- A Claude Code older than Flockdeck needs is named on the first screen, in
+  New session and on the phone's Start, with the fix: run `claude update`,
+  then choose Check again.
+- With no git on PATH, Flockdeck says to install git instead of showing the
+  system's error.
+- If Claude Code was installed in a folder Flockdeck can't see yet, the
+  banner says to restart Flockdeck.
+- Pair a device, in the tray and the Mac menu, opens Remote and account while
+  remote access is off. The first screen has a "Use Flockdeck from your
+  phone" link that does the same.
+- [Turning remote access on](first-run.md#remote-access) opens the relay's
+  page in your browser to enter your email address.
+- Once remote access is on, the Remote and account page has [Pair a
+  device](pairing.md). Devices shows a banner with a Remote and account
+  button while remote access is off.
+
+## Phone
+
+- Tapping a push about a permission request opens the session on its Allow
+  and Deny card, even on a slow connection.
+- With five or more sessions, the list offers Find a session.
+- Queue says Queueing... while the prompt is on its way, and Send waits for
+  it.
+- A request card that lost its connection while answering can be answered
+  again once the phone reconnects.
+- A long diff scrolls with the page and wraps long lines, and the file's row
+  stays at the top while you read.
+- Start always offers Role, with No role.
 
 ## Remote performance
 
@@ -29,6 +62,8 @@ desktop and the phone are fixed. It is a normal update from v1.0.18.
   instead of 770 KB.
 - A session's changes carry its list of touched files only when the list
   grows, and usage updates go out at most once a second.
+- Messages queued together go over the relay in one write.
+- The phone loads less before its first screen.
 
 ## Desktop performance
 
@@ -41,6 +76,9 @@ desktop and the phone are fixed. It is a normal update from v1.0.18.
 - The list of earlier conversations keeps the titles it has read and reads a
   transcript again only when it changes.
 - Session state is written to disk in the background, at most every 300 ms.
+- Windows and the phone asking for a checkout's git status at the same time
+  share one run of git. In a large repository whose files were just touched,
+  statuses are fast again once its sessions are idle.
 
 ## Fixes
 
@@ -48,6 +86,9 @@ desktop and the phone are fixed. It is a normal update from v1.0.18.
   Start waits, with "Waiting for the image to upload". Attach image on the
   desktop and Attach photo on the phone say Uploading... until the picture
   reaches Claude.
+- New session and the phone's Start are dimmed with the reason when the host
+  would refuse the settings chosen, such as a Claude Code too old for the
+  chosen effort, instead of refusing after Start.
 - The phone's Interrupt is dimmed while Claude is not working, as the
   desktop's is.
 - [Rewording a commit](review.md) whose full message could not be read says
@@ -58,12 +99,28 @@ desktop and the phone are fixed. It is a normal update from v1.0.18.
 - On the phone, Sessions narrowed to a project with no sessions says so,
   naming the project, and its New session starts in that project.
 - New session's first message and Start say that Ctrl+Enter (Cmd+Enter on a
-  Mac) starts it.
+  Mac) starts it. In Confirm merge's Ask for changes box, Ctrl+Enter sends
+  the request instead of opening the merge confirmation.
 - A session's header wraps in a narrow tab, and a long folder or file name
   ends in an ellipsis.
-- The audit log's filter covers every action, including providers, helpers,
-  runs, tests, the debugger, branches and the account, and each line is in
-  words.
+- The audit log's filter covers every action, grouped by kind, including
+  providers, helpers, runs, tests, the debugger, branches and the account,
+  and each line is in words.
+- Forgetting a desktop on the Remote and account page says why if it fails,
+  and can be tried again.
+- The API key dialog says that sessions started after saving use the key,
+  and running ones keep theirs until they restart.
+- Screen readers hear status changes such as Uploading..., test results and
+  search counts. A terminal tells them that F6 leaves it. A switch that can't
+  be changed stays reachable and says why.
+- Sessions whose Claude Code ended together, as when the computer runs short
+  of memory, start again one at a time, each after a memory check.
+- A restart or provider move that fails closes the old process's permission
+  request instead of leaving it open on the phone.
+- A session whose folder was removed says "its folder is gone" when it can't
+  start again.
+- The install scripts refuse a download mirror that isn't https.
+- Settings pages are named the same way everywhere, as Settings > Devices.
 
 ## v1.0.18
 
