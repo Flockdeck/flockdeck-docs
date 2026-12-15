@@ -48,7 +48,7 @@ settings, the layout and screen reader mode, stay as they are.
 | Remote and account | Remote access, an optional join code or invite, your relay account and billing, the [desktops on the account](pairing.md#desktops-on-your-account), a join code for another machine, [deleting the account](pairing.md#deleting-the-account), and at the end the relay, which you change only for one you host. |
 | Devices | "Pair a device", paired devices and their roles, and whether a device can pair by email. |
 | Audit log | What was done and by whom: pairing and device changes, remote access, updates, merges and branches, API keys, providers, roles, helpers, runs, tests and the debugger. Filter it by action. |
-| Updates | The version, "Check now", "Check once a day", "Install a version" and "Restart Flockdeck". At the machine only, under "This computer": "Detach" and "Quit Flockdeck". |
+| Updates | The version, "Check now", "Check once a day", "Install a version" and "Restart Flockdeck". At the machine only, under "This machine": "Detach" and "Quit Flockdeck". |
 | Help and logs | This documentation, the version, What's new, the Flockdeck log, with its last lines folded under "Last lines of the Flockdeck log", "Check this machine" and a link to install Flockdeck on another machine. |
 
 ## Providers

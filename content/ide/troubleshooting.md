@@ -49,7 +49,7 @@ it.
 | Problem | What to do |
 | --- | --- |
 | "Open the address Flockdeck printed" | The page has no access token. Use the address `flockdeck serve` printed, or run `flockdeck` with no command, which opens the page with its token. |
-| `serve` says a host is already running | One Flockdeck runs per user. Run `flockdeck` with no command to open it, or stop it first. |
+| `serve` says "Flockdeck is already running for this user" | One Flockdeck runs per user. Run `flockdeck` with no command to open it, or stop it first. |
 | `flockdeck remote status` says "Remote access is off, or Flockdeck is not running" while it is on | The command and Flockdeck use different config directories. Set `XDG_CONFIG_HOME` the same for both. |
 | Remote shows "Not connected to the relay" | Read the reason shown with it. If the relay wants a join code or an invite, enter it when you turn remote access on. |
 | The machine says "Sign in again to reach *name* from your devices" | The relay no longer accepts this machine's sign-in, as after the relay is restored from a backup. Press Sign in again and confirm your email address. Paired devices connect again by themselves, without pairing again. |
@@ -90,7 +90,7 @@ it.
 | "Something went wrong on *machine*. Try again. If it happens again, the Flockdeck log, under Settings, Help and logs, has error *id*" | Try again. If it happens again, open the Flockdeck log in Settings > Help and logs and find the lines with that id: they say what failed. |
 | "*name* was not found. Install it and make sure it is on PATH, then restart Flockdeck." | A program Flockdeck runs, such as a language server or a debugger, is not on the PATH of whatever starts Flockdeck. Install it or add its folder to that PATH, then restart Flockdeck. |
 | "Flockdeck is not allowed to read *path*" or "Flockdeck is not allowed to change *path*" | The file's permissions refuse the user Flockdeck runs as. Check them, then try again. |
-| The desktop app says "Flockdeck's host did not start" | The error under it says why. Put that right; the app keeps trying and shows Flockdeck once it starts. Run `flockdeck doctor` for more. |
+| The desktop app says "Flockdeck did not start" | The error under it says why. Put that right; the app keeps trying and shows Flockdeck once it starts. Run `flockdeck doctor` for more. |
 | "A name cannot contain < > " \| ? * or a control character" | Windows does not allow these characters in a file or folder name. Rename it without them. |
 | "Windows cannot start a program in *folder*: its path is *n* characters long and the most it allows is 258" | Windows starts no program, such as git, a terminal or Claude Code, in a folder whose path is longer than 258 characters, even with long paths turned on. Move the project to a folder with a shorter path. |
 | "Flockdeck is not allowed to change that file or folder. Windows controlled folder access is on" | Controlled folder access refuses changes to folders such as Documents. In Windows Security, open Ransomware protection, then Allow an app through Controlled folder access, and add Flockdeck, git and Claude Code. Or keep the project in a folder it does not protect. |

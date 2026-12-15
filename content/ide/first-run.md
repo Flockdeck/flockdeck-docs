@@ -404,8 +404,8 @@ The window opens where it was last, maximised or not, also after a restart.
 If that screen has gone, it opens in the middle of the main screen at a size
 that fits it.
 
-If Flockdeck does not start, the window says "Flockdeck's host did not
-start", with the error, and "Flockdeck keeps trying to start it, and this
+If Flockdeck does not start, the window says "Flockdeck did not start",
+with the error, and "Flockdeck keeps trying to start it, and this
 window shows Flockdeck as soon as it does." Without a state folder to start
 it from, it says "Start Flockdeck again once that is put right."
 
@@ -495,7 +495,7 @@ free one.
 ### Flockdeck is already running
 
 A second `serve` stops with
-`a Flockdeck host is already running for this user` and names the address it
+`Flockdeck is already running for this user` and names the address it
 listens on, without the token. Run `flockdeck` with no command to open it, or
 stop it first. To run a second, separate Flockdeck for testing, set `APPDATA` to an empty
 folder in that window so it has its own state folder.
