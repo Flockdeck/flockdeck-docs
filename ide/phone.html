@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.95bb6a6ddc.json" hidden>
+  <div class="search" role="search" data-index="/search.b2fd44e082.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.30</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.31</a></li>
       
     </ol>
   </div>
@@ -178,7 +178,7 @@ repository shown.</p>
 <p>Review lists the changed files by name, adding the folder when two share
 a name. On Review, tap a line's number in a diff to leave a comment
 for the session, as described in <a href="review.html#comments-for-a-session">git and
-review</a>. Review also has Commit, Push..., Pull
+review</a>. Review also has Commit, Undo last commit..., Push..., Pull
 and Branches..., where you switch branches and push or delete tags. Once a pull
 has asked whether to merge or rebase, Review says which it does, with Ask again.
 A device with the Watch role cannot answer or type.</p>
@@ -330,6 +330,11 @@ own windows show all of it. When a build prints faster than the connection
 carries and the phone falls more than 128 KiB behind, the terminal shows
 &quot;[Skipped ahead to the latest output]&quot; and goes on from the latest output,
 so it stays a second or two behind instead of falling further back.</p>
+<p>The phone reads git's status only while Review is open, so sessions writing
+files cost it nothing on the session list.</p>
+<p>Over Flockdeck Remote, a terminal the phone is not showing, such as a busy
+session's while you look at the list, takes no output. When you open it
+again, its latest output comes after &quot;[Skipped ahead to the latest output]&quot;.</p>
 <h2 id="home-screen">Home screen</h2>
 <p>Add Flockdeck to the home screen from the browser's share or menu button. It
 then opens in a window of its own, under the status bar, and while it is open
@@ -395,7 +400,7 @@ chosen project filter, tab, Ctrl key and selected rows show in the system's
 highlight colour, and the waiting, finished and failed dots keep their
 colours, ringed in the system's text colour.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-30">Flockdeck v1.0.30</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-31">Flockdeck v1.0.31</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/pairing.html"><span class="eyebrow">Previous</span> Pairing and roles</a>
       <a class="next" href="/ide/editor.html"><span class="eyebrow">Next</span> Editing</a>

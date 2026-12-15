@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.30 | Flockdeck docs</title>
-<meta name="description" content="The phone says more plainly why it cannot reach a desktop and what to do: whether the trouble is this device&#39;s own connection, a desktop that has turned it away for a while, or a pairing link cut short. Settings say their defaults and confirm what saving did, the terminal has a key for Find, and windows load less and hold less in memory. It is a normal update from v1.0.29.">
+<title>Release notes for v1.0.31 | Flockdeck docs</title>
+<meta name="description" content="Commit takes only the staged parts of a partly staged file, and the phone can stage hunks and undo the last commit. The commit message you are writing is kept for each checkout, and the commit box says when a session is writing in the same checkout. A phone takes no output from terminals it is not showing and reads git&#39;s status only in Review. It is a normal update from v1.0.30.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.30 | Flockdeck docs">
-<meta property="og:description" content="The phone says more plainly why it cannot reach a desktop and what to do: whether the trouble is this device&#39;s own connection, a desktop that has turned it away for a while, or a pairing link cut short. Settings say their defaults and confirm what saving did, the terminal has a key for Find, and windows load less and hold less in memory. It is a normal update from v1.0.29.">
+<meta property="og:title" content="Release notes for v1.0.31 | Flockdeck docs">
+<meta property="og:description" content="Commit takes only the staged parts of a partly staged file, and the phone can stage hunks and undo the last commit. The commit message you are writing is kept for each checkout, and the commit box says when a session is writing in the same checkout. A phone takes no output from terminals it is not showing and reads git&#39;s status only in Review. It is a normal update from v1.0.30.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.95bb6a6ddc.json" hidden>
+  <div class="search" role="search" data-index="/search.b2fd44e082.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.30</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.31</a></li>
       
     </ol>
   </div>
@@ -91,21 +91,21 @@
 
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
-<h1 id="release-notes-for-v1030">Release notes for v1.0.30</h1>
-<p class="doc-lede">The phone says more plainly why it cannot reach a desktop and what to do:
-whether the trouble is this device's own connection, a desktop that has
-turned it away for a while, or a pairing link cut short. Settings say their
-defaults and confirm what saving did, the terminal has a key for Find, and
-windows load less and hold less in memory. It is a normal update from
-v1.0.29.</p>
+<h1 id="release-notes-for-v1031">Release notes for v1.0.31</h1>
+<p class="doc-lede">Commit takes only the staged parts of a partly staged file, and the phone can
+stage hunks and undo the last commit. The commit message you are writing is
+kept for each checkout, and the commit box says when a session is writing in
+the same checkout. A phone takes no output from terminals it is not showing
+and reads git's status only in Review. It is a normal update from v1.0.30.</p>
 
     <nav class="page-toc" aria-label="On this page">
       <p class="eyebrow">On this page</p>
       <ol>
+        <li><a href="#commits">Commits</a></li>
+        <li><a href="#merges">Merges</a></li>
         <li><a href="#phone">Phone</a></li>
-        <li><a href="#settings">Settings</a></li>
-        <li><a href="#terminal">Terminal</a></li>
         <li><a href="#performance">Performance</a></li>
+        <li><a href="#v1030">v1.0.30</a></li>
         <li><a href="#v1029">v1.0.29</a></li>
         <li><a href="#v1028">v1.0.28</a></li>
         <li><a href="#v1027">v1.0.27</a></li>
@@ -128,7 +128,83 @@ v1.0.29.</p>
       </ol>
     </nav>
 
+<h2 id="commits">Commits</h2>
+<ul>
+<li>When a checked file is partly staged, Commit commits only its staged parts.
+The button reads &quot;Commit staged parts&quot; (or &quot;Amend with staged parts&quot;), with
+&quot;Commit whole files&quot; beside it. Before, a hunk or lines staged in the diff
+went into the commit with the rest of the file, with nothing said. The
+unstaged changes stay in the working tree, and anything else staged stays
+staged and out of the commit. A commit git refuses, as by a failing
+pre-commit hook, leaves what is staged as it was.</li>
+<li>Against a host before this release, Commit takes the file whole, and a note
+says so: &quot;<em>file</em> is partly staged, and Commit takes it whole. To commit
+only the staged parts, update Flockdeck on <em>machine</em>.&quot;</li>
+<li>The commit message being written is kept on the device for each project,
+checkout and repository, so it is back after going to another worktree and
+back, or after the phone reloads the page. A committed or cleared message
+is dropped. An amend's message is not kept.</li>
+<li>A first line longer than 72 characters is pointed out under the commit box,
+with &quot;The first line is <em>n</em> characters. Git log and most tools show about
+72; the rest can go below a blank line.&quot;</li>
+<li>When a session is working in the checkout being committed, the commit box
+names it: &quot;<em>session</em> is working in this checkout. A file being written now
+would be committed half done: check the diff, or commit once it stops.&quot;
+Commit still works. Sessions in other worktrees are left out.</li>
+<li>A session that wrote a file you have checked in the last five minutes is
+named too, even once it has stopped: &quot;api wrote src/a.ts 40 s ago. Check
+the diff to see that it is finished.&quot; A working session also says which
+checked file it wrote. A host before this release names only a working
+session.</li>
+<li>These hints show on the computer and the phone.</li>
+</ul>
+<h2 id="merges">Merges</h2>
+<ul>
+<li>A merge blocked by the project folder, by its uncommitted changes, a merge
+under way there or an untracked file the merge would replace, offers &quot;Show
+changes in <em>branch</em>&quot;. It opens the project folder's Changes, where you can
+commit, stash, or finish or abort the merge.</li>
+<li>When Rebase onto <em>branch</em>... stops on conflicts, the worktree's Changes
+opens with its first conflict, and Flockdeck says &quot;The rebase of <em>worktree</em>
+stopped on <em>n</em> conflicts. Resolve them in its Changes, then continue the
+rebase there.&quot;</li>
+</ul>
 <h2 id="phone">Phone</h2>
+<ul>
+<li>Under an open file's diff in Review, &quot;Stage hunks&quot; lists its changes not
+staged, each hunk with Stage, and those staged, each with Unstage. A partly
+staged file then commits as on the computer.</li>
+<li>Review has Undo last commit..., with the same confirmation as on the
+computer, saying whether the commit is already pushed. The branch goes back
+one commit with its changes staged and its message back in the box.</li>
+<li>Over Flockdeck Remote, a terminal the phone is not showing stops taking
+output. When it is shown again, the latest output comes after &quot;[Skipped
+ahead to the latest output]&quot;. A phone that has looked at busy sessions and
+gone back to the list no longer streams all their output: in the test, 768
+KB instead of 3 MB.</li>
+<li>A phone that changes network or wakes from sleep checks its connection
+once, not three times.</li>
+</ul>
+<h2 id="performance">Performance</h2>
+<ul>
+<li>The phone reads git's status only in Review. With three sessions writing a
+file every 2 s, a phone on its session list made 30 status reads a minute
+and now makes none.</li>
+<li>On the computer, while changes keep coming, git's status is read at most
+every 2 s, and the last change is always read. With three agents each
+writing a file every 2 s, the host ran git 99 times a minute instead of
+270. Saving, focusing the window and opening a review read it at once.</li>
+<li>The window's entry script is 33.2 KB instead of 35.1 KB, and the phone's
+first load 49.5 KB instead of 50.7 KB.</li>
+</ul>
+<h2 id="v1030">v1.0.30</h2>
+<p>The phone says more plainly why it cannot reach a desktop and what to do:
+whether the trouble is this device's own connection, a desktop that has
+turned it away for a while, or a pairing link cut short. Settings say their
+defaults and confirm what saving did, the terminal has a key for Find, and
+windows load less and hold less in memory. It is a normal update from
+v1.0.29.</p>
+<h3 id="phone-1">Phone</h3>
 <ul>
 <li>When the phone cannot reach Flockdeck Remote itself, because it is offline
 or the relay is down, it says &quot;Cannot reach Flockdeck Remote&quot; and &quot;Check
@@ -145,7 +221,7 @@ seen on another day.</li>
 <li>A pairing link that is cut short says &quot;That pairing link is incomplete.
 Copy all of it, or make a new one on your desktop with Pair a device.&quot;</li>
 </ul>
-<h2 id="settings">Settings</h2>
+<h3 id="settings">Settings</h3>
 <ul>
 <li>Every switch in Settings says &quot;On by default.&quot; or &quot;Off by default.&quot; after
 its hint, and the default accent colour is marked &quot;(default)&quot;.</li>
@@ -154,7 +230,7 @@ saving the js-debug path &quot;Saved. The next debug session uses it.&quot;</li>
 <li>Use the PATH puts the js-debug path back to its default, js-debug-adapter
 from the PATH.</li>
 </ul>
-<h2 id="terminal">Terminal</h2>
+<h3 id="terminal">Terminal</h3>
 <ul>
 <li>Ctrl+Shift+F (Cmd+F on a Mac) opens Find on the terminal you are in, and
 the program does not get the key. The menu item shows the key. The phone
@@ -162,7 +238,7 @@ keeps its own Find.</li>
 <li>With Screen reader mode off, a screen reader on a terminal hears &quot;To have
 its output read, turn on Screen reader mode in Settings, Terminal.&quot;</li>
 </ul>
-<h2 id="performance">Performance</h2>
+<h3 id="performance-1">Performance</h3>
 <ul>
 <li>The first script every window loads is 35.1 KB compressed instead of 42.2
 KB, and the phone's first load 50.7 KB instead of 53.8 KB.</li>
@@ -262,7 +338,7 @@ answered, on the computer or the phone. So does the desktop app's on macOS
 and Linux; Windows has no way to take one back, so there it stays until
 dismissed.</li>
 </ul>
-<h3 id="performance-1">Performance</h3>
+<h3 id="performance-2">Performance</h3>
 <ul>
 <li>Marking one file of a 1,000-file review as viewed takes 11 renders and 7
 ms, where it took 23,000 renders and 185 ms. Starting a comment takes 7
@@ -357,7 +433,7 @@ forgets that project's checks and their logs, its last test run and its
 debugger state. Before, they stayed on disk and in memory for as long as
 the host ran.</li>
 </ul>
-<h3 id="performance-2">Performance</h3>
+<h3 id="performance-3">Performance</h3>
 <ul>
 <li>The phone's first load is 52.6 KB compressed instead of 55.6 KB, and the
 first script every window loads is 41.6 KB instead of 44.4 KB.</li>
@@ -384,7 +460,7 @@ session&quot;, with its helpers under it and their answers where they were.
 Before, the helpers moved to the top as if no one had started them, and
 their answers could not be read.</li>
 </ul>
-<h3 id="phone-1">Phone</h3>
+<h3 id="phone-2">Phone</h3>
 <ul>
 <li>Before any helper exists, Team is the last row of the session list, &quot;Start
 a team: a manager session splits the work among helpers&quot;. Its screen has
@@ -495,7 +571,7 @@ terminal font size, cursor and scrollback, and the local history limits.</li>
 Before, on Windows they opened a bare window with no address bar, and on
 macOS and Linux they did nothing.</li>
 </ul>
-<h3 id="phone-2">Phone</h3>
+<h3 id="phone-3">Phone</h3>
 <ul>
 <li>Files search finds names on the host as you type, as Search on the computer
 does since v1.0.24.</li>
@@ -577,7 +653,7 @@ branch out. The stash waits in Stashes, to apply on either branch.</li>
 <li>Ctrl+Enter (Cmd+Enter) anywhere in the list of changed files moves to the
 commit message. A second press commits.</li>
 </ul>
-<h3 id="phone-3">Phone</h3>
+<h3 id="phone-4">Phone</h3>
 <ul>
 <li>A card's own answer, its reason for denying, and the own words for each of
 several questions are kept on the phone until the request is answered, so a
@@ -608,7 +684,7 @@ does. On the phone it still names the command to run on the computer.</li>
 with what that allows. Cancel leaves it Watch. Before, it stopped at Watch
 and Make Owner in Settings &gt; Devices asked for the codes again.</li>
 </ul>
-<h3 id="phone-4">Phone</h3>
+<h3 id="phone-5">Phone</h3>
 <ul>
 <li>A question card with several questions, or one that takes several
 choices, is answered on the phone as one form: each question with its
@@ -652,7 +728,7 @@ Abort merge... on its card, beside the list of files, on the computer and
 the phone. Abort merge puts the project folder back as it was before the
 merge.</li>
 </ul>
-<h3 id="performance-3">Performance</h3>
+<h3 id="performance-4">Performance</h3>
 <ul>
 <li><a href="editor.html#find-in-files">Find in files</a> opens each folder once instead of
 once for every file below it. In a project of 100,000 files, reading every
@@ -682,7 +758,7 @@ normal update from v1.0.21.</p>
 <li>Flockdeck is built with Go 1.27.5, which fixes known problems in the HTTP,
 TLS, certificate, JSON and HTML template code it uses.</li>
 </ul>
-<h3 id="phone-5">Phone</h3>
+<h3 id="phone-6">Phone</h3>
 <ul>
 <li>More has a section under the project's name with the project's provider
 and model for new sessions, and a row for each role that opens the role's
@@ -718,7 +794,7 @@ question.</li>
 <li>Helpers finishing within a few seconds of each other sound the desktop
 app's notice once.</li>
 </ul>
-<h3 id="performance-4">Performance</h3>
+<h3 id="performance-5">Performance</h3>
 <ul>
 <li>A window hidden for 10 seconds, such as a background tab or a phone with
 its screen off, gets only the events its title, badge and notifications
@@ -788,7 +864,7 @@ view is on screen.</li>
 <li>A button with a key shows the key when you hover over it, as the tool
 stripe's buttons do.</li>
 </ul>
-<h3 id="phone-6">Phone</h3>
+<h3 id="phone-7">Phone</h3>
 <ul>
 <li>More has an All settings row, which says what the desktop layout's
 Settings has and opens it there.</li>
@@ -852,7 +928,7 @@ more changes that way.</li>
 <li>On the phone, an open diff in Review has Previous change, Next change,
 Previous file and Next file, also in a folder of repositories.</li>
 </ul>
-<h3 id="performance-5">Performance</h3>
+<h3 id="performance-6">Performance</h3>
 <ul>
 <li>The phone's first load is 58.8 KB, down from 60.3 KB. The panes, tab
 layouts and dock shells load only in the desktop window.</li>
@@ -923,7 +999,7 @@ page in your browser to enter your email address.</li>
 device</a>. Devices shows a banner with a Remote and account
 button while remote access is off.</li>
 </ul>
-<h3 id="phone-7">Phone</h3>
+<h3 id="phone-8">Phone</h3>
 <ul>
 <li>Tapping a push about a permission request opens the session on its Allow
 and Deny card, even on a slow connection.</li>
@@ -1042,7 +1118,7 @@ Anthropic.</li>
 <li>Push has a new kind, Out of Claude usage, on by default. Desktop notices say
 so too, and a helper that runs out reports to the session that started it.</li>
 </ul>
-<h3 id="phone-8">Phone</h3>
+<h3 id="phone-9">Phone</h3>
 <ul>
 <li>The phone can pick a provider and model on Start, shows provider names on
 sessions, and on an owner device lists, adds, edits, tests and downloads
@@ -1157,7 +1233,7 @@ reads &quot;starting again&quot;.</li>
 <li>A session in a folder reached through a symbolic link resumes its
 conversation, and Earlier, Read and search find that folder's conversations.</li>
 </ul>
-<h3 id="phone-9">Phone</h3>
+<h3 id="phone-10">Phone</h3>
 <ul>
 <li>Read in Start's Earlier opens a conversation over the list, a page at a
 time, with Resume, Fork and Export, as on the desktop.</li>
@@ -1266,7 +1342,7 @@ conversation to resume.</li>
 <li>On the first screen, Connect to another machine says it opens
 app.flockdeck.ai in your browser.</li>
 </ul>
-<h3 id="phone-10">Phone</h3>
+<h3 id="phone-11">Phone</h3>
 <ul>
 <li>The sessions list offers to notify the phone when a session needs you,
 under &quot;Know when Claude needs you&quot;, with Turn on notifications and Not now.
@@ -1739,7 +1815,7 @@ one value are gone. Switches whose effect is not obvious say what they do.</li>
 relay moves to the end of that page.</li>
 <li>Search finds the words each page shows.</li>
 </ul>
-<h3 id="phone-11">Phone</h3>
+<h3 id="phone-12">Phone</h3>
 <ul>
 <li>With one session's cards answered, Next opens the session that has waited
 longest for an answer.</li>
@@ -2130,7 +2206,7 @@ the roles load.</li>
 <p>The full list is in
 <a href="https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md">the changes file</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-30">Flockdeck v1.0.30</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-31">Flockdeck v1.0.31</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/troubleshooting.html"><span class="eyebrow">Previous</span> Troubleshooting</a>
       
