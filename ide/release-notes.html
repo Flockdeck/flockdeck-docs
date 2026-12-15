@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.18 | Flockdeck docs</title>
-<meta name="description" content="Sessions can run on a local model or another Anthropic-compatible server, and Flockdeck tells you when Claude&#39;s usage runs out and offers to carry on locally. The phone can do both. It is a normal update from v1.0.17.">
+<title>Release notes for v1.0.19 | Flockdeck docs</title>
+<meta name="description" content="Flockdeck tells you at once when a device is added by email, and lets you confirm it at the computer. Setting up remote access and pairing a phone take fewer steps, and the first run says what is missing and how to fix it. The phone does less work over the relay and loads faster, and a set of rough edges on the desktop and the phone are fixed. It is a normal update from v1.0.18.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.18 | Flockdeck docs">
-<meta property="og:description" content="Sessions can run on a local model or another Anthropic-compatible server, and Flockdeck tells you when Claude&#39;s usage runs out and offers to carry on locally. The phone can do both. It is a normal update from v1.0.17.">
+<meta property="og:title" content="Release notes for v1.0.19 | Flockdeck docs">
+<meta property="og:description" content="Flockdeck tells you at once when a device is added by email, and lets you confirm it at the computer. Setting up remote access and pairing a phone take fewer steps, and the first run says what is missing and how to fix it. The phone does less work over the relay and loads faster, and a set of rough edges on the desktop and the phone are fixed. It is a normal update from v1.0.18.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.b54cf05f91.json" hidden>
+  <div class="search" role="search" data-index="/search.0d35ae5e63.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.18</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.19</a></li>
       
     </ol>
   </div>
@@ -91,19 +91,24 @@
 
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
-<h1 id="release-notes-for-v1018">Release notes for v1.0.18</h1>
-<p class="doc-lede">Sessions can run on a <a href="settings.html#providers">local model or another Anthropic-compatible
-server</a>, and Flockdeck tells you <a href="sessions.html#when-claude-runs-out">when Claude's usage
-runs out</a> and offers to carry on locally.
-The <a href="phone.html">phone</a> can do both. It is a normal update from v1.0.17.</p>
+<h1 id="release-notes-for-v1019">Release notes for v1.0.19</h1>
+<p class="doc-lede">Flockdeck tells you at once when a device is <a href="pairing.html#pairing-by-email">added by
+email</a>, and lets you confirm it at the computer.
+Setting up remote access and pairing a phone take fewer steps, and the first
+run says what is missing and how to fix it. The phone does less work over the
+relay and loads faster, and a set of rough edges on the desktop and the phone
+are fixed. It is a normal update from v1.0.18.</p>
 
     <nav class="page-toc" aria-label="On this page">
       <p class="eyebrow">On this page</p>
       <ol>
-        <li><a href="#providers">Providers</a></li>
-        <li><a href="#when-claude-runs-out">When Claude runs out</a></li>
+        <li><a href="#pairing-by-email">Pairing by email</a></li>
+        <li><a href="#first-run">First run</a></li>
         <li><a href="#phone">Phone</a></li>
-        <li><a href="#smaller-changes">Smaller changes</a></li>
+        <li><a href="#remote-performance">Remote performance</a></li>
+        <li><a href="#desktop-performance">Desktop performance</a></li>
+        <li><a href="#fixes">Fixes</a></li>
+        <li><a href="#v1018">v1.0.18</a></li>
         <li><a href="#v1017">v1.0.17</a></li>
         <li><a href="#v1016">v1.0.16</a></li>
         <li><a href="#v1015">v1.0.15</a></li>
@@ -114,7 +119,127 @@ The <a href="phone.html">phone</a> can do both. It is a normal update from v1.0.
       </ol>
     </nav>
 
-<h2 id="providers">Providers</h2>
+<h2 id="pairing-by-email">Pairing by email</h2>
+<ul>
+<li>When a device is added by email, every Owner device with push on is
+notified, whatever its other push switches say. The push carries no
+content, and tapping it opens the phone's device list.</li>
+<li>The desktop app shows a system notification, &quot;A device was added by
+email&quot;, and the window's notice names the device and offers Remove.</li>
+<li>Settings &gt; Devices marks the device &quot;added by email&quot; until someone at the
+computer presses Confirm..., compares its safety code and ticks The codes
+match. It stays a Watch device. A device can't confirm another.</li>
+<li>On a browser paired by email, the desktop stays unconfirmed until you check
+that the safety codes match and press The codes match.</li>
+<li><code>flockdeck remote notices</code> says &quot;was added by email&quot; for these.</li>
+</ul>
+<h2 id="first-run">First run</h2>
+<ul>
+<li>A Claude Code older than Flockdeck needs is named on the first screen, in
+New session and on the phone's Start, with the fix: run <code>claude update</code>,
+then choose Check again.</li>
+<li>With no git on PATH, Flockdeck says to install git instead of showing the
+system's error.</li>
+<li>If Claude Code was installed in a folder Flockdeck can't see yet, the
+banner says to restart Flockdeck.</li>
+<li>Pair a device, in the tray and the Mac menu, opens Remote and account while
+remote access is off. The first screen has a &quot;Use Flockdeck from your
+phone&quot; link that does the same.</li>
+<li><a href="first-run.html#remote-access">Turning remote access on</a> opens the relay's
+page in your browser to enter your email address.</li>
+<li>Once remote access is on, the Remote and account page has <a href="pairing.html">Pair a
+device</a>. Devices shows a banner with a Remote and account
+button while remote access is off.</li>
+</ul>
+<h2 id="phone">Phone</h2>
+<ul>
+<li>Tapping a push about a permission request opens the session on its Allow
+and Deny card, even on a slow connection.</li>
+<li>With five or more sessions, the list offers Find a session.</li>
+<li>Queue says Queueing... while the prompt is on its way, and Send waits for
+it.</li>
+<li>A request card that lost its connection while answering can be answered
+again once the phone reconnects.</li>
+<li>A long diff scrolls with the page and wraps long lines, and the file's row
+stays at the top while you read.</li>
+<li>Start always offers Role, with No role.</li>
+</ul>
+<h2 id="remote-performance">Remote performance</h2>
+<ul>
+<li>The phone is sent only the events it shows. Diagnostics, debugger state,
+runs, tests, templates and the like no longer reach it until a view that
+reads them opens.</li>
+<li>After a phone wakes and reconnects, a list that changed while it was away
+comes as a patch, not whole. A git status of 10,000 changes takes 106 bytes
+instead of 770 KB.</li>
+<li>A session's changes carry its list of touched files only when the list
+grows, and usage updates go out at most once a second.</li>
+<li>Messages queued together go over the relay in one write.</li>
+<li>The phone loads less before its first screen.</li>
+</ul>
+<h2 id="desktop-performance">Desktop performance</h2>
+<ul>
+<li>The window draws a session's views again only when that session changes,
+not when any session does.</li>
+<li>The command box, the first-project page and the usage popover load the
+first time they show, so the window opens with less to load.</li>
+<li>With Claude Code 2.1.345 or later, hook events are posted to Flockdeck
+directly instead of starting a process for each one.</li>
+<li>The list of earlier conversations keeps the titles it has read and reads a
+transcript again only when it changes.</li>
+<li>Session state is written to disk in the background, at most every 300 ms.</li>
+<li>Windows and the phone asking for a checkout's git status at the same time
+share one run of git. In a large repository whose files were just touched,
+statuses are fast again once its sessions are idle.</li>
+</ul>
+<h2 id="fixes">Fixes</h2>
+<ul>
+<li>New session no longer starts while an attached image is still uploading:
+Start waits, with &quot;Waiting for the image to upload&quot;. Attach image on the
+desktop and Attach photo on the phone say Uploading... until the picture
+reaches Claude.</li>
+<li>New session and the phone's Start are dimmed with the reason when the host
+would refuse the settings chosen, such as a Claude Code too old for the
+chosen effort, instead of refusing after Start.</li>
+<li>The phone's Interrupt is dimmed while Claude is not working, as the
+desktop's is.</li>
+<li><a href="review.html">Rewording a commit</a> whose full message could not be read says
+so, and keeps only what is shown. Choosing reword again tries the read
+again. Before, the commit's body was dropped without a word.</li>
+<li>The phone's Changes says why a diff could not be read, instead of showing
+Reading... indefinitely.</li>
+<li>On the phone, Sessions narrowed to a project with no sessions says so,
+naming the project, and its New session starts in that project.</li>
+<li>New session's first message and Start say that Ctrl+Enter (Cmd+Enter on a
+Mac) starts it. In Confirm merge's Ask for changes box, Ctrl+Enter sends
+the request instead of opening the merge confirmation.</li>
+<li>A session's header wraps in a narrow tab, and a long folder or file name
+ends in an ellipsis.</li>
+<li>The audit log's filter covers every action, grouped by kind, including
+providers, helpers, runs, tests, the debugger, branches and the account,
+and each line is in words.</li>
+<li>Forgetting a desktop on the Remote and account page says why if it fails,
+and can be tried again.</li>
+<li>The API key dialog says that sessions started after saving use the key,
+and running ones keep theirs until they restart.</li>
+<li>Screen readers hear status changes such as Uploading..., test results and
+search counts. A terminal tells them that F6 leaves it. A switch that can't
+be changed stays reachable and says why.</li>
+<li>Sessions whose Claude Code ended together, as when the computer runs short
+of memory, start again one at a time, each after a memory check.</li>
+<li>A restart or provider move that fails closes the old process's permission
+request instead of leaving it open on the phone.</li>
+<li>A session whose folder was removed says &quot;its folder is gone&quot; when it can't
+start again.</li>
+<li>The install scripts refuse a download mirror that isn't https.</li>
+<li>Settings pages are named the same way everywhere, as Settings &gt; Devices.</li>
+</ul>
+<h2 id="v1018">v1.0.18</h2>
+<p>Sessions can run on a <a href="settings.html#providers">local model or another Anthropic-compatible
+server</a>, and Flockdeck tells you <a href="sessions.html#when-claude-runs-out">when Claude's usage
+runs out</a> and offers to carry on locally.
+The <a href="phone.html">phone</a> can do both. It is a normal update from v1.0.17.</p>
+<h3 id="providers">Providers</h3>
 <ul>
 <li>Settings has a Providers page. A provider is a server Claude
 Code runs against in place of Anthropic: a local Ollama, or an
@@ -133,7 +258,7 @@ when you click it. Ollama itself is not installed by Flockdeck.</li>
 session's header, and don't need Claude Code signed in to Anthropic. A
 session that starts a helper can name the provider it runs on.</li>
 </ul>
-<h2 id="when-claude-runs-out">When Claude runs out</h2>
+<h3 id="when-claude-runs-out">When Claude runs out</h3>
 <ul>
 <li>A session whose turn stops because Claude's usage limit or credit has run
 out says so, with the reset time when Flockdeck knows it. It offers
@@ -145,7 +270,7 @@ Anthropic.</li>
 <li>Push has a new kind, Out of Claude usage, on by default. Desktop notices say
 so too, and a helper that runs out reports to the session that started it.</li>
 </ul>
-<h2 id="phone">Phone</h2>
+<h3 id="phone-1">Phone</h3>
 <ul>
 <li>The phone can pick a provider and model on Start, shows provider names on
 sessions, and on an owner device lists, adds, edits, tests and downloads
@@ -153,7 +278,7 @@ providers in More.</li>
 <li>The phone shows a session that ran out, offers Continue locally and Wait,
 and offers the way back once the limit resets.</li>
 </ul>
-<h2 id="smaller-changes">Smaller changes</h2>
+<h3 id="smaller-changes">Smaller changes</h3>
 <ul>
 <li>The browser client asks the browser to keep its paired desktops, so the
 browser does not clear them to free space.</li>
@@ -260,7 +385,7 @@ reads &quot;starting again&quot;.</li>
 <li>A session in a folder reached through a symbolic link resumes its
 conversation, and Earlier, Read and search find that folder's conversations.</li>
 </ul>
-<h3 id="phone-1">Phone</h3>
+<h3 id="phone-2">Phone</h3>
 <ul>
 <li>Read in Start's Earlier opens a conversation over the list, a page at a
 time, with Resume, Fork and Export, as on the desktop.</li>
@@ -369,7 +494,7 @@ conversation to resume.</li>
 <li>On the first screen, Connect to another machine says it opens
 app.flockdeck.ai in your browser.</li>
 </ul>
-<h3 id="phone-2">Phone</h3>
+<h3 id="phone-3">Phone</h3>
 <ul>
 <li>The sessions list offers to notify the phone when a session needs you,
 under &quot;Know when Claude needs you&quot;, with Turn on notifications and Not now.
@@ -842,7 +967,7 @@ one value are gone. Switches whose effect is not obvious say what they do.</li>
 relay moves to the end of that page.</li>
 <li>Search finds the words each page shows.</li>
 </ul>
-<h3 id="phone-3">Phone</h3>
+<h3 id="phone-4">Phone</h3>
 <ul>
 <li>With one session's cards answered, Next opens the session that has waited
 longest for an answer.</li>
@@ -1209,7 +1334,7 @@ each row's buttons name the project.</li>
 says Search finds the other entries. A conflict's buttons say &quot;for conflict
 N&quot;, as the page counts them.</li>
 </ul>
-<h3 id="fixes">Fixes</h3>
+<h3 id="fixes-1">Fixes</h3>
 <ul>
 <li>Replace in files no longer sends its replace, or its undo, to another
 project or worktree when the window moves there with the preview open.</li>
@@ -1233,7 +1358,7 @@ the roles load.</li>
 <p>The full list is in
 <a href="https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md">the changes file</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-18">Flockdeck v1.0.18</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-19">Flockdeck v1.0.19</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/troubleshooting.html"><span class="eyebrow">Previous</span> Troubleshooting</a>
       

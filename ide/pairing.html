@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.b54cf05f91.json" hidden>
+  <div class="search" role="search" data-index="/search.0d35ae5e63.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.18</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.19</a></li>
       
     </ol>
   </div>
@@ -110,7 +110,7 @@ for a join code or an invite, enter it there, or set <code>FLOCKDECK_REMOTE_JOIN
     </nav>
 
 <ol>
-<li>In Settings, &quot;Devices&quot;, press &quot;Pair a device&quot;, or
+<li>In Settings, &quot;Remote and account&quot; or &quot;Devices&quot;, press &quot;Pair a device&quot;, or
 run <code>flockdeck remote pair</code>. Settings shows a QR code first, then the link
 with Copy link; the command prints both in a terminal. The link works
 once, and the dialog counts down its 10 minutes, even if the relay
@@ -122,10 +122,9 @@ itself once the device has opened the link; from a terminal, run
 <code>flockdeck remote verify</code>. Answer yes only if every digit matches. The
 device joins as Watch; make it an Owner to act from it.</li>
 </ol>
-<p>While remote access is on, Settings also shows the remote page's address as
-a QR code, &quot;Scan to open on your phone&quot;, and <code>flockdeck remote status</code> prints
-it. That code only opens the page; pairing is the code from &quot;Pair a device&quot;,
-which &quot;Go to Devices&quot; beside it opens. A phone
+<p>While remote access is off, Devices says so, with a button to Remote and
+account, where it is turned on. Once it is on, &quot;Remote and account&quot; has Pair a
+device, with the remote page's address under it, which <code>flockdeck remote status</code> also prints. A phone
 that opens the remote page with no desktop paired says to scan the code from
 Pair a device with its camera. Pasting a link and pairing by email are under
 &quot;Other ways to pair&quot;, which opens by itself after an incomplete link.</p>
@@ -158,9 +157,15 @@ again this way. A desktop that already has as many devices as it can hold
 says so: remove one in Settings, under &quot;Devices&quot;, and ask for a new link.</p>
 <p>&quot;Allow pairing by email&quot; is on for every desktop by default. With it on, the
 relay can add a device to that desktop from an emailed link. A device paired by
-email joins as Watch. To confirm it, compare the safety code shown on the
-device with the one in Settings, under &quot;Devices&quot;, where its Added by column
-says email. To give it full control, make it an Owner at the computer, with
+email joins as Watch, and Flockdeck tells you at once: every Owner device
+with push on gets a notification, whatever its other push switches say, the
+desktop app shows &quot;A device was added by email&quot;, and the window's notice
+names the device and offers Remove. Settings, under &quot;Devices&quot;, marks it
+&quot;added by email&quot;. To confirm it, press Confirm... on its row, check that the
+device shows the same safety code, tick The codes match and press Confirm. It
+stays Watch, and a device can't confirm another. If the codes differ, remove
+it. On a browser paired by email, the desktop stays unconfirmed until you
+compare the codes there and press The codes match. To give it full control, make it an Owner at the computer, with
 &quot;Compare codes, then make Owner...&quot; on its row or with the command. The
 command shows the device's safety code and asks you to compare it, so run it
 in a terminal; it will not take its answer from a pipe:</p>
@@ -231,7 +236,7 @@ desktop, under Settings &gt; Remote and account. It has no Retry button: it keep
 trying by itself, and connects once the account has a trial or subscription
 again. Choose another machine goes back to your list.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-18">Flockdeck v1.0.18</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-19">Flockdeck v1.0.19</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/headless.html"><span class="eyebrow">Previous</span> Running on a machine with no screen</a>
       <a class="next" href="/ide/phone.html"><span class="eyebrow">Next</span> Phone</a>

@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.b54cf05f91.json" hidden>
+  <div class="search" role="search" data-index="/search.0d35ae5e63.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html" aria-current="page">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.18</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.19</a></li>
       
     </ol>
   </div>
@@ -247,8 +247,16 @@ it.</p>
 <td>Starting another session would leave less than 1.5 GB of memory free. End a session you no longer need, or close other programs, and start it again. Start anyway starts it now. &quot;Ask before starting a session when memory is low&quot;, in Settings, General, turns the question off.</td>
 </tr>
 <tr>
-<td>&quot;Claude Code was not found&quot;</td>
+<td>&quot;Claude Code isn't installed&quot; or &quot;Claude Code was not found&quot;</td>
 <td>Install Claude Code and choose Check again. Flockdeck looks in <code>~/.local/bin</code>, where Claude Code's installer puts it, as well as on its PATH. For an install elsewhere, add its directory to the PATH of whatever starts the host, then restart the host, which reads PATH when it starts.</td>
+</tr>
+<tr>
+<td>&quot;Claude Code <em>X</em> is too old on <em>machine</em>&quot;</td>
+<td>Flockdeck needs Claude Code 2.1.269 or later. Run <code>claude update</code> in a terminal on that computer, then choose Check again.</td>
+</tr>
+<tr>
+<td>&quot;git was not found&quot;</td>
+<td>Install git and make sure it is on the PATH of whatever starts the host, then restart Flockdeck.</td>
 </tr>
 <tr>
 <td>A local provider says &quot;Not running: Ollama is not installed&quot;</td>
@@ -327,10 +335,10 @@ Flockdeck's shared relay has a free trial, then a subscription; see the
 Billing in Settings, &quot;Remote and account&quot;. See
 <a href="first-run.html#subscribe">subscribe</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-18">Flockdeck v1.0.18</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-19">Flockdeck v1.0.19</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/security.html"><span class="eyebrow">Previous</span> Security and encryption</a>
-      <a class="next" href="/ide/release-notes.html"><span class="eyebrow">Next</span> Release notes for v1.0.18</a>
+      <a class="next" href="/ide/release-notes.html"><span class="eyebrow">Next</span> Release notes for v1.0.19</a>
     </nav>
   </article>
 </main>

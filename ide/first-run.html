@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.b54cf05f91.json" hidden>
+  <div class="search" role="search" data-index="/search.0d35ae5e63.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.18</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.19</a></li>
       
     </ol>
   </div>
@@ -255,19 +255,19 @@ beside it when the archive holds one; <code>--no-app</code> skips the window. Wi
 <a href="headless.html">a machine with no screen</a>. The desktop app needs GTK 4 and
 WebKitGTK 6.0; the host does not.</p>
 <h2 id="start">Start</h2>
-<p>Start the host from a terminal. On Windows, in the folder you unpacked:</p>
-<div class="code"><pre><code class="language-powershell">.\flockdeck.exe serve
-</code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
-<p>On macOS and Linux, <code>flockdeck serve</code>.</p>
-<p>It prints one line in that terminal:</p>
+<p>Open Flockdeck from the Start menu or Applications, or run <code>flockdeck</code> with
+no command (<code>.\flockdeck.exe</code> in the folder you unpacked on Windows). It
+starts the host if none is running and opens the desktop app, or your browser
+on the host's page when the desktop app is not installed. Nothing needs
+copying.</p>
+<p>To run the host in a terminal yourself, as on a server, use <code>flockdeck serve</code>
+(<code>.\flockdeck.exe serve</code> on Windows). It prints one line in that terminal:</p>
 <div class="code"><pre><code>Flockdeck is at http://127.0.0.1:63942/#token=7a898b06...
 </code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>Open that whole address in your browser. The port and the token change each
 time the host starts.</p>
-<p>The desktop app, <code>flockdeck-app</code> (Flockdeck in the Start menu after the
-installer, and in Applications on a Mac), starts the host if none is running and shows the page itself, so
-no address is printed. Closing the window leaves the host running, and the
-app in the tray (see <a href="#the-desktop-app">The desktop app</a>).</p>
+<p>Closing the desktop app's window leaves the host running, and the app in the
+tray (see <a href="#the-desktop-app">The desktop app</a>).</p>
 <p>The part after <code>#</code> is the access token. Anyone on this computer who has it can
 use your sessions and terminals, so treat it like a password: don't paste it
 into chats or issues, and don't redirect the host's output to a file other
@@ -386,7 +386,7 @@ cost shows, for sessions started or restarted after you turn it on.</p>
 <p>Settings. Settings is the top one of the icons at the bottom left, above
 Problems, TODO, Bookmarks, Tests, Debug, Search and the terminal. Its
 sections are General, Editor, Terminal, Keys, This project, Live templates,
-Claude and API keys,
+Claude and API keys, Providers,
 Notifications, Remote and account, Devices, Audit log, Updates, and Help
 and logs. You can change the shortcuts here.</p>
 </li>
@@ -401,9 +401,10 @@ Alt+Shift+J and Alt+Shift+K to the next and previous session.
 </ol>
 <h2 id="remote-access">Remote access</h2>
 <p><code>flockdeck remote enable</code>, or Settings, &quot;Remote and account&quot;, turns remote
-access on. The first time, Flockdeck shows a link to the relay's page and a
-confirmation code. Enter your email address on that page, open the link the
-relay emails you, and enter the code on the page that opens. The host then
+access on. The first time, Settings opens the relay's page in your browser and
+shows a confirmation code; the command prints both. Enter your email address
+on that page, open the link the relay emails you, and enter the code on the
+page that opens. The host then
 finishes by itself. <a href="headless.html#4-turn-on-remote-access">A machine with no screen</a>
 has the steps, and <a href="pairing.html">pairing and roles</a> covers adding a phone or
 another browser.</p>
@@ -461,7 +462,8 @@ has:</p>
 <li>Open Flockdeck</li>
 <li>Restart to update, after an update, until the app has restarted</li>
 <li>under &quot;Needs you&quot;, each session that needs you, which opens that session</li>
-<li>Pair a device, which opens Settings at &quot;Remote and account&quot;</li>
+<li>Pair a device, which opens Settings at &quot;Devices&quot;, or at &quot;Remote and
+account&quot; while remote access is off</li>
 <li>Start at sign-in, the same setting as in Settings, General</li>
 <li>Quit Flockdeck, which asks first and says what quitting stops</li>
 </ul>
@@ -582,7 +584,7 @@ says so.</p>
 </code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>A local build prints <code>dev</code>. Start it as in <a href="#start">start</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-18">Flockdeck v1.0.18</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-19">Flockdeck v1.0.19</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/install.html"><span class="eyebrow">Previous</span> Install</a>
       <a class="next" href="/ide/first-hour.html"><span class="eyebrow">Next</span> Your first hour</a>

@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.b54cf05f91.json" hidden>
+  <div class="search" role="search" data-index="/search.0d35ae5e63.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.18</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.19</a></li>
       
     </ol>
   </div>
@@ -137,7 +137,8 @@ setting&quot; leave them to your Claude Code settings. On another provider,
 type the model's id, or leave it empty for the model the provider is set
 to.</li>
 <li>First message, sent to Claude as the session starts, with any images you
-attach.</li>
+attach. Start session waits, with &quot;Waiting for the image to upload&quot;, until
+each image has uploaded.</li>
 </ul>
 <p>The form shows the exact <code>claude</code> command it will run. Start session, or
 Ctrl+Enter (Cmd+Enter on a Mac), starts it. Start session stays grey, and says
@@ -217,7 +218,8 @@ sessions that need you (see <a href="first-run.html#the-desktop-app">The desktop
 Sessions that wait or finish within a few seconds of each other share one
 notice, such as &quot;3 sessions have finished: api, web and docs&quot;, which opens
 the first of them, and one system notification.</p>
-<p>Interrupt, in a session's header, sends Esc to Claude, which stops its
+<p>Attach image..., in a session's header, says Uploading... until the picture
+is in Claude's input. Interrupt, in a session's header, sends Esc to Claude, which stops its
 turn. While Claude is not working, Interrupt is dimmed and says so.</p>
 <p>Queue prompt, in a session's header, its menu and Search, takes your next
 instruction while Claude works. Flockdeck types it into the session once Claude
@@ -509,7 +511,7 @@ when its turn ends, and a prompt already queued stays ahead of it. A worktree
 whose session has ended says to resume the session first.
 <a href="first-run.html#try-it">First run</a> walks through one merge.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-18">Flockdeck v1.0.18</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-19">Flockdeck v1.0.19</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/first-hour.html"><span class="eyebrow">Previous</span> Your first hour</a>
       <a class="next" href="/ide/headless.html"><span class="eyebrow">Next</span> Running on a machine with no screen</a>
