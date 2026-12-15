@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.a018a8cd6a.json" hidden>
+  <div class="search" role="search" data-index="/search.c43f76d488.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.35</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.36</a></li>
       
     </ol>
   </div>
@@ -117,7 +117,8 @@ with Copy link; the command prints both in a terminal. The link works
 once, and the dialog counts down its 10 minutes, even if the relay
 restarts meanwhile. Once it has expired, New link makes another.</li>
 <li>Scan the code with the other device's camera, or open the link there, and
-name the device. It shows a 40 digit safety code.</li>
+name the device. It shows a 40 digit safety code: when it matches the one
+shown at the machine, the device is yours.</li>
 <li>At the computer, check the code. The Settings dialog moves on to it by
 itself once the device has opened the link; from a terminal, run
 <code>flockdeck remote verify</code>. Answer yes only if every digit matches. The
@@ -142,7 +143,8 @@ this&quot;. Change the role with Make Owner... or Make Watch... on the device's 
 Settings, under &quot;Devices&quot;, or with
 <code>flockdeck remote role &lt;device&gt; owner|watch</code>. <code>flockdeck remote list</code> shows
 the devices, and <code>flockdeck remote revoke &lt;device&gt;</code> removes one along with any
-device it added. Settings has the same list under &quot;Devices&quot;, and what the
+device it added. A removed device disconnects at once, and can come back only
+by pairing again. Settings has the same list under &quot;Devices&quot;, and what the
 devices did under &quot;Audit log&quot;.</p>
 <p>Some things work only at the computer itself, among them turning remote access
 on, changing the relay and quitting the host.</p>
@@ -245,11 +247,11 @@ be deleted once the period you paid for has ended.</p>
 <p>A phone or browser paired with a desktop whose account has no trial or
 subscription left can't connect to it. It says &quot;Flockdeck Remote's trial or
 subscription has ended for this account&quot; and to subscribe in Flockdeck on your
-desktop, under Settings &gt; Remote and account. It has no Retry button: it keeps
+desktop, under Settings &gt; Remote and account. It has no Try again button: it keeps
 trying by itself, and connects once the account has a trial or subscription
 again. Choose another machine goes back to your list.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-35">Flockdeck v1.0.35</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-36">Flockdeck v1.0.36</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/headless.html"><span class="eyebrow">Previous</span> Running on a machine with no screen</a>
       <a class="next" href="/ide/phone.html"><span class="eyebrow">Next</span> Phone</a>
