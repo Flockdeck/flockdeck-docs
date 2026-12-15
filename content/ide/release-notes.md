@@ -39,16 +39,21 @@ host. It is a normal update from v1.0.34.
   worktree" line showed.
 - Discard work on a worktree first keeps its uncommitted files, every file
   not committed and not ignored, as a commit that moves no branch. The audit
-  log names it as "discard uncommitted work", so the files can be got back.
-  If they cannot be kept, nothing is discarded: "nothing was discarded: its
-  uncommitted work could not be kept first". Before, the uncommitted files
-  were lost.
+  log names it as "discard uncommitted work", with where it is kept, and it
+  is kept for 30 days, so the files can be got back. The confirmation says
+  "The audit log names a commit that holds it for 30 days." If they cannot be
+  kept, nothing is discarded: "nothing was discarded: what it holds could not
+  be kept first". Before, the uncommitted files were lost.
 - With two commits picked in the git log, their menu has "Compare these two".
   It lists the files that differ from the older commit to the newer, and each
   file opens with the older on the left and the newer on the right. On the
   phone, commits are picked with "Add to selection" in a row's menu, now on a
   Watch device too, which can compare but not cherry-pick or revert. A host
   before this release does not offer it.
+- Shelving reverts only the files that did not change while it shelved, and
+  names any it left: "*file* changed while shelving, so it was left as it
+  is." Before, a write in between was reverted without being on the shelf. A
+  host before this release does not name them.
 - A merge commit's line in the git log and in Compare branches starts "Merge
   of 2 branches".
 - Restoring a version from local history has Undo, which puts the file back

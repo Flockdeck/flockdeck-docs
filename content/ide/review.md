@@ -364,7 +364,9 @@ files not yet in git, and nothing of it is in git.
 
 Each asks for a name, then saves the shelf and reverts what it holds. A whole
 file is shelved as it differs from the last commit, staged and unstaged
-changes together. Local history keeps each file first.
+changes together. Local history keeps each file first. A file that changed
+while it was being shelved, as by a session writing it, is not reverted, and
+Flockdeck says "*file* changed while shelving, so it was left as it is."
 
 The Shelf list, under the changed files, has the repository's shelves,
 newest first:
@@ -681,8 +683,8 @@ confirmation names the folder and the branch, counts the commits not merged
 and the files not committed, says the work is deleted, not merged, and names
 the sessions running there, which end first. Discard work first keeps the
 files not committed, every one git does not ignore, as a commit that moves no
-branch, and the audit log names it as "discard uncommitted work", so they can
-be got back. If they cannot be kept, nothing is discarded. It then deletes the
+branch, and the audit log names it as "discard uncommitted work", with where it
+is kept, for 30 days, so they can be got back. If they cannot be kept, nothing is discarded. It then deletes the
 folder and the branch. A prompt queued for a session that ends is not sent,
 and the confirmation says so.
 
