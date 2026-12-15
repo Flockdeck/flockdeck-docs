@@ -2542,7 +2542,7 @@ search. Update from v1.0.11 as usual.
   on the computer is signed in.
 - Clearer messages when [Claude Code is
   missing](first-run.md#claude-was-not-found), when [a host is already
-  running](first-run.md#a-host-is-already-running), and when [the port is
+  running](first-run.md#flockdeck-is-already-running), and when [the port is
   taken](first-run.md#the-port-is-taken), each with what to do next.
 
 ### Terminal, navigation and Settings
