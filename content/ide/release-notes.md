@@ -32,6 +32,21 @@ preview say so instead of "no conflicts". It is a normal update from v1.0.33.
 - In Team on the computer, a helper moved to a local model has the provider's
   badge, as it has in the session list and the phone's Team.
 
+## Flockdeck Remote
+
+- Something only the machine's own window may do, refused in a remote window,
+  now says "Only a window on *machine* itself can do this". Before, "This can
+  only be done on this computer" read as the device in hand.
+- A save made as the connection drops says "Not saved yet: the connection is
+  lost. It is saved once it is back." and is saved when the connection
+  returns. If the file changed on disk meanwhile, Flockdeck still asks.
+  Before, the save failed with "Not connected" and nothing was saved until
+  you saved again.
+- A remote window's browser tab is titled "*machine* · Flockdeck", still led
+  by how many sessions wait.
+- The Remote chip says on hover "Leave *machine* and choose another machine",
+  which is what clicking it does.
+
 ## Fixes
 
 - When git does not answer, as on a loaded computer or with a lock held, the

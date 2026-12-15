@@ -135,6 +135,20 @@ inside Claude Code.
 Removing the computer you are connected to from a phone or browser ends that
 connection. Only someone at that computer can turn remote access on again.
 
+## Working in a remote window
+
+A remote window's browser tab is titled "*machine* · Flockdeck", led by how
+many sessions wait, so tabs on two machines can be told apart. The Remote
+chip in the toolbar goes back to the list of machines; on hover it says
+"Leave *machine* and choose another machine".
+
+Something only the machine's own window may do is refused in a remote window
+with "Only a window on *machine* itself can do this".
+
+A save made as the connection drops says "Not saved yet: the connection is
+lost. It is saved once it is back." It is saved when the connection returns.
+If the file changed on disk meanwhile, Flockdeck asks first, as for any save.
+
 ## Deleting the account
 
 Delete account, at the foot of Settings, "Remote and account", deletes the
