@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keys | Flockdeck docs</title>
-<meta name="description" content="F1 lists the keys, with any you have changed. Change the ones in the first table under Settings, Keys. A change made on a Mac applies to Macs, and one made on Windows or Linux applies there. Settings refuses a key the browser keeps for itself, one terminals use, and one the editor already has, since inside a file the editor&#39;s key comes first. It says what already uses it. On a Mac the desktop app&#39;s menu bar lists these actions with their keys.">
+<meta name="description" content="F1 lists the keys, with any you have changed, F1 itself and, in the desktop app, Go to line among them. Change the ones in the first table under Settings, Keys. A change made on a Mac applies to Macs, and one made on Windows or Linux applies there. Settings refuses a key the browser keeps for itself, one terminals use, and one the editor already has, since inside a file the editor&#39;s key comes first. It says what already uses it. On a Mac the desktop app&#39;s menu bar lists these actions with their keys.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Keys | Flockdeck docs">
-<meta property="og:description" content="F1 lists the keys, with any you have changed. Change the ones in the first table under Settings, Keys. A change made on a Mac applies to Macs, and one made on Windows or Linux applies there. Settings refuses a key the browser keeps for itself, one terminals use, and one the editor already has, since inside a file the editor&#39;s key comes first. It says what already uses it. On a Mac the desktop app&#39;s menu bar lists these actions with their keys.">
+<meta property="og:description" content="F1 lists the keys, with any you have changed, F1 itself and, in the desktop app, Go to line among them. Change the ones in the first table under Settings, Keys. A change made on a Mac applies to Macs, and one made on Windows or Linux applies there. Settings refuses a key the browser keeps for itself, one terminals use, and one the editor already has, since inside a file the editor&#39;s key comes first. It says what already uses it. On a Mac the desktop app&#39;s menu bar lists these actions with their keys.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/keys.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.0d35ae5e63.json" hidden>
+  <div class="search" role="search" data-index="/search.cc4fc534bf.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.19</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.21</a></li>
       
     </ol>
   </div>
@@ -92,7 +92,8 @@
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
 <h1 id="keys">Keys</h1>
-<p class="doc-lede">F1 lists the keys, with any you have changed. Change the ones in the first table
+<p class="doc-lede">F1 lists the keys, with any you have changed, F1 itself and, in the desktop
+app, Go to line among them. Change the ones in the first table
 under Settings, Keys. A change made on a Mac applies to
 Macs, and one made on Windows or Linux applies there. Settings refuses a key
 the browser keeps for itself, one terminals use, and one the editor already
@@ -297,9 +298,17 @@ keys.</p>
 </tr>
 </tbody>
 </table>
-<p>Search lists every action in this table, among them each tool window, Go to
-symbol, and the session menu's items, such as Interrupt, with its keys beside
-it. Settings in Search use the words their pages show.</p>
+<p>Search lists every action that has a key, by the name its key has here and in
+Settings, among them each tool window, Go to symbol, Save and Split right,
+and the session menu's items, such as Interrupt, with its keys beside it.
+Settings in Search use the words their pages show.</p>
+<p>Search finds an action by other words for it too: &quot;stop&quot; or &quot;kill&quot; finds End
+session, &quot;delete&quot; finds Remove, &quot;preferences&quot; finds Settings, and &quot;shell&quot;
+finds the terminal. While Files, Changes, Worktrees, the git log, Projects,
+Sessions, Scratches, All changes or Team is on screen, Search also lists the
+menu of the row last focused or right-clicked there, beside the row's name.</p>
+<p>A button with a key shows the key when you hover over it, as the tool
+stripe's buttons do.</p>
 <p>On macOS the app writes Option as Alt. No Mac default uses Option with a letter,
 digit or punctuation key, so Option keeps typing characters such as the en
 dash. While a terminal has the focus, it gets
@@ -552,7 +561,8 @@ Go</a> and <a href="editor.html#debugging-nodejs-and-typescript">Debugging Node.
 TypeScript</a> have more.</p>
 <p>In a diff, a branch's or one file's from Changes, Ctrl+F7 and Ctrl+Shift+F7
 (Cmd on a Mac) go to the next and previous change, and Alt+Down and Alt+Up
-(Option on a Mac) to the next and previous file.
+(Option on a Mac) to the next and previous file. Each says which change or
+file it reached, of how many, for screen readers too.
 <a href="review.html#keys-in-the-diff">Keys in the diff</a> has the rest.</p>
 <h2 id="menus">Menus</h2>
 <p>Right-click opens Flockdeck's own menu, not the browser's: in the editor, on
@@ -637,7 +647,7 @@ moves the focus to its title, and Back returns it to the row you opened it
 from. Each session row reads its state, such as waiting or working, and a
 card that arrives on the session you are looking at is read out.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-19">Flockdeck v1.0.19</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-21">Flockdeck v1.0.21</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/language-servers.html"><span class="eyebrow">Previous</span> Language servers</a>
       <a class="next" href="/ide/settings.html"><span class="eyebrow">Next</span> Settings</a>

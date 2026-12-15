@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.0d35ae5e63.json" hidden>
+  <div class="search" role="search" data-index="/search.cc4fc534bf.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html" aria-current="page">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.19</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.21</a></li>
       
     </ol>
   </div>
@@ -259,8 +259,40 @@ it.</p>
 <td>Install git and make sure it is on the PATH of whatever starts the host, then restart Flockdeck.</td>
 </tr>
 <tr>
-<td>A local provider says &quot;Not running: Ollama is not installed&quot;</td>
-<td>Install Ollama on the computer that runs Flockdeck. Flockdeck looks for <code>ollama</code> on the host's PATH and, on Windows, where the Ollama installer puts it. For an install elsewhere, add its folder to the PATH of whatever starts the host, then restart the host. See <a href="settings.html#add-a-local-model-with-ollama">add a local model with Ollama</a>.</td>
+<td>&quot;Something went wrong on <em>machine</em>. Try again. If it happens again, the host log, under Settings, Help and logs, has error <em>id</em>&quot;</td>
+<td>Try again. If it happens again, open the host log in Settings &gt; Help and logs and find the lines with that id: they say what failed.</td>
+</tr>
+<tr>
+<td>&quot;<em>name</em> was not found. Install it and make sure it is on PATH, then restart Flockdeck.&quot;</td>
+<td>A program Flockdeck runs, such as a language server or a debugger, is not on the PATH of whatever starts the host. Install it or add its folder to that PATH, then restart Flockdeck.</td>
+</tr>
+<tr>
+<td>&quot;Flockdeck is not allowed to read <em>path</em>&quot; or &quot;Flockdeck is not allowed to change <em>path</em>&quot;</td>
+<td>The file's permissions refuse the host's user. Check them, then try again.</td>
+</tr>
+<tr>
+<td>&quot;permission denied: Windows controlled folder access is on&quot;</td>
+<td>Controlled folder access refuses changes to folders such as Documents. In Windows Security, open Ransomware protection, then Allow an app through Controlled folder access, and add Flockdeck, git and Claude Code. Or keep the project in a folder it does not protect.</td>
+</tr>
+<tr>
+<td>&quot;<em>host</em> could not be found&quot;, &quot;<em>host</em> could not be reached&quot; or &quot;<em>host</em> did not answer in time&quot;</td>
+<td>Check the computer's internet connection, then try again.</td>
+</tr>
+<tr>
+<td>&quot;<em>host</em> refused the connection&quot;</td>
+<td>Nothing answers at that address. Check that the server is running and the address is right, then try again.</td>
+</tr>
+<tr>
+<td>A session reads &quot;may be stuck&quot;</td>
+<td>It has written nothing, sent no events and used no CPU for 7 minutes. Restart it to resume its conversation, or End it. See <a href="sessions.html#a-session-that-may-be-stuck">a session that may be stuck</a>.</td>
+</tr>
+<tr>
+<td>A debug session ends with &quot;the debugger stopped unexpectedly&quot;</td>
+<td>The debug adapter, such as Delve or js-debug, crashed. Start the debug session again.</td>
+</tr>
+<tr>
+<td>A local provider says &quot;Not running: Ollama is not installed. Get it from ollama.com, then try again.&quot;</td>
+<td>Install Ollama from ollama.com on the computer that runs Flockdeck. Flockdeck looks for <code>ollama</code> on the host's PATH and, on Windows, where the Ollama installer puts it. For an install elsewhere, add its folder to the PATH of whatever starts the host, then restart the host. See <a href="settings.html#add-a-local-model-with-ollama">add a local model with Ollama</a>.</td>
 </tr>
 <tr>
 <td>A local provider says &quot;the model is not downloaded&quot;</td>
@@ -275,8 +307,8 @@ it.</p>
 <td>Less than 6 GB of the computer's memory is free. Close programs or end sessions you no longer need, then start the session again.</td>
 </tr>
 <tr>
-<td>A local provider says &quot;port <em>N</em> is already in use by another program&quot;</td>
-<td>Edit the provider and choose another Port.</td>
+<td>A local provider says &quot;port <em>N</em> is already in use by another program&quot; or &quot;port <em>N</em> is in use by the Ollama provider <em>name</em>&quot;</td>
+<td>Edit the provider and choose another Port in Settings &gt; Providers. Each provider needs its own.</td>
 </tr>
 <tr>
 <td>&quot;Ollama is running with this provider's earlier settings; end its sessions to use the new ones&quot;</td>
@@ -335,10 +367,10 @@ Flockdeck's shared relay has a free trial, then a subscription; see the
 Billing in Settings, &quot;Remote and account&quot;. See
 <a href="first-run.html#subscribe">subscribe</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-19">Flockdeck v1.0.19</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-21">Flockdeck v1.0.21</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/security.html"><span class="eyebrow">Previous</span> Security and encryption</a>
-      <a class="next" href="/ide/release-notes.html"><span class="eyebrow">Next</span> Release notes for v1.0.19</a>
+      <a class="next" href="/ide/release-notes.html"><span class="eyebrow">Next</span> Release notes for v1.0.21</a>
     </nav>
   </article>
 </main>
