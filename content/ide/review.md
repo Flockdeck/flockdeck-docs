@@ -88,7 +88,7 @@ name the window sends could, Flockdeck refuses it and names both readings,
 instead of acting on whichever git takes first. Pick it from a list, or name it
 in full, such as refs/heads/fix.
 
-Each row has the commit's subject, author, date and short id. When the host saw
+Each row has the commit's subject, author, date and short id. When Flockdeck saw
 a session make the commit, "by" and the session's name follow the author. Load
 more shows the next 100 commits. The menu on a row has Show commit, Copy
 commit id, and for a file's log, Show diff of this file, "Show the file at
@@ -508,7 +508,7 @@ the button reads "Commit staged parts" ("Amend with staged parts" when
 amending), with "Commit whole files" beside it. The unstaged changes stay in
 the working tree, and other staged files stay staged and out of the commit.
 A commit git refuses, as by a failing pre-commit hook, leaves what is staged
-as it was. On a host from before v1.0.31, Commit takes the file whole, and
+as it was. On a machine running a version before v1.0.31, Commit takes the file whole, and
 the commit box says "*file* is partly staged, and Commit takes it whole. To
 commit only the staged parts, update Flockdeck on *machine*."
 
@@ -539,7 +539,7 @@ asks whether to merge or rebase:
 
 The answer is kept for the project while "Remember for this project" is
 ticked, and Changes then says "Pull merges here." or "Pull rebases here."
-beside Pull. The computer keeps it, so every browser and phone pulls the
+beside Pull. The machine keeps it, so every browser and phone pulls the
 same way, and nothing in the repository can set it. "Ask again" forgets it. A
 pull that stops for conflicts opens them and shows the merge or rebase card,
 to continue or abort.
@@ -593,7 +593,7 @@ below a blank line." When a session is working in the checkout, it says
 committed half done: check the diff, or commit once it stops." A session
 that wrote a file you have checked in the last five minutes is named too,
 even once it has stopped, as "api wrote src/a.ts 40 s ago. Check the diff to
-see that it is finished." Commit still works. Both show on the computer and the phone.
+see that it is finished." Commit still works. Both show on the machine and the phone.
 
 "Undo last commit..." is on the phone's Review too.
 
@@ -767,7 +767,7 @@ of the diff counts "3 of 8 files viewed". When the agent
 changes that file again, it unfolds and reads "Changed since viewed", and the
 count says how many have, as "3 of 8 files viewed, 1 changed since it was".
 Next changed, beside the count, goes to the next such file, at its Viewed box,
-on the computer and in the phone's branch diff.
+on the machine and in the phone's branch diff.
 Marks are kept on this device, at most 500 for a worktree, and go when the
 worktree is removed.
 
@@ -842,10 +842,10 @@ working on them", "is waiting for you", or "has finished: read its reply,
 then resolve each one it dealt with". Open comments on lines changed since
 they were written are counted apart, such as "3 open comments are on lines
 changed since they were written", with Resolve all 3. When a worktree has as
-many comments as the host keeps, a new draft takes the place of the oldest
+many comments as Flockdeck keeps, a new draft takes the place of the oldest
 resolved one.
 
-Comments are kept by the host, so the desktop and the phone show the same ones, and
+Comments are kept by Flockdeck, so the machine and the phone show the same ones, and
 closing the window loses none. When a commit only moves the lines you
 commented on, such as when an agent adds lines above them, the comment
 follows them and is sent with the lines where they are now. When the lines

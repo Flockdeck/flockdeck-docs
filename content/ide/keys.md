@@ -48,7 +48,7 @@ keys.
 | Merge, from Confirm merge | Ctrl+Enter | Cmd+Enter |
 
 Search finds any file in the project by the letters of its path in order,
-those git tracks first, filtered on the host as you type.
+those git tracks first, filtered on the machine as you type.
 
 Search lists every action that has a key, by the name its key has here and in
 Settings, among them each tool window, Go to symbol, Save and Split right,
