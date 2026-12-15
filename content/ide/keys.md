@@ -202,7 +202,9 @@ A terminal scrolled up from its newest output shows Latest, which goes back
 to it. Shells of the same name are told apart in the terminal's tabs, as
 "bash (2)". A shell tab's menu has Close other shells, and Rename shell...,
 whose name shows in every window until the shell is closed. A terminal's
-right-click menu has Find in terminal, which searches that terminal.
+right-click menu has Find in terminal, which searches that terminal, and
+Ctrl+Shift+F (Cmd+F on a Mac) opens it on the terminal you are in; the
+program does not get the key. On the phone the key goes to the program.
 
 A web address in a terminal opens in a new browser tab with Ctrl+click
 (Cmd+click on a Mac), and so does a link a program writes as a link. In the

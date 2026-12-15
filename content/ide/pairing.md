@@ -26,7 +26,7 @@ device, with the remote page's address under it, which `flockdeck remote
 status` also prints. A phone
 that opens the remote page with no desktop paired says to scan the code from
 Pair a device with its camera. Pasting a link and pairing by email are under
-"Other ways to pair", which opens by itself after an incomplete link.
+"Other ways to pair", which opens by itself after an incomplete link and says "That pairing link is incomplete. Copy all of it, or make a new one on your desktop with Pair a device." A phone that cannot reach the relay while pairing says "Could not reach Flockdeck Remote. Check that this device is online."
 
 A join code for another desktop, made in Settings or with
 `flockdeck remote join-code`, comes with a QR code of the code. A desktop cannot scan it: it is there to carry the code to the

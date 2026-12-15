@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.8e8c95dcf5.json" hidden>
+  <div class="search" role="search" data-index="/search.95bb6a6ddc.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.29</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.30</a></li>
       
     </ol>
   </div>
@@ -460,8 +460,8 @@ in lower case, and a TODO with no comment start before it on its line, are
 not. Files that git ignores are left
 out, as they are in a text search. The view lists up to 500 items.</p>
 <p>Change the words in Settings, Editor, under TODO. Type
-them separated by spaces or commas, then press Save words. Each is letters,
-digits or <code>_</code>.</p>
+them separated by spaces or commas, then press Save words, which says &quot;Saved.
+The TODO view lists these words.&quot; Each is letters, digits or <code>_</code>.</p>
 <h2 id="run-configurations">Run configurations</h2>
 <p>A run configuration is a named command for a project, such as the tests or the
 dev server. Open &quot;Run configurations&quot; from Search (Ctrl+P) to list them, and
@@ -571,8 +571,9 @@ the whole path to <code>js-debug/src/dapDebugServer.js</code> in the folder you
 unpacked it to, then press Save path. Flockdeck runs it with <code>node</code>, so
 Node.js has to be on the PATH.</li>
 <li>Install a package that puts <code>js-debug-adapter</code> on the PATH, and leave the
-path in Settings empty.</li>
+path in Settings empty, or press Use the PATH to go back to it.</li>
 </ul>
+<p>Saving the path says &quot;Saved. The next debug session uses it.&quot;</p>
 <p>Settings says which js-debug Flockdeck found, or what it is missing.</p>
 <p>A run configuration whose command starts with <code>node</code>, <code>npm</code>, <code>npx</code>, <code>pnpm</code>,
 <code>yarn</code>, <code>tsx</code> or <code>ts-node</code> then has Debug beside Run, such as <code>node server.js</code>, <code>npm run dev</code> or <code>npx tsx src/main.ts</code>. Debug starts js-debug in

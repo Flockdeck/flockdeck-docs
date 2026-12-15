@@ -23,6 +23,8 @@ are kept for every project, and This project that it is kept for that project al
 On General and Terminal, Layout and Screen reader mode say they are kept on
 this device, so each device has its own. A setting chosen from a list marks
 its default, such as "30 days (default)", so a changed one can be put back.
+Each switch says "On by default." or "Off by default." after its hint, and
+the default accent colour is marked "(default)".
 
 | Section | What is there |
 | --- | --- |
@@ -167,7 +169,9 @@ cannot take it up, start a new session on that provider.
 ## Screen reader mode
 
 "Screen reader mode", in Settings, Terminal, gives a screen reader the
-terminals' text as lines it can read. Each device keeps its own, so turning
+terminals' text as lines it can read. While it is off, a screen reader on a
+terminal hears "To have its output read, turn on Screen reader mode in
+Settings, Terminal." Each device keeps its own, so turning
 it on for your screen reader changes nothing on another device. Before
 v1.0.14 it was one setting for every device; the host drops the old setting
 from its settings file the first time it starts.

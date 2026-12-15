@@ -1,17 +1,64 @@
-# Release notes for v1.0.29
+# Release notes for v1.0.30
+
+The phone says more plainly why it cannot reach a desktop and what to do:
+whether the trouble is this device's own connection, a desktop that has
+turned it away for a while, or a pairing link cut short. Settings say their
+defaults and confirm what saving did, the terminal has a key for Find, and
+windows load less and hold less in memory. It is a normal update from
+v1.0.29.
+
+## Phone
+
+- When the phone cannot reach Flockdeck Remote itself, because it is offline
+  or the relay is down, it says "Cannot reach Flockdeck Remote" and "Check
+  that this device is online. It connects by itself once it is. Still
+  trying." It tries again at once when the device is back online. Before, it
+  said the desktop could not be reached. Pairing says the same: "Could not
+  reach Flockdeck Remote. Check that this device is online."
+- After two minutes of a desktop turning the phone away, it adds "If
+  *desktop* was signed out of Flockdeck Remote or remote access was turned
+  off, turn it on there. If this device was removed from *desktop*, forget
+  *desktop* here and pair again." The open window says the same.
+- "Last seen" gives the day as well as the time when the desktop was last
+  seen on another day.
+- A pairing link that is cut short says "That pairing link is incomplete.
+  Copy all of it, or make a new one on your desktop with Pair a device."
+
+## Settings
+
+- Every switch in Settings says "On by default." or "Off by default." after
+  its hint, and the default accent colour is marked "(default)".
+- Saving the TODO words says "Saved. The TODO view lists these words.", and
+  saving the js-debug path "Saved. The next debug session uses it."
+- Use the PATH puts the js-debug path back to its default, js-debug-adapter
+  from the PATH.
+
+## Terminal
+
+- Ctrl+Shift+F (Cmd+F on a Mac) opens Find on the terminal you are in, and
+  the program does not get the key. The menu item shows the key. The phone
+  keeps its own Find.
+- With Screen reader mode off, a screen reader on a terminal hears "To have
+  its output read, turn on Screen reader mode in Settings, Terminal."
+
+## Performance
+
+- The first script every window loads is 35.1 KB compressed instead of 42.2
+  KB, and the phone's first load 50.7 KB instead of 53.8 KB.
+- The window lets go of each file, diff and history read, and each finished
+  Find in files, once it has read it. Before, they stayed in memory until the
+  window reconnected: 300 after opening 60 projects, where now there are
+  none.
+
+## v1.0.29
 
 A large review opens in a fraction of the time, and its comments stay on
 their lines when a commit only moves them. Previous comment and Next comment
 step through a review on the computer and the phone. A folder of repositories
-<<<<<<< HEAD
 opens faster, the window finds its host sooner after a restart, and errors
 say what to do next. It is a normal update from v1.0.28.
-=======
-opens faster, and the window finds its host sooner after a restart. It is a
-normal update from v1.0.28.
->>>>>>> 793bc41 (Docs for Flockdeck v1.0.29)
 
-## Reviews
+### Reviews
 
 - A review of more than 1,500 lines draws each file's name and Viewed box at
   once, and a file's lines as it comes near. A review of 1,000 files opens in
@@ -31,7 +78,7 @@ normal update from v1.0.28.
   src/a.ts:12.", and outdated comments come last. On the phone, the file the
   comment is in opens.
 
-## Starting up
+### Starting up
 
 - A folder of repositories reads each repository without asking git which one
   a folder belongs to. With 20 projects of 5 folders of 4 repositories, the
@@ -41,8 +88,7 @@ normal update from v1.0.28.
   it again at 0.25 s, 0.5 s and 1 s, instead of 1 s, 2 s and 4 s. A host back
   after 1.2 s is reached at 1.75 s instead of 3 s.
 
-<<<<<<< HEAD
-## Errors
+### Errors
 
 - A failure on the host says "Something went wrong on *machine*. Try again.
   If it happens again, the host log, under Settings, Help and logs, has error
@@ -53,13 +99,13 @@ normal update from v1.0.28.
 - Text typed into a session whose Enter did not arrive says to press Enter
   there.
 
-## Fixes
+### Fixes
 
 - A host started with `GIT_DIR`, `GIT_WORK_TREE` or `GIT_COMMON_DIR` set, as
   from a git hook or a shell inside a rebase, no longer runs its git commands
   on that other repository.
 
-## Security
+### Security
 
 - A connection that has not said hello within 30 seconds is closed, and a
   stream opened as its connection ended can no longer hold the connection
@@ -67,8 +113,6 @@ normal update from v1.0.28.
 - On Windows, a file name with < > " | ? * or a control character is refused:
   "A name cannot contain < > " | ? * or a control character".
 
-=======
->>>>>>> 793bc41 (Docs for Flockdeck v1.0.29)
 ## v1.0.28
 
 Permission mode starts on your own Claude Code setting and names each mode in
