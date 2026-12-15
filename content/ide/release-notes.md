@@ -1,4 +1,54 @@
-# Release notes for v1.0.20
+# Release notes for v1.0.21
+
+Phones and browsers draw their first screen sooner, a busy terminal keeps up
+on a slow link, and [Search](keys.md) finds every action and row menu, also
+by the other words people use for them. It is a normal update from v1.0.20.
+
+## Faster first screen
+
+- A phone or browser asks for its first reads together with its first
+  message to the computer, a round trip sooner. On a link with 100 ms round
+  trips, the first screen draws in 251 ms instead of 377 ms.
+- One that connects to an older Flockdeck asks again as before. A Watch
+  device asks for nothing early that only an Owner device can read.
+
+## Terminals on a slow link
+
+- A busy terminal sends its output at most once every 16 ms, and the first
+  output after a quiet spell goes at once, so typing is not held back.
+- A phone or browser that falls more than 128 KiB behind a terminal skips to
+  the latest output. The terminal shows "[Skipped ahead to the latest
+  output]", then the last 16 KiB.
+- A phone or browser that opens a terminal gets its last 64 KiB, after
+  "[Earlier output not loaded]" when there was more. Desktop windows still
+  get all of it.
+- On a 1 Mbit link with 100 ms each way, a build printing 5,000 lines a
+  second stays 1.7 s behind instead of falling more than 20 s behind, and a
+  busy terminal is live in 0.6 s instead of 4.9 s.
+
+## Finding things
+
+- Every action with a key is in Search, with its key, by the name the key
+  has in Help and Settings. Save, Split right and the shortcut list are among
+  those added.
+- Search finds actions by other words for them: "stop" or "kill" finds End
+  session, "delete" finds Remove, and "preferences" finds Settings.
+- The menu of the row in hand in Files, Changes, Worktrees, the git log,
+  Projects, Sessions, Scratches, All changes and Team is in Search while the
+  view is on screen.
+- Help lists F1, which opens it, and Go to line in the desktop app, Ctrl+G
+  (Cmd+L on a Mac).
+- A button with a key shows the key when you hover over it, as the tool
+  stripe's buttons do.
+
+## Phone
+
+- More has an All settings row, which says what the desktop layout's
+  Settings has and opens it there.
+- On a Watch device, More says "Only an Owner device can do this: pair
+  devices, change providers, update Flockdeck."
+
+## v1.0.20
 
 Flockdeck marks a session that [may be stuck](sessions.md#a-session-that-may-be-stuck),
 says errors in plain words with what to do next, loads the phone and the
@@ -6,14 +56,14 @@ desktop faster, and makes [local models](settings.md#add-a-local-model-with-olla
 easier to set up. On macOS it fixes a check that kept pairing links out of
 Flockdeck's terminals. It is a normal update from v1.0.19.
 
-## Security
+### Security
 
 - On macOS, the check that keeps pairing links and join codes out of
   Flockdeck's own terminals always found no Flockdeck terminal, so a session
   could print a link or code and read it. The check now works on macOS, as it
   does on Windows and Linux.
 
-## Stuck sessions
+### Stuck sessions
 
 - A working session that writes nothing to its terminal, sends no hook events
   and uses no CPU for 7 minutes reads "may be stuck" on its row, its tab and
@@ -25,7 +75,7 @@ Flockdeck's terminals. It is a normal update from v1.0.19.
 - The mark goes as soon as the session writes, sends an event or uses CPU.
   Flockdeck never restarts or ends a session on its own.
 
-## Plain errors
+### Plain errors
 
 - Errors from the network, missing programs, file permissions, timeouts and
   unreadable answers are said in plain words with the next step. A server
@@ -34,7 +84,7 @@ Flockdeck's terminals. It is a normal update from v1.0.19.
   and gives the error's id, which the host log under Settings > Help and logs
   has.
 
-## Local models
+### Local models
 
 - Each Ollama refusal says the fix: get Ollama from ollama.com, lower the
   context length or choose a smaller model, close programs that use a lot of
@@ -49,7 +99,7 @@ Flockdeck's terminals. It is a normal update from v1.0.19.
 - With more than one provider, the out-of-usage card's button names the
   provider you picked.
 
-## Diff navigation
+### Diff navigation
 
 - On the desktop, Ctrl+F7 and Alt+Down say where they land, such as "Change 2
   of 5, in a.go." or "File 3 of 4: b.go.", and Review says when there are no
@@ -57,7 +107,7 @@ Flockdeck's terminals. It is a normal update from v1.0.19.
 - On the phone, an open diff in Review has Previous change, Next change,
   Previous file and Next file, also in a folder of repositories.
 
-## Performance
+### Performance
 
 - The phone's first load is 58.8 KB, down from 60.3 KB. The panes, tab
   layouts and dock shells load only in the desktop window.
@@ -66,13 +116,13 @@ Flockdeck's terminals. It is a normal update from v1.0.19.
   of 4.1 s.
 - Review counts a diff's hunks once.
 
-## macOS
+### macOS
 
 - Session CPU and memory and the stuck mark work on macOS. Before, macOS
   sessions were left out of both.
 - Ending a debug session on macOS stops the debug adapter and the program.
 
-## Fixes
+### Fixes
 
 - A merge whose worktree could not be removed afterwards says that it merged
   and that the worktree is still there, and the dialog closes.
