@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.250f2d6470.json" hidden>
+  <div class="search" role="search" data-index="/search.d701c984e1.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.24</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.25</a></li>
       
     </ol>
   </div>
@@ -147,7 +147,8 @@ why, while the branch name is empty, taken or not one git allows.</p>
 Flockdeck asks first, under &quot;Memory is low&quot;. It says how much memory is free
 and about how much a Claude Code session uses, measured from the sessions
 running, with Start anyway and Cancel. Resume and Fork in Earlier ask the
-same, on the desktop and the phone. A helper a session starts is not asked
+same, on the desktop and the phone, and so does moving a session that ran
+out of Claude usage to another provider. A helper a session starts is not asked
 about. &quot;Ask before starting a session when memory is low&quot;, in Settings,
 General, turns the question off.</p>
 <h2 id="follow-your-sessions">Follow your sessions</h2>
@@ -334,7 +335,11 @@ project folder's branch, the notice says to rebase that worktree onto the
 branch, so its conflicts are resolved in the worktree before it merges.</p>
 <h2 id="roles-and-helpers">Roles and helpers</h2>
 <p>A role is a name, a model, a briefing given to each session that has the role,
-and whether it &quot;Can start helpers&quot;. Once a provider besides Anthropic is set
+and whether it &quot;Can start helpers&quot;. The role's dialog says what each does: a
+session that can start helpers hands parts of its task to helpers, each with
+your approval, and a manager needs it; the briefing is instructions every
+session in the role gets before its task, such as what it may change and how
+it reports back. Once a provider besides Anthropic is set
 up, a role can name a provider too; its sessions then run the model that
 provider is set to. Flockdeck comes with three: manager, which
 can start helpers, worker and reviewer. Change them, or add your own, under
@@ -377,7 +382,9 @@ with its window closed too. A helper with a worktree of its own has Review on th
 which opens its branch's diff and merge card; on the phone it opens Review
 for the helper's folder. &quot;When a helper finishes&quot;, under Notifications in
 Settings, turns these notices off.</p>
-<p>The Team page shows who started whom, and each finished helper's answer.
+<p>The Team page shows who started whom, and each finished helper's answer. A
+session that is not working while its helpers are says &quot;waiting on&quot; them by
+name, in the Team view and graph, until each answers or ends.
 Its first line counts the helpers waiting, working, finished and stopped. Each
 helper waiting for an answer is listed with Start helper and Refuse, so
 several can be answered in any order, and with two or more, Start all and
@@ -441,8 +448,13 @@ at 100% counts as the limit reached too.</p>
 its conversation. With one provider besides Anthropic the button names it,
 as &quot;Continue on Local (Ollama)&quot;; with several, pick one under &quot;Continue
 on&quot;, and the button names the one picked. The project's provider comes
-first, else the first local one.</li>
-<li>Wait leaves the session as it is.</li>
+first, else the first local one. When the provider picked is local and its
+model is not downloaded, or its download failed, the notice has Download
+model and shows the download's progress; Continue waits, saying &quot;Download
+its model first&quot; or &quot;Its model is still downloading&quot;.</li>
+<li>Wait leaves the session as it is and says &quot;Waiting for Claude's usage to
+reset at <em>time</em>. Send the session a message then to carry on.&quot;, with
+Continue elsewhere instead to choose a provider again.</li>
 <li>With no other provider, Add a provider opens Settings, Providers.</li>
 </ul>
 <p>Nothing moves a session unless you choose to. A session that ran out
@@ -554,7 +566,7 @@ when its turn ends, and a prompt already queued stays ahead of it. A worktree
 whose session has ended says to resume the session first.
 <a href="first-run.html#try-it">First run</a> walks through one merge.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-24">Flockdeck v1.0.24</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-25">Flockdeck v1.0.25</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/first-hour.html"><span class="eyebrow">Previous</span> Your first hour</a>
       <a class="next" href="/ide/headless.html"><span class="eyebrow">Next</span> Running on a machine with no screen</a>

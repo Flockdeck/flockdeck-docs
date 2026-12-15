@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.250f2d6470.json" hidden>
+  <div class="search" role="search" data-index="/search.d701c984e1.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.24</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.25</a></li>
       
     </ol>
   </div>
@@ -545,6 +545,8 @@ remote's address in Git settings.&quot;</li>
 <li>&quot;The remote could not be reached. Check the host's network connection, then
 try again.&quot;</li>
 </ul>
+<p>Flockdeck runs every git command with its messages in English, so these
+explanations work whatever language git is set to.</p>
 <h2 id="push">Push</h2>
 <p>Push... in Changes, or on the phone's Review screen, opens the Push dialog. It shows the remote branch the push
 goes to and the commits it sends, as of the last fetch. For a branch the
@@ -648,7 +650,10 @@ the next and previous file. Each move says where it landed, such as
 &quot;Change 2 of 5, in a.go.&quot; or &quot;File 3 of 4: b.go.&quot;, and at the first or last
 change it says there are no more that way. Tab stops once at each change, on its first line
 number; Down and Up move from line to line, and Enter on a line number starts
-a comment there, as a click does. The keyboard shortcuts list, F1, has these
+a comment there, as a click does. In a file's diff from Changes, on a change
+Ctrl+F7 reached, S stages it, U unstages it and R reverts it, asking first as
+Revert... does. Each key works only where the change has its button, and the
+change names its keys on hover and to a screen reader. The keyboard shortcuts list, F1, has these
 keys.</p>
 <p>The change and file keys work in one file's diff from Changes too: Alt+Down
 and Alt+Up (Option+Down and Option+Up on a Mac) open the next or previous
@@ -731,7 +736,7 @@ comment is listed above the diff as outdated, and the prompt says those lines
 have changed. Removing the worktree deletes its comments. Comments need an Owner
 device.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-24">Flockdeck v1.0.24</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-25">Flockdeck v1.0.25</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/editor.html"><span class="eyebrow">Previous</span> Editing</a>
       <a class="next" href="/ide/language-servers.html"><span class="eyebrow">Next</span> Language servers</a>
