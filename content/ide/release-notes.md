@@ -145,6 +145,15 @@ update from v1.0.35.
   The language status, the session's branch tab and the review tab's title no
   longer bring in the results views and the review's model before they are
   needed.
+- In a repository of 100,000 files on Windows, the file tree's first level
+  opens in 18 ms instead of 4.7 s.
+- With 5,000 branches, the branch list takes 0.25 to 0.36 s instead of 2.1 to
+  2.4 s, as Flockdeck asks git for upstreams only of the branches that have
+  one.
+- Find in files in a repository of 100,000 files takes 2.2 s instead of 32.6
+  s, as it reads unchanged files from git's index.
+- The list of worktrees with several large changed checkouts finishes its
+  conflict forecast. Before, it could give up at git's time limit.
 
 ## v1.0.35
 
