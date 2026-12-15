@@ -21,7 +21,7 @@ irm https://flockdeck.ai/install.ps1 | iex
 ```
 
 Flockdeck needs git and Claude Code 2.1.269 or later. Start the desktop app:
-Flockdeck in the Start menu, or in Applications on a Mac. It starts the host
+Flockdeck in the Start menu, or in Applications on a Mac. It starts Flockdeck
 and opens its window. [Install](install.md) and [First run](first-run.md)
 cover the other ways, such as a browser tab with `flockdeck serve`.
 
@@ -140,13 +140,13 @@ rebases, cherry-picks and the conflict editor's other buttons.
 
 ## Pair a phone
 
-At the computer, turn Flockdeck Remote on in Settings, **Remote and
+At the machine, turn Flockdeck Remote on in Settings, **Remote and
 account**, under "Remote access". The first time, it asks you to confirm your
 email address.
 
 Then, in Settings, **Devices**, press **Pair a device**. Scan the QR code with
 your phone's camera, or open the link it shows there, and name the phone. The
-phone shows a 40-digit safety code, and the dialog on the computer moves on to
+phone shows a 40-digit safety code, and the dialog on the machine moves on to
 it: check that every digit matches before you confirm. The dialog then asks
 whether to make the phone an Owner, which can type, change files and commit
 from it; **Grant access** does it, and Cancel leaves it Watch, which can look.
@@ -155,15 +155,15 @@ change the role later.
 
 On the phone, Sessions lists what needs you, and a permission prompt comes as
 a card with **Allow** and **Deny**. A phone can also pair without the
-computer's link: under **Other ways to pair**, it asks for a link by email,
+machine's link: under **Other ways to pair**, it asks for a link by email,
 and joins as Watch until you choose **Compare codes, then make Owner...** on
-its row at the computer.
+its row at the machine.
 
 [Pairing and roles](pairing.md) and [Phone](phone.md) have more.
 
 ## When something goes wrong
 
-Run `flockdeck doctor` in a terminal. It checks Claude Code, git, the host,
+Run `flockdeck doctor` in a terminal. It checks Claude Code, git, Flockdeck,
 the data folder, the relay and each project, and says what to do under each
 warning. **Check this machine**, in Settings, **Help and logs**, shows the
 same report, and that page also opens the Flockdeck log.
