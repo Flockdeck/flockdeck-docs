@@ -50,9 +50,14 @@ update from v1.0.35.
   same mode, while the branch is still where the reset left it. For a hard
   reset that drops uncommitted changes, the question says those come back
   only from local history.
-- Dropping a stash and deleting a shelf say their changes are lost and it
-  cannot be undone. Revoking a device says it can come back only by pairing
-  again. The stash's button is now Drop..., as it asks first.
+- Dropping a stash and deleting a local tag happen at once, and the notice
+  offers Undo. A stash comes back at the top of the list, and a tag with its
+  message and tagger. "Delete here and on the remote..." is its own item on a
+  tag, and still asks, as nothing puts the remote's tag back. A machine
+  running a version before v1.0.36 asks first, and says this cannot be
+  undone.
+- Deleting a shelf says its changes are lost and it cannot be undone.
+  Revoking a device says it can come back only by pairing again.
 
 ## Accessibility
 
@@ -88,6 +93,8 @@ update from v1.0.35.
   Flockdeck took it for one made by hand and would not discard it. The
   worktree is now recorded before git makes it, and the record is kept or
   dropped at the next start.
+- The git log and the stash list of a project's main folder read again after
+  a commit, a stash or a drop there. Before, they stayed as they were.
 
 ## Performance
 
