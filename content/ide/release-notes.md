@@ -128,6 +128,14 @@ conflict. It is a normal update from v1.0.36.
   Before, it said the branch had new commits.
 - Discarding a worktree another device is discarding says the worktree is
   already gone. Before, both could fail part way on git's locks.
+- On Linux, what Flockdeck writes to the system journal has tokens and keys
+  removed, as its log file already had. Before, a service's output reached
+  the journal unchanged.
+- One cleaner now removes tokens, keys, credentials in addresses, and join
+  codes and invites from the log, the audit log and the `flockdeck doctor`
+  report.
+- On Windows, Flockdeck's data folder is narrowed to you, SYSTEM and
+  Administrators if others could read it, and `flockdeck doctor` checks it.
 
 ## Performance
 

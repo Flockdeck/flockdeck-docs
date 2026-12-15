@@ -17,7 +17,7 @@ do. It exits 1 when a check fails. It looks at:
 - git, and its version.
 - Flockdeck: whether it is running, and on which port.
 - The data folder: that Flockdeck can write to it, that other users cannot open
-  it on macOS and Linux, and the free space on its drive. Less than 5 GB is a
+  it, and the free space on its drive. Less than 5 GB is a
   warn and less than 1 GB a fail. A file Flockdeck could not read and moved
   aside is a warn, named, with "Flockdeck started without it. Open it if you
   need what it held, then delete it."

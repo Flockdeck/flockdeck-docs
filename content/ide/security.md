@@ -44,7 +44,11 @@ runs for a local provider listens on 127.0.0.1 only. Adding, changing,
 removing and downloading for a provider are written to the audit log by the
 provider's name.
 
-Flockdeck removes tokens and keys from its log before writing it.
+Flockdeck removes tokens, keys, credentials in addresses, and join codes and
+invites from what it writes: its log, its output, which a Linux service
+keeps in the system journal, the audit log and the `flockdeck doctor`
+report. Its data folder is open only to you, and on Windows to SYSTEM and
+Administrators too; Flockdeck narrows a folder that others could read.
 
 If you run your own relay, [its security page](/self-hosting/security-and-privacy.html)
 says what the relay holds and stores.
