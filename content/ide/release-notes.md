@@ -37,6 +37,16 @@ update from v1.0.35.
   item's menu, the arrows along a tab strip, and Delete for closing a tab and
   removing a bookmark.
 
+## Fixes
+
+- Taking a hunk, saving an attachment, a git status poll, and reading a
+  version kept in local history no longer read a whole file into memory,
+  whatever its size. A hunk's file is hashed as it is read. An uploads folder
+  .gitignore of another size than Flockdeck's is refused without being read.
+  A repository's configuration file over 1 MB is not kept between polls, and
+  git is asked each time. A kept version larger than local history ever
+  writes is refused.
+
 ## Performance
 
 - The desktop window's first load is 134.1 KB compressed instead of 141.5 KB.
