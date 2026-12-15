@@ -569,7 +569,10 @@ confirmation.
 If a merge from the card stops on conflicts, the first conflicting file opens
 in the conflict editor, and the card lists every conflicting file with Open
 beside it (see [When git stops for
-conflicts](#when-git-stops-for-conflicts)).
+conflicts](#when-git-stops-for-conflicts)). The card also has "Ask *session*
+to resolve them", which names the conflicting files to the branch's session,
+and Abort merge..., which asks "Abort the merge?" and puts the project
+folder back as it was before the merge; resolutions made so far are lost.
 
 To remove the worktree once it is merged, tick "Remove the worktree and its
 branch after merging" in the confirmation, or press Remove worktree... on the

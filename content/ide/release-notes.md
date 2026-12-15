@@ -34,6 +34,11 @@ update from v1.0.22.
 - A session's cards sit at the bottom of the screen, above Show the
   terminal, so Allow and Deny are in reach of the thumb on a tall phone. More
   than a screen of cards still scrolls.
+- A merge from a session's branch screen that stops on conflicts opens the
+  first conflicting file over the branch, with Back to the branch. Before,
+  the card's Open buttons there did nothing.
+- The phone's first load is 53.6 KB compressed instead of 60.0 KB, as its
+  dialogs and notices load when the first one is needed.
 
 ## After an update
 
@@ -56,6 +61,10 @@ update from v1.0.22.
   folder's branch, the notice says to rebase that worktree onto the branch
   and resolve the conflicts there before it merges. Before, it said to merge
   one first, which the base branch cannot do.
+- A merge that stops on conflicts has "Ask *session* to resolve them" and
+  Abort merge... on its card, beside the list of files, on the computer and
+  the phone. Abort merge puts the project folder back as it was before the
+  merge.
 
 ## v1.0.22
 

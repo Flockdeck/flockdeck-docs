@@ -451,7 +451,8 @@ branch is merged, the card offers Remove worktree..., which removes the
 worktree and its branch after the usual confirmation. Once you merge from the
 card, it also offers End session... for the sessions still running in that
 worktree, and Merge is no longer its main button. A merge that stops on
-conflicts lists the conflicting files on the card, each with Open.
+conflicts lists the conflicting files on the card, each with Open, and
+offers "Ask *session* to resolve them" and Abort merge....
 
 A worktree in a worktree set has Merge all... on its card, which merges every
 repository's branch of the set after one confirmation (see [merge a worktree

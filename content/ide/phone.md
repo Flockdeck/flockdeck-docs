@@ -113,6 +113,10 @@ A conflicted file in Review has Resolve conflict, which shows each block of the
 conflict with Keep for yours and theirs, and Keep both, then Apply, as
 described in [when git stops for
 conflicts](review.md#when-git-stops-for-conflicts). Back to Review returns.
+A merge from a session's branch screen that stops on conflicts opens the
+first conflicting file over the branch, with Back to the branch. The
+branch's card still lists the files, with "Ask *session* to resolve them"
+and Abort merge..., as on the computer.
 While a merge, cherry-pick, revert or rebase is under way, Review shows it
 as Changes does on the computer: where it stopped, Abort, and for a rebase,
 cherry-pick or revert, Continue and Skip commit. A merge whose conflicts you resolved to your side lists no file and

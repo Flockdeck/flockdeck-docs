@@ -118,7 +118,9 @@ and **Merge** does it. If git stops on a conflict:
 
 1. The first conflicting file opens in the merge editor: yours on the left,
    the result in the middle, theirs on the right. The merge card lists
-   every conflicting file, each with **Open**.
+   every conflicting file, each with **Open**, and has **Ask *session* to
+   resolve them** and **Abort merge...**, which puts the project folder
+   back as it was.
 2. For each block, take yours, theirs or both with **Take yours**, **Take
    theirs** or **Keep both**, or edit the result. Ctrl+F7 (Cmd+F7) goes to
    the next block.
