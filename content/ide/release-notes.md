@@ -48,6 +48,11 @@ conflict. It is a normal update from v1.0.36.
 - Grouped by state, sessions that may be stuck have their own group, "May be
   stuck", after Waiting. A project's heading counts them, as "1 waiting, 1
   may be stuck, 3". Before, they were listed under Working.
+- While any session may be stuck, the Sessions list's Show filter has "May be
+  stuck *N*", between Waiting and Working, which shows only those. Before, it
+  counted them under Working.
+- A session's tab says "may be stuck", marked like a waiting one, or
+  "exited", quietly. Before, a tab said only "waiting".
 - At the machine's helper limit, Team says so only on sessions that start
   helpers. Before, every running helper's line repeated it.
 

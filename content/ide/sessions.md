@@ -87,8 +87,11 @@ that started it. A project's heading says how many sessions it has and how
 many wait or may be stuck, such as "1 waiting, 1 may be stuck, 3"; click it to fold them, and the window keeps it folded. Fold all
 and Unfold all fold every group at once. With five or more sessions, All,
 Waiting, Working and Finished show those in each state, with their counts,
+and May be stuck, between Waiting and Working, while any session may be,
 and the field below filters by name, folder, state or project name.
-Finished lists sessions whose turn ended and those that exited.
+Finished lists sessions whose turn ended and those that exited. A session's
+tab says "waiting" or "may be stuck" after its name, marked to catch your eye,
+or "exited", quietly.
 
 Group by, beside them, lists the sessions by Project or by State: Waiting
 first, with the session that has waited longest at the top, then May be
