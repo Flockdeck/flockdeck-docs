@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.27 | Flockdeck docs</title>
-<meta name="description" content="A file that changed on disk while you had unsaved edits can now be merged with them, and taking the disk version can be undone. A file an agent renames is followed to its new name, and one with unsaved edits says where it went. A host that runs for weeks no longer grows on disk and in memory with the projects it has forgotten. It is a normal update from v1.0.26.">
+<title>Release notes for v1.0.28 | Flockdeck docs</title>
+<meta name="description" content="Permission mode starts on your own Claude Code setting and names each mode in words. The phone no longer buzzes for a session you are answering at the desk, and notifications go away once the session is answered. Large reviews, large files and long session lists are faster, merges run fewer git commands, and a merge refuses if the project&#39;s branch moved after you reviewed it. It is a normal update from v1.0.27.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.27 | Flockdeck docs">
-<meta property="og:description" content="A file that changed on disk while you had unsaved edits can now be merged with them, and taking the disk version can be undone. A file an agent renames is followed to its new name, and one with unsaved edits says where it went. A host that runs for weeks no longer grows on disk and in memory with the projects it has forgotten. It is a normal update from v1.0.26.">
+<meta property="og:title" content="Release notes for v1.0.28 | Flockdeck docs">
+<meta property="og:description" content="Permission mode starts on your own Claude Code setting and names each mode in words. The phone no longer buzzes for a session you are answering at the desk, and notifications go away once the session is answered. Large reviews, large files and long session lists are faster, merges run fewer git commands, and a merge refuses if the project&#39;s branch moved after you reviewed it. It is a normal update from v1.0.27.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.d46fb6930c.json" hidden>
+  <div class="search" role="search" data-index="/search.289c1af458.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.27</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.28</a></li>
       
     </ol>
   </div>
@@ -91,21 +91,24 @@
 
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
-<h1 id="release-notes-for-v1027">Release notes for v1.0.27</h1>
-<p class="doc-lede">A file that changed on disk while you had unsaved edits can now be merged
-with them, and taking the disk version can be undone. A file an agent renames
-is followed to its new name, and one with unsaved edits says where it went. A
-host that runs for weeks no longer grows on disk and in memory with the
-projects it has forgotten. It is a normal update from v1.0.26.</p>
+<h1 id="release-notes-for-v1028">Release notes for v1.0.28</h1>
+<p class="doc-lede">Permission mode starts on your own Claude Code setting and names each mode in
+words. The phone no longer buzzes for a session you are answering at the
+desk, and notifications go away once the session is answered. Large reviews,
+large files and long session lists are faster, merges run fewer git commands,
+and a merge refuses if the project's branch moved after you reviewed it. It
+is a normal update from v1.0.27.</p>
 
     <nav class="page-toc" aria-label="On this page">
       <p class="eyebrow">On this page</p>
       <ol>
-        <li><a href="#files-changed-on-disk">Files changed on disk</a></li>
-        <li><a href="#files-an-agent-moves">Files an agent moves</a></li>
-        <li><a href="#new-session">New session</a></li>
-        <li><a href="#long-running-hosts">Long-running hosts</a></li>
+        <li><a href="#permission-mode">Permission mode</a></li>
+        <li><a href="#notifications">Notifications</a></li>
         <li><a href="#performance">Performance</a></li>
+        <li><a href="#merging-safely">Merging safely</a></li>
+        <li><a href="#keyboard-and-screen-readers">Keyboard and screen readers</a></li>
+        <li><a href="#fixes">Fixes</a></li>
+        <li><a href="#v1027">v1.0.27</a></li>
         <li><a href="#v1026">v1.0.26</a></li>
         <li><a href="#v1025">v1.0.25</a></li>
         <li><a href="#v1024">v1.0.24</a></li>
@@ -125,7 +128,78 @@ projects it has forgotten. It is a normal update from v1.0.26.</p>
       </ol>
     </nav>
 
-<h2 id="files-changed-on-disk">Files changed on disk</h2>
+<h2 id="permission-mode">Permission mode</h2>
+<ul>
+<li>New session and the phone's Start show &quot;Your setting (recommended)&quot;, with a
+line on what it means: &quot;Starts as your Claude Code settings say. With
+nothing set there, Claude asks you before edits and commands they do not
+already allow.&quot; More modes opens the full list. A mode already chosen keeps
+the list open.</li>
+<li>The modes are named in words with their Claude Code names after: &quot;Ask first
+(default)&quot;, &quot;Accept edits (acceptEdits)&quot;, &quot;Plan first (plan)&quot;, &quot;Automatic
+check (auto)&quot; and &quot;Don't ask (dontAsk)&quot;. Each line says what Claude Code
+does, such as &quot;A model checks each action that would ask you, and allows or
+blocks it in your place.&quot;</li>
+</ul>
+<h2 id="notifications">Notifications</h2>
+<ul>
+<li>While an Owner window has the focus, a push to the phone waits 30 seconds,
+and is not sent if the session was answered or came on screen meanwhile.
+Before, the phone buzzed for something you had already handled at the desk.</li>
+<li>A browser notification that a session needs you closes once the session is
+answered, on the computer or the phone. So does the desktop app's on macOS
+and Linux; Windows has no way to take one back, so there it stays until
+dismissed.</li>
+</ul>
+<h2 id="performance">Performance</h2>
+<ul>
+<li>Marking one file of a 1,000-file review as viewed takes 11 renders and 7
+ms, where it took 23,000 renders and 185 ms. Starting a comment takes 7
+renders.</li>
+<li>Typing in a 50,000-line file no longer reads the whole file at each key:
+the line count is kept with each edit, the run marks in the gutter are
+found again 300 ms after typing pauses in files over 5,000 lines, and the
+file is no longer encoded in full at each pause to learn it is too large
+for its language server.</li>
+<li>With 3,000 sessions, placing helpers under their sessions takes 0.5 ms
+instead of 45 ms, and ordering the Sessions list 0.9 ms instead of 8.3 ms.</li>
+<li>A merge preview runs 17 git commands instead of 23, and a branch summary 7
+instead of 9. A merge no longer reads its merge summary twice. On Windows
+each git command costs about 130 ms.</li>
+</ul>
+<h2 id="merging-safely">Merging safely</h2>
+<ul>
+<li>A merge reads the project checkout's commit again just before merging, and
+refuses if it moved since the review. Before, a commit made there in the
+meantime was merged into without being reviewed.</li>
+<li>Merging your unsaved text with a changed file refuses when either version
+already holds conflict markers: &quot;One of the versions already has conflict
+markers, so they cannot be merged here. Compare them instead&quot;.</li>
+</ul>
+<h2 id="keyboard-and-screen-readers">Keyboard and screen readers</h2>
+<ul>
+<li>A screen reader in the editor hears &quot;Tab indents. Press Escape, then Tab,
+to move on from the editor. F6 moves to the next part of the window.&quot; The
+shortcuts list has &quot;Escape, then Tab&quot;.</li>
+<li>The focus ring shows on a picked line in a diff and on the chosen accent
+colour. Before, their own outline hid it.</li>
+</ul>
+<h2 id="fixes">Fixes</h2>
+<ul>
+<li>The Sessions list indents helpers of helpers two steps at most, as the
+phone does, so a deep team leaves room for the names.</li>
+<li>A debug run of a Node.js program always reports the program's exit code
+when it ends.</li>
+<li>The desktop app ignores a damaged window size file instead of opening a
+window of that size.</li>
+</ul>
+<h2 id="v1027">v1.0.27</h2>
+<p>A file that changed on disk while you had unsaved edits can now be merged
+with them, and taking the disk version can be undone. A file an agent renames
+is followed to its new name, and one with unsaved edits says where it went. A
+host that runs for weeks no longer grows on disk and in memory with the
+projects it has forgotten. It is a normal update from v1.0.26.</p>
+<h3 id="files-changed-on-disk">Files changed on disk</h3>
 <ul>
 <li>&quot;Changed on disk&quot; (<a href="editor.html#when-a-file-changes-on-disk">when a file changes on
 disk</a>) has Merge beside its other
@@ -143,7 +217,7 @@ back to the file.&quot;, so markers never reach the disk.</li>
 version&quot;, with Undo, which puts your text back as unsaved edits. Before,
 the text was gone, also on the phone.</li>
 </ul>
-<h2 id="files-an-agent-moves">Files an agent moves</h2>
+<h3 id="files-an-agent-moves">Files an agent moves</h3>
 <ul>
 <li>When an agent renames an open file with <code>mv</code> or <code>git mv</code> and nothing is
 unsaved, the tab follows it to the new path, with its caret and undo.
@@ -154,7 +228,7 @@ file there with your edits still unsaved over it.</li>
 <li>A rename that arrives as a delete and, within 3 seconds, a new file with
 the same text is taken as one rename.</li>
 </ul>
-<h2 id="new-session">New session</h2>
+<h3 id="new-session">New session</h3>
 <ul>
 <li>Role says what a role is: &quot;A role gives the session a briefing to start
 from, and says whether it may start helpers.&quot; Choosing one that can start
@@ -165,14 +239,14 @@ a new worktree.</li>
 is slower and uses more of your usage. Your setting is Claude Code's own.&quot;</li>
 <li>Both are said on the computer's New session and the phone's Start.</li>
 </ul>
-<h2 id="long-running-hosts">Long-running hosts</h2>
+<h3 id="long-running-hosts">Long-running hosts</h3>
 <ul>
 <li>When the host forgets a closed project, past the 100 it keeps, it now also
 forgets that project's checks and their logs, its last test run and its
 debugger state. Before, they stayed on disk and in memory for as long as
 the host ran.</li>
 </ul>
-<h2 id="performance">Performance</h2>
+<h3 id="performance-1">Performance</h3>
 <ul>
 <li>The phone's first load is 52.6 KB compressed instead of 55.6 KB, and the
 first script every window loads is 41.6 KB instead of 44.4 KB.</li>
@@ -467,7 +541,7 @@ Abort merge... on its card, beside the list of files, on the computer and
 the phone. Abort merge puts the project folder back as it was before the
 merge.</li>
 </ul>
-<h3 id="performance-1">Performance</h3>
+<h3 id="performance-2">Performance</h3>
 <ul>
 <li><a href="editor.html#find-in-files">Find in files</a> opens each folder once instead of
 once for every file below it. In a project of 100,000 files, reading every
@@ -475,7 +549,7 @@ file took 1 min 19 s instead of 2 min 7 s, and a search with no match
 1 min 11 s instead of 1 min 34 s. Each file is read into one buffer, so a
 search allocates about 205 MB as it goes instead of 820 MB.</li>
 </ul>
-<h3 id="fixes">Fixes</h3>
+<h3 id="fixes-1">Fixes</h3>
 <ul>
 <li>Changes with more than 10,000 changed files says &quot;Too many changed files
 to list: commit or ignore some to see them here&quot;. Before, from about
@@ -518,7 +592,7 @@ project history says when a version is kept.</li>
 needs git and that sessions and files still work.</li>
 <li>Problems with nothing to show says what it lists.</li>
 </ul>
-<h3 id="notifications">Notifications</h3>
+<h3 id="notifications-1">Notifications</h3>
 <ul>
 <li>A notice about a waiting session says what it needs, as its row does:
 &quot;Fixes asked a question&quot;, &quot;Fixes wants a plan approved&quot; or &quot;Fixes wants to
@@ -533,7 +607,7 @@ question.</li>
 <li>Helpers finishing within a few seconds of each other sound the desktop
 app's notice once.</li>
 </ul>
-<h3 id="performance-2">Performance</h3>
+<h3 id="performance-3">Performance</h3>
 <ul>
 <li>A window hidden for 10 seconds, such as a background tab or a phone with
 its screen off, gets only the events its title, badge and notifications
@@ -557,7 +631,7 @@ the selection.</li>
 <li>A screen reader hears a session's state once (&quot;working&quot;, then &quot;waiting:
 Bash&quot;) instead of every tool it runs.</li>
 </ul>
-<h3 id="fixes-1">Fixes</h3>
+<h3 id="fixes-2">Fixes</h3>
 <ul>
 <li>A session that started while the session list was being read again no
 longer goes missing from the list until the next read.</li>
@@ -667,7 +741,7 @@ more changes that way.</li>
 <li>On the phone, an open diff in Review has Previous change, Next change,
 Previous file and Next file, also in a folder of repositories.</li>
 </ul>
-<h3 id="performance-3">Performance</h3>
+<h3 id="performance-4">Performance</h3>
 <ul>
 <li>The phone's first load is 58.8 KB, down from 60.3 KB. The panes, tab
 layouts and dock shells load only in the desktop window.</li>
@@ -682,7 +756,7 @@ of 4.1 s.</li>
 sessions were left out of both.</li>
 <li>Ending a debug session on macOS stops the debug adapter and the program.</li>
 </ul>
-<h3 id="fixes-2">Fixes</h3>
+<h3 id="fixes-3">Fixes</h3>
 <ul>
 <li>A merge whose worktree could not be removed afterwards says that it merged
 and that the worktree is still there, and the dialog closes.</li>
@@ -779,7 +853,7 @@ transcript again only when it changes.</li>
 share one run of git. In a large repository whose files were just touched,
 statuses are fast again once its sessions are idle.</li>
 </ul>
-<h3 id="fixes-3">Fixes</h3>
+<h3 id="fixes-4">Fixes</h3>
 <ul>
 <li>New session no longer starts while an attached image is still uploading:
 Start waits, with &quot;Waiting for the image to upload&quot;. Attach image on the
@@ -1521,7 +1595,7 @@ device can do.</li>
 <li>An empty Sessions list says what a session is and how to start one.</li>
 <li>The window and the phone open faster.</li>
 </ul>
-<h3 id="keyboard-and-screen-readers">Keyboard and screen readers</h3>
+<h3 id="keyboard-and-screen-readers-1">Keyboard and screen readers</h3>
 <ul>
 <li>Each tab strip and the tool window bar is one Tab stop, with the arrow keys
 moving along it. Editor groups are named regions, and each view under a
@@ -1921,7 +1995,7 @@ each row's buttons name the project.</li>
 says Search finds the other entries. A conflict's buttons say &quot;for conflict
 N&quot;, as the page counts them.</li>
 </ul>
-<h3 id="fixes-4">Fixes</h3>
+<h3 id="fixes-5">Fixes</h3>
 <ul>
 <li>Replace in files no longer sends its replace, or its undo, to another
 project or worktree when the window moves there with the preview open.</li>
@@ -1945,7 +2019,7 @@ the roles load.</li>
 <p>The full list is in
 <a href="https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md">the changes file</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-27">Flockdeck v1.0.27</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-28">Flockdeck v1.0.28</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/troubleshooting.html"><span class="eyebrow">Previous</span> Troubleshooting</a>
       

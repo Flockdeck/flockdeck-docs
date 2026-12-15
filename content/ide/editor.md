@@ -124,8 +124,8 @@ disk version. The same notice shows on the phone.
   on the phone, its list of blocks. Done gives the file back to the editor
   once no conflict markers are left, and Cancel merge puts your unsaved text
   back. Until then, saving says "Finish the merge first: Done takes you back
-  to the file." When the two are too different, Merge says to compare them
-  instead.
+  to the file." When the two are too different, or either already holds
+  conflict markers, Merge says to compare them instead.
 
 When a session renames an open file, with `mv` or `git mv`, and nothing in
 it is unsaved, the tab follows it to the new path with its caret and undo.

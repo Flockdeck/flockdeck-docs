@@ -30,7 +30,13 @@ Worktrees page where you review, merge and remove their branches.
 - Provider, under Options, once a provider besides Anthropic is set up. See
   [choose a provider](#choose-a-provider).
 - Model, Permission mode and Effort. "Claude's own default" and "Your
-  setting" leave them to your Claude Code settings. Effort is "How much
+  setting" leave them to your Claude Code settings. Permission mode starts on
+  "Your setting (recommended)": "Starts as your Claude Code settings say.
+  With nothing set there, Claude asks you before edits and commands they do
+  not already allow." More modes lists the others, named in words with their
+  Claude Code names after: "Ask first (default)", "Accept edits
+  (acceptEdits)", "Plan first (plan)", "Automatic check (auto)" and "Don't
+  ask (dontAsk)", each with a line on what Claude Code does. Effort is "How much
   Claude thinks before it acts. Higher is slower and uses more of your
   usage." The phone's Start says the same of Role and Effort. On another provider,
   type the model's id, or leave it empty for the model the provider is set

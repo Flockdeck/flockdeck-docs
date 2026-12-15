@@ -1,4 +1,78 @@
-# Release notes for v1.0.27
+# Release notes for v1.0.28
+
+Permission mode starts on your own Claude Code setting and names each mode in
+words. The phone no longer buzzes for a session you are answering at the
+desk, and notifications go away once the session is answered. Large reviews,
+large files and long session lists are faster, merges run fewer git commands,
+and a merge refuses if the project's branch moved after you reviewed it. It
+is a normal update from v1.0.27.
+
+## Permission mode
+
+- New session and the phone's Start show "Your setting (recommended)", with a
+  line on what it means: "Starts as your Claude Code settings say. With
+  nothing set there, Claude asks you before edits and commands they do not
+  already allow." More modes opens the full list. A mode already chosen keeps
+  the list open.
+- The modes are named in words with their Claude Code names after: "Ask first
+  (default)", "Accept edits (acceptEdits)", "Plan first (plan)", "Automatic
+  check (auto)" and "Don't ask (dontAsk)". Each line says what Claude Code
+  does, such as "A model checks each action that would ask you, and allows or
+  blocks it in your place."
+
+## Notifications
+
+- While an Owner window has the focus, a push to the phone waits 30 seconds,
+  and is not sent if the session was answered or came on screen meanwhile.
+  Before, the phone buzzed for something you had already handled at the desk.
+- A browser notification that a session needs you closes once the session is
+  answered, on the computer or the phone. So does the desktop app's on macOS
+  and Linux; Windows has no way to take one back, so there it stays until
+  dismissed.
+
+## Performance
+
+- Marking one file of a 1,000-file review as viewed takes 11 renders and 7
+  ms, where it took 23,000 renders and 185 ms. Starting a comment takes 7
+  renders.
+- Typing in a 50,000-line file no longer reads the whole file at each key:
+  the line count is kept with each edit, the run marks in the gutter are
+  found again 300 ms after typing pauses in files over 5,000 lines, and the
+  file is no longer encoded in full at each pause to learn it is too large
+  for its language server.
+- With 3,000 sessions, placing helpers under their sessions takes 0.5 ms
+  instead of 45 ms, and ordering the Sessions list 0.9 ms instead of 8.3 ms.
+- A merge preview runs 17 git commands instead of 23, and a branch summary 7
+  instead of 9. A merge no longer reads its merge summary twice. On Windows
+  each git command costs about 130 ms.
+
+## Merging safely
+
+- A merge reads the project checkout's commit again just before merging, and
+  refuses if it moved since the review. Before, a commit made there in the
+  meantime was merged into without being reviewed.
+- Merging your unsaved text with a changed file refuses when either version
+  already holds conflict markers: "One of the versions already has conflict
+  markers, so they cannot be merged here. Compare them instead".
+
+## Keyboard and screen readers
+
+- A screen reader in the editor hears "Tab indents. Press Escape, then Tab,
+  to move on from the editor. F6 moves to the next part of the window." The
+  shortcuts list has "Escape, then Tab".
+- The focus ring shows on a picked line in a diff and on the chosen accent
+  colour. Before, their own outline hid it.
+
+## Fixes
+
+- The Sessions list indents helpers of helpers two steps at most, as the
+  phone does, so a deep team leaves room for the names.
+- A debug run of a Node.js program always reports the program's exit code
+  when it ends.
+- The desktop app ignores a damaged window size file instead of opening a
+  window of that size.
+
+## v1.0.27
 
 A file that changed on disk while you had unsaved edits can now be merged
 with them, and taking the disk version can be undone. A file an agent renames
@@ -6,7 +80,7 @@ is followed to its new name, and one with unsaved edits says where it went. A
 host that runs for weeks no longer grows on disk and in memory with the
 projects it has forgotten. It is a normal update from v1.0.26.
 
-## Files changed on disk
+### Files changed on disk
 
 - "Changed on disk" ([when a file changes on
   disk](editor.md#when-a-file-changes-on-disk)) has Merge beside its other
@@ -24,7 +98,7 @@ projects it has forgotten. It is a normal update from v1.0.26.
   version", with Undo, which puts your text back as unsaved edits. Before,
   the text was gone, also on the phone.
 
-## Files an agent moves
+### Files an agent moves
 
 - When an agent renames an open file with `mv` or `git mv` and nothing is
   unsaved, the tab follows it to the new path, with its caret and undo.
@@ -35,7 +109,7 @@ projects it has forgotten. It is a normal update from v1.0.26.
 - A rename that arrives as a delete and, within 3 seconds, a new file with
   the same text is taken as one rename.
 
-## New session
+### New session
 
 - Role says what a role is: "A role gives the session a briefing to start
   from, and says whether it may start helpers." Choosing one that can start
@@ -46,14 +120,14 @@ projects it has forgotten. It is a normal update from v1.0.26.
   is slower and uses more of your usage. Your setting is Claude Code's own."
 - Both are said on the computer's New session and the phone's Start.
 
-## Long-running hosts
+### Long-running hosts
 
 - When the host forgets a closed project, past the 100 it keeps, it now also
   forgets that project's checks and their logs, its last test run and its
   debugger state. Before, they stayed on disk and in memory for as long as
   the host ran.
 
-## Performance
+### Performance
 
 - The phone's first load is 52.6 KB compressed instead of 55.6 KB, and the
   first script every window loads is 41.6 KB instead of 44.4 KB.

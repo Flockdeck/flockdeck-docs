@@ -583,6 +583,10 @@ commit. The prompt names the conflicting files. A session's Merge... opens
 the card too, and Ctrl+Enter (Cmd+Enter on a Mac) there opens the merge
 confirmation.
 
+Just before merging, Flockdeck reads the commit the project's branch is on
+again, and refuses if it moved since the merge was reviewed, so nothing is
+merged into a commit you did not see.
+
 If a merge from the card stops on conflicts, the first conflicting file opens
 in the conflict editor, and the card lists every conflicting file with Open
 beside it (see [When git stops for
