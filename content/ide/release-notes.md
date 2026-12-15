@@ -82,6 +82,16 @@ host. It is a normal update from v1.0.34.
   lines.", with Show its lines. The change keys, a comment's link and Show
   draw it.
 
+## Accessibility
+
+- In a window under 900 pixels wide, such as 1280 wide at 200% zoom, the
+  toolbar cuts names to 14 characters and the search field gives way, so New
+  session stays on screen.
+- In a contrast theme, lines picked for a comment take the system's
+  highlight, the compare's changed lines take a bar and changed words an
+  underline, and a chosen control's focus ring takes the page's text colour.
+  Before, each was shown by a fill the theme takes away.
+
 ## Fixes
 
 - On a slow connection, a second click or key before a button showed it was
