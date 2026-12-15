@@ -14,7 +14,11 @@ Worktrees page where you review, merge and remove their branches.
   a folder of its own next to the project named `<project>-<branch>`. Branch
   starts as `session-1`, or the next number no branch has yet; type over it
   to use another name. The phone's Start does the same. The other choice, the project's name with
-  "(shared)", runs the session in the project folder itself.
+  "(shared)", runs the session in the project folder itself. Until something
+  is committed, there is no worktree to offer, and the form says "Nothing is
+  committed yet, so the session works in the project folder: a new worktree
+  starts from a commit and would have none of the files. Commit them first to
+  give sessions worktrees of their own."
 - Also work in. In a folder of repositories, a box for each other
   repository. Each one ticked gets the same branch in its own worktree, in a
   worktree set, and each repository's branch is reviewed and merged on its

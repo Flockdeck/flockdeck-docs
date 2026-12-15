@@ -10,6 +10,16 @@ words start with them, so `ctrl` finds `controller.ts` and `fb` finds
 checkout come first. With nothing typed, Search lists those files before the
 other open tabs.
 
+Search also has git's actions on the checkout git works on: Commit, Push,
+Pull, Fetch, stashing, Undo last commit, Branches, the log and Review. Other
+words find them too: save for Commit, update or sync for Pull and Fetch,
+history for the log and switch for Branches. Commit opens Changes at the
+message, where Ctrl+Enter (Cmd+Enter on a Mac) commits. An action that cannot
+run now is listed dimmed, with why, such as "Only an Owner device can do
+this" or "No changes to commit"; choosing it says why. The last 20 actions
+you chose come first among those that match, and lead the list when nothing
+is typed.
+
 ## Arranging panes
 
 Files, Sessions, Changes, Review, Structure, Team, the terminal, Problems,

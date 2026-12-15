@@ -1,4 +1,45 @@
-# Release notes for v1.0.31
+# Release notes for v1.0.32
+
+Git's actions are in Search, and a project folder that is not a git
+repository can become one from Changes. It is a normal update from v1.0.31.
+
+## Search
+
+- Search has git's actions: Commit, Push, Pull, Fetch, stashing, Undo last
+  commit, Branches, the log and Review, on the checkout git works on. Other
+  words find them too: save for Commit, update or sync for Pull and Fetch,
+  history for the log, and switch for Branches. Commit opens Changes at the
+  message, and its row shows Ctrl+Enter (Cmd+Enter on a Mac), the key that
+  commits there.
+- An action that cannot run now is listed dimmed, with why in place of its
+  detail, such as "Only an Owner device can do this" or "No changes to
+  commit". Choosing it says why and leaves Search open. Before, it was left
+  out.
+- The last 20 actions you chose come first, newest first, among those a query
+  matches, and lead the list when there is no query.
+- Keyboard shortcuts lists every key the window answers, adding Find in
+  terminal (Ctrl+Shift+F, or Cmd+F on a Mac), Ctrl+Enter to save a review
+  comment, Shift+Space to pick a range of a diff's lines, Delete to remove a
+  breakpoint or watch, and F2 to set a variable.
+
+## Git repositories
+
+- In a project folder that is not a git repository, Changes and the phone's
+  Review say "This folder is not a git repository" and offer Create a git
+  repository: "Make it one to commit from here, give each session a branch
+  and worktree of its own, and review a session's work before it is merged.
+  Nothing is committed: its files become changes for your first commit." A
+  host before this release has the button disabled, with Update Flockdeck to
+  make this folder a git repository.
+- Worktrees in such a folder says the same, with Create a git repository,
+  instead of git's "fatal: not a git repository".
+- Until something is committed, a new session on the computer or the phone
+  works in the project folder and says why: "Nothing is committed yet, so the
+  session works in the project folder: a new worktree starts from a commit
+  and would have none of the files. Commit them first to give sessions
+  worktrees of their own." Before, it got a worktree with none of the files.
+
+## v1.0.31
 
 Commit takes only the staged parts of a partly staged file, and the phone can
 stage hunks and undo the last commit. The commit message you are writing is
@@ -6,7 +47,7 @@ kept for each checkout, and the commit box says when a session is writing in
 the same checkout. A phone takes no output from terminals it is not showing
 and reads git's status only in Review. It is a normal update from v1.0.30.
 
-## Commits
+### Commits
 
 - When a checked file is partly staged, Commit commits only its staged parts.
   The button reads "Commit staged parts" (or "Amend with staged parts"), with
@@ -36,7 +77,7 @@ and reads git's status only in Review. It is a normal update from v1.0.30.
   session.
 - These hints show on the computer and the phone.
 
-## Merges
+### Merges
 
 - A merge blocked by the project folder, by its uncommitted changes, a merge
   under way there or an untracked file the merge would replace, offers "Show
@@ -47,7 +88,7 @@ and reads git's status only in Review. It is a normal update from v1.0.30.
   stopped on *n* conflicts. Resolve them in its Changes, then continue the
   rebase there."
 
-## Phone
+### Phone
 
 - Under an open file's diff in Review, "Stage hunks" lists its changes not
   staged, each hunk with Stage, and those staged, each with Unstage. A partly
@@ -63,7 +104,7 @@ and reads git's status only in Review. It is a normal update from v1.0.30.
 - A phone that changes network or wakes from sleep checks its connection
   once, not three times.
 
-## Performance
+### Performance
 
 - The phone reads git's status only in Review. With three sessions writing a
   file every 2 s, a phone on its session list made 30 status reads a minute
