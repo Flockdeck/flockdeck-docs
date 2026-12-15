@@ -3,9 +3,10 @@
 Team has a message box for each running helper, on the computer and the
 phone, and the phone can end a helper and offers Team before there is one. A
 manager that ended or was closed while its helpers worked keeps its place and
-their answers. On Windows, files in OneDrive are read as files, without
-downloading a whole online-only folder, and a project folder too long for
-Windows says so. It is a normal update from v1.0.25.
+their answers. The desktop window opens where it was, and says when it is
+still running in the tray. On Windows, files in OneDrive are read as files,
+without downloading a whole online-only folder, and a project folder too long
+for Windows says so. It is a normal update from v1.0.25.
 
 ## Team
 
@@ -35,6 +36,20 @@ Windows says so. It is a normal update from v1.0.25.
   the session can start helpers on branches of their own, each with your
   approval. It works in the project folder." and turns New worktree off, as
   Start a team does on the computer.
+
+## Desktop app
+
+- The window opens where it was last, maximised or not, in the same run or
+  after a restart. If that screen has gone, or too little of the title bar
+  would be on one, it opens in the middle of the main screen at a size that
+  fits. Before, it opened at 1440 by 900 every time.
+- The first time you close the window, a notification says "Flockdeck is
+  still running" and "It stays in the tray to tell you when a session needs
+  you. Quit it from there." On a Mac it says the menu bar. It says so once.
+- When the host does not start, the window says "Flockdeck's host did not
+  start", with the error and "Flockdeck keeps trying to start it, and this
+  window shows Flockdeck as soon as it does." Before, it showed the bare
+  error on a white page.
 
 ## Windows
 
