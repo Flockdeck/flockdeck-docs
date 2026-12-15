@@ -675,8 +675,12 @@ folder has changes not committed, has Discard work... on its merge card, in
 place of Remove... on its row in Worktrees, and on the phone's Review. The
 confirmation names the folder and the branch, counts the commits not merged
 and the files not committed, says the work is deleted, not merged, and names
-the sessions running there, which end first. Discard work then deletes the
-folder and the branch.
+the sessions running there, which end first. Discard work first keeps the
+files not committed, every one git does not ignore, as a commit that moves no
+branch, and the audit log names it as "discard uncommitted work", so they can
+be got back. If they cannot be kept, nothing is discarded. It then deletes the
+folder and the branch. A prompt queued for a session that ends is not sent,
+and the confirmation says so.
 
 A worktree you made yourself with git is never discarded; remove it with git.
 Discarding needs an Owner device.

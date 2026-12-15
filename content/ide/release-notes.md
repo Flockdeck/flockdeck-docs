@@ -37,6 +37,12 @@ host. It is a normal update from v1.0.34.
   branch from *branch*". Deleting it says to remove that worktree, or check
   out another branch there, first. Before, git's own "already used by
   worktree" line showed.
+- Discard work on a worktree first keeps its uncommitted files, every file
+  not committed and not ignored, as a commit that moves no branch. The audit
+  log names it as "discard uncommitted work", so the files can be got back.
+  If they cannot be kept, nothing is discarded: "nothing was discarded: its
+  uncommitted work could not be kept first". Before, the uncommitted files
+  were lost.
 - A merge commit's line in the git log and in Compare branches starts "Merge
   of 2 branches".
 - Restoring a version from local history has Undo, which puts the file back
@@ -63,6 +69,8 @@ host. It is a normal update from v1.0.34.
   stuck-session watch, the daily update check, the relay watch and the
   language servers. After five tries it stays stopped, and Check this
   computer names it under the new Background work check.
+- Ending a session with a prompt queued for it says "The prompt queued for
+  *session* is not sent."
 - A session whose screen Flockdeck can no longer follow says "Flockdeck
   stopped following this session's screen; restart the session to follow it
   again."
