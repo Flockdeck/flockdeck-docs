@@ -60,6 +60,10 @@ from v1.0.31.
 - When a session on screen starts waiting, finishes or runs out of usage, a
   screen reader is told, with no notice drawn. Sessions that do so together
   are told in one line.
+- On a busy computer, a finished helper could be reported as having changed
+  no files, and a folder's own changes could be taken for none when a helper
+  started in it, because all the git runs that read the changes shared one 3
+  s limit. Each git run now has its own limit.
 
 ## Performance
 
