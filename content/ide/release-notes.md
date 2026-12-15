@@ -1,4 +1,31 @@
-# Release notes for v1.0.30
+# Release notes for v1.0.31
+
+The commit message you are writing is kept for each checkout, the commit box
+warns when a session is still writing in the same checkout, and the phone can
+undo the last commit. It is a normal update from v1.0.30.
+
+## Commits
+
+- The commit message being written is kept on the device for each project,
+  checkout and repository, so it is back after going to another worktree and
+  back, or after the phone reloads the page. A committed or cleared message
+  is dropped. An amend's message is not kept.
+- A first line longer than 72 characters is pointed out under the commit box,
+  with "The first line is *n* characters. Git log and most tools show about
+  72; the rest can go below a blank line."
+- When a session is working in the checkout being committed, the commit box
+  names it: "*session* is working in this checkout. A file being written now
+  would be committed half done: check the diff, or commit once it stops."
+  Commit still works. Sessions in other worktrees are left out.
+- These hints show on the computer and the phone.
+
+## Phone
+
+- Review has Undo last commit..., with the same confirmation as on the
+  computer, saying whether the commit is already pushed. The branch goes back
+  one commit with its changes staged and its message back in the box.
+
+## v1.0.30
 
 The phone says more plainly why it cannot reach a desktop and what to do:
 whether the trouble is this device's own connection, a desktop that has
@@ -7,7 +34,7 @@ defaults and confirm what saving did, the terminal has a key for Find, and
 windows load less and hold less in memory. It is a normal update from
 v1.0.29.
 
-## Phone
+### Phone
 
 - When the phone cannot reach Flockdeck Remote itself, because it is offline
   or the relay is down, it says "Cannot reach Flockdeck Remote" and "Check
@@ -24,7 +51,7 @@ v1.0.29.
 - A pairing link that is cut short says "That pairing link is incomplete.
   Copy all of it, or make a new one on your desktop with Pair a device."
 
-## Settings
+### Settings
 
 - Every switch in Settings says "On by default." or "Off by default." after
   its hint, and the default accent colour is marked "(default)".
@@ -33,7 +60,7 @@ v1.0.29.
 - Use the PATH puts the js-debug path back to its default, js-debug-adapter
   from the PATH.
 
-## Terminal
+### Terminal
 
 - Ctrl+Shift+F (Cmd+F on a Mac) opens Find on the terminal you are in, and
   the program does not get the key. The menu item shows the key. The phone
@@ -41,7 +68,7 @@ v1.0.29.
 - With Screen reader mode off, a screen reader on a terminal hears "To have
   its output read, turn on Screen reader mode in Settings, Terminal."
 
-## Performance
+### Performance
 
 - The first script every window loads is 35.1 KB compressed instead of 42.2
   KB, and the phone's first load 50.7 KB instead of 53.8 KB.

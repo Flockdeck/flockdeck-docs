@@ -78,7 +78,7 @@ repository shown.
 Review lists the changed files by name, adding the folder when two share
 a name. On Review, tap a line's number in a diff to leave a comment
 for the session, as described in [git and
-review](review.md#comments-for-a-session). Review also has Commit, Push..., Pull
+review](review.md#comments-for-a-session). Review also has Commit, Undo last commit..., Push..., Pull
 and Branches..., where you switch branches and push or delete tags. Once a pull
 has asked whether to merge or rebase, Review says which it does, with Ask again.
 A device with the Watch role cannot answer or type.

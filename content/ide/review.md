@@ -521,6 +521,22 @@ goes through only if the remote branch is still where your last fetch saw
 it; if someone pushed since, it is refused, and you can fetch and look before
 trying again. A plain force push is never offered.
 
+## The commit box
+
+The message you are writing is kept on the device for each project, checkout
+and repository, so it is still there after you go to another worktree and
+back, or after the phone reloads the page. Committing or clearing it drops
+it. An amend's message is not kept.
+
+When the first line is longer than 72 characters, the box says "The first
+line is *n* characters. Git log and most tools show about 72; the rest can go
+below a blank line." When a session is working in the checkout, it says
+"*session* is working in this checkout. A file being written now would be
+committed half done: check the diff, or commit once it stops." Commit still
+works. Both show on the computer and the phone.
+
+"Undo last commit..." is on the phone's Review too.
+
 ## Amend and recent messages
 
 Tick "Amend last commit" under the commit box to replace the last commit
