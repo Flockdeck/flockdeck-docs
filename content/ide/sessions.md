@@ -42,7 +42,8 @@ When starting a session would leave less than 1.5 GB of memory free,
 Flockdeck asks first, under "Memory is low". It says how much memory is free
 and about how much a Claude Code session uses, measured from the sessions
 running, with Start anyway and Cancel. Resume and Fork in Earlier ask the
-same, on the desktop and the phone. A helper a session starts is not asked
+same, on the desktop and the phone, and so does moving a session that ran
+out of Claude usage to another provider. A helper a session starts is not asked
 about. "Ask before starting a session when memory is low", in Settings,
 General, turns the question off.
 
@@ -216,7 +217,11 @@ branch, so its conflicts are resolved in the worktree before it merges.
 ## Roles and helpers
 
 A role is a name, a model, a briefing given to each session that has the role,
-and whether it "Can start helpers". Once a provider besides Anthropic is set
+and whether it "Can start helpers". The role's dialog says what each does: a
+session that can start helpers hands parts of its task to helpers, each with
+your approval, and a manager needs it; the briefing is instructions every
+session in the role gets before its task, such as what it may change and how
+it reports back. Once a provider besides Anthropic is set
 up, a role can name a provider too; its sessions then run the model that
 provider is set to. Flockdeck comes with three: manager, which
 can start helpers, worker and reviewer. Change them, or add your own, under
@@ -263,7 +268,9 @@ which opens its branch's diff and merge card; on the phone it opens Review
 for the helper's folder. "When a helper finishes", under Notifications in
 Settings, turns these notices off.
 
-The Team page shows who started whom, and each finished helper's answer.
+The Team page shows who started whom, and each finished helper's answer. A
+session that is not working while its helpers are says "waiting on" them by
+name, in the Team view and graph, until each answers or ends.
 Its first line counts the helpers waiting, working, finished and stopped. Each
 helper waiting for an answer is listed with Start helper and Refuse, so
 several can be answered in any order, and with two or more, Start all and
@@ -334,8 +341,13 @@ The tab offers to continue on another provider meanwhile:
   its conversation. With one provider besides Anthropic the button names it,
   as "Continue on Local (Ollama)"; with several, pick one under "Continue
   on", and the button names the one picked. The project's provider comes
-  first, else the first local one.
-- Wait leaves the session as it is.
+  first, else the first local one. When the provider picked is local and its
+  model is not downloaded, or its download failed, the notice has Download
+  model and shows the download's progress; Continue waits, saying "Download
+  its model first" or "Its model is still downloading".
+- Wait leaves the session as it is and says "Waiting for Claude's usage to
+  reset at *time*. Send the session a message then to carry on.", with
+  Continue elsewhere instead to choose a provider again.
 - With no other provider, Add a provider opens Settings, Providers.
 
 Nothing moves a session unless you choose to. A session that ran out

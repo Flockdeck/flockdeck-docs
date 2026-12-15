@@ -21,7 +21,8 @@ change come first.
 General, Editor, Terminal, Keys and Live templates say at the top that they
 are kept for every project, and This project that it is kept for that project alone.
 On General and Terminal, Layout and Screen reader mode say they are kept on
-this device, so each device has its own.
+this device, so each device has its own. A setting chosen from a list marks
+its default, such as "30 days (default)", so a changed one can be put back.
 
 | Section | What is there |
 | --- | --- |
@@ -112,7 +113,8 @@ the model takes, or "Not running:" and the reason.
 A session on a local provider does not start, and the status says why and
 what to do, when:
 
-- Ollama is not installed. The status says to get it from ollama.com;
+- Ollama is not installed. The status says to get it from ollama.com, as a
+  link;
 - the model is not downloaded yet, or is downloading. Download model stays
   the main button until the model is there. A download that fails says to
   check the model name at ollama.com/library and the connection;

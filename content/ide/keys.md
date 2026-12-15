@@ -204,7 +204,8 @@ whose name shows in every window until the shell is closed. A terminal's
 right-click menu has Find in terminal, which searches that terminal.
 
 A web address in a terminal opens in a new browser tab with Ctrl+click
-(Cmd+click on a Mac), and so does a link a program writes as a link. A
+(Cmd+click on a Mac), and so does a link a program writes as a link. In the
+desktop app, these and links to other sites open in the system browser. A
 path of a file in the project opens in the editor at its line and column the
 same way, in the forms tools print them: `src/app.ts:12:5`,
 `src/app.ts(12,5)` from tsc and MSBuild, `File "tool.py", line 40` from

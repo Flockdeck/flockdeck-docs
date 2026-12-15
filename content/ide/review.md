@@ -504,6 +504,9 @@ A pull or push that fails says why, with what to do:
 - "The remote could not be reached. Check the host's network connection, then
   try again."
 
+Flockdeck runs every git command with its messages in English, so these
+explanations work whatever language git is set to.
+
 ## Push
 
 Push... in Changes, or on the phone's Review screen, opens the Push dialog. It shows the remote branch the push
@@ -628,7 +631,10 @@ the next and previous file. Each move says where it landed, such as
 "Change 2 of 5, in a.go." or "File 3 of 4: b.go.", and at the first or last
 change it says there are no more that way. Tab stops once at each change, on its first line
 number; Down and Up move from line to line, and Enter on a line number starts
-a comment there, as a click does. The keyboard shortcuts list, F1, has these
+a comment there, as a click does. In a file's diff from Changes, on a change
+Ctrl+F7 reached, S stages it, U unstages it and R reverts it, asking first as
+Revert... does. Each key works only where the change has its button, and the
+change names its keys on hover and to a screen reader. The keyboard shortcuts list, F1, has these
 keys.
 
 The change and file keys work in one file's diff from Changes too: Alt+Down
