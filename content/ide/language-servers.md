@@ -130,7 +130,10 @@ warning and note the language servers have reported for the checkout, grouped
 by file. Tick Errors, Warnings or Information to choose what it shows; errors
 and warnings are shown at first. When the kinds ticked leave nothing to
 show, Show every kind ticks them all again. Click a problem to open the file
-at its line.
+at its line. A problem's menu, by right-click or the menu key, has Go to the
+problem and Copy problem, which copies its file, line, column, source and
+whole message as a compiler prints them, ready to paste into a session. A
+message of several lines shows whole when you point at the row.
 In the editor, F2 goes to the next problem in the file and Shift+F2 to the
 previous one, round from the end to the start.
 

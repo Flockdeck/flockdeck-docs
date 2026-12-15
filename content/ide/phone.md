@@ -128,7 +128,9 @@ Start session stays at the bottom of the screen while the form scrolls, so it
 is in reach with the keyboard up. A new session's first message, on Start, is kept on the phone until the
 session starts, as is what you type to Claude under a terminal until it is
 sent. Both are still there if the browser reloads the page while you are in
-another app.
+another app. So are a card's own answer, its reason for denying, and the own
+words for each of several questions, until the request is answered here or
+elsewhere.
 
 Once a provider besides Anthropic is set up, Start's Options have Provider
 and Model, as New session does on the computer (see [choose a

@@ -358,7 +358,10 @@ a line to open the file there. While the view is open, it updates when files
 change on disk. Above the list, choose Project, Current file or Changed
 files to list the items of every file, the file on screen, or the files git
 reports as changed. When the file on screen or the changed files have none,
-Show the whole project goes back to Project.
+Show the whole project goes back to Project. "Filter TODO items" keeps the
+items whose text or file has every word you type, such as `FIXME` or a
+folder's name. When none match, the view says "No TODO items match the
+filter." with Clear filter.
 
 A word counts when it is a whole word in the same letter case, after the start
 of a comment on its line: `//`, `/*`, `#`, `--` or `<!--`, or a line of a block
@@ -377,7 +380,9 @@ A run configuration is a named command for a project, such as the tests or the
 dev server. Open "Run configurations" from Search (Ctrl+P) to list them, and
 press New run configuration to add one: a name, the command, and optionally
 "Folder to run in, inside the checkout". The command is one line, as you would
-type it in the terminal. As you type it, the dialog says whether the command
+type it in the terminal. Editing a configuration offers Save as new, which
+saves what is in the dialog as a new configuration, named "*name* copy"
+unless you renamed it, and leaves the one you edited as it was. As you type it, the dialog says whether the command
 can also run in the test runner and be debugged. With nothing debugged or
 tested yet, the Debug and Tests views have a Run configurations button too.
 
@@ -455,7 +460,9 @@ the Debug view in the dock shows:
   (Shift+F8), Run to cursor, Pause and Stop. The step keys work anywhere in
   the window but a terminal while the program is stopped. Run to cursor (Alt+F9) runs to the
   caret's line, stopping sooner at a breakpoint on the way.
-- the call stack. Click a frame to see its line and its variables. When the
+- the call stack. Click a frame to see its line and its variables. A frame's
+  menu, by right-click or the menu key, has Copy frame and Copy stack, each
+  the function and its file and line. When the
   program has more than one goroutine, pick one from the Thread list to see its
   frames; the steps then step that goroutine. Pause stops every goroutine.
 - Evaluate: type an expression and press Enter to read it in the frame shown.
@@ -529,7 +536,9 @@ a dash for passed, failed or skipped, and how long each took. Go tests show
 as they finish. JavaScript tests show when the run ends, and vitest needs the
 project's packages installed. Untick "Show passed" to hide the tests that passed.
 
-Click a test to see its output. In Go output, a file and line such as
+Click a test to see its output. A test's menu, by right-click or the menu
+key, has Run again, Go to the test, which opens the symbol search on its
+function, and Copy name. In Go output, a file and line such as
 `parse_test.go:42` opens the file at that line. Rerun runs everything again,
 and with a test clicked, Rerun this runs that test. Rerun failed runs again each test that had a
 failure, with all its subtests. When only one subtest failed, it runs that

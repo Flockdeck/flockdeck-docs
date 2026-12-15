@@ -128,7 +128,10 @@ when it has commits that the branch checked out does not.
 Pick a branch to see what you can do with it:
 
 - Check out. Changes you have not committed come along, unless the other
-  branch changes the same files, when git refuses and nothing moves. A remote
+  branch changes the same files. Then git refuses, and Flockdeck asks "Stash
+  your changes and check out *branch*?": Stash and check out stashes them as
+  "Before checking out *branch*" and checks the branch out. The stash waits
+  in Stashes, to apply on either branch. A remote
   branch is checked out as a new local branch of the same name that tracks
   it. A branch checked out in another worktree cannot be checked out here.
 - New branch from here, which asks for a name and checks the new branch out.
@@ -489,6 +492,17 @@ filter, a merge driver or a signing program, other than the standard Git LFS
 filters.
 
 Fetch, beside Pull, only fetches.
+
+A pull or push that fails says why, with what to do:
+
+- "The remote has commits you do not have. Pull them, then push." Only this
+  push offers Pull, then push.
+- "Git could not sign in to the remote. Sign in with git in a terminal on the
+  host, through your credential helper or SSH key, then try again."
+- "The remote was not found, or this account cannot see it. Check the
+  remote's address in Git settings."
+- "The remote could not be reached. Check the host's network connection, then
+  try again."
 
 ## Push
 

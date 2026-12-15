@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.ef81dd1b40.json" hidden>
+  <div class="search" role="search" data-index="/search.250f2d6470.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.23</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.24</a></li>
       
     </ol>
   </div>
@@ -419,7 +419,10 @@ a line to open the file there. While the view is open, it updates when files
 change on disk. Above the list, choose Project, Current file or Changed
 files to list the items of every file, the file on screen, or the files git
 reports as changed. When the file on screen or the changed files have none,
-Show the whole project goes back to Project.</p>
+Show the whole project goes back to Project. &quot;Filter TODO items&quot; keeps the
+items whose text or file has every word you type, such as <code>FIXME</code> or a
+folder's name. When none match, the view says &quot;No TODO items match the
+filter.&quot; with Clear filter.</p>
 <p>A word counts when it is a whole word in the same letter case, after the start
 of a comment on its line: <code>//</code>, <code>/*</code>, <code>#</code>, <code>--</code> or <code>&lt;!--</code>, or a line of a block
 comment that starts with <code>*</code>. So <code>// TODO: rename</code> is listed, while a <code>todo</code>
@@ -434,7 +437,9 @@ digits or <code>_</code>.</p>
 dev server. Open &quot;Run configurations&quot; from Search (Ctrl+P) to list them, and
 press New run configuration to add one: a name, the command, and optionally
 &quot;Folder to run in, inside the checkout&quot;. The command is one line, as you would
-type it in the terminal. As you type it, the dialog says whether the command
+type it in the terminal. Editing a configuration offers Save as new, which
+saves what is in the dialog as a new configuration, named &quot;<em>name</em> copy&quot;
+unless you renamed it, and leaves the one you edited as it was. As you type it, the dialog says whether the command
 can also run in the test runner and be debugged. With nothing debugged or
 tested yet, the Debug and Tests views have a Run configurations button too.</p>
 <p>A configuration can also set its environment. &quot;Env file in this folder&quot;
@@ -501,7 +506,9 @@ the Debug view in the dock shows:</p>
 (Shift+F8), Run to cursor, Pause and Stop. The step keys work anywhere in
 the window but a terminal while the program is stopped. Run to cursor (Alt+F9) runs to the
 caret's line, stopping sooner at a breakpoint on the way.</li>
-<li>the call stack. Click a frame to see its line and its variables. When the
+<li>the call stack. Click a frame to see its line and its variables. A frame's
+menu, by right-click or the menu key, has Copy frame and Copy stack, each
+the function and its file and line. When the
 program has more than one goroutine, pick one from the Thread list to see its
 frames; the steps then step that goroutine. Pause stops every goroutine.</li>
 <li>Evaluate: type an expression and press Enter to read it in the frame shown.
@@ -563,7 +570,9 @@ each Go package or test file, its tests and subtests, with a tick, a cross or
 a dash for passed, failed or skipped, and how long each took. Go tests show
 as they finish. JavaScript tests show when the run ends, and vitest needs the
 project's packages installed. Untick &quot;Show passed&quot; to hide the tests that passed.</p>
-<p>Click a test to see its output. In Go output, a file and line such as
+<p>Click a test to see its output. A test's menu, by right-click or the menu
+key, has Run again, Go to the test, which opens the symbol search on its
+function, and Copy name. In Go output, a file and line such as
 <code>parse_test.go:42</code> opens the file at that line. Rerun runs everything again,
 and with a test clicked, Rerun this runs that test. Rerun failed runs again each test that had a
 failure, with all its subtests. When only one subtest failed, it runs that
@@ -725,7 +734,7 @@ versions are kept (7 to 365 days, 30 by default) and how much space they may
 take (64 MB to 4 GB, 256 MB by default). The oldest versions go first when
 either limit is reached.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-23">Flockdeck v1.0.23</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-24">Flockdeck v1.0.24</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/phone.html"><span class="eyebrow">Previous</span> Phone</a>
       <a class="next" href="/ide/review.html"><span class="eyebrow">Next</span> Git and review</a>

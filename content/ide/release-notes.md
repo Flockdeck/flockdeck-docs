@@ -1,4 +1,84 @@
-# Release notes for v1.0.23
+# Release notes for v1.0.24
+
+A settings file the host could not read is set aside with a notice that says
+what was reset and where the old file is. Searching file contents and opening
+files by name are much faster in large repositories, and Search reaches every
+file. Debug, Problems and Tests can copy what they show, run configurations
+can be saved as new ones, the TODO view has a filter, and failed pushes and
+pulls say why. The phone keeps what you type on a card through a reload. It
+is a normal update from v1.0.23.
+
+## Damaged settings files
+
+- When the host cannot read one of its files, such as the session list or the
+  run configurations, it moves the file aside and starts without it, as
+  before. Now an Owner window, on the computer or a phone, shows a notice for
+  each one: what was lost, such as "Your session list was damaged and has
+  been reset.", and "The old file is kept at *path*." On the computer it has
+  Open folder; everywhere it has Dismiss. The notice stays until it is
+  dismissed, also through a restart.
+- `flockdeck doctor` warns about each file moved aside: "Flockdeck started
+  without it. Open it if you need what it held, then delete it."
+- The record of which session made each commit, and the desktop app's
+  notification settings, are now kept aside when damaged too, instead of
+  being written over.
+
+## Search
+
+- [Find in files](editor.md#find-in-files) asks git which tracked files hold the text, then reads only
+  those. In a repository of 100,000 files, a search for text in no file took
+  20 s instead of 46 to 72 s, the first hit of a rare text came after 0.2 s
+  instead of 5.9 s, and a pattern took 20 s instead of 46 s. The hits are the
+  same as before.
+- Search (Ctrl+P) finds files on the host as you type, those git tracks
+  first, and reaches every file. In a repository of 105,000 files it used to
+  stop at 28,872 names after 5 s. Now the first names come after 0.2 s and
+  each query after the first takes 60 to 140 ms.
+
+## Debug, Problems and Tests
+
+- A frame in the Debug view has Copy frame and Copy stack in its menu, each
+  with the function and its file and line.
+- A problem has Go to the problem and Copy problem in its menu. Copy problem
+  copies its file, line, column, source and whole message, as a compiler
+  prints them. A message of several lines shows whole when you point at the
+  row.
+- A test in the Tests view has Run again, Go to the test and Copy name in its
+  menu.
+- Each menu opens by right-click or the menu key.
+
+## Run configurations and TODO
+
+- Editing a run configuration offers Save as new, which saves the dialog as a
+  new configuration named "*name* copy", unless you renamed it, and leaves
+  the original as it was.
+- The TODO view has "Filter TODO items", which keeps the items whose text or
+  file has every word typed. "No TODO items match the filter." comes with
+  Clear filter.
+
+## Git
+
+- A failed push or pull says why, with the next step: the remote has commits
+  you do not have, git could not sign in, the remote was not found, or it
+  could not be reached. Only a push refused for being behind offers Pull,
+  then push.
+- When git refuses to check out a branch over your uncommitted changes,
+  Flockdeck asks "Stash your changes and check out *branch*?". Stash and
+  check out stashes them as "Before checking out *branch*" and checks the
+  branch out. The stash waits in Stashes, to apply on either branch.
+- Ctrl+Enter (Cmd+Enter) anywhere in the list of changed files moves to the
+  commit message. A second press commits.
+
+## Phone
+
+- A card's own answer, its reason for denying, and the own words for each of
+  several questions are kept on the phone until the request is answered, so a
+  reload after a long sleep or an update no longer loses them.
+- When the computer does not answer, the page says "Check that it is on,
+  awake and online. Still trying." Before, it read as if you had to press
+  Retry.
+
+## v1.0.23
 
 Search finds the settings a new user asks for in their own words, a Claude
 Code too old to run has an Update Claude Code button, and a phone just
@@ -8,7 +88,7 @@ of the screen. A window left open offers a reload after an update, and
 finished helpers no longer keep their worktrees after a merge. It is a normal
 update from v1.0.22.
 
-## Getting started
+### Getting started
 
 - [Search](keys.md) finds Claude's sign-in by "sign in", "log in" or "login",
   which before led to starting Flockdeck at sign-in. "default model" and
@@ -22,7 +102,7 @@ update from v1.0.22.
   with what that allows. Cancel leaves it Watch. Before, it stopped at Watch
   and Make Owner in Settings > Devices asked for the codes again.
 
-## Phone
+### Phone
 
 - A question card with several questions, or one that takes several
   choices, is answered on the phone as one form: each question with its
@@ -40,14 +120,14 @@ update from v1.0.22.
 - The phone's first load is 53.6 KB compressed instead of 60.0 KB, as its
   dialogs and notices load when the first one is needed.
 
-## After an update
+### After an update
 
 - A window that comes back into view after Flockdeck was updated says
   "Flockdeck was updated since this page opened. Reload to use the new
   version." with a Reload button. It never reloads by itself and offers once
   a page.
 
-## Worktrees and helpers
+### Worktrees and helpers
 
 - When every session in a worktree has finished its turn, the merge's option
   to remove the worktree names them: "End *helper*, then remove the worktree
@@ -66,7 +146,7 @@ update from v1.0.22.
   the phone. Abort merge puts the project folder back as it was before the
   merge.
 
-## Performance
+### Performance
 
 - [Find in files](editor.md#find-in-files) opens each folder once instead of
   once for every file below it. In a project of 100,000 files, reading every
@@ -74,7 +154,7 @@ update from v1.0.22.
   1 min 11 s instead of 1 min 34 s. Each file is read into one buffer, so a
   search allocates about 205 MB as it goes instead of 820 MB.
 
-## Fixes
+### Fixes
 
 - Changes with more than 10,000 changed files says "Too many changed files
   to list: commit or ignore some to see them here". Before, from about

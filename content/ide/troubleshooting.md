@@ -18,7 +18,9 @@ do. It exits 1 when a check fails. It looks at:
 - The host: whether it is running, and on which port.
 - The data folder: that the host can write to it, that other users cannot open
   it on macOS and Linux, and the free space on its drive. Less than 5 GB is a
-  warn and less than 1 GB a fail.
+  warn and less than 1 GB a fail. A file the host could not read and moved
+  aside is a warn, named, with "Flockdeck started without it. Open it if you
+  need what it held, then delete it."
 - Start at sign-in: whether it is on.
 - The relay, when remote access is on: how long it takes to answer, and this
   computer's clock against the relay's. A clock more than a minute off is a
@@ -68,6 +70,8 @@ it.
 | "this folder's .git file points to a network location, so Flockdeck does not run git here" | Flockdeck doesn't run git in a folder whose .git file points to a network location. Work in a checkout whose repository is on this computer. |
 | "This computer has *X* GB free. Each Claude Code session uses about *Y* MB." | Starting another session would leave less than 1.5 GB of memory free. End a session you no longer need, or close other programs, and start it again. Start anyway starts it now. "Ask before starting a session when memory is low", in Settings, General, turns the question off. |
 | "Claude Code isn't installed" or "Claude Code was not found" | Install Claude Code and choose Check again. Flockdeck looks in `~/.local/bin`, where Claude Code's installer puts it, as well as on its PATH. For an install elsewhere, add its directory to the PATH of whatever starts the host, then restart the host, which reads PATH when it starts. |
+| "Your session list was damaged and has been reset." (or another list or setting) | The host could not read that file, so it moved it aside and started without it. The notice says where the old file is kept; Open folder, on the computer, shows it. Open the old file if you need what it held, then delete it, and press Dismiss. `flockdeck doctor` names every file moved aside. |
+| "Cannot reach *computer*" with "Check that it is on, awake and online. Still trying." | The computer did not answer. Wake it or bring it online; the page connects by itself once it answers. |
 | "Too many changed files to list: commit or ignore some to see them here" | The working tree has more than 10,000 changes. Commit them, or add generated folders to `.gitignore`, and Changes lists the rest. |
 | "Claude Code *X* is too old on *machine*" | Flockdeck needs Claude Code 2.1.269 or later. Choose Update Claude Code, which runs `claude update` in a shell in the dock, then Check again. On the phone, run `claude update` in a terminal on that computer. |
 | "git was not found" | Install git and make sure it is on the PATH of whatever starts the host, then restart Flockdeck. |
