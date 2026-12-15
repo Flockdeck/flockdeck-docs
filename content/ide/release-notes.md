@@ -37,6 +37,24 @@ conflict. It is a normal update from v1.0.36.
   that Resolve conflict keeps a side for each block; to edit by hand, open it
   on a larger screen. Before, it said "No differences to show."
 
+## Local models
+
+- A local provider's port held by another program is reported as "already in
+  use by another program" before Flockdeck starts Ollama there. Before, it
+  showed a raw error.
+- If Ollama stops during a download, the status says "Ollama stopped before
+  the download of *model* finished", with Ollama's last words. Before, it
+  showed a connection error and said to check the model name. A download that
+  ends without finishing no longer counts as done.
+- A session that uses a model of its own on an Ollama provider has that model
+  checked and loaded. While Ollama runs another model for the provider's
+  other sessions, it refuses the session's model by name, since Ollama loads
+  one model at a time and would swap them every turn. A model that is not
+  downloaded points to ollama pull.
+- Once Claude's usage limit resets, "Move *N* sessions back" moves only
+  sessions between turns, and names the others as offered once their turn
+  ends.
+
 ## Fixes
 
 - A helper approved after its manager ended, for example from the phone, is

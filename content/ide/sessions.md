@@ -421,8 +421,9 @@ or you move it.
 Once the limit resets, the Sessions list says "Claude's usage limit has
 reset" and names the sessions still on another provider, with "Move *N*
 sessions back", which starts each again on Anthropic, resuming its
-conversation, and Not now. Every session is tried, and any that can't be
-moved back is named with the reason.
+conversation, and Not now. Only sessions between turns move. One still in a
+turn is named as offered once its turn ends, and any that can't be moved
+back is named with the reason.
 
 While the limit is reached, New session and the phone's Start warn that a
 session on Anthropic would stop at its first prompt, and suggest another

@@ -132,7 +132,18 @@ what to do, when:
   link;
 - the model is not downloaded yet, or is downloading. Download model stays
   the main button until the model is there. A download that fails says to
-  check the model name at ollama.com/library and the connection;
+  check the model name at ollama.com/library and the connection. If Ollama
+  stops during the download, the status says "Ollama stopped before the
+  download of *model* finished", with Ollama's last words, and a download
+  that ends without finishing is not counted as done;
+- the session uses a model of its own, other than the provider's, and that
+  model is not downloaded. The status says "Download it with ollama pull
+  *model*", as the Providers page downloads only the provider's model;
+- Ollama already has another model loaded for the provider's other sessions.
+  Ollama loads one model at a time, so rather than swap them every turn the
+  session is refused with "Ollama is running *model* for this provider's
+  other sessions and loads one model at a time", saying to use that model or
+  end those sessions;
 - the model does not fit wholly in GPU memory at the context length set.
   Flockdeck unloads it again and says "This model doesn't fit in GPU memory
   at this context length", with how much fit, and to lower the context
