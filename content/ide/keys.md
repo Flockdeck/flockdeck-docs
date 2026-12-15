@@ -1,6 +1,7 @@
 # Keys
 
-F1 lists the keys, with any you have changed. Change the ones in the first table
+F1 lists the keys, with any you have changed, F1 itself and, in the desktop
+app, Go to line among them. Change the ones in the first table
 under Settings, Keys. A change made on a Mac applies to
 Macs, and one made on Windows or Linux applies there. Settings refuses a key
 the browser keeps for itself, one terminals use, and one the editor already
@@ -46,9 +47,19 @@ keys.
 | Start session, from New session | Ctrl+Enter | Cmd+Enter |
 | Merge, from Confirm merge | Ctrl+Enter | Cmd+Enter |
 
-Search lists every action in this table, among them each tool window, Go to
-symbol, and the session menu's items, such as Interrupt, with its keys beside
-it. Settings in Search use the words their pages show.
+Search lists every action that has a key, by the name its key has here and in
+Settings, among them each tool window, Go to symbol, Save and Split right,
+and the session menu's items, such as Interrupt, with its keys beside it.
+Settings in Search use the words their pages show.
+
+Search finds an action by other words for it too: "stop" or "kill" finds End
+session, "delete" finds Remove, "preferences" finds Settings, and "shell"
+finds the terminal. While Files, Changes, Worktrees, the git log, Projects,
+Sessions, Scratches, All changes or Team is on screen, Search also lists the
+menu of the row last focused or right-clicked there, beside the row's name.
+
+A button with a key shows the key when you hover over it, as the tool
+stripe's buttons do.
 
 On macOS the app writes Option as Alt. No Mac default uses Option with a letter,
 digit or punctuation key, so Option keeps typing characters such as the en
@@ -138,7 +149,8 @@ TypeScript](editor.md#debugging-nodejs-and-typescript) have more.
 
 In a diff, a branch's or one file's from Changes, Ctrl+F7 and Ctrl+Shift+F7
 (Cmd on a Mac) go to the next and previous change, and Alt+Down and Alt+Up
-(Option on a Mac) to the next and previous file.
+(Option on a Mac) to the next and previous file. Each says which change or
+file it reached, of how many, for screen readers too.
 [Keys in the diff](review.md#keys-in-the-diff) has the rest.
 
 ## Menus

@@ -1,4 +1,145 @@
-# Release notes for v1.0.19
+# Release notes for v1.0.21
+
+Phones and browsers draw their first screen sooner, a busy terminal keeps up
+on a slow link, and [Search](keys.md) finds every action and row menu, also
+by the other words people use for them. It is a normal update from v1.0.20.
+
+## Faster first screen
+
+- A phone or browser asks for its first reads together with its first
+  message to the computer, a round trip sooner. On a link with 100 ms round
+  trips, the first screen draws in 251 ms instead of 377 ms.
+- One that connects to an older Flockdeck asks again as before. A Watch
+  device asks for nothing early that only an Owner device can read.
+
+## Terminals on a slow link
+
+- A busy terminal sends its output at most once every 16 ms, and the first
+  output after a quiet spell goes at once, so typing is not held back.
+- A phone or browser that falls more than 128 KiB behind a terminal skips to
+  the latest output. The terminal shows "[Skipped ahead to the latest
+  output]", then the last 16 KiB.
+- A phone or browser that opens a terminal gets its last 64 KiB, after
+  "[Earlier output not loaded]" when there was more. Desktop windows still
+  get all of it.
+- On a 1 Mbit link with 100 ms each way, a build printing 5,000 lines a
+  second stays 1.7 s behind instead of falling more than 20 s behind, and a
+  busy terminal is live in 0.6 s instead of 4.9 s.
+
+## Finding things
+
+- Every action with a key is in Search, with its key, by the name the key
+  has in Help and Settings. Save, Split right and the shortcut list are among
+  those added.
+- Search finds actions by other words for them: "stop" or "kill" finds End
+  session, "delete" finds Remove, and "preferences" finds Settings.
+- The menu of the row in hand in Files, Changes, Worktrees, the git log,
+  Projects, Sessions, Scratches, All changes and Team is in Search while the
+  view is on screen.
+- Help lists F1, which opens it, and Go to line in the desktop app, Ctrl+G
+  (Cmd+L on a Mac).
+- A button with a key shows the key when you hover over it, as the tool
+  stripe's buttons do.
+
+## Phone
+
+- More has an All settings row, which says what the desktop layout's
+  Settings has and opens it there.
+- On a Watch device, More says "Only an Owner device can do this: pair
+  devices, change providers, update Flockdeck."
+
+## v1.0.20
+
+Flockdeck marks a session that [may be stuck](sessions.md#a-session-that-may-be-stuck),
+says errors in plain words with what to do next, loads the phone and the
+desktop faster, and makes [local models](settings.md#add-a-local-model-with-ollama)
+easier to set up. On macOS it fixes a check that kept pairing links out of
+Flockdeck's terminals. It is a normal update from v1.0.19.
+
+### Security
+
+- On macOS, the check that keeps pairing links and join codes out of
+  Flockdeck's own terminals always found no Flockdeck terminal, so a session
+  could print a link or code and read it. The check now works on macOS, as it
+  does on Windows and Linux.
+
+### Stuck sessions
+
+- A working session that writes nothing to its terminal, sends no hook events
+  and uses no CPU for 7 minutes reads "may be stuck" on its row, its tab and
+  the phone. The session's tab and the phone show "This session may be stuck"
+  with Restart and End. Restart resumes the conversation.
+- After 10 minutes the session is listed under Needs you in the tray, counted
+  in its badge, and a push goes to devices that ask to hear about sessions
+  waiting on you.
+- The mark goes as soon as the session writes, sends an event or uses CPU.
+  Flockdeck never restarts or ends a session on its own.
+
+### Plain errors
+
+- Errors from the network, missing programs, file permissions, timeouts and
+  unreadable answers are said in plain words with the next step. A server
+  that can't be reached is named by its address alone, never its full URL.
+- When something goes wrong inside Flockdeck, the message says to try again
+  and gives the error's id, which the host log under Settings > Help and logs
+  has.
+
+### Local models
+
+- Each Ollama refusal says the fix: get Ollama from ollama.com, lower the
+  context length or choose a smaller model, close programs that use a lot of
+  memory, check the model name at ollama.com/library, or choose another port.
+- The Ollama form says to take a model name with its size from
+  ollama.com/library, then save and choose Download model. Context length
+  says that a longer context takes more GPU memory.
+- Download model stays the main button after a download fails, until the
+  model is there.
+- Screen readers hear that a model is downloading once, not at every percent.
+- Move back tries every session and names each one that is refused.
+- With more than one provider, the out-of-usage card's button names the
+  provider you picked.
+
+### Diff navigation
+
+- On the desktop, Ctrl+F7 and Alt+Down say where they land, such as "Change 2
+  of 5, in a.go." or "File 3 of 4: b.go.", and Review says when there are no
+  more changes that way.
+- On the phone, an open diff in Review has Previous change, Next change,
+  Previous file and Next file, also in a folder of repositories.
+
+### Performance
+
+- The phone's first load is 58.8 KB, down from 60.3 KB. The panes, tab
+  layouts and dock shells load only in the desktop window.
+- An editor and the status bar redraw only for their own diagnostics, and a
+  burst of diagnostics is applied in one go: 3,000 files take 79 ms instead
+  of 4.1 s.
+- Review counts a diff's hunks once.
+
+### macOS
+
+- Session CPU and memory and the stuck mark work on macOS. Before, macOS
+  sessions were left out of both.
+- Ending a debug session on macOS stops the debug adapter and the program.
+
+### Fixes
+
+- A merge whose worktree could not be removed afterwards says that it merged
+  and that the worktree is still there, and the dialog closes.
+- A Stage, Unstage or Revert the host refused is forgotten, so the diff no
+  longer says it was done when it next changes.
+- Rename project closes once the project is renamed.
+- A session at its usage limit counts as waiting everywhere, as its dot
+  shows.
+- Two test runs or debug sessions started together no longer leave one
+  running.
+- A debug session whose adapter crashes ends with "the debugger stopped
+  unexpectedly".
+- On Windows, a save refused by controlled folder access says so and where to
+  allow Flockdeck, git and Claude Code.
+- An env file that starts with a byte order mark is read.
+
+## v1.0.19
 
 Flockdeck tells you at once when a device is [added by
 email](pairing.md#pairing-by-email), and lets you confirm it at the computer.
@@ -7,7 +148,7 @@ run says what is missing and how to fix it. The phone does less work over the
 relay and loads faster, and a set of rough edges on the desktop and the phone
 are fixed. It is a normal update from v1.0.18.
 
-## Pairing by email
+### Pairing by email
 
 - When a device is added by email, every Owner device with push on is
   notified, whatever its other push switches say. The push carries no
@@ -21,7 +162,7 @@ are fixed. It is a normal update from v1.0.18.
   that the safety codes match and press The codes match.
 - `flockdeck remote notices` says "was added by email" for these.
 
-## First run
+### First run
 
 - A Claude Code older than Flockdeck needs is named on the first screen, in
   New session and on the phone's Start, with the fix: run `claude update`,
@@ -39,7 +180,7 @@ are fixed. It is a normal update from v1.0.18.
   device](pairing.md). Devices shows a banner with a Remote and account
   button while remote access is off.
 
-## Phone
+### Phone
 
 - Tapping a push about a permission request opens the session on its Allow
   and Deny card, even on a slow connection.
@@ -52,7 +193,7 @@ are fixed. It is a normal update from v1.0.18.
   stays at the top while you read.
 - Start always offers Role, with No role.
 
-## Remote performance
+### Remote performance
 
 - The phone is sent only the events it shows. Diagnostics, debugger state,
   runs, tests, templates and the like no longer reach it until a view that
@@ -65,7 +206,7 @@ are fixed. It is a normal update from v1.0.18.
 - Messages queued together go over the relay in one write.
 - The phone loads less before its first screen.
 
-## Desktop performance
+### Desktop performance
 
 - The window draws a session's views again only when that session changes,
   not when any session does.
@@ -80,7 +221,7 @@ are fixed. It is a normal update from v1.0.18.
   share one run of git. In a large repository whose files were just touched,
   statuses are fast again once its sessions are idle.
 
-## Fixes
+### Fixes
 
 - New session no longer starts while an attached image is still uploading:
   Start waits, with "Waiting for the image to upload". Attach image on the

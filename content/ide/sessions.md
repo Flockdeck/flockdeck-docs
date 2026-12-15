@@ -53,9 +53,14 @@ state:
 
 | State | Meaning |
 | --- | --- |
+| starting | Claude Code is starting. |
 | working | Claude is running. |
 | waiting | Claude needs your answer, to a permission request or a question. The row says what for. A question Claude asks before the session starts, such as whether to trust the folder, shows as "waiting: a startup prompt in its pane". |
+| may be stuck | Claude has written nothing, sent no events and used no CPU for 7 minutes. See [a session that may be stuck](#a-session-that-may-be-stuck). |
+| idle | Claude waits at its prompt: it has just started or was interrupted, or it ended its turn while work it started in the background still runs. |
 | finished | Claude ended its turn. |
+| out of Claude usage | Claude's usage limit is reached or its credit has run out, with the time it resets when Flockdeck knows it. See [when Claude runs out](#when-claude-runs-out). |
+| unknown since *time* | The host restarted, and the session has not yet said what it is doing. |
 | exited | The process has stopped. |
 | starting again | Flockdeck is starting the session again after a restart, resuming its conversation. |
 
@@ -168,6 +173,24 @@ a new one and says it started fresh. The notice goes at the next start or the
 next prompt.
 Flockdeck starts when you sign in, so after a restart of the computer the
 sessions come back on their own; see [Settings](settings.md#startup).
+
+### A session that may be stuck
+
+A session can hang in a turn: Claude Code's screen stops, or it waits on
+something that never answers. Flockdeck marks a working session "may be
+stuck", with the waiting dot, when for 7 minutes it writes nothing to its
+terminal, sends no hook events, and its processes use no CPU and start or
+end none. A long think or a long build keeps Claude's spinner moving, so it
+is not marked.
+
+The session's tab and the phone show "This session may be stuck" with
+Restart and End, each asked about first. Restart resumes its conversation.
+After 10 minutes marked, the desktop app lists the session under Needs you
+in its tray and counts it in the badge, and a phone with push on for
+waiting sessions is told, as for a session that waits.
+
+Any output, hook event or CPU use takes the mark away at once. Flockdeck
+never restarts or ends a session on its own.
 
 ### The conflict forecast
 
@@ -304,7 +327,8 @@ The tab offers to continue on another provider meanwhile:
 - Continue locally starts the session again on another provider and resumes
   its conversation. With one provider besides Anthropic the button names it,
   as "Continue on Local (Ollama)"; with several, pick one under "Continue
-  on". The project's provider comes first, else the first local one.
+  on", and the button names the one picked. The project's provider comes
+  first, else the first local one.
 - Wait leaves the session as it is.
 - With no other provider, Add a provider opens Settings, Providers.
 
@@ -315,7 +339,8 @@ or you move it.
 Once the limit resets, the Sessions list says "Claude's usage limit has
 reset" and names the sessions still on another provider, with "Move *N*
 sessions back", which starts each again on Anthropic, resuming its
-conversation, and Not now.
+conversation, and Not now. Every session is tried, and any that can't be
+moved back is named with the reason.
 
 While the limit is reached, New session and the phone's Start warn that a
 session on Anthropic would stop at its first prompt, and suggest another

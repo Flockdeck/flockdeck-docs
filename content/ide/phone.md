@@ -10,7 +10,12 @@ how many sessions are waiting for an answer, whichever tab is open. Notices
 appear just above the tabs, and More lists the recent ones, where one about a
 session opens it. More has What's new, the release notes of the version the
 computer runs, with its Back button at the bottom, and Open the desktop layout;
-Phone layout, in its status bar, comes back. The line at the very top says "encrypted" through the
+Phone layout, in its status bar, comes back. More has the settings a phone
+uses, notifications and providers. Its All settings row says what the desktop
+layout's Settings has (appearance, editor, terminal, keys, this project,
+Claude and the account) and opens it there. On a Watch device, More says
+"Only an Owner device can do this: pair devices, change providers, update
+Flockdeck." The line at the very top says "encrypted" through the
 relay, "this computer" for a page opened on the host's own computer, "this
 network" when the phone reaches the computer over your local network, and
 "offline" while the connection is down. A first connection that takes more
@@ -92,6 +97,10 @@ comment on lines, and undo a change, as described in
 [reviewing an agent's branch](review.md#review-an-agents-branch). A file too
 large to show there has Open it in Compare, and Back to the diff returns to it.
 Hide whitespace changes, above the diff, works as on the computer.
+Under an open diff, Previous change, Next change, Previous file and Next file
+move through the branch's changes and say where they landed, as the
+computer's keys do. In a folder of repositories, where Review groups the
+changes by repository, they go through each repository's own files.
 The merge card has the computer's Merge, with Fast-forward when the project's
 branch has not moved, Ask for changes for the session in the worktree, and
 Remove worktree once the branch is merged. As on the computer, a branch that
@@ -199,6 +208,13 @@ keyboard, and the field stays in sight above it.
 
 A Watch device can scroll, find and copy, but has no field, keys or session
 buttons.
+
+On the phone, opening a terminal shows its last 64 KiB, after a dim
+"[Earlier output not loaded]" line when it had printed more; the computer's
+own windows show all of it. When a build prints faster than the connection
+carries and the phone falls more than 128 KiB behind, the terminal shows
+"[Skipped ahead to the latest output]" and goes on from the latest output,
+so it stays a second or two behind instead of falling further back.
 
 ## Home screen
 

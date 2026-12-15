@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.0d35ae5e63.json" hidden>
+  <div class="search" role="search" data-index="/search.cc4fc534bf.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html" aria-current="page">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.19</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.21</a></li>
       
     </ol>
   </div>
@@ -226,8 +226,8 @@ removed until they name another.</p>
 puts it, and never installs it.</li>
 <li>In Settings, Providers, choose &quot;Local (Ollama)&quot; under Add and press Add
 provider....</li>
-<li>Type the model's name in Model, as Ollama names it, such as
-<code>qwen3-coder</code>. Pick a model that fits wholly in your GPU's memory at the
+<li>Type the model's name in Model, as ollama.com/library names it, with its
+size, such as <code>qwen3-coder:30b</code>. Pick a model that fits wholly in your GPU's memory at the
 context length you set, with room for its cache.</li>
 <li>Save.</li>
 <li>Press Download model. The status shows the download as it goes. Nothing
@@ -241,7 +241,7 @@ says the model is not downloaded.</li>
 on 11434, which a provider cannot use. The form has:</p>
 <ul>
 <li>Context length, in tokens, 65536 at first and 2048 to 1048576. Claude Code
-needs about 64k.</li>
+needs about 64k. A longer context takes more GPU memory.</li>
 <li>KV cache type: <code>q8_0</code> at first, <code>f16</code> or <code>q4_0</code>.</li>
 <li>Parallel requests, 1 at first, up to 8. Each one holds its own cache in
 GPU memory; with 1, helpers on the same provider take turns.</li>
@@ -256,16 +256,21 @@ time set. The status line says what it is doing: &quot;Stopped. It starts with
 the first session.&quot;, &quot;Starting Ollama...&quot;, &quot;Downloading the model&quot;,
 &quot;Loading the model into GPU memory...&quot;, &quot;Ready, using&quot; and the GPU memory
 the model takes, or &quot;Not running:&quot; and the reason.</p>
-<p>A session on a local provider does not start, and the status says why, when:</p>
+<p>A session on a local provider does not start, and the status says why and
+what to do, when:</p>
 <ul>
-<li>Ollama is not installed;</li>
-<li>the model is not downloaded yet, or is downloading;</li>
+<li>Ollama is not installed. The status says to get it from ollama.com;</li>
+<li>the model is not downloaded yet, or is downloading. Download model stays
+the main button until the model is there. A download that fails says to
+check the model name at ollama.com/library and the connection;</li>
 <li>the model does not fit wholly in GPU memory at the context length set.
 Flockdeck unloads it again and says &quot;This model doesn't fit in GPU memory
-at this context length&quot;, with how much fit. Choose a smaller model or a
-shorter context length;</li>
-<li>less than 6 GB of the computer's memory is free;</li>
-<li>another program uses the port.</li>
+at this context length&quot;, with how much fit, and to lower the context
+length or choose a smaller model;</li>
+<li>less than 6 GB of the computer's memory is free. The status says to close
+programs that use a lot of memory;</li>
+<li>another program, or another Ollama provider, uses the port. The status
+says to choose another port in Settings &gt; Providers.</li>
 </ul>
 <p>After you change a provider's settings, its server keeps the old ones while
 sessions run on it, and a new session is refused until they have ended. If the Ollama app has a model of its own loaded, the status
@@ -339,7 +344,7 @@ Each line says OK, Warning or Problem, and what to do about each warning and
 problem. <a href="troubleshooting.html#check-this-computer">Troubleshooting</a> lists the
 checks. A Watch device does not show it.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-19">Flockdeck v1.0.19</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-21">Flockdeck v1.0.21</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/keys.html"><span class="eyebrow">Previous</span> Keys</a>
       <a class="next" href="/ide/security.html"><span class="eyebrow">Next</span> Security and encryption</a>
