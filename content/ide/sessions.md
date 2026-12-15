@@ -285,6 +285,12 @@ which opens its branch's diff and merge card; on the phone it opens Review
 for the helper's folder. "When a helper finishes", under Notifications in
 Settings, turns these notices off.
 
+A helper's turn end is told only if the helper is still finished 20 seconds
+later, since its lead often sends it the next prompt at once, and the phone
+is pushed on the same terms. If a helper goes back to work after it was told,
+it is taken out of the notice, which goes once none is left. Waits and
+sessions out of usage are told at once.
+
 The Team page shows who started whom, and each finished helper's answer. A
 running session's detail has a message box, "Message to *name*", with Send:
 what you send is typed into its session as soon as it waits at its prompt,

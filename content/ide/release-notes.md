@@ -49,6 +49,11 @@ from v1.0.31.
   computer.
 - A git action on a full disk says "The disk is full; free some space, then
   try again.", with git's own words as the detail.
+- A git action refused by the system's permissions says "git was not allowed
+  to use *path*. Check its permissions, then try again.", naming the file git
+  quoted, with git's own words as the detail. When git names no file, it says
+  "git was not allowed to use a file of the repository. Check the permissions
+  of its files and .git folder, then try again."
 - A change to a checkout's git configuration is seen by the next git action,
   not up to 2 s later.
 
@@ -60,6 +65,11 @@ from v1.0.31.
 - When a session on screen starts waiting, finishes or runs out of usage, a
   screen reader is told, with no notice drawn. Sessions that do so together
   are told in one line.
+- A helper's turn end is told, and pushed to a phone, only if the helper is
+  still finished 20 seconds later, and a notice that told it is taken back if
+  the helper goes back to work. Waits and sessions out of usage are told at
+  once, as before. With five helpers at work for an hour, 40 notices became
+  15, and 40 phone pushes became 15: the 10 waits and the 5 helpers done.
 - On a busy computer, a finished helper could be reported as having changed
   no files, and a folder's own changes could be taken for none when a helper
   started in it, because all the git runs that read the changes shared one 3
