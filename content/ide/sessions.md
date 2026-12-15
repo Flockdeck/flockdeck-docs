@@ -185,7 +185,11 @@ machine or a crash. They start one at a time, each resuming its conversation
 in the permission mode it was last in, so a session can still reach its
 helpers. Until it starts, a session says "Flockdeck is starting this session
 again" in place of its terminal, on the machine and the phone, and its state
-reads "starting again". A session you ended stays stopped.
+reads "starting again". A session that was in a turn when Flockdeck stopped
+says "Flockdeck restarted during this session's turn, so the turn stopped
+part way. Its conversation was resumed: tell it to carry on." A helper cut
+off this way, or interrupted, is reported to its manager as stopped part
+way. A session you ended stays stopped.
 
 A session whose Claude Code ends unexpectedly, as when it crashes or its
 process is killed, starts again by itself, resuming its conversation, and its

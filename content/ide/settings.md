@@ -135,7 +135,9 @@ what to do, when:
   check the model name at ollama.com/library and the connection. If Ollama
   stops during the download, the status says "Ollama stopped before the
   download of *model* finished", with Ollama's last words, and a download
-  that ends without finishing is not counted as done;
+  that ends without finishing is not counted as done. A download under way
+  when Flockdeck restarts, as for an update, goes on after the restart,
+  unless the provider's model changed;
 - the session uses a model of its own, other than the provider's, and that
   model is not downloaded. The status says "Download it with ollama pull
   *model*", as the Providers page downloads only the provider's model;
@@ -230,7 +232,9 @@ new".
 
 A window left open through an update, when it is shown again, says
 "Flockdeck was updated since this page opened. Reload to use the new
-version." with Reload. It never reloads by itself, since you may be typing,
+version." with Reload. A window that connects again to Flockdeck on a new
+version says "Flockdeck was updated to *version*. Reload this window to use
+the new version." It never reloads by itself, since you may be typing,
 and it offers once for each page.
 
 ## Startup

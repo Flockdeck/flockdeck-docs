@@ -86,6 +86,17 @@ conflict. It is a normal update from v1.0.36.
   reason went only to the log.
 - Two managers asking for the same new branch at once no longer leave a
   worktree Flockdeck does not recognise: worktrees are made one at a time.
+- A session in a turn when Flockdeck restarts, as for an update, comes back
+  saying "Flockdeck restarted during this session's turn, so the turn stopped
+  part way. Its conversation was resumed: tell it to carry on." Before, it
+  came back idle with no word.
+- A helper cut off this way, or interrupted, is reported to its manager as
+  stopped part way. Before, the manager waited for it until its time ran out.
+- A model download under way when Flockdeck restarts goes on after the
+  restart, unless the provider's model changed.
+- A window that connects again to Flockdeck on a new version says "Flockdeck
+  was updated to *version*. Reload this window to use the new version." It
+  never reloads by itself.
 
 ## Performance
 
