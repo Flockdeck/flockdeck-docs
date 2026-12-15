@@ -96,6 +96,13 @@ host. It is a normal update from v1.0.34.
 - When several sessions ended in quick succession, an ended session could
   stay in the computer's session list until the next refresh, because an
   older read of the list could arrive last. An older answer is now left.
+- An open file read again after a change on disk or a reconnect no longer
+  puts older text into the editor when an older read arrives last.
+- An older git status read arriving last no longer replaces a newer one,
+  which could close the diffs of changes it did not list.
+- Usage no longer goes back to an older figure after a reload.
+- The phone's Start no longer suggests a branch name, or checks whether it
+  exists, against the repository picked before.
 - A JavaScript debug session whose program ends while the debugger is still
   starting, as on a busy computer, now ends with its exit code. Before, it
   ended with "the debugger has ended" and no exit code.
