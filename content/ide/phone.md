@@ -16,7 +16,9 @@ network" when the phone reaches the computer over your local network, and
 "offline" while the connection is down. A first connection that takes more
 than 10 seconds says to check that Flockdeck is running on the computer and
 that it is online, with Retry to try again straight away. Sessions lists what needs you and opens
-each session's terminal, with pinned sessions first in each group. A session whose worktree git predicts will conflict with another's, or
+each session's terminal, with pinned sessions first in each group. With five
+or more sessions, Find a session narrows the list by name, folder, state and
+project. A session whose worktree git predicts will conflict with another's, or
 with the project folder's branch, says so under its name. Branch, beside a
 session, shows what it did on its branch, as described in [git and
 review](review.md#what-a-session-did-on-its-branch), and Review there opens that
@@ -186,9 +188,10 @@ Below the terminal:
   on, and steps between matches.
 - Select makes a drag select text instead of scrolling. Copy then copies it.
 - Text size steps through the sizes, and the phone keeps your choice.
-- Attach photo sends a picture to Claude.
+- Attach photo sends a picture to Claude, and says Uploading... until it is
+  in Claude's input.
 - Interrupt sends Esc to Claude, which stops its turn, as the session header's
-  Interrupt does on the computer.
+  Interrupt does on the computer. It is dimmed while Claude is not working.
 - Rename and End session act on the session, as they do on the computer.
 
 While you type, the tab bar and these tools make room for the screen
@@ -245,7 +248,10 @@ there.
 
 Each paired computer sends its own notifications, so a phone paired with
 several can have push on for some and off for others. Tapping a notification
-opens the computer that sent it, on the one session waiting there. With none
+opens the computer that sent it, on the one session waiting there. A
+notification that a device was added by email goes to every Owner device with
+push on, whatever its switches say, and tapping it opens the device list,
+where the new device has Remove. With none
 waiting, it opens the Branch screen of the helper that finished in the last
 15 minutes, or Team when several did. Its notifications go once you open that
 computer and nothing there is waiting for you. Forgetting a computer on the

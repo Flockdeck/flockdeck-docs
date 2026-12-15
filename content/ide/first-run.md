@@ -158,15 +158,14 @@ WebKitGTK 6.0; the host does not.
 
 ## Start
 
-Start the host from a terminal. On Windows, in the folder you unpacked:
+Open Flockdeck from the Start menu or Applications, or run `flockdeck` with
+no command (`.\flockdeck.exe` in the folder you unpacked on Windows). It
+starts the host if none is running and opens the desktop app, or your browser
+on the host's page when the desktop app is not installed. Nothing needs
+copying.
 
-```powershell
-.\flockdeck.exe serve
-```
-
-On macOS and Linux, `flockdeck serve`.
-
-It prints one line in that terminal:
+To run the host in a terminal yourself, as on a server, use `flockdeck serve`
+(`.\flockdeck.exe serve` on Windows). It prints one line in that terminal:
 
 ```
 Flockdeck is at http://127.0.0.1:63942/#token=7a898b06...
@@ -175,10 +174,8 @@ Flockdeck is at http://127.0.0.1:63942/#token=7a898b06...
 Open that whole address in your browser. The port and the token change each
 time the host starts.
 
-The desktop app, `flockdeck-app` (Flockdeck in the Start menu after the
-installer, and in Applications on a Mac), starts the host if none is running and shows the page itself, so
-no address is printed. Closing the window leaves the host running, and the
-app in the tray (see [The desktop app](#the-desktop-app)).
+Closing the desktop app's window leaves the host running, and the app in the
+tray (see [The desktop app](#the-desktop-app)).
 
 The part after `#` is the access token. Anyone on this computer who has it can
 use your sessions and terminals, so treat it like a password: don't paste it
@@ -296,7 +293,7 @@ It refuses an address other machines could reach.
 8. Settings. Settings is the top one of the icons at the bottom left, above
    Problems, TODO, Bookmarks, Tests, Debug, Search and the terminal. Its
    sections are General, Editor, Terminal, Keys, This project, Live templates,
-   Claude and API keys,
+   Claude and API keys, Providers,
    Notifications, Remote and account, Devices, Audit log, Updates, and Help
    and logs. You can change the shortcuts here.
 
@@ -310,9 +307,10 @@ It refuses an address other machines could reach.
 ## Remote access
 
 `flockdeck remote enable`, or Settings, "Remote and account", turns remote
-access on. The first time, Flockdeck shows a link to the relay's page and a
-confirmation code. Enter your email address on that page, open the link the
-relay emails you, and enter the code on the page that opens. The host then
+access on. The first time, Settings opens the relay's page in your browser and
+shows a confirmation code; the command prints both. Enter your email address
+on that page, open the link the relay emails you, and enter the code on the
+page that opens. The host then
 finishes by itself. [A machine with no screen](headless.md#4-turn-on-remote-access)
 has the steps, and [pairing and roles](pairing.md) covers adding a phone or
 another browser.
@@ -383,7 +381,8 @@ has:
 - Open Flockdeck
 - Restart to update, after an update, until the app has restarted
 - under "Needs you", each session that needs you, which opens that session
-- Pair a device, which opens Settings at "Remote and account"
+- Pair a device, which opens Settings at "Devices", or at "Remote and
+  account" while remote access is off
 - Start at sign-in, the same setting as in Settings, General
 - Quit Flockdeck, which asks first and says what quitting stops
 
