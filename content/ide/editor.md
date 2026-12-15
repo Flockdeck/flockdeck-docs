@@ -107,6 +107,34 @@ folder, a Go test file, a TypeScript module, or one of your
 [Local history](#local-history) keeps every file of a folder that is moved,
 copied or deleted, so you can put each one back.
 
+## When a file changes on disk
+
+When an open file changes on disk while it has unsaved edits, its tab says
+"Changed on disk", with Compare, Merge, Copy my text, Keep yours and Use
+disk version. The same notice shows on the phone.
+
+- Use disk version replaces your text with the file on disk, and says "Your
+  unsaved text was replaced by the disk version", with Undo, which puts your
+  text back as unsaved edits.
+- Merge merges the two from the text as you opened it. Changes to different
+  lines are both kept, and the result stays unsaved, with "Merged your
+  unsaved text with the disk version. Check it, then save" and Undo. Where
+  both changed the same lines differently, the tab shows the merge view git
+  conflicts use, with "Your unsaved text", "As you opened it" and "On disk";
+  on the phone, its list of blocks. Done gives the file back to the editor
+  once no conflict markers are left, and Cancel merge puts your unsaved text
+  back. Until then, saving says "Finish the merge first: Done takes you back
+  to the file." When the two are too different, Merge says to compare them
+  instead.
+
+When a session renames an open file, with `mv` or `git mv`, and nothing in
+it is unsaved, the tab follows it to the new path with its caret and undo.
+With unsaved edits, the tab says "Moved on disk" and "The file was moved to
+*path* while you had unsaved edits.", with Follow it there, which opens the
+file at its new path with your edits still unsaved over it. A file deleted
+in one change and another with the same text within 3 seconds counts as a
+rename.
+
 ## Scratch files
 
 Scratch files are notes and snippets that belong to the project but not to

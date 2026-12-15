@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.49820c7533.json" hidden>
+  <div class="search" role="search" data-index="/search.d46fb6930c.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.26</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.27</a></li>
       
     </ol>
   </div>
@@ -102,6 +102,7 @@ hover, go to definition and the other code features come from
         <li><a href="#arranging-panes">Arranging panes</a></li>
         <li><a href="#the-file-tree">The file tree</a></li>
         <li><a href="#tabs-and-splits">Tabs and splits</a></li>
+        <li><a href="#when-a-file-changes-on-disk">When a file changes on disk</a></li>
         <li><a href="#scratch-files">Scratch files</a></li>
         <li><a href="#comparing-files-and-folders">Comparing files and folders</a></li>
         <li><a href="#several-carets">Several carets</a></li>
@@ -212,6 +213,32 @@ folder, a Go test file, a TypeScript module, or one of your
 <a href="#live-templates">live templates</a>.</p>
 <p><a href="#local-history">Local history</a> keeps every file of a folder that is moved,
 copied or deleted, so you can put each one back.</p>
+<h2 id="when-a-file-changes-on-disk">When a file changes on disk</h2>
+<p>When an open file changes on disk while it has unsaved edits, its tab says
+&quot;Changed on disk&quot;, with Compare, Merge, Copy my text, Keep yours and Use
+disk version. The same notice shows on the phone.</p>
+<ul>
+<li>Use disk version replaces your text with the file on disk, and says &quot;Your
+unsaved text was replaced by the disk version&quot;, with Undo, which puts your
+text back as unsaved edits.</li>
+<li>Merge merges the two from the text as you opened it. Changes to different
+lines are both kept, and the result stays unsaved, with &quot;Merged your
+unsaved text with the disk version. Check it, then save&quot; and Undo. Where
+both changed the same lines differently, the tab shows the merge view git
+conflicts use, with &quot;Your unsaved text&quot;, &quot;As you opened it&quot; and &quot;On disk&quot;;
+on the phone, its list of blocks. Done gives the file back to the editor
+once no conflict markers are left, and Cancel merge puts your unsaved text
+back. Until then, saving says &quot;Finish the merge first: Done takes you back
+to the file.&quot; When the two are too different, Merge says to compare them
+instead.</li>
+</ul>
+<p>When a session renames an open file, with <code>mv</code> or <code>git mv</code>, and nothing in
+it is unsaved, the tab follows it to the new path with its caret and undo.
+With unsaved edits, the tab says &quot;Moved on disk&quot; and &quot;The file was moved to
+<em>path</em> while you had unsaved edits.&quot;, with Follow it there, which opens the
+file at its new path with your edits still unsaved over it. A file deleted
+in one change and another with the same text within 3 seconds counts as a
+rename.</p>
 <h2 id="scratch-files">Scratch files</h2>
 <p>Scratch files are notes and snippets that belong to the project but not to
 its folder. Flockdeck keeps them in its own data folder, out of git and out
@@ -737,7 +764,7 @@ versions are kept (7 to 365 days, 30 by default) and how much space they may
 take (64 MB to 4 GB, 256 MB by default). The oldest versions go first when
 either limit is reached.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-26">Flockdeck v1.0.26</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-27">Flockdeck v1.0.27</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/phone.html"><span class="eyebrow">Previous</span> Phone</a>
       <a class="next" href="/ide/review.html"><span class="eyebrow">Next</span> Git and review</a>
