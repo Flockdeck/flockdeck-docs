@@ -55,6 +55,17 @@ host. It is a normal update from v1.0.34.
   as it was before the restore. If the file was written since, as by a
   session, Undo is refused and says so.
 
+## Terminal
+
+- A large paste into a terminal goes in pieces, so it is no longer lost.
+  Before, a paste over 1 MB failed whole. A paste over 100,000 characters
+  asks first, "Paste this much?", saying how large it is and that it goes in
+  as typed, all of it.
+- Find in a terminal past 1,000 matches says "More than 1,000 matches. Narrow
+  the search." instead of "0 of 1000". With no match it says how far back it
+  looked, such as "No matches in the last 10,000 lines". On the computer and
+  the phone.
+
 ## Review
 
 - Scrolling down a long branch diff draws the files below. Before, files that

@@ -205,6 +205,12 @@ whose name shows in every window until the shell is closed. A terminal's
 right-click menu has Find in terminal, which searches that terminal, and
 Ctrl+Shift+F (Cmd+F on a Mac) opens it on the terminal you are in; the
 program does not get the key. On the phone the key goes to the program.
+Past 1,000 matches, Find says "More than 1,000 matches. Narrow the search."
+With none, it says how far back it looked, such as "No matches in the last
+10,000 lines", the lines the terminal keeps.
+
+A paste into a terminal goes to the program as if typed, all of it. A paste
+over 100,000 characters asks first, "Paste this much?", with its size.
 
 A web address in a terminal opens in a new browser tab with Ctrl+click
 (Cmd+click on a Mac), and so does a link a program writes as a link. In the

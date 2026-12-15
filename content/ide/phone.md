@@ -230,7 +230,8 @@ such as src/app.ts:12, to open the file on Files at that line.
 Below the terminal:
 
 - Find searches the terminal's output, shows "2 of 5" for the match you are
-  on, and steps between matches.
+  on, and steps between matches. Past 1,000 matches it says to narrow the
+  search, and with none it says how many lines it looked through.
 - Select makes a drag select text instead of scrolling. Copy then copies it.
 - Text size steps through the sizes, and the phone keeps your choice.
 - Attach photo sends a picture to Claude, and says Uploading... until it is
