@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.7381fb3439.json" hidden>
+  <div class="search" role="search" data-index="/search.57ef0a9299.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.33</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.34</a></li>
       
     </ol>
   </div>
@@ -103,6 +103,7 @@ for a join code or an invite, enter it there, or set <code>FLOCKDECK_REMOTE_JOIN
       <ol>
         <li><a href="#pairing-by-email">Pairing by email</a></li>
         <li><a href="#desktops-on-your-account">Desktops on your account</a></li>
+        <li><a href="#working-in-a-remote-window">Working in a remote window</a></li>
         <li><a href="#deleting-the-account">Deleting the account</a></li>
         <li><a href="#when-the-trial-or-subscription-ends">When the trial or subscription ends</a></li>
         
@@ -211,6 +212,16 @@ and its relay credential is deleted. Paired devices are kept, and
 inside Claude Code.</p>
 <p>Removing the computer you are connected to from a phone or browser ends that
 connection. Only someone at that computer can turn remote access on again.</p>
+<h2 id="working-in-a-remote-window">Working in a remote window</h2>
+<p>A remote window's browser tab is titled &quot;<em>machine</em> · Flockdeck&quot;, led by how
+many sessions wait, so tabs on two machines can be told apart. The Remote
+chip in the toolbar goes back to the list of machines; on hover it says
+&quot;Leave <em>machine</em> and choose another machine&quot;.</p>
+<p>Something only the machine's own window may do is refused in a remote window
+with &quot;Only a window on <em>machine</em> itself can do this&quot;.</p>
+<p>A save made as the connection drops says &quot;Not saved yet: the connection is
+lost. It is saved once it is back.&quot; It is saved when the connection returns.
+If the file changed on disk meanwhile, Flockdeck asks first, as for any save.</p>
 <h2 id="deleting-the-account">Deleting the account</h2>
 <p>Delete account, at the foot of Settings, &quot;Remote and account&quot;, deletes the
 relay account with every desktop on it, this one included. Remote access
@@ -238,7 +249,7 @@ desktop, under Settings &gt; Remote and account. It has no Retry button: it keep
 trying by itself, and connects once the account has a trial or subscription
 again. Choose another machine goes back to your list.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-33">Flockdeck v1.0.33</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-34">Flockdeck v1.0.34</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/headless.html"><span class="eyebrow">Previous</span> Running on a machine with no screen</a>
       <a class="next" href="/ide/phone.html"><span class="eyebrow">Next</span> Phone</a>

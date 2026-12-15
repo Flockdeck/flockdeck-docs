@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.7381fb3439.json" hidden>
+  <div class="search" role="search" data-index="/search.57ef0a9299.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html" aria-current="page">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.33</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.34</a></li>
       
     </ol>
   </div>
@@ -119,6 +119,9 @@ many more. It finds a keyboard shortcut by its action too, such as Go to
 symbol, and opens Keys on its row. It finds the names and headings each page
 shows, and other words for a setting: theme finds Accent, keybindings finds
 Keyboard shortcuts, and format on save finds the project's reformat setting.
+It also finds a setting by what it does: blink finds the terminal's Cursor,
+parameter names finds Inlay hints, lost phone finds Revoke, and release notes
+finds What's new.
 Pick a setting, or press Enter for the first, and the page opens on it, marks
 it a moment and puts the focus on it. Within a page, the settings most people
 change come first.</p>
@@ -129,6 +132,10 @@ this device, so each device has its own. A setting chosen from a list marks
 its default, such as &quot;30 days (default)&quot;, so a changed one can be put back.
 Each switch says &quot;On by default.&quot; or &quot;Off by default.&quot; after its hint, and
 the default accent colour is marked &quot;(default)&quot;.</p>
+<p>General, Editor and Terminal each have &quot;Restore this page's defaults&quot;, which
+puts back the computer's settings the page shows and says &quot;Defaults restored,
+on every device that reaches <em>machine</em>.&quot;, with Undo. Each device's own
+settings, the layout and screen reader mode, stay as they are.</p>
 <table>
 <thead>
 <tr>
@@ -222,6 +229,10 @@ those come from the provider's own fields.</p>
 &quot;Reachable&quot; or why not. Remove... asks first; sessions running on the
 provider keep running. A provider that a project or a role names is not
 removed until they name another.</p>
+<p>A provider's edit form says &quot;Sessions started after you save use these
+settings; running ones keep theirs until they restart.&quot; Flockdeck's Ollama
+server starts again with its new settings once none of its sessions are
+running.</p>
 <h3 id="add-a-local-model-with-ollama">Add a local model with Ollama</h3>
 <ol>
 <li>Install Ollama on the computer that runs Flockdeck. Flockdeck finds the
@@ -357,7 +368,7 @@ Each line says OK, Warning or Problem, and what to do about each warning and
 problem. <a href="troubleshooting.html#check-this-computer">Troubleshooting</a> lists the
 checks. A Watch device does not show it.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-33">Flockdeck v1.0.33</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-34">Flockdeck v1.0.34</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/keys.html"><span class="eyebrow">Previous</span> Keys</a>
       <a class="next" href="/ide/security.html"><span class="eyebrow">Next</span> Security and encryption</a>
