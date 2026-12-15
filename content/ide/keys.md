@@ -43,9 +43,12 @@ keys.
 | Split right | Ctrl+\\ | Cmd+\\ |
 | Go to line, in the desktop app | Ctrl+G | Cmd+L |
 | Next or previous region: toolbar, stripes, panes, editor, status bar | F6 or Shift+F6 | F6 or Shift+F6 |
-| Commit, from the message box | Ctrl+Enter | Cmd+Enter |
+| Commit, from the message box; from the changed files, go to the message box | Ctrl+Enter | Cmd+Enter |
 | Start session, from New session | Ctrl+Enter | Cmd+Enter |
 | Merge, from Confirm merge | Ctrl+Enter | Cmd+Enter |
+
+Search finds any file in the project by the letters of its path in order,
+those git tracks first, filtered on the host as you type.
 
 Search lists every action that has a key, by the name its key has here and in
 Settings, among them each tool window, Go to symbol, Save and Split right,
