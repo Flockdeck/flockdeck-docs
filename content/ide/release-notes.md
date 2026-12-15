@@ -66,6 +66,23 @@ update from v1.0.22.
   the phone. Abort merge puts the project folder back as it was before the
   merge.
 
+## Performance
+
+- [Find in files](editor.md#find-in-files) opens each folder once instead of
+  once for every file below it. In a project of 100,000 files, reading every
+  file took 1 min 19 s instead of 2 min 7 s, and a search with no match
+  1 min 11 s instead of 1 min 34 s.
+
+## Fixes
+
+- Changes with more than 10,000 changed files says "Too many changed files
+  to list: commit or ignore some to see them here". Before, from about
+  11,000 changes in a large repository, it said only "The answer is too
+  large to send".
+- A few messages say what to do next: a file Flockdeck may not open or
+  change says to check its permissions, and resuming a conversation that is
+  already open says to switch to it in Sessions.
+
 ## v1.0.22
 
 An Owner [phone](phone.md) can set what the project and its roles run on,
