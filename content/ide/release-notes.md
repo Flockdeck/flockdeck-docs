@@ -1,4 +1,56 @@
-# Release notes for v1.0.25
+# Release notes for v1.0.26
+
+Team has a message box for each running helper, on the computer and the
+phone, and the phone can end a helper and offers Team before there is one. A
+manager that ended or was closed while its helpers worked keeps its place and
+their answers. On Windows, files in OneDrive are read as files, without
+downloading a whole online-only folder, and a project folder too long for
+Windows says so. It is a normal update from v1.0.25.
+
+## Team
+
+- A running session's detail in Team has a message box, "Message to *name*",
+  with Send. What you send is typed into its session as soon as it waits at
+  its prompt, after anything queued, and Team stays where it was. Its reply
+  is in its session.
+- A manager that ended while its helpers ran says that they are still at work
+  and that their answers are kept for when it is resumed. Before, it read as
+  "waiting on" them.
+- A manager closed while its helpers work stays in the tree as "A closed
+  session", with its helpers under it and their answers where they were.
+  Before, the helpers moved to the top as if no one had started them, and
+  their answers could not be read.
+
+## Phone
+
+- Before any helper exists, Team is the last row of the session list, "Start
+  a team: a manager session splits the work among helpers". Its screen has
+  Start a team, which opens Start with the manager role chosen and New
+  worktree off. With no role that can start helpers, it says "No role can
+  start helpers. Roles are made in Team on the desk." A Watch device sees
+  Team only once there is a team.
+- A running session's row in the team opens to the same message box, and End
+  *name*, which asks first. A Watch device has neither.
+- On Start, choosing a role that can start helpers says "This starts a team:
+  the session can start helpers on branches of their own, each with your
+  approval. It works in the project folder." and turns New worktree off, as
+  Start a team does on the computer.
+
+## Windows
+
+- Files in OneDrive and other cloud folders are read as files. Before,
+  wherever Windows marked them, the editor, search, compare, history and the
+  rest treated them as something other than a file.
+- Search, folder compare and local history pass over online-only files, so
+  they no longer download a OneDrive folder. Opening, copying or diffing one
+  file still reads it.
+- In a folder whose path is longer than Windows allows a program to start in,
+  git, terminals, sessions, language servers, checks and tests say "Windows
+  cannot start a program in *folder*: its path is *n* characters long and the
+  most it allows is 258. Move the project to a folder with a shorter path".
+  Before, they said only "The directory name is invalid".
+
+## v1.0.25
 
 A session that ran out of Claude usage can download a local model from its
 own notice, and Wait says what happens next. Git's messages are read the same
@@ -7,7 +59,7 @@ key. Team says which helpers a manager is waiting on. On Windows, saves and
 merges wait out a virus scanner holding a file, and the host no longer leaks
 a handle for each terminal and session. It is a normal update from v1.0.24.
 
-## Out of Claude usage
+### Out of Claude usage
 
 - When the provider picked to continue on is local and its model is not
   downloaded, or its download failed, the notice has Download model and shows
@@ -23,7 +75,7 @@ a handle for each terminal and session. It is a normal update from v1.0.24.
   again." for a move, and "...then start the session again." for a start.
   ollama.com is a link, in the move's error and in the provider's status.
 
-## Git
+### Git
 
 - Every git command Flockdeck runs speaks English, so a failed push, pull,
   fetch or checkout under a German or French git gets the same plain
@@ -32,7 +84,7 @@ a handle for each terminal and session. It is a normal update from v1.0.24.
   reverts it, asking first as Revert does. The hunk names its keys on hover
   and to a screen reader.
 
-## Team and roles
+### Team and roles
 
 - A session that is not working and has helpers still at work says "waiting
   on" them by name in the Team view and graph, until each answers or ends.
@@ -43,23 +95,23 @@ a handle for each terminal and session. It is a normal update from v1.0.24.
   in this role gets before its task, such as what it may change and how it
   reports back.").
 
-## Settings
+### Settings
 
 - Each list in Settings marks its default, such as "30 days (default)": the
   terminal font size, cursor and scrollback, and the local history limits.
 
-## Desktop app
+### Desktop app
 
 - Links to other sites, and links in terminals, open in the system browser.
   Before, on Windows they opened a bare window with no address bar, and on
   macOS and Linux they did nothing.
 
-## Phone
+### Phone
 
 - Files search finds names on the host as you type, as Search on the computer
   does since v1.0.24.
 
-## Windows
+### Windows
 
 - Saving a file, and the merge's rewrite of conflict markers, wait while a
   virus scanner or indexer has the file open, instead of failing.

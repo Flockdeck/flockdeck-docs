@@ -321,6 +321,10 @@ in the brackets, with `[!0-9]` one that is not. Letter case does not matter. Sea
 500 matches, each with the text that matched marked in its line, and Enter
 on one opens the file at that line.
 
+On Windows, files in OneDrive or another cloud folder that are online only
+are passed over, so a search does not download them. Folder compare and
+local history pass over them too. Opening one file still downloads it.
+
 ## Replace in files
 
 Ctrl+Shift+H opens "Replace in files". It is also in Search (Ctrl+P), as the

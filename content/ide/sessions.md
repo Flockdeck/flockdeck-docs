@@ -269,6 +269,13 @@ for the helper's folder. "When a helper finishes", under Notifications in
 Settings, turns these notices off.
 
 The Team page shows who started whom, and each finished helper's answer. A
+running session's detail has a message box, "Message to *name*", with Send:
+what you send is typed into its session as soon as it waits at its prompt,
+after anything queued, and Team stays where it was. Its reply is in its
+session. A manager that ended while its helpers ran says they are still at
+work and their answers are kept for when it is resumed. A manager closed
+while its helpers work stays in the tree as "A closed session", with its
+helpers and their answers under it. A
 session that is not working while its helpers are says "waiting on" them by
 name, in the Team view and graph, until each answers or ends.
 Its first line counts the helpers waiting, working, finished and stopped. Each
