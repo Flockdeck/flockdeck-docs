@@ -181,6 +181,6 @@ be deleted once the period you paid for has ended.
 A phone or browser paired with a desktop whose account has no trial or
 subscription left can't connect to it. It says "Flockdeck Remote's trial or
 subscription has ended for this account" and to subscribe in Flockdeck on your
-desktop, under Settings > Remote and account. It has no Retry button: it keeps
+desktop, under Settings > Remote and account. It has no Try again button: it keeps
 trying by itself, and connects once the account has a trial or subscription
 again. Choose another machine goes back to your list.

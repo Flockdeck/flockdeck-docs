@@ -20,7 +20,7 @@ relay, "this computer" for a page opened on the host's own computer, "this
 network" when the phone reaches the computer over your local network, and
 "offline" while the connection is down. A first connection that takes more
 than 10 seconds says to check that Flockdeck is running on the computer and
-that it is online, with Retry to try again straight away. Sessions lists what needs you and opens
+that it is online, with "Try again" to try straight away. Sessions lists what needs you and opens
 each session's terminal, with pinned sessions first in each group. With five
 or more sessions, Find a session narrows the list by name, folder, state and
 project. A session whose worktree git predicts will conflict with another's, or
@@ -274,8 +274,8 @@ connects again at once and shows what changed. When the connection drops,
 the phone keeps the screen it was on, and the line at the top says
 "offline". A drop that lasts more than 4 seconds also shows a band above it
 that says the
-computer cannot be reached, when the page last heard from it, and Retry to try
-again straight away. It says when the connection is back. Send and Queue say
+computer cannot be reached, when the page last heard from it, and "Try again"
+to try straight away. It says when the connection is back. Send and Queue say
 why they are off: nothing typed, or no connection.
 
 The phone layout works either way up. On its side, the top line moves into
