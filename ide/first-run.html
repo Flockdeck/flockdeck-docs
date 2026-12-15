@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.a56e75e5f5.json" hidden>
+  <div class="search" role="search" data-index="/search.ef81dd1b40.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.22</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.23</a></li>
       
     </ol>
   </div>
@@ -350,7 +350,10 @@ shows the commit count and files, with the same card and its checks.
 Merge... opens a dialog with the exact commit and the commit it goes into;
 Merge does it, and Fast-forward is there too when the branch can
 fast-forward. &quot;Remove the worktree and its branch after merging&quot;, in the
-same dialog, is off at first. If main has uncommitted changes the card
+same dialog, is off at first. When every session in the worktree has
+finished its turn, it reads &quot;End <em>session</em>, then remove the worktree and
+its branch after merging&quot;, and ends them before removing it; a session
+still working or waiting keeps the worktree. If main has uncommitted changes the card
 says &quot;Blocked: main has uncommitted changes&quot; until you commit or revert
 them. After a merge the card says &quot;Merged as <em>commit</em>&quot;, and Remove
 worktree... removes the merged worktree. A commit made outside the IDE, in any of the project's
@@ -362,7 +365,11 @@ branch, its row says which and in how many files. So does the row of each
 session working there, in Sessions, as &quot;Predicted to conflict with main in
 2 files.&quot; Click that line, or choose Show the conflict forecast in the
 session's menu, to open Worktrees. The status bar counts the predicted
-conflicts, as &quot;1 predicted conflict&quot;, and clicking it opens Worktrees too.</p>
+conflicts, as &quot;1 predicted conflict&quot;, and clicking it opens Worktrees too.
+It also counts the worktrees Flockdeck made that no session runs in, such
+as a helper's that ended without merging, as &quot;1 worktree with no session&quot;,
+and opens Worktrees, where each can be merged, removed or discarded.
+Worktrees you made yourself are not counted.</p>
 <p>Each row's State says how many commits its branch is behind main, and
 marks it stale at 20 or more. &quot;Rebase onto main&quot; replays the branch's
 commits on top of main. With a session running in the worktree it asks a
@@ -584,7 +591,7 @@ says so.</p>
 </code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>A local build prints <code>dev</code>. Start it as in <a href="#start">start</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-22">Flockdeck v1.0.22</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-23">Flockdeck v1.0.23</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/install.html"><span class="eyebrow">Previous</span> Install</a>
       <a class="next" href="/ide/first-hour.html"><span class="eyebrow">Next</span> Your first hour</a>

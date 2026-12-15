@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.a56e75e5f5.json" hidden>
+  <div class="search" role="search" data-index="/search.ef81dd1b40.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html" aria-current="page">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.22</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.23</a></li>
       
     </ol>
   </div>
@@ -227,8 +227,8 @@ it.</p>
 <td>Start Flockdeck on that desktop, then ask for a new link.</td>
 </tr>
 <tr>
-<td>&quot;Flockdeck was updated since this page opened. Reload the page to open this view.&quot;</td>
-<td>Press Reload. The page loads the new version.</td>
+<td>&quot;Flockdeck was updated since this page opened. Reload the page to open this view.&quot; or &quot;... Reload to use the new version.&quot;</td>
+<td>Press Reload. The page loads the new version. A window shown again after an update offers this once, and never reloads by itself.</td>
 </tr>
 <tr>
 <td>A phone or browser says &quot;Update Flockdeck on <em>name</em> to answer in your own words.&quot; or &quot;Update Flockdeck on <em>name</em> to read files outside the project.&quot;</td>
@@ -251,8 +251,12 @@ it.</p>
 <td>Install Claude Code and choose Check again. Flockdeck looks in <code>~/.local/bin</code>, where Claude Code's installer puts it, as well as on its PATH. For an install elsewhere, add its directory to the PATH of whatever starts the host, then restart the host, which reads PATH when it starts.</td>
 </tr>
 <tr>
+<td>&quot;Too many changed files to list: commit or ignore some to see them here&quot;</td>
+<td>The working tree has more than 10,000 changes. Commit them, or add generated folders to <code>.gitignore</code>, and Changes lists the rest.</td>
+</tr>
+<tr>
 <td>&quot;Claude Code <em>X</em> is too old on <em>machine</em>&quot;</td>
-<td>Flockdeck needs Claude Code 2.1.269 or later. Run <code>claude update</code> in a terminal on that computer, then choose Check again.</td>
+<td>Flockdeck needs Claude Code 2.1.269 or later. Choose Update Claude Code, which runs <code>claude update</code> in a shell in the dock, then Check again. On the phone, run <code>claude update</code> in a terminal on that computer.</td>
 </tr>
 <tr>
 <td>&quot;git was not found&quot;</td>
@@ -271,7 +275,7 @@ it.</p>
 <td>The file's permissions refuse the host's user. Check them, then try again.</td>
 </tr>
 <tr>
-<td>&quot;permission denied: Windows controlled folder access is on&quot;</td>
+<td>&quot;Flockdeck is not allowed to change that file or folder. Windows controlled folder access is on&quot;</td>
 <td>Controlled folder access refuses changes to folders such as Documents. In Windows Security, open Ransomware protection, then Allow an app through Controlled folder access, and add Flockdeck, git and Claude Code. Or keep the project in a folder it does not protect.</td>
 </tr>
 <tr>
@@ -367,10 +371,10 @@ Flockdeck's shared relay has a free trial, then a subscription; see the
 Billing in Settings, &quot;Remote and account&quot;. See
 <a href="first-run.html#subscribe">subscribe</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-22">Flockdeck v1.0.22</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-23">Flockdeck v1.0.23</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/security.html"><span class="eyebrow">Previous</span> Security and encryption</a>
-      <a class="next" href="/ide/release-notes.html"><span class="eyebrow">Next</span> Release notes for v1.0.22</a>
+      <a class="next" href="/ide/release-notes.html"><span class="eyebrow">Next</span> Release notes for v1.0.23</a>
     </nav>
   </article>
 </main>

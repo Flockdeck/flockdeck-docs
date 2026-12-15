@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.a56e75e5f5.json" hidden>
+  <div class="search" role="search" data-index="/search.ef81dd1b40.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.22</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.23</a></li>
       
     </ol>
   </div>
@@ -329,7 +329,9 @@ and at most every 10 seconds while files change.</p>
 <p>When two worktrees become predicted to conflict, a notice says so straight
 away, with the branches and the files, while the sessions in them can still
 change course. Worktrees, on the notice, opens the merge order. Each pair is
-told once.</p>
+told once. When a merge leaves a worktree predicted to conflict with the
+project folder's branch, the notice says to rebase that worktree onto the
+branch, so its conflicts are resolved in the worktree before it merges.</p>
 <h2 id="roles-and-helpers">Roles and helpers</h2>
 <p>A role is a name, a model, a briefing given to each session that has the role,
 and whether it &quot;Can start helpers&quot;. Once a provider besides Anthropic is set
@@ -538,7 +540,8 @@ branch is merged, the card offers Remove worktree..., which removes the
 worktree and its branch after the usual confirmation. Once you merge from the
 card, it also offers End session... for the sessions still running in that
 worktree, and Merge is no longer its main button. A merge that stops on
-conflicts lists the conflicting files on the card, each with Open.</p>
+conflicts lists the conflicting files on the card, each with Open, and
+offers &quot;Ask <em>session</em> to resolve them&quot; and Abort merge....</p>
 <p>A worktree in a worktree set has Merge all... on its card, which merges every
 repository's branch of the set after one confirmation (see <a href="review.html#merge-a-worktree-set">merge a worktree
 set</a>). A branch you don't want has Discard
@@ -551,7 +554,7 @@ when its turn ends, and a prompt already queued stays ahead of it. A worktree
 whose session has ended says to resume the session first.
 <a href="first-run.html#try-it">First run</a> walks through one merge.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-22">Flockdeck v1.0.22</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-23">Flockdeck v1.0.23</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/first-hour.html"><span class="eyebrow">Previous</span> Your first hour</a>
       <a class="next" href="/ide/headless.html"><span class="eyebrow">Next</span> Running on a machine with no screen</a>
