@@ -1,6 +1,6 @@
 # Phone
 
-Scan the pairing code shown in Flockdeck on your desktop, under Settings >
+Scan the pairing code shown in Flockdeck on your machine, under Settings >
 Devices > Pair a device, or open the pairing link on the phone, and
 follow [pairing and roles](pairing.md). The remote page opened with no machine
 paired says the same.
@@ -9,17 +9,17 @@ Flockdeck has its own layout, with tabs for Sessions, Start, Review, Files and M
 how many sessions are waiting for an answer, whichever tab is open. Notices
 appear just above the tabs, and More lists the recent ones, where one about a
 session opens it. More has What's new, the release notes of the version the
-computer runs, with its Back button at the bottom, and Open the desktop layout;
+machine runs, with its Back button at the bottom, and Open the desktop layout;
 Phone layout, in its status bar, comes back. More has the settings a phone
 uses, notifications and providers. Its All settings row says what the desktop
 layout's Settings has (appearance, editor, terminal, keys, the project's
 other settings, Claude and the account) and opens it there. On a Watch device, More says
 "Only an Owner device can do this: pair devices, change providers, update
 Flockdeck." The line at the very top says "encrypted" through the
-relay, "this computer" for a page opened on the host's own computer, "this
-network" when the phone reaches the computer over your local network, and
+relay, "this machine" for a page opened on the machine itself, "this
+network" when the phone reaches the machine over your local network, and
 "offline" while the connection is down. A first connection that takes more
-than 10 seconds says to check that Flockdeck is running on the computer and
+than 10 seconds says to check that Flockdeck is running on the machine and
 that it is online, with "Try again" to try straight away. Sessions lists what needs you and opens
 each session's terminal, with pinned sessions first in each group. A merge or
 rebase stopped on conflicts heads the list, such as "Merge in progress on
@@ -40,7 +40,7 @@ remote page it also returns from a desktop, or a pairing, to the list of
 desktops.
 
 Under Needs you, each session says how long it has waited, such as "5 min
-ago". Until this phone gets notifications from the computer, the list offers
+ago". Until this phone gets notifications from the machine, the list offers
 them under "Know when Claude needs you", with Turn on notifications and Not
 now. Not now puts the offer away on this phone; you can still turn
 notifications on in More, under Settings. In Safari on an iPhone or iPad, the
@@ -65,12 +65,12 @@ there are and how many have finished. Its Back button is at the bottom, within
 reach of your thumb. It lists each project's sessions that
 started helpers, with their helpers under them, each with what it is doing
 and how many files it has edited. A helper more than two levels down is
-indented no further, on the phone and in the computer's Sessions list, and says which session started it, as "started by
+indented no further, on the phone and in the machine's Sessions list, and says which session started it, as "started by
 api". Each helper waiting for an answer is listed
 with Start helper and Refuse, and with two or more, Start all and Refuse all.
 Tap one for Open session, Branch and merge,
 which opens its Branch screen, and the answers its helpers returned. A
-running session also has the message box Team has on the computer, and End
+running session also has the message box Team has on the machine, and End
 *name*, which asks first; a Watch device has neither. A
 helper in a worktree set has Branch and merge for each repository, such as
 Branch and merge api, each with that repository's merge card. Such a
@@ -98,7 +98,7 @@ Remove, keep branch. A worktree Flockdeck made that still holds work, commits
 not merged or changes not committed, has Discard work... in place of
 Remove..., which deletes the folder and the branch with that work, as
 described in [discard a branch's work](review.md#discard-a-branchs-work).
-These are the same confirmations as on the computer, and need an Owner
+These are the same confirmations as on the machine, and need an Owner
 device. Below the list, name a new branch and press Create
 worktree to make one, "Prune *N* stale..." drops git's record of worktrees
 whose folders are gone, and "Remove *N* merged..." removes every merged
@@ -107,14 +107,14 @@ worktree nothing keeps, with its branch.
 Each worktree with commits to merge has a merge card on Review, and the top
 of Review says how many, such as "2 branches to merge": tap it to go to the
 merge cards. Show the diff,
-under it, opens the branch's diff as the computer has it: mark files viewed,
+under it, opens the branch's diff as the machine has it: mark files viewed,
 comment on lines, and undo a change, as described in
 [reviewing an agent's branch](review.md#review-an-agents-branch). A file too
 large to show there has Open it in Compare, and Back to the diff returns to it.
-Hide whitespace changes, above the diff, works as on the computer.
+Hide whitespace changes, above the diff, works as on the machine.
 Under an open diff, Previous change, Next change, Previous file and Next file
 move through the branch's changes and say where they landed, as the
-computer's keys do. In a folder of repositories, where Review groups the
+machine's keys do. In a folder of repositories, where Review groups the
 changes by repository, they go through each repository's own files.
 The merge card has the same Merge as on the machine, with Fast-forward when the project's
 branch has not moved, Ask for changes for the session in the worktree, and
@@ -134,7 +134,7 @@ first conflicting file over the branch, with Back to the branch. The
 branch's card lists the files still in conflict, with Abort merge..., and
 Commit merge once none are left, as on the machine.
 While a merge, cherry-pick, revert or rebase is under way, Review shows it
-as Changes does on the computer: where it stopped, Abort, and for a rebase,
+as Changes does on the machine: where it stopped, Abort, and for a rebase,
 cherry-pick or revert, Continue and Skip commit. A merge whose conflicts you resolved to your side lists no file and
 is still committed: write the message and press Commit. "Compare branches...",
 under the branch name, lists the commits each of two branches has that the
@@ -149,7 +149,7 @@ words for each of several questions, until the request is answered here or
 elsewhere.
 
 Once a provider besides Anthropic is set up, Start's Options have Provider
-and Model, as New session does on the computer (see [choose a
+and Model, as New session does on the machine (see [choose a
 provider](sessions.md#choose-a-provider)), and say what a local provider's
 Ollama server is doing. A session on another provider has its name beside
 it in Sessions, Team and the session's header. More lists the
@@ -158,7 +158,7 @@ Download model, Edit and Remove..., or add one under Add.
 
 On an Owner device, More also has a section under the project's name with
 "Provider for new sessions" and "Model for new sessions", as in Settings, This
-project on the computer, and a row for each [role](sessions.md#roles-and-helpers)
+project on the machine, and a row for each [role](sessions.md#roles-and-helpers)
 that opens the role's Provider and Model. A role left on "The project's"
 provider uses the project's. On a Watch device the section says what new
 sessions run on, such as "New sessions run on Anthropic, Claude's own default
@@ -166,7 +166,7 @@ model.", and "Only an Owner device can do this: change what it runs on."
 
 A session that ran out of Claude usage offers to continue on another
 provider, and Wait,
-and Start warns while the limit is reached, as on the computer (see [when
+and Start warns while the limit is reached, as on the machine (see [when
 Claude runs out](sessions.md#when-claude-runs-out)). With no provider set
 up, Add a provider opens More. Once the limit resets, Sessions offers to
 move the sessions back to Anthropic.
@@ -176,22 +176,22 @@ fork. Read opens one over the list, a page at a time, with Resume, Fork and
 Export, and Back to Earlier. Search conversations finds words in what you or
 Claude said in them, and Export saves one as a Markdown file.
 
-With no project open on the computer, Start has a field for a folder: type
+With no project open on the machine, Start has a field for a folder: type
 its full path and press Open, or press Choose folder... to pick it from the
-computer's folders, starting at your home folder. Until then, Review and Files point you there. A
+machine's folders, starting at your home folder. Until then, Review and Files point you there. A
 Watch device can't open one, and its Start says how to become an owner.
 
 The search at the top of Files finds file names and text. File names are
-found on the computer as you type, so every file in the project is reached. The File mask field
+found on the machine as you type, so every file in the project is reached. The File mask field
 under it keeps the search to some files, with the same globs as the
-computer's [search](editor.md#replace-in-files), such as `*.go, !vendor/`.
+machine's [search](editor.md#replace-in-files), such as `*.go, !vendor/`.
 It says where it searches, and lists each file once with its match count and
 its matches under it by line. Past 500 results it says "More than 500
 results. Narrow the search."
 
 A file opened from Files has three buttons at the top. Local history lists the
-versions the host kept of it, as [local history](editor.md#local-history) does
-on the computer. Git history lists the commits that changed it, with the same
+versions Flockdeck kept of it, as [local history](editor.md#local-history) does
+on the machine. Git history lists the commits that changed it, with the same
 branch picker as the [git log](review.md#git-log). Compare with branch... shows
 the file as a branch you pick has it against the working copy, in one column:
 the working copy's lines, with the branch's lines struck through where they
@@ -199,7 +199,7 @@ differ. What they open, such as a commit or a diff, opens on top, and Back
 returns to the one before. A Watch device can read all three but cannot
 restore a version.
 
-When the host runs on Windows with Claude Code 2.1.336 or later, you can answer
+When Flockdeck runs on Windows with Claude Code 2.1.336 or later, you can answer
 Claude's permission requests and questions from the phone. Answer within 10
 minutes. After that the card says "Timed out", and you answer in the session's
 terminal. A card with one question, where one choice is the answer, has "Or
@@ -209,7 +209,7 @@ has "Your answer" instead. A card with several questions, or a question that
 takes several choices, is one form: each question with its choices, "Pick
 any." beside one that takes several, and "Or your own answer" under each
 that takes one. Send answers stays off until every question has an answer.
-A host older than v1.0.23 says "Update Flockdeck on *computer* to answer
+A machine running a version before v1.0.23 says "Update Flockdeck on *machine* to answer
 several questions from here." The cards sit at the bottom of the screen,
 above Show the terminal, in reach of the thumb; more than a screen of them
 scrolls. A Watch device sees the cards but cannot answer
@@ -242,8 +242,8 @@ Below the terminal:
 - Attach photo sends a picture to Claude, and says Uploading... until it is
   in Claude's input.
 - Interrupt sends Esc to Claude, which stops its turn, as the session header's
-  Interrupt does on the computer. It is dimmed while Claude is not working.
-- Rename and End session act on the session, as they do on the computer.
+  Interrupt does on the machine. It is dimmed while Claude is not working.
+- Rename and End session act on the session, as they do on the machine.
 
 While you type, the tab bar and these tools make room for the screen
 keyboard, and the field stays in sight above it.
@@ -252,7 +252,7 @@ A Watch device can scroll, find and copy, but has no field, keys or session
 buttons.
 
 On the phone, opening a terminal shows its last 64 KiB, after a dim
-"[Earlier output not loaded]" line when it had printed more; the computer's
+"[Earlier output not loaded]" line when it had printed more; the machine's
 own windows show all of it. When a build prints faster than the connection
 carries and the phone falls more than 128 KiB behind, the terminal shows
 "[Skipped ahead to the latest output]" and goes on from the latest output,
@@ -273,13 +273,13 @@ its icon shows how many sessions are waiting for you. On an
 iPhone, the home screen also keeps the pairing keys, which Safari otherwise
 deletes after 7 days without a visit, and is where notifications work.
 
-When you come back to the page after a while, it checks that the computer
+When you come back to the page after a while, it checks that the machine
 still answers. If the connection was lost while the phone slept, it
 connects again at once and shows what changed. When the connection drops,
 the phone keeps the screen it was on, and the line at the top says
 "offline". A drop that lasts more than 4 seconds also shows a band above it
 that says the
-computer cannot be reached, when the page last heard from it, and "Try again"
+machine cannot be reached, when the page last heard from it, and "Try again"
 to try straight away. It says when the connection is back. Send and Queue say
 why they are off: nothing typed, or no connection.
 
@@ -290,13 +290,13 @@ the header and the tab bar takes less height.
 
 A terminal has one size, and the window that last typed into it sets it. When
 you type on the phone, the terminal takes the phone's width. When you go back to
-the computer and type there, it takes the computer's again.
+the machine and type there, it takes the machine's again.
 
 A window that has not typed shows the terminal at its current size. If it is
 too wide, the window uses smaller text, down to 10 px, then scrolls sideways.
 It says "Sized by another window" until you type there, with Fit to this
 window, which sizes the terminal to this window without typing into it, so a
-long answer can be read there. The desktop has it too. A Watch device never
+long answer can be read there. The desktop layout has it too. A Watch device never
 sets the size.
 
 ## Notifications
@@ -311,9 +311,9 @@ before, and a helper finishing is also sent to a device with Finished on. On an 
 home screen first: Safari sends notifications only to a web app opened from
 there.
 
-Each paired computer sends its own notifications, so a phone paired with
+Each paired machine sends its own notifications, so a phone paired with
 several can have push on for some and off for others. Tapping a notification
-opens the computer that sent it, on the one session waiting there. A session
+opens the machine that sent it, on the one session waiting there. A session
 that ran out of Claude usage counts as waiting, so tapping its notification
 opens it where it asks whether to continue on another provider or wait. A
 notification that a device was added by email goes to every Owner device with
@@ -321,13 +321,13 @@ push on, whatever its switches say, and tapping it opens the device list,
 where the new device has Remove. With none
 waiting, it opens the Branch screen of the helper that finished in the last
 15 minutes, or Team when several did. Its notifications go once you open that
-computer and nothing there is waiting for you. Forgetting a computer on the
+machine and nothing there is waiting for you. Forgetting a machine on the
 phone stops its notifications.
 
-A computer sends a device at most one notification of each kind a minute. One
+A machine sends a device at most one notification of each kind a minute. One
 that comes sooner is sent when the minute is up, and a "waiting" one only if a
 session still waits by then. No notification of any kind is sent about a
-session that is open and in view in an Owner window or on the computer
+session that is open and in view in an Owner window or on the machine
 itself, since you are watching it there. While an Owner window has the
 focus, a push waits 30 seconds, and is not sent if the session was answered
 or came on screen meanwhile.
