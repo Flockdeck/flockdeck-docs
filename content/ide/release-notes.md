@@ -1,4 +1,64 @@
-# Release notes for v1.0.26
+# Release notes for v1.0.27
+
+A file that changed on disk while you had unsaved edits can now be merged
+with them, and taking the disk version can be undone. A file an agent renames
+is followed to its new name, and one with unsaved edits says where it went. A
+host that runs for weeks no longer grows on disk and in memory with the
+projects it has forgotten. It is a normal update from v1.0.26.
+
+## Files changed on disk
+
+- "Changed on disk" ([when a file changes on
+  disk](editor.md#when-a-file-changes-on-disk)) has Merge beside its other
+  choices. It merges your unsaved text with the disk version from the text as
+  you opened it: changes to different lines are both kept, and the result
+  stays unsaved, with "Merged your unsaved text with the disk version. Check
+  it, then save" and Undo.
+- Where both changed the same lines differently, the file's tab shows the
+  merge view git conflicts use, with "Your unsaved text", "As you opened it"
+  and "On disk"; on the phone, its list of blocks. Done gives the file back
+  to the editor once no markers are left, and Cancel merge puts your unsaved
+  text back. Until then saving says "Finish the merge first: Done takes you
+  back to the file.", so markers never reach the disk.
+- Use disk version now says "Your unsaved text was replaced by the disk
+  version", with Undo, which puts your text back as unsaved edits. Before,
+  the text was gone, also on the phone.
+
+## Files an agent moves
+
+- When an agent renames an open file with `mv` or `git mv` and nothing is
+  unsaved, the tab follows it to the new path, with its caret and undo.
+  Before, it said "Deleted on disk" and offered to restore the old file.
+- A file with unsaved edits says "Moved on disk" and "The file was moved to
+  *path* while you had unsaved edits.", with Follow it there, which opens the
+  file there with your edits still unsaved over it.
+- A rename that arrives as a delete and, within 3 seconds, a new file with
+  the same text is taken as one rename.
+
+## New session
+
+- Role says what a role is: "A role gives the session a briefing to start
+  from, and says whether it may start helpers." Choosing one that can start
+  helpers says it starts a team and moves the session to the project folder,
+  as Start a team does. Before, on the computer such a role still started in
+  a new worktree.
+- Effort says what it changes: "How much Claude thinks before it acts. Higher
+  is slower and uses more of your usage. Your setting is Claude Code's own."
+- Both are said on the computer's New session and the phone's Start.
+
+## Long-running hosts
+
+- When the host forgets a closed project, past the 100 it keeps, it now also
+  forgets that project's checks and their logs, its last test run and its
+  debugger state. Before, they stayed on disk and in memory for as long as
+  the host ran.
+
+## Performance
+
+- The phone's first load is 52.6 KB compressed instead of 55.6 KB, and the
+  first script every window loads is 41.6 KB instead of 44.4 KB.
+
+## v1.0.26
 
 Team has a message box for each running helper, on the computer and the
 phone, and the phone can end a helper and offers Team before there is one. A
@@ -8,7 +68,7 @@ still running in the tray. On Windows, files in OneDrive are read as files,
 without downloading a whole online-only folder, and a project folder too long
 for Windows says so. It is a normal update from v1.0.25.
 
-## Team
+### Team
 
 - A running session's detail in Team has a message box, "Message to *name*",
   with Send. What you send is typed into its session as soon as it waits at
@@ -22,7 +82,7 @@ for Windows says so. It is a normal update from v1.0.25.
   Before, the helpers moved to the top as if no one had started them, and
   their answers could not be read.
 
-## Phone
+### Phone
 
 - Before any helper exists, Team is the last row of the session list, "Start
   a team: a manager session splits the work among helpers". Its screen has
@@ -37,7 +97,7 @@ for Windows says so. It is a normal update from v1.0.25.
   approval. It works in the project folder." and turns New worktree off, as
   Start a team does on the computer.
 
-## Phone accessibility
+### Phone accessibility
 
 - A notice that a session needs you is read by VoiceOver and TalkBack when it
   appears. Before, a screen reader could miss it.
@@ -51,7 +111,7 @@ for Windows says so. It is a normal update from v1.0.25.
 - In the team, a screen reader hears "started by *name*" for each helper, at
   every level. Before, the first two levels sounded like one flat list.
 
-## Desktop app
+### Desktop app
 
 - The window opens where it was last, maximised or not, in the same run or
   after a restart. If that screen has gone, or too little of the title bar
@@ -65,7 +125,7 @@ for Windows says so. It is a normal update from v1.0.25.
   window shows Flockdeck as soon as it does." Before, it showed the bare
   error on a white page.
 
-## Windows
+### Windows
 
 - Files in OneDrive and other cloud folders are read as files. Before,
   wherever Windows marked them, the editor, search, compare, history and the

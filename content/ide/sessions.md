@@ -23,11 +23,16 @@ Worktrees page where you review, merge and remove their branches.
   it is removed. The phone's Start has Also work in too.
 - Name, shown on the session's tab and in the lists. Left empty, the session
   takes the start of its first message, or else its branch.
-- Role. See [roles and helpers](#roles-and-helpers).
+- Role, which says "A role gives the session a briefing to start from, and
+  says whether it may start helpers." Choosing a role that can start helpers
+  says that it starts a team and moves the session to the project folder, as
+  Start a team does. See [roles and helpers](#roles-and-helpers).
 - Provider, under Options, once a provider besides Anthropic is set up. See
   [choose a provider](#choose-a-provider).
 - Model, Permission mode and Effort. "Claude's own default" and "Your
-  setting" leave them to your Claude Code settings. On another provider,
+  setting" leave them to your Claude Code settings. Effort is "How much
+  Claude thinks before it acts. Higher is slower and uses more of your
+  usage." The phone's Start says the same of Role and Effort. On another provider,
   type the model's id, or leave it empty for the model the provider is set
   to.
 - First message, sent to Claude as the session starts, with any images you
