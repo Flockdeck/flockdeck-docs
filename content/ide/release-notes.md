@@ -118,6 +118,12 @@ update from v1.0.35.
   could stay shown for hours.
 - A device waiting to be verified, added at a time the clock has not yet
   reached, lapses, so a clock put back does not keep it waiting.
+- On macOS, a file whose accented name is stored decomposed is listed by the
+  name git gives it, in the file tree, find, search and watching. Its change
+  mark shows in the tree, and it no longer opens in two tabs.
+- On Windows, a file named CON, NUL, COM1 or another name Windows keeps for a
+  device is refused with "Windows keeps the name *name* for a device".
+  Before, it said the file was not inside the project.
 
 ## Performance
 
