@@ -37,6 +37,20 @@ conflict. It is a normal update from v1.0.36.
   that Resolve conflict keeps a side for each block; to edit by hand, open it
   on a larger screen. Before, it said "No differences to show."
 
+## Sessions
+
+- A session whose Claude has exited has "Remove from list..." in its menu, on
+  its tab and on the phone, which asks 'Remove "*name*" from the list?' and
+  says its conversation can be resumed from Earlier. Before, End session was
+  turned off and the session stayed in the list.
+- End finished... takes exited sessions too, as the Finished filter counts
+  them, and says how many only leave the list.
+- Grouped by state, sessions that may be stuck have their own group, "May be
+  stuck", after Waiting. A project's heading counts them, as "1 waiting, 1
+  may be stuck, 3". Before, they were listed under Working.
+- At the machine's helper limit, Team says so only on sessions that start
+  helpers. Before, every running helper's line repeated it.
+
 ## Local models
 
 - A local provider's port held by another program is reported as "already in

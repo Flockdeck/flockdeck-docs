@@ -84,20 +84,24 @@ state:
 
 Sessions lists them by project, with a helper a step in under the session
 that started it. A project's heading says how many sessions it has and how
-many wait; click it to fold them, and the window keeps it folded. Fold all
+many wait or may be stuck, such as "1 waiting, 1 may be stuck, 3"; click it to fold them, and the window keeps it folded. Fold all
 and Unfold all fold every group at once. With five or more sessions, All,
 Waiting, Working and Finished show those in each state, with their counts,
 and the field below filters by name, folder, state or project name.
 Finished lists sessions whose turn ended and those that exited.
 
 Group by, beside them, lists the sessions by Project or by State: Waiting
-first, with the session that has waited longest at the top, then Working,
-Idle and Finished. Grouped by state, each row names its project, Alt+Shift+J
+first, with the session that has waited longest at the top, then May be
+stuck, Working, Idle and Finished. Grouped by state, each row names its project, Alt+Shift+J
 goes through the sessions in that order, and the window keeps the choice. A
 waiting session's row says how long it has waited, such as "waiting:
 question, 4 min ago". End
-finished... ends every finished session the list shows, after one
-confirmation that names them; each conversation can be resumed from Earlier.
+finished... ends every finished session the list shows, those whose Claude
+has exited included, after one confirmation that names them and says how
+many only leave the list; each conversation can be resumed from Earlier. A
+session whose Claude has exited has "Remove from list..." in its menu, on its
+tab and on the phone, which asks 'Remove "*name*" from the list?' and says
+its conversation can be resumed from Earlier.
 
 The status bar counts the sessions waiting, and the Sessions button, Next
 waiting, the tab's title and the desktop app's badge show the same number,
@@ -284,7 +288,7 @@ running, the most at once: end *names*, finished, to start another", and
 "End 2 finished helpers" ends them in one. A lead asking for another is told
 which finished helpers to ask you to end. When the machine's limit is the one
 reached, Team says "8 of 8 helpers on this machine, the most at once: another
-starts when one is ended". Each running helper has End in Team, and each
+starts when one is ended" on each session that starts helpers. Each running helper has End in Team, and each
 helper's line says what it has cost.
 
 A lead's tab says how many helpers run and names each one waiting or out of
