@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Git and review | Flockdeck docs</title>
-<meta name="description" content="Changes (Alt&#43;3) lists the uncommitted files of the open checkout, with the commit box and Fetch, Pull and Push. Review shows a worktree&#39;s checks, its diff against the branch it merges into, and the merge. This page covers reading history, branches, comparing, committing, stashing, reverting, and sending review comments to a session.">
+<meta name="description" content="Changes (Alt&#43;3) lists the uncommitted files of the open checkout, with the commit box and Fetch, Pull and Push.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Git and review | Flockdeck docs">
-<meta property="og:description" content="Changes (Alt&#43;3) lists the uncommitted files of the open checkout, with the commit box and Fetch, Pull and Push. Review shows a worktree&#39;s checks, its diff against the branch it merges into, and the merge. This page covers reading history, branches, comparing, committing, stashing, reverting, and sending review comments to a session.">
+<meta property="og:description" content="Changes (Alt&#43;3) lists the uncommitted files of the open checkout, with the commit box and Fetch, Pull and Push.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/review.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.b2fd44e082.json" hidden>
+  <div class="search" role="search" data-index="/search.7381fb3439.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.31</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.33</a></li>
       
     </ol>
   </div>
@@ -93,10 +93,7 @@
     <p class="eyebrow">Using Flockdeck</p>
 <h1 id="git-and-review">Git and review</h1>
 <p class="doc-lede">Changes (Alt+3) lists the uncommitted files of the open checkout, with the
-commit box and Fetch, Pull and Push. Review shows a worktree's checks, its
-diff against the branch it merges into, and the merge. This page covers
-reading history, branches, comparing, committing, stashing, reverting, and
-sending review comments to a session.</p>
+commit box and Fetch, Pull and Push.</p>
 
     <nav class="page-toc" aria-label="On this page">
       <p class="eyebrow">On this page</p>
@@ -125,6 +122,15 @@ sending review comments to a session.</p>
       </ol>
     </nav>
 
+<p>In a project folder that is not a git repository, Changes, Worktrees and the
+phone's Review say &quot;This folder is not a git repository&quot; and offer Create a
+git repository. It makes the folder a repository with git's own first
+branch, commits nothing, and lists the folder's files as changes for your
+first commit. Files, the editor and Claude work either way.
+Review shows a worktree's checks, its
+diff against the branch it merges into, and the merge. This page covers
+reading history, branches, comparing, committing, stashing, reverting, and
+sending review comments to a session.</p>
 <h2 id="projects-with-several-repositories">Projects with several repositories</h2>
 <p>A project folder can be one git repository or hold several, such as a folder
 of related clones opened as one project. Flockdeck looks for repositories up to
@@ -713,6 +719,8 @@ review first, so the browser's find reads all of it.</p>
 of the diff counts &quot;3 of 8 files viewed&quot;. When the agent
 changes that file again, it unfolds and reads &quot;Changed since viewed&quot;, and the
 count says how many have, as &quot;3 of 8 files viewed, 1 changed since it was&quot;.
+Next changed, beside the count, goes to the next such file, at its Viewed box,
+on the computer and in the phone's branch diff.
 Marks are kept on this device, at most 500 for a worktree, and go when the
 worktree is removed.</p>
 <h3 id="undo-one-change">Undo one change</h3>
@@ -763,14 +771,21 @@ session's name. When more than one session works in the worktree, choose
 one first.</li>
 </ol>
 <p>The session gets every draft of the worktree as one prompt: each file and line,
-the lines quoted, then your comment. While Claude is starting, working or
+the lines quoted, then your comment. With more than one, the comments are
+numbered, and the session is asked to say by number which it changed, and
+why not for the rest. While Claude is starting, working or
 asking you something, the comments go to the session's queue, after any
 prompt queued there, and Flockdeck types them once Claude waits at its
 prompt. It says &quot;Queued for&quot; and the session's name.</p>
 <p>Only drafts are sent. A sent comment stays on its lines, marked &quot;Sent to&quot; the
 session with the time, and can no longer be edited. Press Resolve once the
 session has dealt with it, or Reopen to open it again. The bar above the diff
-counts the sent comments still open beside the drafts. When a worktree has as
+counts the sent comments still open beside the drafts, and says what the
+session is doing with them: it &quot;gets them once it is at its prompt&quot;, &quot;is
+working on them&quot;, &quot;is waiting for you&quot;, or &quot;has finished: read its reply,
+then resolve each one it dealt with&quot;. Open comments on lines changed since
+they were written are counted apart, such as &quot;3 open comments are on lines
+changed since they were written&quot;, with Resolve all 3. When a worktree has as
 many comments as the host keeps, a new draft takes the place of the oldest
 resolved one.</p>
 <p>Comments are kept by the host, so the desktop and the phone show the same ones, and
@@ -788,7 +803,7 @@ outdated comments last, focus the comment, and say where it is, such as
 phone, the file the comment is in opens. Removing the worktree deletes its comments. Comments need an Owner
 device.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-31">Flockdeck v1.0.31</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-33">Flockdeck v1.0.33</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/editor.html"><span class="eyebrow">Previous</span> Editing</a>
       <a class="next" href="/ide/language-servers.html"><span class="eyebrow">Next</span> Language servers</a>

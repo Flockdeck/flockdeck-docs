@@ -176,6 +176,10 @@ it on for your screen reader changes nothing on another device. Before
 v1.0.14 it was one setting for every device; the host drops the old setting
 from its settings file the first time it starts.
 
+Whatever this setting, when a session on screen starts waiting, finishes or
+runs out of usage, a screen reader is told, with no notice drawn. Sessions
+that do so together are told in one line.
+
 ## Updates and restart
 
 When Updates cannot read the version, it says "Could not read the version and

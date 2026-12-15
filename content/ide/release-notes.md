@@ -1,4 +1,148 @@
-# Release notes for v1.0.31
+# Release notes for v1.0.33
+
+Team says when a lead is at its helper limit and lets you end its finished
+helpers there, and a lead's tab names a helper waiting for you. Review
+comments are numbered, the session is asked which it changed, and the
+comments bar follows what the session does with them. It is a normal update
+from v1.0.32.
+
+## Helpers
+
+- A lead at its helper limit says so in Team: "4 of 4 helpers running, the
+  most at once: end *names*, finished, to start another". A helper that has
+  answered keeps running, and its place, until it is ended. "End 2 finished
+  helpers" ends them in one, saying "Each process stops, which frees its
+  place for another helper. Its branch and its answer stay."
+- Each running helper has End in Team on the computer, as on the phone, and
+  each helper's line says what it has cost.
+- A lead asking for a helper past the limit is told the names of its finished
+  helpers and to ask you to end them in Team, or, when none has finished, to
+  wait for one.
+- When the computer's limit is the one reached, Team says "8 of 8 helpers on
+  this computer, the most at once: another starts when one is ended". The
+  window now takes both limits from the host.
+- A lead's tab says how many helpers run, names each one waiting or out of
+  usage "which only you can answer", with Open to go to it, and has Show in
+  Team. The lead's screen on the phone has the same line, with Open and Team.
+- A push of a finished turn held while you were at the computer goes only if
+  that session is still at rest. Before, it went if any session was.
+
+## Review
+
+- Review comments sent to a session are numbered, and the session is asked to
+  say by number which it changed, and why not for the rest.
+- After Send, the comments bar says what the session is doing with them:
+  "*session* gets them once it is at its prompt", "is working on them", "is
+  waiting for you", or "has finished: read its reply, then resolve each one
+  it dealt with".
+- Open comments on lines changed since they were written are counted apart,
+  such as "3 open comments are on lines changed since they were written",
+  with Resolve all 3. Comments on lines as they were are left to you.
+- Next changed, beside the count of files viewed, goes to the next file the
+  session changed since you marked it viewed, at its Viewed box, on the
+  computer and in the phone's branch diff.
+
+## Fixes
+
+- After one slow look for file changes, such as 4.8 s on Windows with eight
+  sessions starting, changes on disk are reported within 10 s instead of 48
+  s.
+
+## Security
+
+- Scratch folders a stopped host left in the temporary folder, holding copies
+  of a repository's index and file contents, are removed when the host
+  starts, once nothing in them has changed for an hour.
+
+## v1.0.32
+
+Git's actions are in Search, a project folder that is not a git repository
+can become one from Changes, and a repository a stopped git left locked can
+be unlocked. Long conversations page and search faster. It is a normal update
+from v1.0.31.
+
+### Search
+
+- Search has git's actions: Commit, Push, Pull, Fetch, stashing, Undo last
+  commit, Branches, the log and Review, on the checkout git works on. Other
+  words find them too: save for Commit, update or sync for Pull and Fetch,
+  history for the log, and switch for Branches. Commit opens Changes at the
+  message, and its row shows Ctrl+Enter (Cmd+Enter on a Mac), the key that
+  commits there.
+- An action that cannot run now is listed dimmed, with why in place of its
+  detail, such as "Only an Owner device can do this" or "No changes to
+  commit". Choosing it says why and leaves Search open. Before, it was left
+  out.
+- The last 20 actions you chose come first, newest first, among those a query
+  matches, and lead the list when there is no query.
+- Keyboard shortcuts lists every key the window answers, adding Find in
+  terminal (Ctrl+Shift+F, or Cmd+F on a Mac), Ctrl+Enter to save a review
+  comment, Shift+Space to pick a range of a diff's lines, Delete to remove a
+  breakpoint or watch, and F2 to set a variable.
+
+### Git repositories
+
+- In a project folder that is not a git repository, Changes and the phone's
+  Review say "This folder is not a git repository" and offer Create a git
+  repository: "Make it one to commit from here, give each session a branch
+  and worktree of its own, and review a session's work before it is merged.
+  Nothing is committed: its files become changes for your first commit." A
+  host before this release has the button disabled, with Update Flockdeck to
+  make this folder a git repository.
+- Worktrees in such a folder says the same, with Create a git repository,
+  instead of git's "fatal: not a git repository".
+- Until something is committed, a new session on the computer or the phone
+  works in the project folder and says why: "Nothing is committed yet, so the
+  session works in the project folder: a new worktree starts from a commit
+  and would have none of the files. Commit them first to give sessions
+  worktrees of their own." Before, it got a worktree with none of the files.
+- When a git command that stopped part way, by a crash or a closed terminal,
+  left the repository locked, Changes and the phone's Review say "The
+  repository is locked": "A git command that stopped part way left this
+  repository locked, so commits and other git actions fail. No git is running
+  now, so the lock can be removed safely." Unlock removes the lock. It is
+  offered only to an Owner device, and only while no git runs on the
+  computer.
+- A git action on a full disk says "The disk is full; free some space, then
+  try again.", with git's own words as the detail.
+- A git action refused by the system's permissions says "git was not allowed
+  to use *path*. Check its permissions, then try again.", naming the file git
+  quoted, with git's own words as the detail. When git names no file, it says
+  "git was not allowed to use a file of the repository. Check the permissions
+  of its files and .git folder, then try again."
+- A change to a checkout's git configuration is seen by the next git action,
+  not up to 2 s later.
+
+### Sessions
+
+- New session's first message and Ask for changes' text are kept on the
+  device for each project and checkout, so a restart or a reloaded window no
+  longer loses them. They go once sent.
+- When a session on screen starts waiting, finishes or runs out of usage, a
+  screen reader is told, with no notice drawn. Sessions that do so together
+  are told in one line.
+- A helper's turn end is told, and pushed to a phone, only if the helper is
+  still finished 20 seconds later, and a notice that told it is taken back if
+  the helper goes back to work. Waits and sessions out of usage are told at
+  once, as before. With five helpers at work for an hour, 40 notices became
+  15, and 40 phone pushes became 15: the 10 waits and the 5 helpers done.
+- On a busy computer, a finished helper could be reported as having changed
+  no files, and a folder's own changes could be taken for none when a helper
+  started in it, because all the git runs that read the changes shared one 3
+  s limit. Each git run now has its own limit.
+
+### Performance
+
+- Each page after the first of a long conversation loads in 30 ms instead of
+  256 to 340 ms.
+- Searching conversations parses only the lines that may hold the query: a
+  185 MB transcript is read in 420 to 440 ms instead of 670 to 770 ms,
+  allocating 4 to 6 MB instead of 53 MB.
+- Windows that ask for the worktree list at the same time share one read.
+- A repeat forecast of 11 worktrees runs git's merge-tree 5 times instead of
+  50.
+
+## v1.0.31
 
 Commit takes only the staged parts of a partly staged file, and the phone can
 stage hunks and undo the last commit. The commit message you are writing is
@@ -6,7 +150,7 @@ kept for each checkout, and the commit box says when a session is writing in
 the same checkout. A phone takes no output from terminals it is not showing
 and reads git's status only in Review. It is a normal update from v1.0.30.
 
-## Commits
+### Commits
 
 - When a checked file is partly staged, Commit commits only its staged parts.
   The button reads "Commit staged parts" (or "Amend with staged parts"), with
@@ -36,7 +180,7 @@ and reads git's status only in Review. It is a normal update from v1.0.30.
   session.
 - These hints show on the computer and the phone.
 
-## Merges
+### Merges
 
 - A merge blocked by the project folder, by its uncommitted changes, a merge
   under way there or an untracked file the merge would replace, offers "Show
@@ -47,7 +191,7 @@ and reads git's status only in Review. It is a normal update from v1.0.30.
   stopped on *n* conflicts. Resolve them in its Changes, then continue the
   rebase there."
 
-## Phone
+### Phone
 
 - Under an open file's diff in Review, "Stage hunks" lists its changes not
   staged, each hunk with Stage, and those staged, each with Unstage. A partly
@@ -63,7 +207,7 @@ and reads git's status only in Review. It is a normal update from v1.0.30.
 - A phone that changes network or wakes from sleep checks its connection
   once, not three times.
 
-## Performance
+### Performance
 
 - The phone reads git's status only in Review. With three sessions writing a
   file every 2 s, a phone on its session list made 30 status reads a minute

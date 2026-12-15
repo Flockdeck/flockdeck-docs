@@ -14,7 +14,11 @@ Worktrees page where you review, merge and remove their branches.
   a folder of its own next to the project named `<project>-<branch>`. Branch
   starts as `session-1`, or the next number no branch has yet; type over it
   to use another name. The phone's Start does the same. The other choice, the project's name with
-  "(shared)", runs the session in the project folder itself.
+  "(shared)", runs the session in the project folder itself. Until something
+  is committed, there is no worktree to offer, and the form says "Nothing is
+  committed yet, so the session works in the project folder: a new worktree
+  starts from a commit and would have none of the files. Commit them first to
+  give sessions worktrees of their own."
 - Also work in. In a folder of repositories, a box for each other
   repository. Each one ticked gets the same branch in its own worktree, in a
   worktree set, and each repository's branch is reviewed and merged on its
@@ -43,7 +47,9 @@ Worktrees page where you review, merge and remove their branches.
   to.
 - First message, sent to Claude as the session starts, with any images you
   attach. Start session waits, with "Waiting for the image to upload", until
-  each image has uploaded.
+  each image has uploaded. What you type is kept on the device for each
+  project and checkout until it is sent, so a restart or a reloaded window
+  does not lose it. Ask for changes keeps its text the same way.
 
 The form shows the exact `claude` command it will run. Start session, or
 Ctrl+Enter (Cmd+Enter on a Mac), starts it. Start session stays grey, and says
@@ -268,6 +274,20 @@ A session whose role can start helpers gets three tools from Flockdeck:
 - `result` reads a helper's state, final answer, branch, commits and changed
   files.
 
+A session runs at most four helpers at once, and the computer at most eight.
+A helper that has answered keeps running, and its place, until it is ended.
+At the limit, the lead's line in Team says so, such as "4 of 4 helpers
+running, the most at once: end *names*, finished, to start another", and
+"End 2 finished helpers" ends them in one. A lead asking for another is told
+which finished helpers to ask you to end. When the computer's limit is the one
+reached, Team says "8 of 8 helpers on this computer, the most at once: another
+starts when one is ended". Each running helper has End in Team, and each
+helper's line says what it has cost.
+
+A lead's tab says how many helpers run and names each one waiting or out of
+usage, "which only you can answer", with Open to go to it and Show in Team.
+The lead's screen on the phone has the same line.
+
 When a helper finishes, its final answer goes back to the session that
 started it. There is no other messaging between sessions.
 
@@ -278,6 +298,12 @@ with its window closed too. A helper with a worktree of its own has Review on th
 which opens its branch's diff and merge card; on the phone it opens Review
 for the helper's folder. "When a helper finishes", under Notifications in
 Settings, turns these notices off.
+
+A helper's turn end is told only if the helper is still finished 20 seconds
+later, since its lead often sends it the next prompt at once, and the phone
+is pushed on the same terms. If a helper goes back to work after it was told,
+it is taken out of the notice, which goes once none is left. Waits and
+sessions out of usage are told at once.
 
 The Team page shows who started whom, and each finished helper's answer. A
 running session's detail has a message box, "Message to *name*", with Send:
