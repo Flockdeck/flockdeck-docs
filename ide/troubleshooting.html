@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.8e8c95dcf5.json" hidden>
+  <div class="search" role="search" data-index="/search.95bb6a6ddc.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html" aria-current="page">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.29</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.30</a></li>
       
     </ol>
   </div>
@@ -170,7 +170,7 @@ it.</p>
 </tr>
 <tr>
 <td>A phone or browser says &quot;<em>name</em> isn't available right now&quot;</td>
-<td>The desktop turned the device away, as while it signs in to the relay again. The device keeps trying, every 30 seconds after the first two minutes, and connects by itself once the desktop is back. From two minutes on it also offers Forget <em>name</em>.</td>
+<td>The desktop turned the device away, as while it signs in to the relay again. The device keeps trying, every 30 seconds after the first two minutes, and connects by itself once the desktop is back. From two minutes on it also offers Forget <em>name</em>, and says &quot;If <em>name</em> was signed out of Flockdeck Remote or remote access was turned off, turn it on there. If this device was removed from <em>name</em>, forget <em>name</em> here and pair again.&quot;</td>
 </tr>
 <tr>
 <td>A phone or browser says &quot;Flockdeck Remote's trial or subscription has ended for this account&quot;</td>
@@ -258,7 +258,15 @@ it.</p>
 </tr>
 <tr>
 <td>&quot;Cannot reach <em>computer</em>&quot; with &quot;Check that it is on, awake and online. Still trying.&quot;</td>
-<td>The computer did not answer. Wake it or bring it online; the page connects by itself once it answers.</td>
+<td>The computer did not answer. Wake it or bring it online; the page connects by itself once it answers. &quot;Last seen&quot; gives the time, and the day when it was not today.</td>
+</tr>
+<tr>
+<td>&quot;Cannot reach Flockdeck Remote&quot; with &quot;Check that this device is online. It connects by itself once it is. Still trying.&quot;</td>
+<td>This device could not reach the relay, so the trouble is its own connection, not the desktop. Bring it online; it tries again at once when it is.</td>
+</tr>
+<tr>
+<td>&quot;That pairing link is incomplete. Copy all of it, or make a new one on your desktop with Pair a device.&quot;</td>
+<td>The link was cut short when it was copied or sent. Copy the whole link, or press Pair a device on the desktop for a new one.</td>
 </tr>
 <tr>
 <td>&quot;Too many changed files to list: commit or ignore some to see them here&quot;</td>
@@ -396,7 +404,7 @@ Billing in Settings, &quot;Remote and account&quot;. See
     <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-30">Flockdeck v1.0.30</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/security.html"><span class="eyebrow">Previous</span> Security and encryption</a>
-      <a class="next" href="/ide/release-notes.html"><span class="eyebrow">Next</span> Release notes for v1.0.29</a>
+      <a class="next" href="/ide/release-notes.html"><span class="eyebrow">Next</span> Release notes for v1.0.30</a>
     </nav>
   </article>
 </main>
