@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.28 | Flockdeck docs</title>
-<meta name="description" content="Permission mode starts on your own Claude Code setting and names each mode in words. The phone no longer buzzes for a session you are answering at the desk, and notifications go away once the session is answered. Large reviews, large files and long session lists are faster, merges run fewer git commands, and a merge refuses if the project&#39;s branch moved after you reviewed it. It is a normal update from v1.0.27.">
+<title>Release notes for v1.0.29 | Flockdeck docs</title>
+<meta name="description" content="A large review opens in a fraction of the time, and its comments stay on their lines when a commit only moves them. Previous comment and Next comment step through a review on the computer and the phone. A folder of repositories opens faster, the window finds its host sooner after a restart, and errors say what to do next. It is a normal update from v1.0.28.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.28 | Flockdeck docs">
-<meta property="og:description" content="Permission mode starts on your own Claude Code setting and names each mode in words. The phone no longer buzzes for a session you are answering at the desk, and notifications go away once the session is answered. Large reviews, large files and long session lists are faster, merges run fewer git commands, and a merge refuses if the project&#39;s branch moved after you reviewed it. It is a normal update from v1.0.27.">
+<meta property="og:title" content="Release notes for v1.0.29 | Flockdeck docs">
+<meta property="og:description" content="A large review opens in a fraction of the time, and its comments stay on their lines when a commit only moves them. Previous comment and Next comment step through a review on the computer and the phone. A folder of repositories opens faster, the window finds its host sooner after a restart, and errors say what to do next. It is a normal update from v1.0.28.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.289c1af458.json" hidden>
+  <div class="search" role="search" data-index="/search.39aa4c5fc2.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.28</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.29</a></li>
       
     </ol>
   </div>
@@ -91,23 +91,22 @@
 
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
-<h1 id="release-notes-for-v1028">Release notes for v1.0.28</h1>
-<p class="doc-lede">Permission mode starts on your own Claude Code setting and names each mode in
-words. The phone no longer buzzes for a session you are answering at the
-desk, and notifications go away once the session is answered. Large reviews,
-large files and long session lists are faster, merges run fewer git commands,
-and a merge refuses if the project's branch moved after you reviewed it. It
-is a normal update from v1.0.27.</p>
+<h1 id="release-notes-for-v1029">Release notes for v1.0.29</h1>
+<p class="doc-lede">A large review opens in a fraction of the time, and its comments stay on
+their lines when a commit only moves them. Previous comment and Next comment
+step through a review on the computer and the phone. A folder of repositories
+opens faster, the window finds its host sooner after a restart, and errors
+say what to do next. It is a normal update from v1.0.28.</p>
 
     <nav class="page-toc" aria-label="On this page">
       <p class="eyebrow">On this page</p>
       <ol>
-        <li><a href="#permission-mode">Permission mode</a></li>
-        <li><a href="#notifications">Notifications</a></li>
-        <li><a href="#performance">Performance</a></li>
-        <li><a href="#merging-safely">Merging safely</a></li>
-        <li><a href="#keyboard-and-screen-readers">Keyboard and screen readers</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#starting-up">Starting up</a></li>
+        <li><a href="#errors">Errors</a></li>
         <li><a href="#fixes">Fixes</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#v1028">v1.0.28</a></li>
         <li><a href="#v1027">v1.0.27</a></li>
         <li><a href="#v1026">v1.0.26</a></li>
         <li><a href="#v1025">v1.0.25</a></li>
@@ -128,7 +127,69 @@ is a normal update from v1.0.27.</p>
       </ol>
     </nav>
 
-<h2 id="permission-mode">Permission mode</h2>
+<h2 id="reviews">Reviews</h2>
+<ul>
+<li>A review of more than 1,500 lines draws each file's name and Viewed box at
+once, and a file's lines as it comes near. A review of 1,000 files opens in
+0.7 s instead of 3.4 s. Every file's name stays in the page, so a screen
+reader lists them, and the keys between files and changes work as before,
+drawing a file when they reach it. Ctrl+F draws the whole review first, so
+the browser's find reads all of it.</li>
+<li>A comment follows its lines when a commit only moves them, such as when an
+agent adds lines above, and is sent to the session with the lines where
+they are now. It shows as outdated only when its lines changed or went.</li>
+<li>A draft comment on a file that is no longer among the branch's changes is
+listed as outdated with the rest. Before, it was dropped from the page
+though it was still sent.</li>
+<li>The comments bar has Previous comment and Next comment, with &quot;Comment 2 of
+5&quot; once one is reached, and Alt+Shift+Down and Alt+Shift+Up do the same in
+the branch's diff. Each says where it went, such as &quot;Comment 2 of 5, on
+src/a.ts:12.&quot;, and outdated comments come last. On the phone, the file the
+comment is in opens.</li>
+</ul>
+<h2 id="starting-up">Starting up</h2>
+<ul>
+<li>A folder of repositories reads each repository without asking git which one
+a folder belongs to. With 20 projects of 5 folders of 4 repositories, the
+first screen came in about 800 ms instead of about 950 ms, with 22 git runs
+instead of 30.</li>
+<li>After the host restarts or updates, the window on the same computer tries
+it again at 0.25 s, 0.5 s and 1 s, instead of 1 s, 2 s and 4 s. A host back
+after 1.2 s is reached at 1.75 s instead of 3 s.</li>
+</ul>
+<h2 id="errors">Errors</h2>
+<ul>
+<li>A failure on the host says &quot;Something went wrong on <em>machine</em>. Try again.
+If it happens again, the host log, under Settings, Help and logs, has error
+<em>id</em>&quot; in files, search, sessions and terminals, git, review and worktrees,
+settings, pairing and the debugger. Before, many of these showed &quot;something
+went wrong&quot; in lower case, with no next step and no word of the log. A
+Watch device's refusal says &quot;Only an Owner device can do this&quot;.</li>
+<li>Text typed into a session whose Enter did not arrive says to press Enter
+there.</li>
+</ul>
+<h2 id="fixes">Fixes</h2>
+<ul>
+<li>A host started with <code>GIT_DIR</code>, <code>GIT_WORK_TREE</code> or <code>GIT_COMMON_DIR</code> set, as
+from a git hook or a shell inside a rebase, no longer runs its git commands
+on that other repository.</li>
+</ul>
+<h2 id="security">Security</h2>
+<ul>
+<li>A connection that has not said hello within 30 seconds is closed, and a
+stream opened as its connection ended can no longer hold the connection
+open.</li>
+<li>On Windows, a file name with &lt; &gt; &quot; | ? * or a control character is refused:
+&quot;A name cannot contain &lt; &gt; &quot; | ? * or a control character&quot;.</li>
+</ul>
+<h2 id="v1028">v1.0.28</h2>
+<p>Permission mode starts on your own Claude Code setting and names each mode in
+words. The phone no longer buzzes for a session you are answering at the
+desk, and notifications go away once the session is answered. Large reviews,
+large files and long session lists are faster, merges run fewer git commands,
+and a merge refuses if the project's branch moved after you reviewed it. It
+is a normal update from v1.0.27.</p>
+<h3 id="permission-mode">Permission mode</h3>
 <ul>
 <li>New session and the phone's Start show &quot;Your setting (recommended)&quot;, with a
 line on what it means: &quot;Starts as your Claude Code settings say. With
@@ -141,7 +202,7 @@ check (auto)&quot; and &quot;Don't ask (dontAsk)&quot;. Each line says what Clau
 does, such as &quot;A model checks each action that would ask you, and allows or
 blocks it in your place.&quot;</li>
 </ul>
-<h2 id="notifications">Notifications</h2>
+<h3 id="notifications">Notifications</h3>
 <ul>
 <li>While an Owner window has the focus, a push to the phone waits 30 seconds,
 and is not sent if the session was answered or came on screen meanwhile.
@@ -151,7 +212,7 @@ answered, on the computer or the phone. So does the desktop app's on macOS
 and Linux; Windows has no way to take one back, so there it stays until
 dismissed.</li>
 </ul>
-<h2 id="performance">Performance</h2>
+<h3 id="performance">Performance</h3>
 <ul>
 <li>Marking one file of a 1,000-file review as viewed takes 11 renders and 7
 ms, where it took 23,000 renders and 185 ms. Starting a comment takes 7
@@ -167,7 +228,7 @@ instead of 45 ms, and ordering the Sessions list 0.9 ms instead of 8.3 ms.</li>
 instead of 9. A merge no longer reads its merge summary twice. On Windows
 each git command costs about 130 ms.</li>
 </ul>
-<h2 id="merging-safely">Merging safely</h2>
+<h3 id="merging-safely">Merging safely</h3>
 <ul>
 <li>A merge reads the project checkout's commit again just before merging, and
 refuses if it moved since the review. Before, a commit made there in the
@@ -176,7 +237,7 @@ meantime was merged into without being reviewed.</li>
 already holds conflict markers: &quot;One of the versions already has conflict
 markers, so they cannot be merged here. Compare them instead&quot;.</li>
 </ul>
-<h2 id="keyboard-and-screen-readers">Keyboard and screen readers</h2>
+<h3 id="keyboard-and-screen-readers">Keyboard and screen readers</h3>
 <ul>
 <li>A screen reader in the editor hears &quot;Tab indents. Press Escape, then Tab,
 to move on from the editor. F6 moves to the next part of the window.&quot; The
@@ -184,7 +245,7 @@ shortcuts list has &quot;Escape, then Tab&quot;.</li>
 <li>The focus ring shows on a picked line in a diff and on the chosen accent
 colour. Before, their own outline hid it.</li>
 </ul>
-<h2 id="fixes">Fixes</h2>
+<h3 id="fixes-1">Fixes</h3>
 <ul>
 <li>The Sessions list indents helpers of helpers two steps at most, as the
 phone does, so a deep team leaves room for the names.</li>
@@ -549,7 +610,7 @@ file took 1 min 19 s instead of 2 min 7 s, and a search with no match
 1 min 11 s instead of 1 min 34 s. Each file is read into one buffer, so a
 search allocates about 205 MB as it goes instead of 820 MB.</li>
 </ul>
-<h3 id="fixes-1">Fixes</h3>
+<h3 id="fixes-2">Fixes</h3>
 <ul>
 <li>Changes with more than 10,000 changed files says &quot;Too many changed files
 to list: commit or ignore some to see them here&quot;. Before, from about
@@ -566,7 +627,7 @@ stay off the phone while you watch the session at the desk, a hidden window
 does no work, and phones download much less after an update. On macOS,
 ending a session also ends what a closed pane's shell left running. It is a
 normal update from v1.0.21.</p>
-<h3 id="security">Security</h3>
+<h3 id="security-1">Security</h3>
 <ul>
 <li>Flockdeck is built with Go 1.27.5, which fixes known problems in the HTTP,
 TLS, certificate, JSON and HTML template code it uses.</li>
@@ -631,7 +692,7 @@ the selection.</li>
 <li>A screen reader hears a session's state once (&quot;working&quot;, then &quot;waiting:
 Bash&quot;) instead of every tool it runs.</li>
 </ul>
-<h3 id="fixes-2">Fixes</h3>
+<h3 id="fixes-3">Fixes</h3>
 <ul>
 <li>A session that started while the session list was being read again no
 longer goes missing from the list until the next read.</li>
@@ -690,7 +751,7 @@ says errors in plain words with what to do next, loads the phone and the
 desktop faster, and makes <a href="settings.html#add-a-local-model-with-ollama">local models</a>
 easier to set up. On macOS it fixes a check that kept pairing links out of
 Flockdeck's terminals. It is a normal update from v1.0.19.</p>
-<h3 id="security-1">Security</h3>
+<h3 id="security-2">Security</h3>
 <ul>
 <li>On macOS, the check that keeps pairing links and join codes out of
 Flockdeck's own terminals always found no Flockdeck terminal, so a session
@@ -756,7 +817,7 @@ of 4.1 s.</li>
 sessions were left out of both.</li>
 <li>Ending a debug session on macOS stops the debug adapter and the program.</li>
 </ul>
-<h3 id="fixes-3">Fixes</h3>
+<h3 id="fixes-4">Fixes</h3>
 <ul>
 <li>A merge whose worktree could not be removed afterwards says that it merged
 and that the worktree is still there, and the dialog closes.</li>
@@ -853,7 +914,7 @@ transcript again only when it changes.</li>
 share one run of git. In a large repository whose files were just touched,
 statuses are fast again once its sessions are idle.</li>
 </ul>
-<h3 id="fixes-4">Fixes</h3>
+<h3 id="fixes-5">Fixes</h3>
 <ul>
 <li>New session no longer starts while an attached image is still uploading:
 Start waits, with &quot;Waiting for the image to upload&quot;. Attach image on the
@@ -1071,7 +1132,7 @@ one after another. Flockdeck <a href="sessions.html#start-a-session">asks before
 would leave the computer short of memory, and the <a href="phone.html">phone</a> offers
 notifications, shows how long each session has waited and takes a typed
 answer on a question card. It is a normal update from v1.0.14.</p>
-<h3 id="security-2">Security</h3>
+<h3 id="security-3">Security</h3>
 <ul>
 <li>A Watch device comparing files reads only files inside the project, not
 the rest of its repository. A file outside the project that a language
@@ -1995,7 +2056,7 @@ each row's buttons name the project.</li>
 says Search finds the other entries. A conflict's buttons say &quot;for conflict
 N&quot;, as the page counts them.</li>
 </ul>
-<h3 id="fixes-5">Fixes</h3>
+<h3 id="fixes-6">Fixes</h3>
 <ul>
 <li>Replace in files no longer sends its replace, or its undo, to another
 project or worktree when the window moves there with the preview open.</li>
@@ -2019,7 +2080,7 @@ the roles load.</li>
 <p>The full list is in
 <a href="https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md">the changes file</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-28">Flockdeck v1.0.28</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-29">Flockdeck v1.0.29</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/troubleshooting.html"><span class="eyebrow">Previous</span> Troubleshooting</a>
       
