@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.d701c984e1.json" hidden>
+  <div class="search" role="search" data-index="/search.49820c7533.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.25</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.26</a></li>
       
     </ol>
   </div>
@@ -135,6 +135,7 @@ desktops.</p>
         <li><a href="#home-screen">Home screen</a></li>
         <li><a href="#one-terminal-in-two-windows">One terminal in two windows</a></li>
         <li><a href="#notifications">Notifications</a></li>
+        <li><a href="#accessibility">Accessibility</a></li>
         
       </ol>
     </nav>
@@ -148,6 +149,15 @@ offer says to add Flockdeck to the Home Screen first, and open it from there.</p
 <p>A session that is asking opens on its cards. Once you have answered them,
 Next opens the session that has waited longest for an answer, so several
 sessions are answered one after another.</p>
+<p>Before any session has helpers, Team is the last row of the list, &quot;Start a
+team: a manager session splits the work among helpers&quot;. Its screen has Start
+a team, which opens Start with the manager role chosen and New worktree off;
+with no role that can start helpers, it says &quot;No role can start helpers.
+Roles are made in Team on the desk.&quot; A Watch device sees Team only once
+there is a team. Choosing a role that can start helpers under Start's
+Options says the same: &quot;This starts a team: the session can start helpers on
+branches of their own, each with your approval. It works in the project
+folder.&quot;</p>
 <p>While sessions have helpers, Team sits above the list, with how many helpers
 there are and how many have finished. Its Back button is at the bottom, within
 reach of your thumb. It lists each project's sessions that
@@ -158,6 +168,8 @@ api&quot;. Each helper waiting for an answer is listed
 with Start helper and Refuse, and with two or more, Start all and Refuse all.
 Tap one for Open session, Branch and merge,
 which opens its Branch screen, and the answers its helpers returned. A
+running session also has the message box Team has on the computer, and End
+<em>name</em>, which asks first; a Watch device has neither. A
 helper in a worktree set has Branch and merge for each repository, such as
 Branch and merge api, each with that repository's merge card. Such a
 helper's Branch in the session list opens its first repository's branch,
@@ -372,8 +384,16 @@ that comes sooner is sent when the minute is up, and a &quot;waiting&quot; one o
 session still waits by then. No notification of any kind is sent about a
 session that is open and in view in an Owner window or on the computer
 itself, since you are watching it there.</p>
+<h2 id="accessibility">Accessibility</h2>
+<p>VoiceOver and TalkBack read a notice that a session needs you as it appears.
+In the team, each helper is read with &quot;started by <em>name</em>&quot;, at every level.
+Lines grow with the phone's text size, and on a phone held sideways the
+title keeps room beside the status words. Under a high-contrast setting, the
+chosen project filter, tab, Ctrl key and selected rows show in the system's
+highlight colour, and the waiting, finished and failed dots keep their
+colours, ringed in the system's text colour.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-25">Flockdeck v1.0.25</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-26">Flockdeck v1.0.26</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/pairing.html"><span class="eyebrow">Previous</span> Pairing and roles</a>
       <a class="next" href="/ide/editor.html"><span class="eyebrow">Next</span> Editing</a>

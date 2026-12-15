@@ -47,6 +47,16 @@ A session that is asking opens on its cards. Once you have answered them,
 Next opens the session that has waited longest for an answer, so several
 sessions are answered one after another.
 
+Before any session has helpers, Team is the last row of the list, "Start a
+team: a manager session splits the work among helpers". Its screen has Start
+a team, which opens Start with the manager role chosen and New worktree off;
+with no role that can start helpers, it says "No role can start helpers.
+Roles are made in Team on the desk." A Watch device sees Team only once
+there is a team. Choosing a role that can start helpers under Start's
+Options says the same: "This starts a team: the session can start helpers on
+branches of their own, each with your approval. It works in the project
+folder."
+
 While sessions have helpers, Team sits above the list, with how many helpers
 there are and how many have finished. Its Back button is at the bottom, within
 reach of your thumb. It lists each project's sessions that
@@ -57,6 +67,8 @@ api". Each helper waiting for an answer is listed
 with Start helper and Refuse, and with two or more, Start all and Refuse all.
 Tap one for Open session, Branch and merge,
 which opens its Branch screen, and the answers its helpers returned. A
+running session also has the message box Team has on the computer, and End
+*name*, which asks first; a Watch device has neither. A
 helper in a worktree set has Branch and merge for each repository, such as
 Branch and merge api, each with that repository's merge card. Such a
 helper's Branch in the session list opens its first repository's branch,
@@ -301,3 +313,13 @@ that comes sooner is sent when the minute is up, and a "waiting" one only if a
 session still waits by then. No notification of any kind is sent about a
 session that is open and in view in an Owner window or on the computer
 itself, since you are watching it there.
+
+## Accessibility
+
+VoiceOver and TalkBack read a notice that a session needs you as it appears.
+In the team, each helper is read with "started by *name*", at every level.
+Lines grow with the phone's text size, and on a phone held sideways the
+title keeps room beside the status words. Under a high-contrast setting, the
+chosen project filter, tab, Ctrl key and selected rows show in the system's
+highlight colour, and the waiting, finished and failed dots keep their
+colours, ringed in the system's text colour.

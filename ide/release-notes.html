@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.25 | Flockdeck docs</title>
-<meta name="description" content="A session that ran out of Claude usage can download a local model from its own notice, and Wait says what happens next. Git&#39;s messages are read the same in any language, and a diff&#39;s hunks can be staged, unstaged and reverted by key. Team says which helpers a manager is waiting on. On Windows, saves and merges wait out a virus scanner holding a file, and the host no longer leaks a handle for each terminal and session. It is a normal update from v1.0.24.">
+<title>Release notes for v1.0.26 | Flockdeck docs</title>
+<meta name="description" content="Team has a message box for each running helper, on the computer and the phone, and the phone can end a helper and offers Team before there is one. A manager that ended or was closed while its helpers worked keeps its place and their answers. The desktop window opens where it was, and says when it is still running in the tray. On Windows, files in OneDrive are read as files, without downloading a whole online-only folder, and a project folder too long for Windows says so. It is a normal update from v1.0.25.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.25 | Flockdeck docs">
-<meta property="og:description" content="A session that ran out of Claude usage can download a local model from its own notice, and Wait says what happens next. Git&#39;s messages are read the same in any language, and a diff&#39;s hunks can be staged, unstaged and reverted by key. Team says which helpers a manager is waiting on. On Windows, saves and merges wait out a virus scanner holding a file, and the host no longer leaks a handle for each terminal and session. It is a normal update from v1.0.24.">
+<meta property="og:title" content="Release notes for v1.0.26 | Flockdeck docs">
+<meta property="og:description" content="Team has a message box for each running helper, on the computer and the phone, and the phone can end a helper and offers Team before there is one. A manager that ended or was closed while its helpers worked keeps its place and their answers. The desktop window opens where it was, and says when it is still running in the tray. On Windows, files in OneDrive are read as files, without downloading a whole online-only folder, and a project folder too long for Windows says so. It is a normal update from v1.0.25.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.d701c984e1.json" hidden>
+  <div class="search" role="search" data-index="/search.49820c7533.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.25</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.26</a></li>
       
     </ol>
   </div>
@@ -91,24 +91,24 @@
 
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
-<h1 id="release-notes-for-v1025">Release notes for v1.0.25</h1>
-<p class="doc-lede">A session that ran out of Claude usage can download a local model from its
-own notice, and Wait says what happens next. Git's messages are read the same
-in any language, and a diff's hunks can be staged, unstaged and reverted by
-key. Team says which helpers a manager is waiting on. On Windows, saves and
-merges wait out a virus scanner holding a file, and the host no longer leaks
-a handle for each terminal and session. It is a normal update from v1.0.24.</p>
+<h1 id="release-notes-for-v1026">Release notes for v1.0.26</h1>
+<p class="doc-lede">Team has a message box for each running helper, on the computer and the
+phone, and the phone can end a helper and offers Team before there is one. A
+manager that ended or was closed while its helpers worked keeps its place and
+their answers. The desktop window opens where it was, and says when it is
+still running in the tray. On Windows, files in OneDrive are read as files,
+without downloading a whole online-only folder, and a project folder too long
+for Windows says so. It is a normal update from v1.0.25.</p>
 
     <nav class="page-toc" aria-label="On this page">
       <p class="eyebrow">On this page</p>
       <ol>
-        <li><a href="#out-of-claude-usage">Out of Claude usage</a></li>
-        <li><a href="#git">Git</a></li>
-        <li><a href="#team-and-roles">Team and roles</a></li>
-        <li><a href="#settings">Settings</a></li>
-        <li><a href="#desktop-app">Desktop app</a></li>
+        <li><a href="#team">Team</a></li>
         <li><a href="#phone">Phone</a></li>
+        <li><a href="#phone-accessibility">Phone accessibility</a></li>
+        <li><a href="#desktop-app">Desktop app</a></li>
         <li><a href="#windows">Windows</a></li>
+        <li><a href="#v1025">v1.0.25</a></li>
         <li><a href="#v1024">v1.0.24</a></li>
         <li><a href="#v1023">v1.0.23</a></li>
         <li><a href="#v1022">v1.0.22</a></li>
@@ -126,7 +126,85 @@ a handle for each terminal and session. It is a normal update from v1.0.24.</p>
       </ol>
     </nav>
 
-<h2 id="out-of-claude-usage">Out of Claude usage</h2>
+<h2 id="team">Team</h2>
+<ul>
+<li>A running session's detail in Team has a message box, &quot;Message to <em>name</em>&quot;,
+with Send. What you send is typed into its session as soon as it waits at
+its prompt, after anything queued, and Team stays where it was. Its reply
+is in its session.</li>
+<li>A manager that ended while its helpers ran says that they are still at work
+and that their answers are kept for when it is resumed. Before, it read as
+&quot;waiting on&quot; them.</li>
+<li>A manager closed while its helpers work stays in the tree as &quot;A closed
+session&quot;, with its helpers under it and their answers where they were.
+Before, the helpers moved to the top as if no one had started them, and
+their answers could not be read.</li>
+</ul>
+<h2 id="phone">Phone</h2>
+<ul>
+<li>Before any helper exists, Team is the last row of the session list, &quot;Start
+a team: a manager session splits the work among helpers&quot;. Its screen has
+Start a team, which opens Start with the manager role chosen and New
+worktree off. With no role that can start helpers, it says &quot;No role can
+start helpers. Roles are made in Team on the desk.&quot; A Watch device sees
+Team only once there is a team.</li>
+<li>A running session's row in the team opens to the same message box, and End
+<em>name</em>, which asks first. A Watch device has neither.</li>
+<li>On Start, choosing a role that can start helpers says &quot;This starts a team:
+the session can start helpers on branches of their own, each with your
+approval. It works in the project folder.&quot; and turns New worktree off, as
+Start a team does on the computer.</li>
+</ul>
+<h2 id="phone-accessibility">Phone accessibility</h2>
+<ul>
+<li>A notice that a session needs you is read by VoiceOver and TalkBack when it
+appears. Before, a screen reader could miss it.</li>
+<li>Under a high-contrast setting, the chosen project filter, tab, Ctrl key and
+selected rows show in the system's highlight colour, and the waiting,
+finished and failed dots keep their colours, ringed in the system's text
+colour. Before, they all looked alike.</li>
+<li>Lines grow with a larger text setting, so they no longer run into each
+other, and on a phone held sideways the title has room beside the status
+words.</li>
+<li>In the team, a screen reader hears &quot;started by <em>name</em>&quot; for each helper, at
+every level. Before, the first two levels sounded like one flat list.</li>
+</ul>
+<h2 id="desktop-app">Desktop app</h2>
+<ul>
+<li>The window opens where it was last, maximised or not, in the same run or
+after a restart. If that screen has gone, or too little of the title bar
+would be on one, it opens in the middle of the main screen at a size that
+fits. Before, it opened at 1440 by 900 every time.</li>
+<li>The first time you close the window, a notification says &quot;Flockdeck is
+still running&quot; and &quot;It stays in the tray to tell you when a session needs
+you. Quit it from there.&quot; On a Mac it says the menu bar. It says so once.</li>
+<li>When the host does not start, the window says &quot;Flockdeck's host did not
+start&quot;, with the error and &quot;Flockdeck keeps trying to start it, and this
+window shows Flockdeck as soon as it does.&quot; Before, it showed the bare
+error on a white page.</li>
+</ul>
+<h2 id="windows">Windows</h2>
+<ul>
+<li>Files in OneDrive and other cloud folders are read as files. Before,
+wherever Windows marked them, the editor, search, compare, history and the
+rest treated them as something other than a file.</li>
+<li>Search, folder compare and local history pass over online-only files, so
+they no longer download a OneDrive folder. Opening, copying or diffing one
+file still reads it.</li>
+<li>In a folder whose path is longer than Windows allows a program to start in,
+git, terminals, sessions, language servers, checks and tests say &quot;Windows
+cannot start a program in <em>folder</em>: its path is <em>n</em> characters long and the
+most it allows is 258. Move the project to a folder with a shorter path&quot;.
+Before, they said only &quot;The directory name is invalid&quot;.</li>
+</ul>
+<h2 id="v1025">v1.0.25</h2>
+<p>A session that ran out of Claude usage can download a local model from its
+own notice, and Wait says what happens next. Git's messages are read the same
+in any language, and a diff's hunks can be staged, unstaged and reverted by
+key. Team says which helpers a manager is waiting on. On Windows, saves and
+merges wait out a virus scanner holding a file, and the host no longer leaks
+a handle for each terminal and session. It is a normal update from v1.0.24.</p>
+<h3 id="out-of-claude-usage">Out of Claude usage</h3>
 <ul>
 <li>When the provider picked to continue on is local and its model is not
 downloaded, or its download failed, the notice has Download model and shows
@@ -142,7 +220,7 @@ installed on this computer. Get it from ollama.com, then move the session
 again.&quot; for a move, and &quot;...then start the session again.&quot; for a start.
 ollama.com is a link, in the move's error and in the provider's status.</li>
 </ul>
-<h2 id="git">Git</h2>
+<h3 id="git">Git</h3>
 <ul>
 <li>Every git command Flockdeck runs speaks English, so a failed push, pull,
 fetch or checkout under a German or French git gets the same plain
@@ -151,7 +229,7 @@ explanation and next step as in English.</li>
 reverts it, asking first as Revert does. The hunk names its keys on hover
 and to a screen reader.</li>
 </ul>
-<h2 id="team-and-roles">Team and roles</h2>
+<h3 id="team-and-roles">Team and roles</h3>
 <ul>
 <li>A session that is not working and has helpers still at work says &quot;waiting
 on&quot; them by name in the Team view and graph, until each answers or ends.
@@ -162,23 +240,23 @@ manager needs it.&quot;) and what the briefing is (&quot;Instructions every sess
 in this role gets before its task, such as what it may change and how it
 reports back.&quot;).</li>
 </ul>
-<h2 id="settings">Settings</h2>
+<h3 id="settings">Settings</h3>
 <ul>
 <li>Each list in Settings marks its default, such as &quot;30 days (default)&quot;: the
 terminal font size, cursor and scrollback, and the local history limits.</li>
 </ul>
-<h2 id="desktop-app">Desktop app</h2>
+<h3 id="desktop-app-1">Desktop app</h3>
 <ul>
 <li>Links to other sites, and links in terminals, open in the system browser.
 Before, on Windows they opened a bare window with no address bar, and on
 macOS and Linux they did nothing.</li>
 </ul>
-<h2 id="phone">Phone</h2>
+<h3 id="phone-1">Phone</h3>
 <ul>
 <li>Files search finds names on the host as you type, as Search on the computer
 does since v1.0.24.</li>
 </ul>
-<h2 id="windows">Windows</h2>
+<h3 id="windows-1">Windows</h3>
 <ul>
 <li>Saving a file, and the merge's rewrite of conflict markers, wait while a
 virus scanner or indexer has the file open, instead of failing.</li>
@@ -255,7 +333,7 @@ branch out. The stash waits in Stashes, to apply on either branch.</li>
 <li>Ctrl+Enter (Cmd+Enter) anywhere in the list of changed files moves to the
 commit message. A second press commits.</li>
 </ul>
-<h3 id="phone-1">Phone</h3>
+<h3 id="phone-2">Phone</h3>
 <ul>
 <li>A card's own answer, its reason for denying, and the own words for each of
 several questions are kept on the phone until the request is answered, so a
@@ -286,7 +364,7 @@ does. On the phone it still names the command to run on the computer.</li>
 with what that allows. Cancel leaves it Watch. Before, it stopped at Watch
 and Make Owner in Settings &gt; Devices asked for the codes again.</li>
 </ul>
-<h3 id="phone-2">Phone</h3>
+<h3 id="phone-3">Phone</h3>
 <ul>
 <li>A question card with several questions, or one that takes several
 choices, is answered on the phone as one form: each question with its
@@ -360,7 +438,7 @@ normal update from v1.0.21.</p>
 <li>Flockdeck is built with Go 1.27.5, which fixes known problems in the HTTP,
 TLS, certificate, JSON and HTML template code it uses.</li>
 </ul>
-<h3 id="phone-3">Phone</h3>
+<h3 id="phone-4">Phone</h3>
 <ul>
 <li>More has a section under the project's name with the project's provider
 and model for new sessions, and a row for each role that opens the role's
@@ -466,7 +544,7 @@ view is on screen.</li>
 <li>A button with a key shows the key when you hover over it, as the tool
 stripe's buttons do.</li>
 </ul>
-<h3 id="phone-4">Phone</h3>
+<h3 id="phone-5">Phone</h3>
 <ul>
 <li>More has an All settings row, which says what the desktop layout's
 Settings has and opens it there.</li>
@@ -601,7 +679,7 @@ page in your browser to enter your email address.</li>
 device</a>. Devices shows a banner with a Remote and account
 button while remote access is off.</li>
 </ul>
-<h3 id="phone-5">Phone</h3>
+<h3 id="phone-6">Phone</h3>
 <ul>
 <li>Tapping a push about a permission request opens the session on its Allow
 and Deny card, even on a slow connection.</li>
@@ -720,7 +798,7 @@ Anthropic.</li>
 <li>Push has a new kind, Out of Claude usage, on by default. Desktop notices say
 so too, and a helper that runs out reports to the session that started it.</li>
 </ul>
-<h3 id="phone-6">Phone</h3>
+<h3 id="phone-7">Phone</h3>
 <ul>
 <li>The phone can pick a provider and model on Start, shows provider names on
 sessions, and on an owner device lists, adds, edits, tests and downloads
@@ -835,7 +913,7 @@ reads &quot;starting again&quot;.</li>
 <li>A session in a folder reached through a symbolic link resumes its
 conversation, and Earlier, Read and search find that folder's conversations.</li>
 </ul>
-<h3 id="phone-7">Phone</h3>
+<h3 id="phone-8">Phone</h3>
 <ul>
 <li>Read in Start's Earlier opens a conversation over the list, a page at a
 time, with Resume, Fork and Export, as on the desktop.</li>
@@ -944,7 +1022,7 @@ conversation to resume.</li>
 <li>On the first screen, Connect to another machine says it opens
 app.flockdeck.ai in your browser.</li>
 </ul>
-<h3 id="phone-8">Phone</h3>
+<h3 id="phone-9">Phone</h3>
 <ul>
 <li>The sessions list offers to notify the phone when a session needs you,
 under &quot;Know when Claude needs you&quot;, with Turn on notifications and Not now.
@@ -1067,7 +1145,7 @@ several of them</a>. Scratch files keep notes
 outside the project, and shelves put changes aside. Node.js and TypeScript
 programs can be debugged, and a branch goes from review to merged to removed
 from its merge card. It is a normal update from v1.0.13.</p>
-<h3 id="desktop-app-1">Desktop app</h3>
+<h3 id="desktop-app-2">Desktop app</h3>
 <ul>
 <li>The <a href="first-run.html#the-desktop-app">desktop app</a> has a tray icon (the menu
 bar on a Mac) that shows the waiting mark and, on a Mac, how many sessions
@@ -1417,7 +1495,7 @@ one value are gone. Switches whose effect is not obvious say what they do.</li>
 relay moves to the end of that page.</li>
 <li>Search finds the words each page shows.</li>
 </ul>
-<h3 id="phone-9">Phone</h3>
+<h3 id="phone-10">Phone</h3>
 <ul>
 <li>With one session's cards answered, Next opens the session that has waited
 longest for an answer.</li>
@@ -1808,7 +1886,7 @@ the roles load.</li>
 <p>The full list is in
 <a href="https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md">the changes file</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-25">Flockdeck v1.0.25</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-26">Flockdeck v1.0.26</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/troubleshooting.html"><span class="eyebrow">Previous</span> Troubleshooting</a>
       

@@ -394,8 +394,20 @@ has:
 - Quit Flockdeck, which asks first and says what quitting stops
 
 Closing the window leaves the app in the tray, and the host and its sessions
-running. Open Flockdeck again, from the tray, the Start menu or the dock, and
-the window comes back. Starting the app while it runs shows its window.
+running. The first time, a notification says "Flockdeck is still running"
+and "It stays in the tray to tell you when a session needs you. Quit it from
+there." (the menu bar on a Mac). Open Flockdeck again, from the tray, the
+Start menu or the dock, and the window comes back. Starting the app while it
+runs shows its window.
+
+The window opens where it was last, maximised or not, also after a restart.
+If that screen has gone, it opens in the middle of the main screen at a size
+that fits it.
+
+If the host does not start, the window says "Flockdeck's host did not
+start", with the error, and "Flockdeck keeps trying to start it, and this
+window shows Flockdeck as soon as it does." Without a state folder to start
+it from, it says "Start Flockdeck again once that is put right."
 
 The taskbar button on Windows and the dock icon on a Mac show how many
 sessions need you.
