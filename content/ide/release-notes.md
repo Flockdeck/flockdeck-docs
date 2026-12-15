@@ -3,8 +3,13 @@
 A large review opens in a fraction of the time, and its comments stay on
 their lines when a commit only moves them. Previous comment and Next comment
 step through a review on the computer and the phone. A folder of repositories
+<<<<<<< HEAD
 opens faster, the window finds its host sooner after a restart, and errors
 say what to do next. It is a normal update from v1.0.28.
+=======
+opens faster, and the window finds its host sooner after a restart. It is a
+normal update from v1.0.28.
+>>>>>>> 793bc41 (Docs for Flockdeck v1.0.29)
 
 ## Reviews
 
@@ -36,6 +41,7 @@ say what to do next. It is a normal update from v1.0.28.
   it again at 0.25 s, 0.5 s and 1 s, instead of 1 s, 2 s and 4 s. A host back
   after 1.2 s is reached at 1.75 s instead of 3 s.
 
+<<<<<<< HEAD
 ## Errors
 
 - A failure on the host says "Something went wrong on *machine*. Try again.
@@ -61,6 +67,8 @@ say what to do next. It is a normal update from v1.0.28.
 - On Windows, a file name with < > " | ? * or a control character is refused:
   "A name cannot contain < > " | ? * or a control character".
 
+=======
+>>>>>>> 793bc41 (Docs for Flockdeck v1.0.29)
 ## v1.0.28
 
 Permission mode starts on your own Claude Code setting and names each mode in
