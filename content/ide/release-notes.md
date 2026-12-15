@@ -12,6 +12,16 @@ update from v1.0.35.
   bisect, shows why with Try again. Try again is left out where reading again
   would get the same answer, as for a push with no remote, and the message
   says what to change.
+- A read with no answer after 10 seconds says "Still waiting for the
+  machine." and offers Try again, which starts a fresh read. The first read
+  is not cut off. Before, the loading text showed for ever.
+- In Team, what a helper returned that could not be read says so, with Try
+  again, on the desktop and the phone. Before, it looked as if the helper had
+  returned nothing.
+- On the phone, a devices list on More or a file's changes in Review that
+  could not be read says so with Try again. Before, the devices list showed a
+  bare banner, and a file's changes turned into a toast and a file with no
+  hunks.
 - The git views in a folder without git say "This folder is not a git
   repository" and offer Create a git repository, as Changes does.
 - Branches with nothing filtered say "No remote branches." and "No tags."
