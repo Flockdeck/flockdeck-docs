@@ -188,7 +188,11 @@ To cherry-pick or revert several commits at once, Ctrl+click (Cmd+click on
 a Mac) each one, or click one and Shift+click another to take every commit
 between them. "Add to selection" in a commit's menu does the same where
 there is no keyboard. The log says how many are selected. The menu on any of
-them then has "Cherry-pick N commits" and "Revert N commits". A cherry-pick
+them then has "Cherry-pick N commits" and "Revert N commits". With exactly
+two picked, it also has "Compare these two", which lists the files that differ
+from the older commit to the newer; each opens with the older on the left and
+the newer on the right. A Watch device can pick commits and compare them, but
+not cherry-pick or revert. A cherry-pick
 applies them oldest first, and a revert undoes them newest first, so each
 applies on top of the one before. A commit whose changes are already on the
 branch is passed over. If one of them conflicts, git stops there, and the

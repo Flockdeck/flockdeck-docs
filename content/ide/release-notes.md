@@ -43,6 +43,12 @@ host. It is a normal update from v1.0.34.
   If they cannot be kept, nothing is discarded: "nothing was discarded: its
   uncommitted work could not be kept first". Before, the uncommitted files
   were lost.
+- With two commits picked in the git log, their menu has "Compare these two".
+  It lists the files that differ from the older commit to the newer, and each
+  file opens with the older on the left and the newer on the right. On the
+  phone, commits are picked with "Add to selection" in a row's menu, now on a
+  Watch device too, which can compare but not cherry-pick or revert. A host
+  before this release does not offer it.
 - A merge commit's line in the git log and in Compare branches starts "Merge
   of 2 branches".
 - Restoring a version from local history has Undo, which puts the file back
@@ -76,6 +82,9 @@ host. It is a normal update from v1.0.34.
   again."
 - A branch name check that git did not answer no longer reads as "not a
   branch name".
+- When several sessions ended in quick succession, an ended session could
+  stay in the computer's session list until the next refresh, because an
+  older read of the list could arrive last. An older answer is now left.
 - A JavaScript debug session whose program ends while the debugger is still
   starting, as on a busy computer, now ends with its exit code. Before, it
   ended with "the debugger has ended" and no exit code.
