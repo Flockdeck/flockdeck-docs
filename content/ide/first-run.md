@@ -393,6 +393,9 @@ has:
 - Start at sign-in, the same setting as in Settings, General
 - Quit Flockdeck, which asks first and says what quitting stops
 
+While Flockdeck is not running, the menu says so and offers only Open
+Flockdeck and Quit Flockdeck.
+
 Closing the window leaves the app in the tray, and Flockdeck and its sessions
 running. The first time, a notification says "Flockdeck is still running"
 and "It stays in the tray to tell you when a session needs you. Quit it from
@@ -408,6 +411,12 @@ If Flockdeck does not start, the window says "Flockdeck did not start",
 with the error, and "Flockdeck keeps trying to start it, and this
 window shows Flockdeck as soon as it does." Without a state folder to start
 it from, it says "Start Flockdeck again once that is put right."
+
+If Flockdeck stops and the app cannot start it again, a system notification
+says "Flockdeck stopped and could not be started again", with why and when it
+tries again, also with the window closed. The app waits longer after each
+failed start, up to 5 minutes. A copy of Flockdeck run from the temporary
+folder, such as a build being tried, leaves starting at sign-in alone.
 
 The taskbar button on Windows and the dock icon on a Mac show how many
 sessions need you.

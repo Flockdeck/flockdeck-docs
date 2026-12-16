@@ -1,10 +1,29 @@
-# Release notes for v1.0.37
+# Release notes for v1.0.38
+
+The desktop app says when Flockdeck stopped and could not be started again,
+and its tray says when Flockdeck is not running. It is a normal update from
+v1.0.37.
+
+## Desktop app
+
+- When Flockdeck stops and cannot be started again, the app says "Flockdeck
+  stopped and could not be started again" in a system notification, with why
+  and when it tries again, even with its window closed. It waits longer after
+  each failed start, up to 5 minutes. Before, it tried every 15 seconds and
+  said nothing.
+- While Flockdeck is not running, the tray says so and leaves out Pair a
+  device and Start at sign-in, which could not work until it is back.
+- A copy of Flockdeck run from the temporary folder, such as a build being
+  tried, no longer changes starting at sign-in.
+- The app's own log has tokens removed, as Flockdeck's log does.
+
+## v1.0.37
 
 A conflict names each side by its branch or commit, an unshelve that
 conflicts says where to resolve it, and the phone says when a file has a
 conflict. It is a normal update from v1.0.36.
 
-## Conflicts
+### Conflicts
 
 - The merge editor, the phone's blocks and the take-whole questions name each
   side by its branch, or by the commit being picked or reverted, instead of
@@ -37,7 +56,7 @@ conflict. It is a normal update from v1.0.36.
   that Resolve conflict keeps a side for each block; to edit by hand, open it
   on a larger screen. Before, it said "No differences to show."
 
-## Sessions
+### Sessions
 
 - A session whose Claude has exited has "Remove from list..." in its menu, on
   its tab and on the phone, which asks 'Remove "*name*" from the list?' and
@@ -69,7 +88,7 @@ conflict. It is a normal update from v1.0.36.
 - At the machine's helper limit, Team says so only on sessions that start
   helpers. Before, every running helper's line repeated it.
 
-## Local models
+### Local models
 
 - A local provider's port held by another program is reported as "already in
   use by another program" before Flockdeck starts Ollama there. Before, it
@@ -98,7 +117,7 @@ conflict. It is a normal update from v1.0.36.
   sessions between turns, and names the others as offered once their turn
   ends.
 
-## Fixes
+### Fixes
 
 - A helper approved after its manager ended, for example from the phone, is
   not started, and the device that approved it is told nothing starts.
@@ -137,7 +156,7 @@ conflict. It is a normal update from v1.0.36.
 - On Windows, Flockdeck's data folder is narrowed to you, SYSTEM and
   Administrators if others could read it, and `flockdeck doctor` checks it.
 
-## Performance
+### Performance
 
 - The worktree list's conflict forecast keeps each worktree's snapshot
   between refreshes, and makes a new one only for a worktree that changed. In
