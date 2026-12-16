@@ -43,6 +43,13 @@ v1.0.37.
   file. Off, they say only that something needs you, as on a locked screen,
   and pushes to phones always do.
 
+## Sessions
+
+- In a project folder that is not a git repository, New session offers Create
+  a git repository under its note that sessions share the folder, so each
+  session can have a worktree of its own from the start. Before, it was only
+  under Changes.
+
 ## Accessibility
 
 - After Allow, Deny or a choice in Needs you or on the phone's cards, the

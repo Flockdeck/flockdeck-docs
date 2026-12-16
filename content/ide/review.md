@@ -7,7 +7,9 @@ In a project folder that is not a git repository, Changes, Worktrees, the
 git log, branches and the phone's Review say "This folder is not a git
 repository" and offer Create a git repository. It makes the folder a repository with git's own first
 branch, commits nothing, and lists the folder's files as changes for your
-first commit. Files, the editor and Claude work either way.
+first commit. Files, the editor and Claude work either way. New session
+offers it too, under "This folder is not a git repository, so sessions share
+it and get no branch or worktree of their own."
  Review shows a worktree's checks, its
 diff against the branch it merges into, and the merge. This page covers
 reading history, branches, comparing, committing, stashing, reverting, and
