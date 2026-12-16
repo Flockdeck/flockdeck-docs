@@ -33,6 +33,15 @@ v1.0.37.
 - A session out of Claude usage, with no provider but Anthropic, says "add
   another provider to continue it meanwhile, or wait". Before, it said to
   continue it locally, which needs a provider.
+- With more than one project open, a notice names the project: "Docs in api
+  asked a question". With one open, it reads as before.
+- A browser's "may be stuck" notification is taken back once the session
+  works again, as one for a waiting session is once it is answered.
+- A new setting, "Show session names in notifications", off by default, has
+  the browser's and the desktop app's notifications name the session and what
+  it needs, such as "Docs asked a question". They never show a prompt or a
+  file. Off, they say only that something needs you, as on a locked screen,
+  and pushes to phones always do.
 
 ## v1.0.37
 
