@@ -17,6 +17,17 @@ v1.0.37.
   tried, no longer changes starting at sign-in.
 - The app's own log has tokens removed, as Flockdeck's log does.
 
+## Notifications
+
+- A browser window says when a session may be stuck, as the desktop app and
+  phone pushes already did: "Fix the form may be stuck: restart it to resume
+  its conversation", with a system notification when you are away. Several
+  join into one, as "2 sessions may be stuck: Fix the form and Write the
+  docs".
+- A session out of Claude usage, with no provider but Anthropic, says "add
+  another provider to continue it meanwhile, or wait". Before, it said to
+  continue it locally, which needs a provider.
+
 ## v1.0.37
 
 A conflict names each side by its branch or commit, an unshelve that

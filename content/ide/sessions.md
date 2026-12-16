@@ -240,7 +240,10 @@ The session's tab and the phone show "This session may be stuck" with
 Restart and End, each asked about first. Restart resumes its conversation.
 After 10 minutes marked, the desktop app lists the session under Needs you
 in its tray and counts it in the badge, and a phone with push on for
-waiting sessions is told, as for a session that waits.
+waiting sessions is told, as for a session that waits. A browser window shows
+a notice, "*name* may be stuck: restart it to resume its conversation", and a
+system notification when you are away; several join into one, such as "2
+sessions may be stuck: *names*".
 
 Any output, hook event or CPU use takes the mark away at once. Flockdeck
 never restarts or ends a session on its own.
@@ -429,7 +432,8 @@ When a session's turn on Anthropic stops because Claude's usage limit is
 reached or its credit has run out, its state reads "out of Claude usage",
 with the reset time when known, and it counts with the sessions waiting for
 you. Flockdeck says so in a notice: "*name* is out of Claude usage: continue it locally or
-wait". The session's tab shows "Claude's usage limit is reached" or
+wait", or, with no provider but Anthropic, "add another provider to continue
+it meanwhile, or wait". The session's tab shows "Claude's usage limit is reached" or
 "Claude's credit has run out", with the time it resets when Flockdeck knows
 it. Flockdeck knows it from Claude Code's status line, once "Read limits from
 the status line" is on (see [usage](#usage)); a five-hour or seven-day window
