@@ -60,6 +60,16 @@ v1.0.37.
 - A screen reader hears a permission request's outcome once, such as "Allow:
   Bash make. Waiting for Claude to confirm.", without "Sending..." first.
 
+## Fixes
+
+- When the disk holding Flockdeck's folder is full or read-only, a banner on
+  the machine and the phone says "Flockdeck cannot save", naming the disk and
+  what was not saved. It says so once, not on every write.
+- A list of sessions that could not be saved is saved again as soon as there
+  is room, with no restart. Before, it was not tried again until something
+  else changed.
+- Flockdeck's log no longer runs lines together when the disk fills.
+
 ## Security
 
 - A link in a terminal shows on hover the address it opens, whatever its text
