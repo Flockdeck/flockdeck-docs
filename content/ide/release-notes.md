@@ -51,6 +51,14 @@ v1.0.37.
 - While you take sides in a merge conflict, a screen reader hears each take
   once, with the conflict it moved to, such as "Conflict 2 of 3". Taking the
   last one moves the focus to Apply.
+- After Start in New session, the focus goes to the new session's terminal,
+  instead of falling to the page.
+- A line picked in a diff for its hunk's action keeps its + or − sign, with a
+  heavier outline and bold text, where it showed a check before.
+- An error banner with buttons, such as Claude exited or not saved, reads out
+  only its title and words, not its buttons or the output it shows.
+- A screen reader hears a permission request's outcome once, such as "Allow:
+  Bash make. Waiting for Claude to confirm.", without "Sending..." first.
 
 ## Security
 
