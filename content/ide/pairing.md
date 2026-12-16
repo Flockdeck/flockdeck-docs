@@ -119,8 +119,9 @@ flockdeck remote desktops
 prints one line for each desktop: its id, its name and its state, with "(this
 desktop)" after this one's name.
 
-To put another machine on the same account, press "Create code" under "Join
-code for another desktop". It shows a code that works once, when it expires,
+To put another machine on the same account, once remote access is on, press
+"Create code" under "Add another desktop", which "Makes a join code that puts
+another desktop on this account." It shows a code that works once, when it expires,
 and the command to run on the other desktop:
 
 ```sh
