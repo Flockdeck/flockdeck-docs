@@ -418,6 +418,13 @@ tries again, also with the window closed. The app waits longer after each
 failed start, up to 5 minutes. A copy of Flockdeck run from the temporary
 folder, such as a build being tried, leaves starting at sign-in alone.
 
+If Flockdeck has not answered for 2 minutes, the tray offers "Restart
+Flockdeck…" and a notification, "Flockdeck is not answering", says so once,
+with how many sessions will stop and resume. Restart asks first, "Restart
+Flockdeck?", with Cancel as the default. The app ends only the Flockdeck that
+stopped answering, and if it answered or another took its place meanwhile,
+leaves it running. Flockdeck is never ended without your asking.
+
 The taskbar button on Windows and the dock icon on a Mac show how many
 sessions need you.
 

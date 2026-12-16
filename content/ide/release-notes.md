@@ -11,6 +11,12 @@ v1.0.37.
   and when it tries again, even with its window closed. It waits longer after
   each failed start, up to 5 minutes. Before, it tried every 15 seconds and
   said nothing.
+- When Flockdeck has not answered for 2 minutes, the tray offers "Restart
+  Flockdeck…" and a notification says so once, with how many sessions will
+  stop and resume. Restart asks first, with Cancel as the default, and ends
+  only the Flockdeck that stopped answering. Nothing ends Flockdeck without
+  your asking. Before, a Flockdeck that stopped answering could not be
+  replaced.
 - While Flockdeck is not running, the tray says so and leaves out Pair a
   device and Start at sign-in, which could not work until it is back.
 - A copy of Flockdeck run from the temporary folder, such as a build being
