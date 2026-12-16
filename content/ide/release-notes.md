@@ -49,6 +49,13 @@ v1.0.37.
   a git repository under its note that sessions share the folder, so each
   session can have a worktree of its own from the start. Before, it was only
   under Changes.
+- Claude Code installed with npm, or with Homebrew on a Mac, is found at
+  Check again, with no restart. The banner now says "Sessions run Claude
+  Code. Install it from https://code.claude.com/docs/en/setup, then choose
+  Check again."
+- New session says what a team is under Start a team instead: "A team splits
+  up a task: its lead session starts helpers, each on a branch of its own,
+  with your approval."
 
 ## Accessibility
 

@@ -520,13 +520,14 @@ folder in that window so it has its own state folder.
 
 The first screen, and a project with no sessions, say "Claude Code isn't
 installed on *machine*" before you start one. Install Claude Code, then
-choose Check again. Flockdeck looks on the PATH it started with and in
-`~/.local/bin`, where Claude Code's installer puts it, so an install there is
-found without a restart. If Claude Code is somewhere else, New session shows
-"Claude did not start: Claude Code was not found. Install Claude Code from
-https://code.claude.com/docs/en/setup. If Flockdeck still does not find it,
-restart Flockdeck so that it reads the new PATH." Check `claude --version` in
-a new window, and start Flockdeck from a window where that works.
+choose Check again. At each check Flockdeck looks on the PATH it started
+with, in `~/.local/bin`, where Claude Code's installer puts it, and where npm
+installs it (`%APPDATA%\npm` on Windows, npm's global prefix elsewhere) and
+Homebrew on a Mac, so an install in any of them is found without a restart.
+The banner says "Sessions run Claude Code. Install it from
+https://code.claude.com/docs/en/setup, then choose Check again." If Claude
+Code is somewhere else, check `claude --version` in a new window, and start
+Flockdeck from a window where that works.
 
 ### Signing in
 

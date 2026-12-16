@@ -31,6 +31,8 @@ Worktrees page where you review, merge and remove their branches.
   says whether it may start helpers." Choosing a role that can start helpers
   says that it starts a team and moves the session to the project folder, as
   Start a team does. See [roles and helpers](#roles-and-helpers).
+- "Start a team instead", with "A team splits up a task: its lead session
+  starts helpers, each on a branch of its own, with your approval."
 - Provider, under Options, once a provider besides Anthropic is set up. See
   [choose a provider](#choose-a-provider).
 - Model, Permission mode and Effort. "Claude's own default" and "Your
