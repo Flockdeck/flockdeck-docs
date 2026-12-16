@@ -76,6 +76,14 @@ v1.0.37.
   is room, with no restart. Before, it was not tried again until something
   else changed.
 - Flockdeck's log no longer runs lines together when the disk fills.
+- A clock set forward no longer deletes every upload at once, an image in a
+  prompt still queued included. An old upload goes only once a check at least
+  12 hours earlier also found it old.
+- A clock set back no longer stops git status updating, keeps right-click and
+  long-press menus from opening, or delays the check for a connection gone
+  quiet.
+- Local history no longer gives a version to the wrong writer after the clock
+  is set back.
 
 ## Security
 
