@@ -43,6 +43,17 @@ v1.0.37.
   file. Off, they say only that something needs you, as on a locked screen,
   and pushes to phones always do.
 
+## Security
+
+- A link in a terminal shows on hover the address it opens, whatever its text
+  says, and says when it is not a web address and does not open.
+- A file, session or branch name with characters that change text direction
+  or are otherwise unseen shows them as codes in the file tree,
+  confirmations, the rename dialog and notices, so it cannot pass for another
+  name.
+- A project opened from a folder whose name has such characters is named
+  without them.
+
 ## v1.0.37
 
 A conflict names each side by its branch or commit, an unshelve that

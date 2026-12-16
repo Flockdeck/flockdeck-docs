@@ -50,5 +50,12 @@ keeps in the system journal, the audit log and the `flockdeck doctor`
 report. Its data folder is open only to you, and on Windows to SYSTEM and
 Administrators too; Flockdeck narrows a folder that others could read.
 
+A name with characters that change text direction or are otherwise unseen
+shows them as codes, such as `\u{202e}`, in the file tree, confirmations, the
+rename dialog and notices, and a project named from its folder leaves them
+out. A link in a terminal says on hover the address it opens, whatever its
+text, and when it is not a web address, "Not a web address, so it does not
+open".
+
 If you run your own relay, [its security page](/self-hosting/security-and-privacy.html)
 says what the relay holds and stores.
