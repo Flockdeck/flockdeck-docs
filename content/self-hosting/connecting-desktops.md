@@ -34,7 +34,8 @@ Start the relay with `-ide-client-origin https://app.relay.example.com`.
 
 ## Turn on remote access against your relay
 
-On each computer, from a terminal that is not inside Claude Code:
+On each computer, from a terminal that is not inside Claude Code or
+Flockdeck:
 
 ```sh
 flockdeck remote enable --relay https://relay.example.com --client-origin https://app.relay.example.com

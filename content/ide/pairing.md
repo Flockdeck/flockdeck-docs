@@ -42,7 +42,11 @@ Settings, under "Devices", or with
 `flockdeck remote role <device> owner|watch`. `flockdeck remote list` shows
 the devices, and `flockdeck remote revoke <device>` removes one along with any
 device it added. A removed device disconnects at once, and can come back only
-by pairing again. Settings has the same list under "Devices", and what the
+by pairing again. For a device paired by email while pairing by email is on,
+the revoke says "It can pair again by email as Watch while email pairing is
+on. Turn it off to stop that." with Turn off email pairing. A revoke, rename
+or role change the disk could not save is saved again as soon as it can be,
+so it holds after a restart. Settings has the same list under "Devices", and what the
 devices did under "Audit log".
 
 Some things work only at the machine itself, among them turning remote access
@@ -125,6 +129,9 @@ desktop, and the code as a QR code. On the other desktop you can also enter
 the code in Settings, under "Join code from another desktop", before turning
 remote access on. Like a pairing link, a join code is not shown in a terminal
 inside Flockdeck: run the command over SSH or in a console outside it.
+`flockdeck remote enable` with a join code, another relay or another client
+origin is refused inside Claude Code and in Flockdeck's terminals too; a plain
+`flockdeck remote enable` works there.
 
 To take a desktop off the account, press Remove... beside it, or run
 `flockdeck remote remove <desktop>` with its name or id. Both ask first. Only

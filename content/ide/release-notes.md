@@ -102,6 +102,15 @@ v1.0.37.
   name.
 - A project opened from a folder whose name has such characters is named
   without them.
+- Pointing this machine at another relay, client origin or join code is
+  refused inside Claude Code and in Flockdeck's terminals, as pairing already
+  was. A plain `flockdeck remote enable` still works there.
+- Renaming a device checks that you are still an Owner at that moment.
+- A revoke, rename or role change the disk could not save is saved again as
+  soon as it can be, so a revoked device stays revoked after a restart.
+  Before, it was not saved again until another change came along.
+- Revoking a device paired by email, while pairing by email is on, says it
+  can pair again by email as Watch, and offers Turn off email pairing.
 
 ## v1.0.37
 

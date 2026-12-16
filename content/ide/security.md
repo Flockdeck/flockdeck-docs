@@ -33,7 +33,9 @@ repository's own text conversion or filter programs.
 
 Only a machine on the relay account can make a join code, remove another
 machine or [delete the account](pairing.md#deleting-the-account). A paired
-device cannot.
+device cannot. Pointing a machine at another relay, client origin or join
+code is refused inside Claude Code and Flockdeck's terminals, as pairing is.
+Renaming a device checks that you are still an Owner when you rename it.
 
 A [provider's](settings.md#providers) token is stored on the machine and
 never sent back to a window or a device. A session on a provider other than
