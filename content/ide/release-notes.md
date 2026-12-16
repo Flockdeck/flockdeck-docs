@@ -43,6 +43,15 @@ v1.0.37.
   file. Off, they say only that something needs you, as on a locked screen,
   and pushes to phones always do.
 
+## Accessibility
+
+- After Allow, Deny or a choice in Needs you or on the phone's cards, the
+  focus goes to the next request's Allow, or the phone's Next, instead of
+  falling to the page.
+- While you take sides in a merge conflict, a screen reader hears each take
+  once, with the conflict it moved to, such as "Conflict 2 of 3". Taking the
+  last one moves the focus to Apply.
+
 ## Security
 
 - A link in a terminal shows on hover the address it opens, whatever its text
