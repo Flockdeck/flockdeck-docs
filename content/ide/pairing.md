@@ -12,14 +12,23 @@ for a join code or an invite, enter it there, or set `FLOCKDECK_REMOTE_JOIN` or
    once, and the dialog counts down its 10 minutes, even if the relay
    restarts meanwhile. Once it has expired, New link makes another.
 2. Scan the code with the other device's camera, or open the link there, and
-   name the device. It shows a 40 digit safety code: when it matches the one
-   shown at the machine, the device is yours.
+   name the device. On an iPhone, add the page to the Home Screen before you
+   press Pair, as the naming step says. While the device makes its keys, it
+   says "Your browser may ask to save a passkey for Flockdeck. Save it: this
+   device uses it to confirm it is you before it grants access to another
+   device." It then shows a 40 digit safety code: when it matches the one
+   shown at the machine, the device is yours. The code stays shown while the
+   device waits, under "On *machine*, check that it shows this safety code,
+   then choose Verify. If the dialog there was closed, choose Verify beside
+   this device under Settings > Devices, or run flockdeck remote verify."
 3. At the machine, check the code. The Settings dialog moves on to it by
    itself once the device has opened the link; from a terminal, run
    `flockdeck remote verify`. Answer yes only if every digit matches. The
    device joins as Watch. In Settings, the dialog then moves on to "Make
    *device* an Owner?", which says what an Owner can do: Grant access makes
-   it one, and Cancel leaves it Watch.
+   it one, and Cancel leaves it Watch. Straight after Verify, it says "You
+   compared its safety code when you verified it." and does not ask for the
+   code again.
 
 While remote access is off, Devices says so, with a button to Remote and
 account, where it is turned on. Once it is on, "Remote and account" has Pair a

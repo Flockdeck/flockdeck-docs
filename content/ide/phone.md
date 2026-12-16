@@ -44,7 +44,9 @@ ago". Until this phone gets notifications from the machine, the list offers
 them under "Know when Claude needs you", with Turn on notifications and Not
 now. Not now puts the offer away on this phone; you can still turn
 notifications on in More, under Settings. In Safari on an iPhone or iPad, the
-offer says to add Flockdeck to the Home Screen first, and open it from there.
+offer says "On iPhone and iPad, push works from the Home Screen. In Safari,
+tap Share, then Add to Home Screen, and open Flockdeck from there. If it
+lists no desktop there, pair this device again from there."
 
 A session that is asking opens on its cards. Once you have answered them,
 Next opens the session that has waited longest for an answer, so several

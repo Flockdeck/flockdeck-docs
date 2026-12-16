@@ -57,6 +57,22 @@ v1.0.37.
   up a task: its lead session starts helpers, each on a branch of its own,
   with your approval."
 
+## Phone
+
+- While a phone waits to be verified, it keeps showing its safety code, also
+  after a reload, and names the Verify button on the machine. Before, the
+  code went just as the machine asked for it.
+- While the phone makes its keys, it says "Your browser may ask to save a
+  passkey for Flockdeck. Save it: this device uses it to confirm it is you
+  before it grants access to another device."
+- On an iPhone, the advice to add the page to the Home Screen shows while you
+  name the device, before Pair. Before, it showed after the keys were made.
+- In Safari on an iPhone or iPad, the notifications offer says to pair the
+  device again from the Home Screen if Flockdeck lists no desktop there.
+- Make Owner straight after Verify says "You compared its safety code when
+  you verified it." and does not ask you to compare a code the phone no
+  longer shows. Make Owner from the list still compares the codes.
+
 ## Accessibility
 
 - After Allow, Deny or a choice in Needs you or on the phone's cards, the
