@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.c43f76d488.json" hidden>
+  <div class="search" role="search" data-index="/search.44608ba336.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.36</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.38</a></li>
       
     </ol>
   </div>
@@ -126,7 +126,9 @@ commit box and Fetch, Pull and Push.</p>
 git log, branches and the phone's Review say &quot;This folder is not a git
 repository&quot; and offer Create a git repository. It makes the folder a repository with git's own first
 branch, commits nothing, and lists the folder's files as changes for your
-first commit. Files, the editor and Claude work either way.
+first commit. Files, the editor and Claude work either way. New session
+offers it too, under &quot;This folder is not a git repository, so sessions share
+it and get no branch or worktree of their own.&quot;
 Review shows a worktree's checks, its
 diff against the branch it merges into, and the merge. This page covers
 reading history, branches, comparing, committing, stashing, reverting, and
@@ -196,7 +198,7 @@ short id, or a tag and a branch with one name, could mean two things. When a
 name the window sends could, Flockdeck refuses it and names both readings,
 instead of acting on whichever git takes first. Pick it from a list, or name it
 in full, such as refs/heads/fix.</p>
-<p>Each row has the commit's subject, author, date and short id. When the host saw
+<p>Each row has the commit's subject, author, date and short id. When Flockdeck saw
 a session make the commit, &quot;by&quot; and the session's name follow the author. Load
 more shows the next 100 commits. The menu on a row has Show commit, Copy
 commit id, and for a file's log, Show diff of this file, &quot;Show the file at
@@ -344,28 +346,37 @@ resolve the files, then continue or abort.</p>
 <p>A merge, rebase, cherry-pick or revert that conflicts opens the first
 conflicting file in a conflict tab, and Changes shows a card for what is
 under way.</p>
-<p>The conflict tab is a merge editor with three panes: yours, the result and
-theirs. The result is the file with git's conflict markers, and you can edit
-it. Yours and theirs are the result with each block still in conflict taken
-as that side, so outside those blocks all three read the same. As one pane
-scrolls, the others keep the same block beside it.</p>
+<p>The conflict tab is a merge editor with three panes: one side, the result and
+the other side. Each side is named for what it is: in a merge, the branch
+checked out and the branch being merged, such as main and readme; in a
+cherry-pick or revert, the commit being picked or reverted. A rebase replays
+your commits one at a time onto the new base, so its sides are &quot;the new base&quot;
+and &quot;your commit <em>id</em>&quot;, and a line above the panes says which is which. A
+shelf or stash put back with conflicts has &quot;your files&quot; and &quot;the shelf&quot; or
+&quot;the stash&quot;, with buttons such as Take the shelf.</p>
+<p>The side panes are titled with those names, and the middle one is &quot;Result,
+editable&quot;: the file with git's conflict markers, which you can edit. The side
+panes are the result with each block still in conflict taken as that side,
+so outside those blocks all three read the same. As one pane scrolls, the
+others keep the same block beside it.</p>
 <p>Each block in conflict is marked in all three panes, and the gutter beside
-its first line has buttons: » in yours takes your lines into the result, «
-in theirs takes their lines, and + in the result keeps both, yours first.
-Take yours, Keep both and Take theirs above the panes, or the Keep buttons
-in the columns below when they are shown, do the same for the block the caret is in.
+its first line has buttons: » in the left pane takes its side into the
+result, « in the right pane takes the other, and + in the result keeps both,
+the left side first. Take <em>main</em>, Keep both and Take <em>readme</em> above the
+panes, or the Keep buttons in the columns below when they are shown, do the
+same for the block the caret is in.
 Ctrl+F7 and Ctrl+Shift+F7 (Cmd+F7 and Cmd+Shift+F7 on a Mac), or Next and
 Previous above the panes, go to the next and previous block. F7 alone is
 the debugger's.</p>
 <p>When git wrote what both sides started from, the block the caret is in also
-shows above the panes in three columns: yours, &quot;Before both changes&quot; and
-theirs, each with Keep. Flockdeck asks git for it in every merge, rebase,
+shows above the panes in three columns: one side, &quot;Before both changes&quot; and
+the other, each with Keep. Flockdeck asks git for it in every merge, rebase,
 cherry-pick, revert and stash it runs.</p>
 <p>Apply saves the result and marks the file resolved. It cannot be pressed
-while a conflict marker is left. &quot;Take yours whole...&quot; and &quot;Take theirs
-whole...&quot; resolve the file with one side as it was before; the other side's
-changes to the file are dropped, including those git merged without a
-conflict. Once a file is resolved, the next conflicting file opens in its
+while a conflict marker is left. &quot;Take <em>main</em> whole...&quot; and &quot;Take <em>readme</em>
+whole...&quot; resolve the file with one side as it was before, after asking, for
+example, &quot;Take a.txt whole from readme?&quot;; the other side's changes to the
+file are dropped, including those git merged without a conflict. Once a file is resolved, the next conflicting file opens in its
 place. With none left Flockdeck says so, and for a merge the notice has
 Commit merge. The card in Changes has Commit merge too once no conflicting
 file is left: it commits the merge with git's message, or with the message
@@ -373,15 +384,17 @@ you typed in Changes.</p>
 <p>A file that has no text to merge shows buttons in place of the panes. That is
 a file one side deleted and the other changed, a file that is not text or is
 too large to show, or a submodule that both sides moved to different commits.
-Keep yours keeps your side, or your commit for a submodule, and Keep theirs
-keeps theirs. Each shows only where that side still has the file. For a file,
+A Keep button for each side, named for it, keeps that side, or its commit
+for a submodule. Each shows only where that side still has the file. For a file,
 Delete the file is there too.</p>
-<p>On the <a href="phone.html">phone</a>, Resolve conflict on a conflicted file in Review opens
-it, and so does a merge that stops on a conflict. In place of the merge editor,
+<p>On the <a href="phone.html">phone</a>, a conflicted file in Review says &quot;Both sides changed
+this file, so it has a conflict.&quot; Resolve conflict opens it, and so does a
+merge that stops on a conflict. On a Watch device, it says an Owner device
+can resolve it, or you can at the machine. In place of the merge editor,
 each block shows its sides one under another, each with Keep, and Keep both
-below them. Take whole and Apply work as on the computer, and so do the
+below them. Take whole and Apply work as on a larger screen, and so do the
 buttons for a file with no text to merge. To edit the result by hand, or to
-resolve a block whose sides git wrote unclearly, use a computer.</p>
+resolve a block whose sides git wrote unclearly, open it on a larger screen.</p>
 <p>For a rebase, or a cherry-pick or revert, the card says which commit git
 stopped at, with its subject. For a rebase it gives the step, such as
 &quot;commit 2 of 5&quot;; for a cherry-pick or revert of several commits, how many are
@@ -453,9 +466,10 @@ Flockdeck says &quot;<em>file</em> changed while shelving, so it was left as it 
 newest first:</p>
 <ul>
 <li>Unshelve applies the shelf. When it applies cleanly the shelf is deleted.
-Otherwise git merges it three ways: a conflict is marked in the file, to
-resolve as for a merge, and the shelf is kept. The message names the
-files that did not apply cleanly.</li>
+Otherwise git merges it three ways and the shelf is kept. A file left in
+conflict is named, with Resolve, which opens it to resolve as for a merge;
+delete the shelf once you are done. When git could not apply the shelf to
+the files as they are, the message says nothing was changed.</li>
 <li>Diff shows the shelf's changes below it.</li>
 <li>Delete deletes the shelf after a question. Its changes are lost, and this
 cannot be undone.</li>
@@ -542,7 +556,7 @@ the button reads &quot;Commit staged parts&quot; (&quot;Amend with staged parts&
 amending), with &quot;Commit whole files&quot; beside it. The unstaged changes stay in
 the working tree, and other staged files stay staged and out of the commit.
 A commit git refuses, as by a failing pre-commit hook, leaves what is staged
-as it was. On a host from before v1.0.31, Commit takes the file whole, and
+as it was. On a machine running a version before v1.0.31, Commit takes the file whole, and
 the commit box says &quot;<em>file</em> is partly staged, and Commit takes it whole. To
 commit only the staged parts, update Flockdeck on <em>machine</em>.&quot;</p>
 <p>On the phone, &quot;Stage hunks&quot; under an open file's diff in Review lists the
@@ -567,7 +581,7 @@ asks whether to merge or rebase:</p>
 </ul>
 <p>The answer is kept for the project while &quot;Remember for this project&quot; is
 ticked, and Changes then says &quot;Pull merges here.&quot; or &quot;Pull rebases here.&quot;
-beside Pull. The computer keeps it, so every browser and phone pulls the
+beside Pull. The machine keeps it, so every browser and phone pulls the
 same way, and nothing in the repository can set it. &quot;Ask again&quot; forgets it. A
 pull that stops for conflicts opens them and shows the merge or rebase card,
 to continue or abort.</p>
@@ -612,7 +626,7 @@ below a blank line.&quot; When a session is working in the checkout, it says
 committed half done: check the diff, or commit once it stops.&quot; A session
 that wrote a file you have checked in the last five minutes is named too,
 even once it has stopped, as &quot;api wrote src/a.ts 40 s ago. Check the diff to
-see that it is finished.&quot; Commit still works. Both show on the computer and the phone.</p>
+see that it is finished.&quot; Commit still works. Both show on the machine and the phone.</p>
 <p>&quot;Undo last commit...&quot; is on the phone's Review too.</p>
 <h2 id="amend-and-recent-messages">Amend and recent messages</h2>
 <p>Tick &quot;Amend last commit&quot; under the commit box to replace the last commit
@@ -679,12 +693,16 @@ with its first conflict, and Flockdeck says &quot;The rebase of <em>worktree</em
 on <em>n</em> conflicts. Resolve them in its Changes, then continue the rebase
 there.&quot;</p>
 <p>If a merge from the card stops on conflicts, the first conflicting file opens
-in the conflict editor, and the card lists every conflicting file with Open
-beside it (see <a href="#when-git-stops-for-conflicts">When git stops for
-conflicts</a>). The card also has &quot;Ask <em>session</em>
-to resolve them&quot;, which names the conflicting files to the branch's session,
-and Abort merge..., which asks &quot;Abort the merge?&quot; and puts the project
-folder back as it was before the merge; resolutions made so far are lost.</p>
+in the conflict editor, and the card lists each file still in conflict with
+Open beside it (see <a href="#when-git-stops-for-conflicts">When git stops for
+conflicts</a>), dropping each as it is resolved.
+With none left, it says &quot;No conflicts are left: commit the merge to finish
+it.&quot; and has Commit merge, then &quot;The merge is committed.&quot; If the merge ends
+elsewhere, it says the merge is no longer under way. Abort merge... asks
+&quot;Abort the merge?&quot; and puts the project folder back as it was before the
+merge; resolutions made so far are lost. After that, &quot;Ask <em>session</em> to
+resolve them&quot; names the files the merge stopped on to the branch's session,
+which resolves them in its own worktree.</p>
 <p>To remove the worktree once it is merged, tick &quot;Remove the worktree and its
 branch after merging&quot; in the confirmation, or press Remove worktree... on the
 card afterwards. Each project remembers the choice. A worktree with a session
@@ -753,7 +771,7 @@ of the diff counts &quot;3 of 8 files viewed&quot;. When the agent
 changes that file again, it unfolds and reads &quot;Changed since viewed&quot;, and the
 count says how many have, as &quot;3 of 8 files viewed, 1 changed since it was&quot;.
 Next changed, beside the count, goes to the next such file, at its Viewed box,
-on the computer and in the phone's branch diff.
+on the machine and in the phone's branch diff.
 Marks are kept on this device, at most 500 for a worktree, and go when the
 worktree is removed.</p>
 <h3 id="undo-one-change">Undo one change</h3>
@@ -819,9 +837,9 @@ working on them&quot;, &quot;is waiting for you&quot;, or &quot;has finished: re
 then resolve each one it dealt with&quot;. Open comments on lines changed since
 they were written are counted apart, such as &quot;3 open comments are on lines
 changed since they were written&quot;, with Resolve all 3. When a worktree has as
-many comments as the host keeps, a new draft takes the place of the oldest
+many comments as Flockdeck keeps, a new draft takes the place of the oldest
 resolved one.</p>
-<p>Comments are kept by the host, so the desktop and the phone show the same ones, and
+<p>Comments are kept by Flockdeck, so the machine and the phone show the same ones, and
 closing the window loses none. When a commit only moves the lines you
 commented on, such as when an agent adds lines above them, the comment
 follows them and is sent with the lines where they are now. When the lines
@@ -836,7 +854,7 @@ outdated comments last, focus the comment, and say where it is, such as
 phone, the file the comment is in opens. Removing the worktree deletes its comments. Comments need an Owner
 device.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-36">Flockdeck v1.0.36</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-38">Flockdeck v1.0.38</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/editor.html"><span class="eyebrow">Previous</span> Editing</a>
       <a class="next" href="/ide/language-servers.html"><span class="eyebrow">Next</span> Language servers</a>

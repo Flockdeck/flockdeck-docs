@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Security and encryption | Flockdeck docs</title>
-<meta name="description" content="The host listens on 127.0.0.1 only, and its page address carries an access token. It opens no port to the network.">
+<meta name="description" content="Flockdeck listens on 127.0.0.1 only, and its page address carries an access token. It opens no port to the network.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Security and encryption | Flockdeck docs">
-<meta property="og:description" content="The host listens on 127.0.0.1 only, and its page address carries an access token. It opens no port to the network.">
+<meta property="og:description" content="Flockdeck listens on 127.0.0.1 only, and its page address carries an access token. It opens no port to the network.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/security.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.c43f76d488.json" hidden>
+  <div class="search" role="search" data-index="/search.44608ba336.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html" aria-current="page">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.36</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.38</a></li>
       
     </ol>
   </div>
@@ -92,18 +92,18 @@
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
 <h1 id="security-and-encryption">Security and encryption</h1>
-<p class="doc-lede">The host listens on 127.0.0.1 only, and its page address carries an access
+<p class="doc-lede">Flockdeck listens on 127.0.0.1 only, and its page address carries an access
 token. It opens no port to the network.</p>
 
     
 <p>Remote devices connect through a relay. Terminal, file and git traffic is
-encrypted end to end between the device and the host. The relay sees which
+encrypted end to end between the device and the machine. The relay sees which
 devices connect and when. A device paired with a link can do nothing until its safety code has
 been compared and it has been verified; see <a href="pairing.html">pairing and roles</a>.
 A device paired by an emailed link joins as Watch, which can look but not
 change anything, and every Owner device with push on and the desktop app are
 told at once that it was added. To give it full control, use &quot;Compare codes, then make
-Owner...&quot; in Settings, Devices, at the computer, or <code>flockdeck remote role</code> in
+Owner...&quot; in Settings, Devices, at the machine, or <code>flockdeck remote role</code> in
 a terminal there: either compares its safety code before it becomes an Owner.
 Pairing by email is on by default; <code>flockdeck remote email-pairing off</code>, or
 &quot;Allow pairing by email&quot; in Settings, Devices, turns it off. See
@@ -120,10 +120,12 @@ under Usage, runs only the status line from your own Claude Code user
 settings, never one a project's <code>.claude</code> settings name. Blame, comparing a
 file with a branch, and listing what a helper changed run none of the
 repository's own text conversion or filter programs.</p>
-<p>Only a desktop on the relay account can make a join code, remove another
-desktop or <a href="pairing.html#deleting-the-account">delete the account</a>. A paired
-device cannot.</p>
-<p>A <a href="settings.html#providers">provider's</a> token is stored on the computer and
+<p>Only a machine on the relay account can make a join code, remove another
+machine or <a href="pairing.html#deleting-the-account">delete the account</a>. A paired
+device cannot. Pointing a machine at another relay, client origin or join
+code is refused inside Claude Code and Flockdeck's terminals, as pairing is.
+Renaming a device checks that you are still an Owner when you rename it.</p>
+<p>A <a href="settings.html#providers">provider's</a> token is stored on the machine and
 never sent back to a window or a device. A session on a provider other than
 Anthropic starts without your Anthropic API key, sign-in token or custom
 headers, so they never reach that server, and a project's or the user's
@@ -131,11 +133,21 @@ Claude Code settings cannot send it elsewhere. The Ollama server Flockdeck
 runs for a local provider listens on 127.0.0.1 only. Adding, changing,
 removing and downloading for a provider are written to the audit log by the
 provider's name.</p>
-<p>The host removes tokens and keys from its log before writing it.</p>
+<p>Flockdeck removes tokens, keys, credentials in addresses, and join codes and
+invites from what it writes: its log, its output, which a Linux service
+keeps in the system journal, the audit log and the <code>flockdeck doctor</code>
+report. Its data folder is open only to you, and on Windows to SYSTEM and
+Administrators too; Flockdeck narrows a folder that others could read.</p>
+<p>A name with characters that change text direction or are otherwise unseen
+shows them as codes, such as <code>\u{202e}</code>, in the file tree, confirmations, the
+rename dialog and notices, and a project named from its folder leaves them
+out. A link in a terminal says on hover the address it opens, whatever its
+text, and when it is not a web address, &quot;Not a web address, so it does not
+open&quot;.</p>
 <p>If you run your own relay, <a href="/self-hosting/security-and-privacy.html">its security page</a>
 says what the relay holds and stores.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-36">Flockdeck v1.0.36</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-38">Flockdeck v1.0.38</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/settings.html"><span class="eyebrow">Previous</span> Settings</a>
       <a class="next" href="/ide/troubleshooting.html"><span class="eyebrow">Next</span> Troubleshooting</a>

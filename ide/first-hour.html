@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.c43f76d488.json" hidden>
+  <div class="search" role="search" data-index="/search.44608ba336.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.36</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.38</a></li>
       
     </ol>
   </div>
@@ -121,7 +121,7 @@ PowerShell:</p>
 <div class="code"><pre><code class="language-powershell">irm https://flockdeck.ai/install.ps1 | iex
 </code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>Flockdeck needs git and Claude Code 2.1.269 or later. Start the desktop app:
-Flockdeck in the Start menu, or in Applications on a Mac. It starts the host
+Flockdeck in the Start menu, or in Applications on a Mac. It starts Flockdeck
 and opens its window. <a href="install.html">Install</a> and <a href="first-run.html">First run</a>
 cover the other ways, such as a browser tab with <code>flockdeck serve</code>.</p>
 <h2 id="open-a-folder">Open a folder</h2>
@@ -217,12 +217,12 @@ sessions still in that worktree and <strong>Remove worktree...</strong> to remov
 its branch. <a href="review.html#when-git-stops-for-conflicts">Git and review</a> covers
 rebases, cherry-picks and the conflict editor's other buttons.</p>
 <h2 id="pair-a-phone">Pair a phone</h2>
-<p>At the computer, turn Flockdeck Remote on in Settings, <strong>Remote and
+<p>At the machine, turn Flockdeck Remote on in Settings, <strong>Remote and
 account</strong>, under &quot;Remote access&quot;. The first time, it asks you to confirm your
 email address.</p>
 <p>Then, in Settings, <strong>Devices</strong>, press <strong>Pair a device</strong>. Scan the QR code with
 your phone's camera, or open the link it shows there, and name the phone. The
-phone shows a 40-digit safety code, and the dialog on the computer moves on to
+phone shows a 40-digit safety code, and the dialog on the machine moves on to
 it: check that every digit matches before you confirm. The dialog then asks
 whether to make the phone an Owner, which can type, change files and commit
 from it; <strong>Grant access</strong> does it, and Cancel leaves it Watch, which can look.
@@ -230,12 +230,12 @@ from it; <strong>Grant access</strong> does it, and Cancel leaves it Watch, whic
 change the role later.</p>
 <p>On the phone, Sessions lists what needs you, and a permission prompt comes as
 a card with <strong>Allow</strong> and <strong>Deny</strong>. A phone can also pair without the
-computer's link: under <strong>Other ways to pair</strong>, it asks for a link by email,
+machine's link: under <strong>Other ways to pair</strong>, it asks for a link by email,
 and joins as Watch until you choose <strong>Compare codes, then make Owner...</strong> on
-its row at the computer.</p>
+its row at the machine.</p>
 <p><a href="pairing.html">Pairing and roles</a> and <a href="phone.html">Phone</a> have more.</p>
 <h2 id="when-something-goes-wrong">When something goes wrong</h2>
-<p>Run <code>flockdeck doctor</code> in a terminal. It checks Claude Code, git, the host,
+<p>Run <code>flockdeck doctor</code> in a terminal. It checks Claude Code, git, Flockdeck,
 the data folder, the relay and each project, and says what to do under each
 warning. <strong>Check this machine</strong>, in Settings, <strong>Help and logs</strong>, shows the
 same report, and that page also opens the Flockdeck log.</p>
@@ -243,7 +243,7 @@ same report, and that page also opens the Flockdeck log.</p>
 about each, and <a href="troubleshooting.html#common-questions">common questions</a>
 answers what new users ask most.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-36">Flockdeck v1.0.36</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-38">Flockdeck v1.0.38</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/first-run.html"><span class="eyebrow">Previous</span> First run</a>
       <a class="next" href="/ide/sessions.html"><span class="eyebrow">Next</span> Sessions and worktrees</a>

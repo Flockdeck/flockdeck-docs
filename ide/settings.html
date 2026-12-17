@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Settings | Flockdeck docs</title>
-<meta name="description" content="Settings is the top one of the icons at the bottom left, above Problems, TODO, Bookmarks, Tests, Debug, Search and the terminal. Ctrl&#43;, (Cmd&#43;, on a Mac) opens it too. Changes save at once. Most settings are the host&#39;s, the same on every device. On a Watch device those pages start with &#34;You can see these settings for computer. Only an Owner device can change them.&#34; Notifications, the layout, and screen reader mode in Terminal, are each device&#39;s own, and a Watch device changes them too.">
+<meta name="description" content="Settings is the top one of the icons at the bottom left, above Problems, TODO, Bookmarks, Tests, Debug, Search and the terminal. Ctrl&#43;, (Cmd&#43;, on a Mac) opens it too. Changes save at once. Most settings are the machine&#39;s, the same on every device. On a Watch device those pages start with &#34;You can see these settings for machine. Only an Owner device can change them.&#34; Notifications, the layout, and screen reader mode in Terminal, are each device&#39;s own, and a Watch device changes them too.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Settings | Flockdeck docs">
-<meta property="og:description" content="Settings is the top one of the icons at the bottom left, above Problems, TODO, Bookmarks, Tests, Debug, Search and the terminal. Ctrl&#43;, (Cmd&#43;, on a Mac) opens it too. Changes save at once. Most settings are the host&#39;s, the same on every device. On a Watch device those pages start with &#34;You can see these settings for computer. Only an Owner device can change them.&#34; Notifications, the layout, and screen reader mode in Terminal, are each device&#39;s own, and a Watch device changes them too.">
+<meta property="og:description" content="Settings is the top one of the icons at the bottom left, above Problems, TODO, Bookmarks, Tests, Debug, Search and the terminal. Ctrl&#43;, (Cmd&#43;, on a Mac) opens it too. Changes save at once. Most settings are the machine&#39;s, the same on every device. On a Watch device those pages start with &#34;You can see these settings for machine. Only an Owner device can change them.&#34; Notifications, the layout, and screen reader mode in Terminal, are each device&#39;s own, and a Watch device changes them too.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/settings.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.c43f76d488.json" hidden>
+  <div class="search" role="search" data-index="/search.44608ba336.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html" aria-current="page">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.36</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.38</a></li>
       
     </ol>
   </div>
@@ -94,8 +94,8 @@
 <h1 id="settings">Settings</h1>
 <p class="doc-lede">Settings is the top one of the icons at the bottom left, above Problems, TODO,
 Bookmarks, Tests, Debug, Search and the terminal. Ctrl+, (Cmd+, on a Mac) opens it too. Changes save at once. Most settings
-are the host's, the same on every device. On a Watch device those pages
-start with &quot;You can see these settings for <em>computer</em>. Only an Owner device
+are the machine's, the same on every device. On a Watch device those pages
+start with &quot;You can see these settings for <em>machine</em>. Only an Owner device
 can change them.&quot; Notifications, the layout, and screen reader mode in
 Terminal, are each device's own, and a Watch device changes them too.</p>
 
@@ -133,7 +133,7 @@ its default, such as &quot;30 days (default)&quot;, so a changed one can be put 
 Each switch says &quot;On by default.&quot; or &quot;Off by default.&quot; after its hint, and
 the default accent colour is marked &quot;(default)&quot;.</p>
 <p>General, Editor and Terminal each have &quot;Restore this page's defaults&quot;, which
-puts back the computer's settings the page shows and says &quot;Defaults restored,
+puts back the machine's settings the page shows and says &quot;Defaults restored,
 on every device that reaches <em>machine</em>.&quot;, with Undo. Each device's own
 settings, the layout and screen reader mode, stay as they are.</p>
 <table>
@@ -162,7 +162,7 @@ settings, the layout and screen reader mode, stay as they are.</p>
 </tr>
 <tr>
 <td>This project</td>
-<td>For the open project, kept by the host for every device: the <a href="#providers">provider</a> for new sessions, the model for new sessions (Claude's own default is the model Claude Code picks for your account, or the one its own settings name, and sessions already running keep theirs), whether to ask before a session starts a helper, whether saving a file reformats it with the language server, and whether saving a file runs the latest tests again. With no project open, it has Open a project.</td>
+<td>For the open project, kept by Flockdeck for every device: the <a href="#providers">provider</a> for new sessions, the model for new sessions (Claude's own default is the model Claude Code picks for your account, or the one its own settings name, and sessions already running keep theirs), whether to ask before a session starts a helper, whether saving a file reformats it with the language server, and whether saving a file runs the latest tests again. With no project open, it has Open a project.</td>
 </tr>
 <tr>
 <td>Live templates</td>
@@ -178,11 +178,11 @@ settings, the layout and screen reader mode, stay as they are.</p>
 </tr>
 <tr>
 <td>Notifications</td>
-<td>Notices in the page and from the browser, or in the desktop app from the system, when a session waits or finishes its turn or a helper finishes, and push to paired devices, including &quot;Out of Claude usage&quot; for a session that <a href="sessions.html#when-claude-runs-out">ran out</a>. &quot;Notifications&quot; in the status bar also lists the last 30 notices the window showed. A browser or desktop notification that a session needs you closes once the session is answered, except the desktop app's on Windows, which stays until dismissed.</td>
+<td>Notices in the page and from the browser, or in the desktop app from the system, when a session waits, finishes its turn or may be stuck, or a helper finishes, and push to paired devices, including &quot;Out of Claude usage&quot; for a session that <a href="sessions.html#when-claude-runs-out">ran out</a>. &quot;Notifications&quot; in the status bar also lists the last 30 notices the window showed. With more than one project open, a notice names the project, such as &quot;Docs in api asked a question&quot;. &quot;Show session names in notifications&quot;, off by default, lets a browser or desktop notification name the session, such as &quot;Docs is waiting&quot;, and never shows a prompt or a file's content; off, it says only that something needs you, as one on a locked screen should. Pushes to phones always say only that. In the desktop app, clicking a notification opens the session, and one shows while the window is not in front and with the window closed; a browser is reached only while Flockdeck is open in it. A browser or desktop notification that a session needs you closes once the session is answered, and a browser's &quot;may be stuck&quot; once the session works again, except the desktop app's on Windows, which stays until dismissed.</td>
 </tr>
 <tr>
 <td>Remote and account</td>
-<td>Remote access, an optional join code or invite, your relay account and billing, the <a href="pairing.html#desktops-on-your-account">desktops on the account</a>, a join code for another desktop, <a href="pairing.html#deleting-the-account">deleting the account</a>, and at the end the relay, which you change only for one you host.</td>
+<td>Remote access, an optional join code or invite, your relay account and billing, the <a href="pairing.html#desktops-on-your-account">desktops on the account</a>, a join code for another machine, <a href="pairing.html#deleting-the-account">deleting the account</a>, and at the end the relay, which you change only for one you host.</td>
 </tr>
 <tr>
 <td>Devices</td>
@@ -194,7 +194,7 @@ settings, the layout and screen reader mode, stay as they are.</p>
 </tr>
 <tr>
 <td>Updates</td>
-<td>The version, &quot;Check now&quot;, &quot;Check once a day&quot;, &quot;Install a version&quot; and &quot;Restart Flockdeck&quot;. At the computer only, under &quot;This computer&quot;: &quot;Detach&quot; and &quot;Quit Flockdeck&quot;.</td>
+<td>The version, &quot;Check now&quot;, &quot;Check once a day&quot;, &quot;Install a version&quot; and &quot;Restart Flockdeck&quot;. At the machine only, under &quot;This machine&quot;: &quot;Detach&quot; and &quot;Quit Flockdeck&quot;.</td>
 </tr>
 <tr>
 <td>Help and logs</td>
@@ -205,14 +205,14 @@ settings, the layout and screen reader mode, stay as they are.</p>
 <h2 id="providers">Providers</h2>
 <p>A provider is a server Claude Code runs against in place of Anthropic.
 Sessions run on Anthropic, which is Claude Code as it is set up on the
-computer, unless a session, its role or its project names another provider
+machine, unless a session, its role or its project names another provider
 (see <a href="sessions.html#choose-a-provider">choose a provider</a>). Settings, Providers
 lists them, with what each runs, its status, and Test, Download model, Edit
-and Remove.... The list is the host's, the same in every project and every
+and Remove.... The list is the machine's, the same in every project and every
 window, and changing it needs an Owner device.</p>
 <p>To add one, choose a kind under Add and press Add provider...:</p>
 <ul>
-<li>Local (Ollama): a model on this computer. Flockdeck runs the Ollama server
+<li>Local (Ollama): a model on this machine. Flockdeck runs the Ollama server
 for it.</li>
 <li>Anthropic-compatible service: any server that speaks Anthropic's Messages
 API, at an address you give.</li>
@@ -235,7 +235,7 @@ server starts again with its new settings once none of its sessions are
 running.</p>
 <h3 id="add-a-local-model-with-ollama">Add a local model with Ollama</h3>
 <ol>
-<li>Install Ollama on the computer that runs Flockdeck. Flockdeck finds the
+<li>Install Ollama on the machine that runs Flockdeck. Flockdeck finds the
 <code>ollama</code> program on the PATH, or on Windows where the Ollama installer
 puts it, and never installs it.</li>
 <li>In Settings, Providers, choose &quot;Local (Ollama)&quot; under Add and press Add
@@ -244,7 +244,9 @@ provider....</li>
 size, such as <code>qwen3-coder:30b</code>. Pick a model that fits wholly in your GPU's memory at the
 context length you set, with room for its cache.</li>
 <li>Save.</li>
-<li>Press Download model. The status shows the download as it goes. Nothing
+<li>Press Download model. The status shows the download as it goes, such as
+&quot;Downloading the model: 2.0 GB of 19.0 GB, about 17 minutes left&quot;; the
+time left shows after about ten seconds, from the speed so far. Nothing
 is downloaded until you press it, and a Test or a session before then
 says the model is not downloaded.</li>
 <li>Press Test. Flockdeck starts Ollama, loads the model, and says
@@ -256,7 +258,9 @@ on 11434, which a provider cannot use. The form has:</p>
 <ul>
 <li>Context length, in tokens, 65536 at first and 2048 to 1048576. Claude Code
 needs about 64k. A longer context takes more GPU memory.</li>
-<li>KV cache type: <code>q8_0</code> at first, <code>f16</code> or <code>q4_0</code>.</li>
+<li>KV cache type: <code>q8_0</code> at first, <code>f16</code> or <code>q4_0</code>: how the context is kept
+in GPU memory. <code>q8_0</code> takes half the memory of <code>f16</code>, and <code>q4_0</code> a quarter,
+with answers a little less good.</li>
 <li>Parallel requests, 1 at first, up to 8. Each one holds its own cache in
 GPU memory; with 1, helpers on the same provider take turns.</li>
 <li>Stop the server after, 10m at first, up to 24h: how long the server runs
@@ -273,16 +277,30 @@ the model takes, or &quot;Not running:&quot; and the reason.</p>
 <p>A session on a local provider does not start, and the status says why and
 what to do, when:</p>
 <ul>
-<li>Ollama is not installed. The status says to get it from ollama.com, as a
-link;</li>
+<li>Ollama is not installed. The status says to install it from ollama.com,
+as a link, and Download model stays off until it is. There is no need to
+restart Flockdeck afterwards: the next Test or session looks for it again;</li>
 <li>the model is not downloaded yet, or is downloading. Download model stays
 the main button until the model is there. A download that fails says to
-check the model name at ollama.com/library and the connection;</li>
+check the model name at ollama.com/library and the connection. If Ollama
+stops during the download, the status says &quot;Ollama stopped before the
+download of <em>model</em> finished&quot;, with Ollama's last words, and a download
+that ends without finishing is not counted as done. A download under way
+when Flockdeck restarts, as for an update, goes on after the restart,
+unless the provider's model changed;</li>
+<li>the session uses a model of its own, other than the provider's, and that
+model is not downloaded. The status says &quot;Download it with ollama pull
+<em>model</em>&quot;, as the Providers page downloads only the provider's model;</li>
+<li>Ollama already has another model loaded for the provider's other sessions.
+Ollama loads one model at a time, so rather than swap them every turn the
+session is refused with &quot;Ollama is running <em>model</em> for this provider's
+other sessions and loads one model at a time&quot;, saying to use that model or
+end those sessions;</li>
 <li>the model does not fit wholly in GPU memory at the context length set.
 Flockdeck unloads it again and says &quot;This model doesn't fit in GPU memory
 at this context length&quot;, with how much fit, and to lower the context
 length or choose a smaller model;</li>
-<li>less than 6 GB of the computer's memory is free. The status says to close
+<li>less than 6 GB of the machine's memory is free. The status says to close
 programs that use a lot of memory;</li>
 <li>another program, or another Ollama provider, uses the port. The status
 says to choose another port in Settings &gt; Providers.</li>
@@ -297,7 +315,7 @@ warns that both models are using GPU memory.</p>
 the rest.</li>
 <li>Model, the model id the server knows.</li>
 <li>Token, optional, sent to the server as a bearer token. It is stored on the
-computer and is not shown again. When you edit the provider, leave Token
+machine and is not shown again. When you edit the provider, leave Token
 empty to keep it, or press &quot;Remove the kept token&quot;. Changing the address,
 the models address or the other variables removes the kept token, since it
 was given for the old server; enter it again to keep using it.</li>
@@ -325,7 +343,7 @@ terminals' text as lines it can read. While it is off, a screen reader on a
 terminal hears &quot;To have its output read, turn on Screen reader mode in
 Settings, Terminal.&quot; Each device keeps its own, so turning
 it on for your screen reader changes nothing on another device. Before
-v1.0.14 it was one setting for every device; the host drops the old setting
+v1.0.14 it was one setting for every device; Flockdeck drops the old setting
 from its settings file the first time it starts.</p>
 <p>Whatever this setting, when a session on screen starts waiting, finishes or
 runs out of usage, a screen reader is told, with no notice drawn. Sessions
@@ -339,7 +357,7 @@ Flockdeck is back, it starts the sessions and helpers that were running again,
 one at a time, each resuming its conversation. &quot;Wait until idle&quot; restarts once
 no session is working.</p>
 <p>&quot;Detach&quot; closes the window and leaves sessions running. &quot;Quit Flockdeck&quot;, then
-&quot;Quit&quot;, stops the host and its sessions. The sessions running then start again
+&quot;Quit&quot;, stops Flockdeck and its sessions. The sessions running then start again
 the next time Flockdeck starts.</p>
 <h2 id="whats-new">What's new</h2>
 <p>After an update, the first window to connect on each device shows a notice
@@ -350,25 +368,27 @@ opens the same notes at any time. On the phone they are under More, &quot;What's
 new&quot;.</p>
 <p>A window left open through an update, when it is shown again, says
 &quot;Flockdeck was updated since this page opened. Reload to use the new
-version.&quot; with Reload. It never reloads by itself, since you may be typing,
+version.&quot; with Reload. A window that connects again to Flockdeck on a new
+version says &quot;Flockdeck was updated to <em>version</em>. Reload this window to use
+the new version.&quot; It never reloads by itself, since you may be typing,
 and it offers once for each page.</p>
 <h2 id="startup">Startup</h2>
-<p>&quot;Start Flockdeck when you sign in&quot;, in General, is on from the first start. The
-host then starts in the background, with no window, each time you sign in to
-the computer, and the sessions that were running start again. Turning it off
+<p>&quot;Start Flockdeck when you sign in&quot;, in General, is on from the first start. Flockdeck
+then starts in the background, with no window, each time you sign in to
+the machine, and the sessions that were running start again. Turning it off
 removes the entry the system starts; <code>flockdeck autostart on|off|status</code> does
 the same from a terminal. A paired Owner device can turn it off, and only the
-computer itself can turn it on. <a href="first-run.html#start-at-sign-in">First run</a>
+machine itself can turn it on. <a href="first-run.html#start-at-sign-in">First run</a>
 says where each system keeps the entry.</p>
 <h2 id="check-this-machine">Check this machine</h2>
-<p>&quot;Check this machine&quot;, in Help and logs, checks the host's computer as
-<code>flockdeck doctor</code> does: Claude Code, git, the host, start at sign-in, the
+<p>&quot;Check this machine&quot;, in Help and logs, checks the machine as
+<code>flockdeck doctor</code> does: Claude Code, git, Flockdeck, start at sign-in, the
 relay, disk space, updates, and each project's folder and language servers.
 Each line says OK, Warning or Problem, and what to do about each warning and
 problem. <a href="troubleshooting.html#check-this-machine">Troubleshooting</a> lists the
 checks. A Watch device does not show it.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-36">Flockdeck v1.0.36</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-38">Flockdeck v1.0.38</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/keys.html"><span class="eyebrow">Previous</span> Keys</a>
       <a class="next" href="/ide/security.html"><span class="eyebrow">Next</span> Security and encryption</a>

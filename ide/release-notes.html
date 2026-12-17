@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.36 | Flockdeck docs</title>
-<meta name="description" content="A view that cannot read what it shows says why and offers Try again, and empty lists say what is missing and how to get back. The keyboard keeps its place when you close a tab, dismiss a notice or delete a row. It is a normal update from v1.0.35.">
+<title>Release notes for v1.0.38 | Flockdeck docs</title>
+<meta name="description" content="The desktop app says when Flockdeck stopped and could not be started again, and its tray says when Flockdeck is not running. It is a normal update from v1.0.37.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.36 | Flockdeck docs">
-<meta property="og:description" content="A view that cannot read what it shows says why and offers Try again, and empty lists say what is missing and how to get back. The keyboard keeps its place when you close a tab, dismiss a notice or delete a row. It is a normal update from v1.0.35.">
+<meta property="og:title" content="Release notes for v1.0.38 | Flockdeck docs">
+<meta property="og:description" content="The desktop app says when Flockdeck stopped and could not be started again, and its tray says when Flockdeck is not running. It is a normal update from v1.0.37.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.c43f76d488.json" hidden>
+  <div class="search" role="search" data-index="/search.44608ba336.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.36</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.38</a></li>
       
     </ol>
   </div>
@@ -91,21 +91,23 @@
 
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
-<h1 id="release-notes-for-v1036">Release notes for v1.0.36</h1>
-<p class="doc-lede">A view that cannot read what it shows says why and offers Try again, and
-empty lists say what is missing and how to get back. The keyboard keeps its
-place when you close a tab, dismiss a notice or delete a row. It is a normal
-update from v1.0.35.</p>
+<h1 id="release-notes-for-v1038">Release notes for v1.0.38</h1>
+<p class="doc-lede">The desktop app says when Flockdeck stopped and could not be started again,
+and its tray says when Flockdeck is not running. It is a normal update from
+v1.0.37.</p>
 
     <nav class="page-toc" aria-label="On this page">
       <p class="eyebrow">On this page</p>
       <ol>
-        <li><a href="#views">Views</a></li>
-        <li><a href="#undo">Undo</a></li>
-        <li><a href="#team">Team</a></li>
+        <li><a href="#desktop-app">Desktop app</a></li>
+        <li><a href="#notifications">Notifications</a></li>
+        <li><a href="#sessions">Sessions</a></li>
+        <li><a href="#phone">Phone</a></li>
         <li><a href="#accessibility">Accessibility</a></li>
         <li><a href="#fixes">Fixes</a></li>
-        <li><a href="#performance">Performance</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#v1037">v1.0.37</a></li>
+        <li><a href="#v1036">v1.0.36</a></li>
         <li><a href="#v1035">v1.0.35</a></li>
         <li><a href="#v1034">v1.0.34</a></li>
         <li><a href="#v1033">v1.0.33</a></li>
@@ -134,7 +136,285 @@ update from v1.0.35.</p>
       </ol>
     </nav>
 
-<h2 id="views">Views</h2>
+<h2 id="desktop-app">Desktop app</h2>
+<ul>
+<li>When Flockdeck stops and cannot be started again, the app says &quot;Flockdeck
+stopped and could not be started again&quot; in a system notification, with why
+and when it tries again, even with its window closed. It waits longer after
+each failed start, up to 5 minutes. Before, it tried every 15 seconds and
+said nothing.</li>
+<li>When Flockdeck has not answered for 2 minutes, the tray offers &quot;Restart
+Flockdeck…&quot; and a notification says so once, with how many sessions will
+stop and resume. Restart asks first, with Cancel as the default, and ends
+only the Flockdeck that stopped answering. Nothing ends Flockdeck without
+your asking. Before, a Flockdeck that stopped answering could not be
+replaced.</li>
+<li>While Flockdeck is not running, the tray says so and leaves out Pair a
+device and Start at sign-in, which could not work until it is back.</li>
+<li>A copy of Flockdeck run from the temporary folder, such as a build being
+tried, no longer changes starting at sign-in.</li>
+<li>The app's own log has tokens removed, as Flockdeck's log does.</li>
+</ul>
+<h2 id="notifications">Notifications</h2>
+<ul>
+<li>A browser window says when a session may be stuck, as the desktop app and
+phone pushes already did: &quot;Fix the form may be stuck: restart it to resume
+its conversation&quot;, with a system notification when you are away. Several
+join into one, as &quot;2 sessions may be stuck: Fix the form and Write the
+docs&quot;.</li>
+<li>A session out of Claude usage, with no provider but Anthropic, says &quot;add
+another provider to continue it meanwhile, or wait&quot;. Before, it said to
+continue it locally, which needs a provider.</li>
+<li>With more than one project open, a notice names the project: &quot;Docs in api
+asked a question&quot;. With one open, it reads as before.</li>
+<li>A browser's &quot;may be stuck&quot; notification is taken back once the session
+works again, as one for a waiting session is once it is answered.</li>
+<li>A new setting, &quot;Show session names in notifications&quot;, off by default, has
+the browser's and the desktop app's notifications name the session and what
+it needs, such as &quot;Docs asked a question&quot;. They never show a prompt or a
+file. Off, they say only that something needs you, as on a locked screen,
+and pushes to phones always do.</li>
+</ul>
+<h2 id="sessions">Sessions</h2>
+<ul>
+<li>In a project folder that is not a git repository, New session offers Create
+a git repository under its note that sessions share the folder, so each
+session can have a worktree of its own from the start. Before, it was only
+under Changes.</li>
+<li>Claude Code installed with npm, or with Homebrew on a Mac, is found at
+Check again, with no restart. The banner now says &quot;Sessions run Claude
+Code. Install it from https://code.claude.com/docs/en/setup, then choose
+Check again.&quot;</li>
+<li>New session says what a team is under Start a team instead: &quot;A team splits
+up a task: its lead session starts helpers, each on a branch of its own,
+with your approval.&quot;</li>
+</ul>
+<h2 id="phone">Phone</h2>
+<ul>
+<li>While a phone waits to be verified, it keeps showing its safety code, also
+after a reload, and names the Verify button on the machine. Before, the
+code went just as the machine asked for it.</li>
+<li>While the phone makes its keys, it says &quot;Your browser may ask to save a
+passkey for Flockdeck. Save it: this device uses it to confirm it is you
+before it grants access to another device.&quot;</li>
+<li>On an iPhone, the advice to add the page to the Home Screen shows while you
+name the device, before Pair. Before, it showed after the keys were made.</li>
+<li>In Safari on an iPhone or iPad, the notifications offer says to pair the
+device again from the Home Screen if Flockdeck lists no desktop there.</li>
+<li>Make Owner straight after Verify says &quot;You compared its safety code when
+you verified it.&quot; and does not ask you to compare a code the phone no
+longer shows. Make Owner from the list still compares the codes.</li>
+</ul>
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+<li>After Allow, Deny or a choice in Needs you or on the phone's cards, the
+focus goes to the next request's Allow, or the phone's Next, instead of
+falling to the page.</li>
+<li>While you take sides in a merge conflict, a screen reader hears each take
+once, with the conflict it moved to, such as &quot;Conflict 2 of 3&quot;. Taking the
+last one moves the focus to Apply.</li>
+<li>After Start in New session, the focus goes to the new session's terminal,
+instead of falling to the page.</li>
+<li>A line picked in a diff for its hunk's action keeps its + or − sign, with a
+heavier outline and bold text, where it showed a check before.</li>
+<li>An error banner with buttons, such as Claude exited or not saved, reads out
+only its title and words, not its buttons or the output it shows.</li>
+<li>A screen reader hears a permission request's outcome once, such as &quot;Allow:
+Bash make. Waiting for Claude to confirm.&quot;, without &quot;Sending...&quot; first.</li>
+</ul>
+<h2 id="fixes">Fixes</h2>
+<ul>
+<li>When the disk holding Flockdeck's folder is full or read-only, a banner on
+the machine and the phone says &quot;Flockdeck cannot save&quot;, naming the disk and
+what was not saved. It says so once, not on every write.</li>
+<li>A list of sessions that could not be saved is saved again as soon as there
+is room, with no restart. Before, it was not tried again until something
+else changed.</li>
+<li>Flockdeck's log no longer runs lines together when the disk fills.</li>
+<li>A clock set forward no longer deletes every upload at once, an image in a
+prompt still queued included. An old upload goes only once a check at least
+12 hours earlier also found it old.</li>
+<li>A clock set back no longer stops git status updating, keeps right-click and
+long-press menus from opening, or delays the check for a connection gone
+quiet.</li>
+<li>Local history no longer gives a version to the wrong writer after the clock
+is set back.</li>
+</ul>
+<h2 id="security">Security</h2>
+<ul>
+<li>A link in a terminal shows on hover the address it opens, whatever its text
+says, and says when it is not a web address and does not open.</li>
+<li>A file, session or branch name with characters that change text direction
+or are otherwise unseen shows them as codes in the file tree,
+confirmations, the rename dialog and notices, so it cannot pass for another
+name.</li>
+<li>A project opened from a folder whose name has such characters is named
+without them.</li>
+<li>Pointing this machine at another relay, client origin or join code is
+refused inside Claude Code and in Flockdeck's terminals, as pairing already
+was. A plain <code>flockdeck remote enable</code> still works there.</li>
+<li>Renaming a device checks that you are still an Owner at that moment.</li>
+<li>A revoke, rename or role change the disk could not save is saved again as
+soon as it can be, so a revoked device stays revoked after a restart.
+Before, it was not saved again until another change came along.</li>
+<li>Revoking a device paired by email, while pairing by email is on, says it
+can pair again by email as Watch, and offers Turn off email pairing.</li>
+</ul>
+<h2 id="v1037">v1.0.37</h2>
+<p>A conflict names each side by its branch or commit, an unshelve that
+conflicts says where to resolve it, and the phone says when a file has a
+conflict. It is a normal update from v1.0.36.</p>
+<h3 id="conflicts">Conflicts</h3>
+<ul>
+<li>The merge editor, the phone's blocks and the take-whole questions name each
+side by its branch, or by the commit being picked or reverted, instead of
+yours and theirs. The panes are titled with those names, and the buttons
+read, for example, &quot;Take main&quot;, &quot;Keep both&quot; and &quot;Take readme&quot;. Before, a
+merge showed &quot;Yours, HEAD&quot;.</li>
+<li>In a rebase the sides are &quot;the new base&quot; and &quot;your commit <em>id</em>&quot;, with a
+line saying which is which. Before, &quot;Take yours&quot; took the new base, which
+git calls ours.</li>
+<li>Merging unsaved text with the file on disk names the sides &quot;your unsaved
+text&quot; and &quot;the file on disk&quot;.</li>
+<li>A shelf or stash put back with conflicts names the sides &quot;your files&quot; and
+&quot;the shelf&quot; or &quot;the stash&quot;, with buttons such as Take the shelf. Before,
+they were the branch and git's &quot;theirs&quot;.</li>
+<li>After a merge from a branch's card stops on conflicts, the card drops each
+file as it is resolved. With none left it says &quot;No conflicts are left:
+commit the merge to finish it.&quot; and has Commit merge. Before, it kept every
+file it stopped on and had no way to finish.</li>
+<li>&quot;Ask <em>helper</em> to resolve them&quot; shows on that card once the merge is
+aborted, as the helper's worktree cannot resolve a merge stopped in the
+project folder.</li>
+<li>On the phone, Sessions is headed by a merge or rebase stopped on conflicts,
+such as &quot;Merge in progress on main&quot;, with how many files are in conflict,
+and a tap goes to Review.</li>
+<li>An unshelve that leaves conflicts says which files and to resolve them in
+Changes, keeps the shelf to delete once you are done, and offers Resolve,
+which opens the first. When git took none of the shelf, it says nothing was
+changed. Before, one sentence covered both cases, as an error.</li>
+<li>On the phone, a conflicted file in Review says both sides changed it, and
+that Resolve conflict keeps a side for each block; to edit by hand, open it
+on a larger screen. Before, it said &quot;No differences to show.&quot;</li>
+</ul>
+<h3 id="sessions-1">Sessions</h3>
+<ul>
+<li>A session whose Claude has exited has &quot;Remove from list...&quot; in its menu, on
+its tab and on the phone, which asks 'Remove &quot;<em>name</em>&quot; from the list?' and
+says its conversation can be resumed from Earlier. Before, End session was
+turned off and the session stayed in the list.</li>
+<li>On the machine, the Sessions list can act on several sessions at once.
+Ctrl+click (Cmd+click on a Mac), Shift+click or Space and Shift+Up and Down
+pick sessions without opening them, and a bar over the list offers End...,
+Remove from list... and Move to a provider. Each asks once, naming the
+sessions, and says which it leaves out and why, such as &quot;Left out: Gone has
+exited: remove it from the list instead.&quot; A picked session that the Show
+filter, a search or a folded group hides is dropped, so the actions apply
+only to sessions in view.</li>
+<li>End finished... takes exited sessions too, as the Finished filter counts
+them, and says how many only leave the list.</li>
+<li>Grouped by state, sessions that may be stuck have their own group, &quot;May be
+stuck&quot;, after Waiting. A project's heading counts them, as &quot;1 waiting, 1
+may be stuck, 3&quot;. Before, they were listed under Working.</li>
+<li>While any session may be stuck, the Sessions list's Show filter has &quot;May be
+stuck <em>N</em>&quot;, between Waiting and Working, which shows only those. Before, it
+counted them under Working.</li>
+<li>A session's tab says &quot;may be stuck&quot;, marked like a waiting one, or
+&quot;exited&quot;, quietly. Before, a tab said only &quot;waiting&quot;.</li>
+<li>Once another open project has a team, the Team tool window has a Show
+switch, &quot;This project&quot; and &quot;All projects <em>N</em>&quot;. All projects lists each team
+under its project's name with its helper counts, and Switch to for a
+project not open. A helper's row opens its session in its own project.
+Before, seeing another project's team meant switching project.</li>
+<li>At the machine's helper limit, Team says so only on sessions that start
+helpers. Before, every running helper's line repeated it.</li>
+</ul>
+<h3 id="local-models">Local models</h3>
+<ul>
+<li>A local provider's port held by another program is reported as &quot;already in
+use by another program&quot; before Flockdeck starts Ollama there. Before, it
+showed a raw error.</li>
+<li>If Ollama stops during a download, the status says &quot;Ollama stopped before
+the download of <em>model</em> finished&quot;, with Ollama's last words. Before, it
+showed a connection error and said to check the model name. A download that
+ends without finishing no longer counts as done.</li>
+<li>A session that uses a model of its own on an Ollama provider has that model
+checked and loaded. While Ollama runs another model for the provider's
+other sessions, it refuses the session's model by name, since Ollama loads
+one model at a time and would swap them every turn. A model that is not
+downloaded points to ollama pull.</li>
+<li>A model download says how long it has left, as in &quot;Downloading the model:
+2.0 GB of 19.0 GB, about 17 minutes left&quot;, reckoned from its speed once it
+has run ten seconds. Before, it showed only how much had come down.</li>
+<li>While Ollama is not installed, Download model is off, with &quot;Install Ollama
+from ollama.com first&quot;, on the desktop layout and the phone. The status
+links to ollama.com and says &quot;Flockdeck looks for it again at the next Test
+or session, with no restart.&quot; Before, Download model was offered and failed
+when pressed.</li>
+<li>The Ollama form's KV cache type has a hint: how the context is kept in GPU
+memory. <code>q8_0</code> takes half the memory of <code>f16</code>, and <code>q4_0</code> a quarter, with
+answers a little less good.</li>
+<li>Once Claude's usage limit resets, &quot;Move <em>N</em> sessions back&quot; moves only
+sessions between turns, and names the others as offered once their turn
+ends.</li>
+</ul>
+<h3 id="fixes-1">Fixes</h3>
+<ul>
+<li>A helper approved after its manager ended, for example from the phone, is
+not started, and the device that approved it is told nothing starts.</li>
+<li>A helper's final answer is saved as the helper stops. If the machine stops
+just then, the answer is stored when the team opens, and the manager gets
+it.</li>
+<li>A helper whose folder was deleted under it is reported to its manager with
+its answer and with why what it changed could not all be read. Before, the
+reason went only to the log.</li>
+<li>Two managers asking for the same new branch at once no longer leave a
+worktree Flockdeck does not recognise: worktrees are made one at a time.</li>
+<li>A session in a turn when Flockdeck restarts, as for an update, comes back
+saying &quot;Flockdeck restarted during this session's turn, so the turn stopped
+part way. Its conversation was resumed: tell it to carry on.&quot; Before, it
+came back idle with no word.</li>
+<li>A helper cut off this way, or interrupted, is reported to its manager as
+stopped part way. Before, the manager waited for it until its time ran out.</li>
+<li>A model download under way when Flockdeck restarts goes on after the
+restart, unless the provider's model changed.</li>
+<li>A window that connects again to Flockdeck on a new version says &quot;Flockdeck
+was updated to <em>version</em>. Reload this window to use the new version.&quot; It
+never reloads by itself.</li>
+<li>A prompt queued from one device is no longer replaced unseen by one queued
+from another. The second is told the queue changed and to look again.
+Before, a prompt already sent could even be sent again.</li>
+<li>Merging a branch another device has just merged says it is already merged.
+Before, it said the branch had new commits.</li>
+<li>Discarding a worktree another device is discarding says the worktree is
+already gone. Before, both could fail part way on git's locks.</li>
+<li>On Linux, what Flockdeck writes to the system journal has tokens and keys
+removed, as its log file already had. Before, a service's output reached
+the journal unchanged.</li>
+<li>One cleaner now removes tokens, keys, credentials in addresses, and join
+codes and invites from the log, the audit log and the <code>flockdeck doctor</code>
+report.</li>
+<li>On Windows, Flockdeck's data folder is narrowed to you, SYSTEM and
+Administrators if others could read it, and <code>flockdeck doctor</code> checks it.</li>
+</ul>
+<h3 id="performance">Performance</h3>
+<ul>
+<li>The worktree list's conflict forecast keeps each worktree's snapshot
+between refreshes, and makes a new one only for a worktree that changed. In
+a repository of 100,000 files with 5 worktrees, a refresh with nothing
+changed runs 24 git commands instead of 82.</li>
+<li>The first load stays the size it was in v1.0.36 despite this release's
+additions. Compressed, the phone's is 47,685 bytes (48,196 in v1.0.36), the
+desktop layout's 131,946 (131,944), and the part they share 32,648
+(32,696). Notices, What's new, provider names and other parts load when
+they are first needed.</li>
+</ul>
+<h2 id="v1036">v1.0.36</h2>
+<p>A view that cannot read what it shows says why and offers Try again, and
+empty lists say what is missing and how to get back. The keyboard keeps its
+place when you close a tab, dismiss a notice or delete a row. It is a normal
+update from v1.0.35.</p>
+<h3 id="views">Views</h3>
 <ul>
 <li>A view whose first read fails, such as the git log, branches, stashes,
 push, shelves, the compare tabs, history, Structure, roles, devices or
@@ -172,7 +452,7 @@ server. Add one with New run configuration.&quot;</li>
 <li>Every button that tried a connection or a read again says Try again.
 Before, connections said Retry.</li>
 </ul>
-<h2 id="undo">Undo</h2>
+<h3 id="undo">Undo</h3>
 <ul>
 <li>Deleting a file offers Undo, which writes back the version local history
 kept. A deleted folder's notice opens its local history. The question no
@@ -195,7 +475,7 @@ undone.</li>
 <li>Deleting a shelf says its changes are lost and it cannot be undone.
 Revoking a device says it can come back only by pairing again.</li>
 </ul>
-<h2 id="team">Team</h2>
+<h3 id="team">Team</h3>
 <ul>
 <li>A finished helper's tab says &quot;Finished. Its answer went back to
 <em>manager</em>.&quot;, and a helper with a worktree of its own offers Review its
@@ -214,7 +494,7 @@ filled in, Checks says what each check needs.</li>
 <li>Team with no helpers says a manager is a session whose role can start
 helpers.</li>
 </ul>
-<h2 id="accessibility">Accessibility</h2>
+<h3 id="accessibility-1">Accessibility</h3>
 <ul>
 <li>Closing a tab with Delete leaves the focus on the tab shown next. Before,
 it went to the page, where Tab starts again from the top.</li>
@@ -227,7 +507,7 @@ removing a bookmark.</li>
 <li>A screen reader reads a session's state once. Before, the tab's header read
 it twice, as in &quot;idle idle&quot;.</li>
 </ul>
-<h2 id="fixes">Fixes</h2>
+<h3 id="fixes-2">Fixes</h3>
 <ul>
 <li>Taking a hunk, saving an attachment, a git status poll, and reading a
 version kept in local history no longer read a whole file into memory,
@@ -271,7 +551,7 @@ Before, it said the file was not inside the project.</li>
 memory for each message by announcing a large message and not sending it.
 The memory for a message now grows with what arrives.</li>
 </ul>
-<h2 id="performance">Performance</h2>
+<h3 id="performance-1">Performance</h3>
 <ul>
 <li>The desktop window's first load is 134.1 KB compressed instead of 141.5 KB.
 The language status, the session's branch tab and the review tab's title no
@@ -372,7 +652,7 @@ are. In the test, 300 uncommitted files drew 330 lines at open instead of
 lines.&quot;, with Show its lines. The change keys, a comment's link and Show
 draw it.</li>
 </ul>
-<h3 id="accessibility-1">Accessibility</h3>
+<h3 id="accessibility-2">Accessibility</h3>
 <ul>
 <li>In a window under 900 pixels wide, such as 1280 wide at 200% zoom, the
 toolbar cuts names to 14 characters and the search field gives way, so New
@@ -382,7 +662,7 @@ highlight, the compare's changed lines take a bar and changed words an
 underline, and a chosen control's focus ring takes the page's text colour.
 Before, each was shown by a fill the theme takes away.</li>
 </ul>
-<h3 id="fixes-1">Fixes</h3>
+<h3 id="fixes-3">Fixes</h3>
 <ul>
 <li>On a slow connection, a second click or key before a button showed it was
 busy could run its action again: two sessions started, a confirmed merge
@@ -427,7 +707,7 @@ exists, against the repository picked before.</li>
 starting, as on a busy computer, now ends with its exit code. Before, it
 ended with &quot;the debugger has ended&quot; and no exit code.</li>
 </ul>
-<h3 id="performance-1">Performance</h3>
+<h3 id="performance-2">Performance</h3>
 <ul>
 <li>The phone redraws only what changes while sessions work. With 10 sessions
 working, a session's screen drew 900 times instead of 9,000 in the test,
@@ -447,7 +727,7 @@ mid-turn. A Settings page can be put back to its defaults in one, and
 Settings search finds a setting by what it does. When git does not answer,
 the conflict forecast and the merge preview say so instead of &quot;no conflicts&quot;.
 It is a normal update from v1.0.33.</p>
-<h3 id="local-models">Local models</h3>
+<h3 id="local-models-1">Local models</h3>
 <ul>
 <li>A model's download has Cancel download on the provider's page in Settings
 and on the phone. Flockdeck then says &quot;The download of <em>model</em> was
@@ -503,7 +783,7 @@ settings; running ones keep theirs until they restart.&quot; For a local
 provider it adds &quot;Flockdeck's Ollama server starts again with its new
 settings once none of its sessions are running.&quot;</li>
 </ul>
-<h3 id="fixes-2">Fixes</h3>
+<h3 id="fixes-4">Fixes</h3>
 <ul>
 <li>When git does not answer, as on a loaded computer or with a lock held, the
 conflict forecast, the merge order and the merge preview no longer read it
@@ -522,7 +802,7 @@ commits cannot be read.</li>
 <li>A file's local history no longer takes its committed versions for none when
 git did not give them.</li>
 </ul>
-<h3 id="performance-2">Performance</h3>
+<h3 id="performance-3">Performance</h3>
 <ul>
 <li>With 10 sessions at work, the Sessions list redraws only the row of a
 session that changes: in the test, 4,524 renders became 1,124.</li>
@@ -572,13 +852,13 @@ with Resolve all 3. Comments on lines as they were are left to you.</li>
 session changed since you marked it viewed, at its Viewed box, on the
 computer and in the phone's branch diff.</li>
 </ul>
-<h3 id="fixes-3">Fixes</h3>
+<h3 id="fixes-5">Fixes</h3>
 <ul>
 <li>After one slow look for file changes, such as 4.8 s on Windows with eight
 sessions starting, changes on disk are reported within 10 s instead of 48
 s.</li>
 </ul>
-<h3 id="security">Security</h3>
+<h3 id="security-1">Security</h3>
 <ul>
 <li>Scratch folders a stopped host left in the temporary folder, holding copies
 of a repository's index and file contents, are removed when the host
@@ -641,7 +921,7 @@ of its files and .git folder, then try again.&quot;</li>
 <li>A change to a checkout's git configuration is seen by the next git action,
 not up to 2 s later.</li>
 </ul>
-<h3 id="sessions">Sessions</h3>
+<h3 id="sessions-2">Sessions</h3>
 <ul>
 <li>New session's first message and Ask for changes' text are kept on the
 device for each project and checkout, so a restart or a reloaded window no
@@ -659,7 +939,7 @@ no files, and a folder's own changes could be taken for none when a helper
 started in it, because all the git runs that read the changes shared one 3
 s limit. Each git run now has its own limit.</li>
 </ul>
-<h3 id="performance-3">Performance</h3>
+<h3 id="performance-4">Performance</h3>
 <ul>
 <li>Each page after the first of a long conversation loads in 30 ms instead of
 256 to 340 ms.</li>
@@ -717,7 +997,7 @@ opens with its first conflict, and Flockdeck says &quot;The rebase of <em>worktr
 stopped on <em>n</em> conflicts. Resolve them in its Changes, then continue the
 rebase there.&quot;</li>
 </ul>
-<h3 id="phone">Phone</h3>
+<h3 id="phone-1">Phone</h3>
 <ul>
 <li>Under an open file's diff in Review, &quot;Stage hunks&quot; lists its changes not
 staged, each hunk with Stage, and those staged, each with Unstage. A partly
@@ -733,7 +1013,7 @@ KB instead of 3 MB.</li>
 <li>A phone that changes network or wakes from sleep checks its connection
 once, not three times.</li>
 </ul>
-<h3 id="performance-4">Performance</h3>
+<h3 id="performance-5">Performance</h3>
 <ul>
 <li>The phone reads git's status only in Review. With three sessions writing a
 file every 2 s, a phone on its session list made 30 status reads a minute
@@ -752,7 +1032,7 @@ turned it away for a while, or a pairing link cut short. Settings say their
 defaults and confirm what saving did, the terminal has a key for Find, and
 windows load less and hold less in memory. It is a normal update from
 v1.0.29.</p>
-<h3 id="phone-1">Phone</h3>
+<h3 id="phone-2">Phone</h3>
 <ul>
 <li>When the phone cannot reach Flockdeck Remote itself, because it is offline
 or the relay is down, it says &quot;Cannot reach Flockdeck Remote&quot; and &quot;Check
@@ -786,7 +1066,7 @@ keeps its own Find.</li>
 <li>With Screen reader mode off, a screen reader on a terminal hears &quot;To have
 its output read, turn on Screen reader mode in Settings, Terminal.&quot;</li>
 </ul>
-<h3 id="performance-5">Performance</h3>
+<h3 id="performance-6">Performance</h3>
 <ul>
 <li>The first script every window loads is 35.1 KB compressed instead of 42.2
 KB, and the phone's first load 50.7 KB instead of 53.8 KB.</li>
@@ -842,13 +1122,13 @@ Watch device's refusal says &quot;Only an Owner device can do this&quot;.</li>
 <li>Text typed into a session whose Enter did not arrive says to press Enter
 there.</li>
 </ul>
-<h3 id="fixes-4">Fixes</h3>
+<h3 id="fixes-6">Fixes</h3>
 <ul>
 <li>A host started with <code>GIT_DIR</code>, <code>GIT_WORK_TREE</code> or <code>GIT_COMMON_DIR</code> set, as
 from a git hook or a shell inside a rebase, no longer runs its git commands
 on that other repository.</li>
 </ul>
-<h3 id="security-1">Security</h3>
+<h3 id="security-2">Security</h3>
 <ul>
 <li>A connection that has not said hello within 30 seconds is closed, and a
 stream opened as its connection ended can no longer hold the connection
@@ -876,7 +1156,7 @@ check (auto)&quot; and &quot;Don't ask (dontAsk)&quot;. Each line says what Clau
 does, such as &quot;A model checks each action that would ask you, and allows or
 blocks it in your place.&quot;</li>
 </ul>
-<h3 id="notifications">Notifications</h3>
+<h3 id="notifications-1">Notifications</h3>
 <ul>
 <li>While an Owner window has the focus, a push to the phone waits 30 seconds,
 and is not sent if the session was answered or came on screen meanwhile.
@@ -886,7 +1166,7 @@ answered, on the computer or the phone. So does the desktop app's on macOS
 and Linux; Windows has no way to take one back, so there it stays until
 dismissed.</li>
 </ul>
-<h3 id="performance-6">Performance</h3>
+<h3 id="performance-7">Performance</h3>
 <ul>
 <li>Marking one file of a 1,000-file review as viewed takes 11 renders and 7
 ms, where it took 23,000 renders and 185 ms. Starting a comment takes 7
@@ -919,7 +1199,7 @@ shortcuts list has &quot;Escape, then Tab&quot;.</li>
 <li>The focus ring shows on a picked line in a diff and on the chosen accent
 colour. Before, their own outline hid it.</li>
 </ul>
-<h3 id="fixes-5">Fixes</h3>
+<h3 id="fixes-7">Fixes</h3>
 <ul>
 <li>The Sessions list indents helpers of helpers two steps at most, as the
 phone does, so a deep team leaves room for the names.</li>
@@ -981,7 +1261,7 @@ forgets that project's checks and their logs, its last test run and its
 debugger state. Before, they stayed on disk and in memory for as long as
 the host ran.</li>
 </ul>
-<h3 id="performance-7">Performance</h3>
+<h3 id="performance-8">Performance</h3>
 <ul>
 <li>The phone's first load is 52.6 KB compressed instead of 55.6 KB, and the
 first script every window loads is 41.6 KB instead of 44.4 KB.</li>
@@ -1008,7 +1288,7 @@ session&quot;, with its helpers under it and their answers where they were.
 Before, the helpers moved to the top as if no one had started them, and
 their answers could not be read.</li>
 </ul>
-<h3 id="phone-2">Phone</h3>
+<h3 id="phone-3">Phone</h3>
 <ul>
 <li>Before any helper exists, Team is the last row of the session list, &quot;Start
 a team: a manager session splits the work among helpers&quot;. Its screen has
@@ -1037,7 +1317,7 @@ words.</li>
 <li>In the team, a screen reader hears &quot;started by <em>name</em>&quot; for each helper, at
 every level. Before, the first two levels sounded like one flat list.</li>
 </ul>
-<h3 id="desktop-app">Desktop app</h3>
+<h3 id="desktop-app-1">Desktop app</h3>
 <ul>
 <li>The window opens where it was last, maximised or not, in the same run or
 after a restart. If that screen has gone, or too little of the title bar
@@ -1113,13 +1393,13 @@ reports back.&quot;).</li>
 <li>Each list in Settings marks its default, such as &quot;30 days (default)&quot;: the
 terminal font size, cursor and scrollback, and the local history limits.</li>
 </ul>
-<h3 id="desktop-app-1">Desktop app</h3>
+<h3 id="desktop-app-2">Desktop app</h3>
 <ul>
 <li>Links to other sites, and links in terminals, open in the system browser.
 Before, on Windows they opened a bare window with no address bar, and on
 macOS and Linux they did nothing.</li>
 </ul>
-<h3 id="phone-3">Phone</h3>
+<h3 id="phone-4">Phone</h3>
 <ul>
 <li>Files search finds names on the host as you type, as Search on the computer
 does since v1.0.24.</li>
@@ -1201,7 +1481,7 @@ branch out. The stash waits in Stashes, to apply on either branch.</li>
 <li>Ctrl+Enter (Cmd+Enter) anywhere in the list of changed files moves to the
 commit message. A second press commits.</li>
 </ul>
-<h3 id="phone-4">Phone</h3>
+<h3 id="phone-5">Phone</h3>
 <ul>
 <li>A card's own answer, its reason for denying, and the own words for each of
 several questions are kept on the phone until the request is answered, so a
@@ -1232,7 +1512,7 @@ does. On the phone it still names the command to run on the computer.</li>
 with what that allows. Cancel leaves it Watch. Before, it stopped at Watch
 and Make Owner in Settings &gt; Devices asked for the codes again.</li>
 </ul>
-<h3 id="phone-5">Phone</h3>
+<h3 id="phone-6">Phone</h3>
 <ul>
 <li>A question card with several questions, or one that takes several
 choices, is answered on the phone as one form: each question with its
@@ -1276,7 +1556,7 @@ Abort merge... on its card, beside the list of files, on the computer and
 the phone. Abort merge puts the project folder back as it was before the
 merge.</li>
 </ul>
-<h3 id="performance-8">Performance</h3>
+<h3 id="performance-9">Performance</h3>
 <ul>
 <li><a href="editor.html#find-in-files">Find in files</a> opens each folder once instead of
 once for every file below it. In a project of 100,000 files, reading every
@@ -1284,7 +1564,7 @@ file took 1 min 19 s instead of 2 min 7 s, and a search with no match
 1 min 11 s instead of 1 min 34 s. Each file is read into one buffer, so a
 search allocates about 205 MB as it goes instead of 820 MB.</li>
 </ul>
-<h3 id="fixes-6">Fixes</h3>
+<h3 id="fixes-8">Fixes</h3>
 <ul>
 <li>Changes with more than 10,000 changed files says &quot;Too many changed files
 to list: commit or ignore some to see them here&quot;. Before, from about
@@ -1301,12 +1581,12 @@ stay off the phone while you watch the session at the desk, a hidden window
 does no work, and phones download much less after an update. On macOS,
 ending a session also ends what a closed pane's shell left running. It is a
 normal update from v1.0.21.</p>
-<h3 id="security-2">Security</h3>
+<h3 id="security-3">Security</h3>
 <ul>
 <li>Flockdeck is built with Go 1.27.5, which fixes known problems in the HTTP,
 TLS, certificate, JSON and HTML template code it uses.</li>
 </ul>
-<h3 id="phone-6">Phone</h3>
+<h3 id="phone-7">Phone</h3>
 <ul>
 <li>More has a section under the project's name with the project's provider
 and model for new sessions, and a row for each role that opens the role's
@@ -1327,7 +1607,7 @@ project history says when a version is kept.</li>
 needs git and that sessions and files still work.</li>
 <li>Problems with nothing to show says what it lists.</li>
 </ul>
-<h3 id="notifications-1">Notifications</h3>
+<h3 id="notifications-2">Notifications</h3>
 <ul>
 <li>A notice about a waiting session says what it needs, as its row does:
 &quot;Fixes asked a question&quot;, &quot;Fixes wants a plan approved&quot; or &quot;Fixes wants to
@@ -1342,7 +1622,7 @@ question.</li>
 <li>Helpers finishing within a few seconds of each other sound the desktop
 app's notice once.</li>
 </ul>
-<h3 id="performance-9">Performance</h3>
+<h3 id="performance-10">Performance</h3>
 <ul>
 <li>A window hidden for 10 seconds, such as a background tab or a phone with
 its screen off, gets only the events its title, badge and notifications
@@ -1358,7 +1638,7 @@ about 80 KB instead of 1.9 MB.</li>
 <li>Ending a session ends every process in its terminal's session, including
 jobs a closed pane's shell left running after the shell had gone.</li>
 </ul>
-<h3 id="accessibility-2">Accessibility</h3>
+<h3 id="accessibility-3">Accessibility</h3>
 <ul>
 <li>Secondary text on a selected row, such as a picked commit's author line or
 the current debug frame's file and line, is light enough to read against
@@ -1366,7 +1646,7 @@ the selection.</li>
 <li>A screen reader hears a session's state once (&quot;working&quot;, then &quot;waiting:
 Bash&quot;) instead of every tool it runs.</li>
 </ul>
-<h3 id="fixes-7">Fixes</h3>
+<h3 id="fixes-9">Fixes</h3>
 <ul>
 <li>A session that started while the session list was being read again no
 longer goes missing from the list until the next read.</li>
@@ -1412,7 +1692,7 @@ view is on screen.</li>
 <li>A button with a key shows the key when you hover over it, as the tool
 stripe's buttons do.</li>
 </ul>
-<h3 id="phone-7">Phone</h3>
+<h3 id="phone-8">Phone</h3>
 <ul>
 <li>More has an All settings row, which says what the desktop layout's
 Settings has and opens it there.</li>
@@ -1425,7 +1705,7 @@ says errors in plain words with what to do next, loads the phone and the
 desktop faster, and makes <a href="settings.html#add-a-local-model-with-ollama">local models</a>
 easier to set up. On macOS it fixes a check that kept pairing links out of
 Flockdeck's terminals. It is a normal update from v1.0.19.</p>
-<h3 id="security-3">Security</h3>
+<h3 id="security-4">Security</h3>
 <ul>
 <li>On macOS, the check that keeps pairing links and join codes out of
 Flockdeck's own terminals always found no Flockdeck terminal, so a session
@@ -1453,7 +1733,7 @@ that can't be reached is named by its address alone, never its full URL.</li>
 and gives the error's id, which the host log under Settings &gt; Help and logs
 has.</li>
 </ul>
-<h3 id="local-models-1">Local models</h3>
+<h3 id="local-models-2">Local models</h3>
 <ul>
 <li>Each Ollama refusal says the fix: get Ollama from ollama.com, lower the
 context length or choose a smaller model, close programs that use a lot of
@@ -1476,7 +1756,7 @@ more changes that way.</li>
 <li>On the phone, an open diff in Review has Previous change, Next change,
 Previous file and Next file, also in a folder of repositories.</li>
 </ul>
-<h3 id="performance-10">Performance</h3>
+<h3 id="performance-11">Performance</h3>
 <ul>
 <li>The phone's first load is 58.8 KB, down from 60.3 KB. The panes, tab
 layouts and dock shells load only in the desktop window.</li>
@@ -1491,7 +1771,7 @@ of 4.1 s.</li>
 sessions were left out of both.</li>
 <li>Ending a debug session on macOS stops the debug adapter and the program.</li>
 </ul>
-<h3 id="fixes-8">Fixes</h3>
+<h3 id="fixes-10">Fixes</h3>
 <ul>
 <li>A merge whose worktree could not be removed afterwards says that it merged
 and that the worktree is still there, and the dialog closes.</li>
@@ -1547,7 +1827,7 @@ page in your browser to enter your email address.</li>
 device</a>. Devices shows a banner with a Remote and account
 button while remote access is off.</li>
 </ul>
-<h3 id="phone-8">Phone</h3>
+<h3 id="phone-9">Phone</h3>
 <ul>
 <li>Tapping a push about a permission request opens the session on its Allow
 and Deny card, even on a slow connection.</li>
@@ -1588,7 +1868,7 @@ transcript again only when it changes.</li>
 share one run of git. In a large repository whose files were just touched,
 statuses are fast again once its sessions are idle.</li>
 </ul>
-<h3 id="fixes-9">Fixes</h3>
+<h3 id="fixes-11">Fixes</h3>
 <ul>
 <li>New session no longer starts while an attached image is still uploading:
 Start waits, with &quot;Waiting for the image to upload&quot;. Attach image on the
@@ -1666,7 +1946,7 @@ Anthropic.</li>
 <li>Push has a new kind, Out of Claude usage, on by default. Desktop notices say
 so too, and a helper that runs out reports to the session that started it.</li>
 </ul>
-<h3 id="phone-9">Phone</h3>
+<h3 id="phone-10">Phone</h3>
 <ul>
 <li>The phone can pick a provider and model on Start, shows provider names on
 sessions, and on an owner device lists, adds, edits, tests and downloads
@@ -1781,7 +2061,7 @@ reads &quot;starting again&quot;.</li>
 <li>A session in a folder reached through a symbolic link resumes its
 conversation, and Earlier, Read and search find that folder's conversations.</li>
 </ul>
-<h3 id="phone-10">Phone</h3>
+<h3 id="phone-11">Phone</h3>
 <ul>
 <li>Read in Start's Earlier opens a conversation over the list, a page at a
 time, with Resume, Fork and Export, as on the desktop.</li>
@@ -1806,7 +2086,7 @@ one after another. Flockdeck <a href="sessions.html#start-a-session">asks before
 would leave the computer short of memory, and the <a href="phone.html">phone</a> offers
 notifications, shows how long each session has waited and takes a typed
 answer on a question card. It is a normal update from v1.0.14.</p>
-<h3 id="security-4">Security</h3>
+<h3 id="security-5">Security</h3>
 <ul>
 <li>A Watch device comparing files reads only files inside the project, not
 the rest of its repository. A file outside the project that a language
@@ -1860,7 +2140,7 @@ repositories, each merged on its own card.</li>
 <li>A file too large to show that is outside the checkout, in a project folder
 inside a larger repository, opens in Compare at the two commits.</li>
 </ul>
-<h3 id="sessions-1">Sessions</h3>
+<h3 id="sessions-3">Sessions</h3>
 <ul>
 <li>When starting a session would leave less than 1.5 GB of memory free,
 Flockdeck asks first, under &quot;Memory is low&quot;: it says how much memory is free
@@ -1890,7 +2170,7 @@ conversation to resume.</li>
 <li>On the first screen, Connect to another machine says it opens
 app.flockdeck.ai in your browser.</li>
 </ul>
-<h3 id="phone-11">Phone</h3>
+<h3 id="phone-12">Phone</h3>
 <ul>
 <li>The sessions list offers to notify the phone when a session needs you,
 under &quot;Know when Claude needs you&quot;, with Turn on notifications and Not now.
@@ -2013,7 +2293,7 @@ several of them</a>. Scratch files keep notes
 outside the project, and shelves put changes aside. Node.js and TypeScript
 programs can be debugged, and a branch goes from review to merged to removed
 from its merge card. It is a normal update from v1.0.13.</p>
-<h3 id="desktop-app-2">Desktop app</h3>
+<h3 id="desktop-app-3">Desktop app</h3>
 <ul>
 <li>The <a href="first-run.html#the-desktop-app">desktop app</a> has a tray icon (the menu
 bar on a Mac) that shows the waiting mark and, on a Mac, how many sessions
@@ -2165,7 +2445,7 @@ remembers the choice.</li>
 the sessions still running in that worktree, and Remove worktree..., and
 Merge is no longer its main button.</li>
 </ul>
-<h3 id="sessions-2">Sessions</h3>
+<h3 id="sessions-4">Sessions</h3>
 <ul>
 <li>Pin session to top, in a session's menu or on the phone's session screen,
 lists it first in Sessions and on the phone, on every device and across
@@ -2363,7 +2643,7 @@ one value are gone. Switches whose effect is not obvious say what they do.</li>
 relay moves to the end of that page.</li>
 <li>Search finds the words each page shows.</li>
 </ul>
-<h3 id="phone-12">Phone</h3>
+<h3 id="phone-13">Phone</h3>
 <ul>
 <li>With one session's cards answered, Next opens the session that has waited
 longest for an answer.</li>
@@ -2447,7 +2727,7 @@ as other confirmations that drop changes do.</li>
 <h2 id="v1013">v1.0.13</h2>
 <p>This release fixes sessions coming back after a restart, starting at sign-in
 and pairing by email in v1.0.12. Update from v1.0.12 as usual.</p>
-<h3 id="sessions-3">Sessions</h3>
+<h3 id="sessions-5">Sessions</h3>
 <ul>
 <li><a href="sessions.html#follow-your-sessions">Sessions come back</a> once Claude Code can
 run again. If Claude Code is missing, being updated or slow to start when
@@ -2569,7 +2849,7 @@ session works straight away. The phone's Start does the same.</li>
 projects closed most recently, and shows Sign in to Claude until Claude Code
 on the computer is signed in.</li>
 <li>Clearer messages when <a href="first-run.html#claude-was-not-found">Claude Code is
-missing</a>, when <a href="first-run.html#a-host-is-already-running">a host is already
+missing</a>, when <a href="first-run.html#flockdeck-is-already-running">a host is already
 running</a>, and when <a href="first-run.html#the-port-is-taken">the port is
 taken</a>, each with what to do next.</li>
 </ul>
@@ -2716,7 +2996,7 @@ machine on the Remote account a desktop too.</li>
 <li>After the host starts again, a phone page with the old access token asks for
 the new address, as the desk's window does.</li>
 </ul>
-<h3 id="accessibility-3">Accessibility</h3>
+<h3 id="accessibility-4">Accessibility</h3>
 <ul>
 <li>A screen reader hears a session's state as it changes, and the toolbar's
 project and branch pickers say what they are and that they open a menu.</li>
@@ -2730,7 +3010,7 @@ each row's buttons name the project.</li>
 says Search finds the other entries. A conflict's buttons say &quot;for conflict
 N&quot;, as the page counts them.</li>
 </ul>
-<h3 id="fixes-10">Fixes</h3>
+<h3 id="fixes-12">Fixes</h3>
 <ul>
 <li>Replace in files no longer sends its replace, or its undo, to another
 project or worktree when the window moves there with the preview open.</li>
@@ -2754,7 +3034,7 @@ the roles load.</li>
 <p>The full list is in
 <a href="https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md">the changes file</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-36">Flockdeck v1.0.36</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-38">Flockdeck v1.0.38</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/troubleshooting.html"><span class="eyebrow">Previous</span> Troubleshooting</a>
       

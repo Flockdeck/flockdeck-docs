@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.c43f76d488.json" hidden>
+  <div class="search" role="search" data-index="/search.44608ba336.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.36</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.38</a></li>
       
     </ol>
   </div>
@@ -124,7 +124,7 @@ merged branch, with a helper, a review and a phone.</p>
 <ul>
 <li>git. Version 2.43 works.</li>
 <li>Claude Code 2.1.269 or later on your PATH, signed in. Permission cards on
-the phone need 2.1.336 or later and a host on Windows.
+the phone need 2.1.336 or later and Flockdeck on Windows.
 Sessions on a <a href="settings.html#providers">local model or another server</a> need
 no sign-in.</li>
 <li>A browser.</li>
@@ -178,10 +178,10 @@ their versioned names, is on GitHub:
 </tr>
 </tbody>
 </table>
-<p>Each holds two programs, <code>flockdeck</code>, the host, and <code>flockdeck-app</code>, the
+<p>Each holds two programs, <code>flockdeck</code>, which is Flockdeck itself, and <code>flockdeck-app</code>, the
 desktop app, a window onto it, with the licence files. In the macOS archives both programs are
 inside <code>Flockdeck.app</code>, beside a launch agent file. The Linux archive also
-holds the headless install script and systemd unit. You can use the host alone
+holds the headless install script and systemd unit. You can use <code>flockdeck</code> alone
 with any browser.</p>
 <h2 id="check-the-download">Check the download</h2>
 <p>Print the file's SHA-256 and compare it with the one the site's install
@@ -230,7 +230,7 @@ mv flockdeck/Flockdeck.app ~/Applications/
 because it cannot check the developer, open System Settings, then Privacy &amp;
 Security, click Open Anyway beside the message about Flockdeck, and open it
 again.</p>
-<p>The host is inside the app. To run it from a terminal, link it onto your PATH:</p>
+<p><code>flockdeck</code> is inside the app. To run it from a terminal, link it onto your PATH:</p>
 <div class="code"><pre><code class="language-sh">mkdir -p ~/.local/bin
 ln -s ~/Applications/Flockdeck.app/Contents/MacOS/flockdeck ~/.local/bin/flockdeck
 </code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
@@ -249,32 +249,32 @@ tar -xzf flockdeck_linux_amd64.tar.gz -C flockdeck
 cd flockdeck
 ./install.sh --no-service ./flockdeck
 </code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
-<p><code>install.sh</code> copies the host to <code>~/.local/bin/flockdeck</code>, and <code>flockdeck-app</code>
+<p><code>install.sh</code> copies <code>flockdeck</code> to <code>~/.local/bin/flockdeck</code>, and <code>flockdeck-app</code>
 beside it when the archive holds one; <code>--no-app</code> skips the window. Without
 <code>--no-service</code> it also installs and starts the systemd user unit. For that, see
 <a href="headless.html">a machine with no screen</a>. The desktop app needs GTK 4 and
-WebKitGTK 6.0; the host does not.</p>
+WebKitGTK 6.0; Flockdeck does not.</p>
 <h2 id="start">Start</h2>
 <p>Open Flockdeck from the Start menu or Applications, or run <code>flockdeck</code> with
 no command (<code>.\flockdeck.exe</code> in the folder you unpacked on Windows). It
-starts the host if none is running and opens the desktop app, or your browser
-on the host's page when the desktop app is not installed. Nothing needs
+starts Flockdeck if none is running and opens the desktop app, or your browser
+on Flockdeck's page when the desktop app is not installed. Nothing needs
 copying.</p>
-<p>To run the host in a terminal yourself, as on a server, use <code>flockdeck serve</code>
+<p>To run Flockdeck in a terminal yourself, as on a server, use <code>flockdeck serve</code>
 (<code>.\flockdeck.exe serve</code> on Windows). It prints one line in that terminal:</p>
 <div class="code"><pre><code>Flockdeck is at http://127.0.0.1:63942/#token=7a898b06...
 </code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>Open that whole address in your browser. The port and the token change each
-time the host starts.</p>
-<p>Closing the desktop app's window leaves the host running, and the app in the
+time Flockdeck starts.</p>
+<p>Closing the desktop app's window leaves Flockdeck running, and the app in the
 tray (see <a href="#the-desktop-app">The desktop app</a>).</p>
-<p>The part after <code>#</code> is the access token. Anyone on this computer who has it can
+<p>The part after <code>#</code> is the access token. Anyone on this machine who has it can
 use your sessions and terminals, so treat it like a password: don't paste it
-into chats or issues, and don't redirect the host's output to a file other
-people can read. A host started again prints a new token. A window, or the
+into chats or issues, and don't redirect Flockdeck's output to a file other
+people can read. Flockdeck started again prints a new token. A window, or the
 phone page, that still has the old one asks for the new address: paste it
 and press Connect.</p>
-<p>The host listens on 127.0.0.1 only. <code>--addr 127.0.0.1:8080</code> picks a fixed port.
+<p>Flockdeck listens on 127.0.0.1 only. <code>--addr 127.0.0.1:8080</code> picks a fixed port.
 It refuses an address other machines could reach.</p>
 <h2 id="try-it">Try it</h2>
 <ol>
@@ -282,14 +282,14 @@ It refuses an address other machines could reach.</p>
 <p>Open a project. The first screen says &quot;Open a project&quot;: a project is a
 folder of code, usually a git repository, that sessions work in. Press
 Choose folder...: the desktop app opens your system's folder dialog, and
-a browser or the phone lists the computer's folders, starting at your
+a browser or the phone lists the machine's folders, starting at your
 home folder. Click a folder to go into it, then press Choose this folder.
 You can also type the full path in the box (screen readers call it
 &quot;Folder path&quot;) and press Enter. <code>~</code> stands for your home folder, as in
 <code>~/code/app</code>. Projects you closed are listed below the box, with Reopen.
 Connect to another machine, on the same screen, opens app.flockdeck.ai in
 your browser.</p>
-<p>When Claude Code is not installed on the computer, or not signed in, the
+<p>When Claude Code is not installed on the machine, or not signed in, the
 first screen says so above the box, with the fix: Install Claude Code,
 which opens its install page, or Sign in. Check again asks once more
 after you fix it. New session and the phone's Start say the same.</p>
@@ -327,7 +327,7 @@ its state (&quot;working&quot;, &quot;waiting&quot;, &quot;finished&quot;) shows
 &quot;waiting: Bash&quot; (or the tool's name) and the status bar says &quot;1 session
 waiting&quot;. In the desktop layout you answer in the session's terminal as
 usual. On a phone the page uses the <a href="phone.html">phone layout</a>, and &quot;Needs
-you&quot; lists the session. When the host runs
+you&quot; lists the session. When Flockdeck runs
 on Windows, opening it shows a card with the command and Allow and Deny.
 Allow sends the answer to Claude straight away. Answer within 10 minutes.
 After that Claude keeps asking in the terminal, and the card says &quot;Timed
@@ -411,17 +411,17 @@ Alt+Shift+J and Alt+Shift+K to the next and previous session.
 access on. The first time, Settings opens the relay's page in your browser and
 shows a confirmation code; the command prints both. Enter your email address
 on that page, open the link the relay emails you, and enter the code on the
-page that opens. The host then
+page that opens. Flockdeck then
 finishes by itself. <a href="headless.html#4-turn-on-remote-access">A machine with no screen</a>
 has the steps, and <a href="pairing.html">pairing and roles</a> covers adding a phone or
 another browser.</p>
 <h2 id="subscribe">Subscribe</h2>
-<p>Turn remote access on once, so that this computer has an account at the
+<p>Turn remote access on once, so that this machine has an account at the
 relay. Then open Settings, &quot;Remote and account&quot;, and press Billing on the Plan
 row. The subscribe page opens in your browser, or your billing page if you
 already subscribe. On a paired device it opens in a new tab there. Each link
 works once, for ten minutes, so press Billing again for another visit.</p>
-<p>With <code>FLOCKDECK_NO_OPEN</code> set for the host, Billing on this computer opens
+<p>With <code>FLOCKDECK_NO_OPEN</code> set for Flockdeck, Billing on this machine opens
 nothing and says so.</p>
 <h2 id="updates">Updates</h2>
 <p>Once a day Flockdeck checks for a newer release. It tells you and installs
@@ -429,34 +429,34 @@ nothing: use Settings, Updates, or <code>flockdeck update</code>. A download is 
 against the release signature before it is installed. Installing restarts
 Flockdeck, and the open sessions start again once it is back.</p>
 <p>To stop the daily check, turn it off in Settings, Updates, or set
-<code>FLOCKDECK_UPDATE=off</code> for the host. The variable also stops the host fetching
+<code>FLOCKDECK_UPDATE=off</code> for Flockdeck. The variable also stops Flockdeck fetching
 a missing desktop app. &quot;Check now&quot;, &quot;Install and restart&quot; and
 <code>flockdeck update</code> still work.</p>
 <h2 id="start-at-sign-in">Start at sign-in</h2>
-<p>Flockdeck starts in the background when you sign in to the computer, with no
+<p>Flockdeck starts in the background when you sign in to the machine, with no
 window, and the sessions that were running start again. The first start of the
-host sets this up for your user, with no administrator rights: an entry in the
+Flockdeck sets this up for your user, with no administrator rights: an entry in the
 current user's Run key on Windows, a LaunchAgent in <code>~/Library/LaunchAgents</code>
 on macOS, and an entry in <code>~/.config/autostart</code> on Linux. Each later start
 points the entry at the program that is running, so moving Flockdeck, such as
 from Downloads or out of a disk image, keeps it starting at sign-in. On Linux,
-turning Flockdeck off in the desktop's own startup settings turns this setting
+turning Flockdeck off in the system's own startup settings turns this setting
 off too. On Windows so does turning it off in Task Manager's Startup apps, and
 turning the setting on turns it on there again.
 Turn it off in Settings, General, &quot;Start Flockdeck when you sign in&quot;, or with
 <code>flockdeck autostart off</code>. <code>flockdeck autostart on</code> turns it back on, and
-<code>flockdeck autostart status</code> says which it is. Only the computer itself can
+<code>flockdeck autostart status</code> says which it is. Only the machine itself can
 turn it on; a paired device can turn it off. Reinstalling on Windows keeps
 the setting as it was.</p>
 <p>On a Mac, a LaunchAgent you installed yourself under Flockdeck's name, such as
 the one for a Mac with no screen, is left as you wrote it. The setting shows
 as on, and turning it off says how to remove the LaunchAgent.</p>
 <p>With the desktop app installed, sign-in starts the app in the tray with no
-window, and the app starts the host. With only the host installed, sign-in
-starts the host by itself.</p>
+window, and the app starts Flockdeck. With only Flockdeck installed, sign-in
+starts Flockdeck by itself.</p>
 <p>On Linux with the systemd user unit enabled (see <a href="headless.html">headless.md</a>),
-the unit starts the host at sign-in and no autostart entry is written. The
-unit is a service, so it starts the host alone, without the desktop app or
+the unit starts Flockdeck at sign-in and no autostart entry is written. The
+unit is a service, so it starts Flockdeck alone, without the desktop app or
 its tray; open the app to get them. Turn the unit off with
 <code>systemctl --user disable flockdeck</code>.</p>
 <h2 id="the-desktop-app">The desktop app</h2>
@@ -474,7 +474,9 @@ account&quot; while remote access is off</li>
 <li>Start at sign-in, the same setting as in Settings, General</li>
 <li>Quit Flockdeck, which asks first and says what quitting stops</li>
 </ul>
-<p>Closing the window leaves the app in the tray, and the host and its sessions
+<p>While Flockdeck is not running, the menu says so and offers only Open
+Flockdeck and Quit Flockdeck.</p>
+<p>Closing the window leaves the app in the tray, and Flockdeck and its sessions
 running. The first time, a notification says &quot;Flockdeck is still running&quot;
 and &quot;It stays in the tray to tell you when a session needs you. Quit it from
 there.&quot; (the menu bar on a Mac). Open Flockdeck again, from the tray, the
@@ -483,10 +485,21 @@ runs shows its window.</p>
 <p>The window opens where it was last, maximised or not, also after a restart.
 If that screen has gone, it opens in the middle of the main screen at a size
 that fits it.</p>
-<p>If the host does not start, the window says &quot;Flockdeck's host did not
-start&quot;, with the error, and &quot;Flockdeck keeps trying to start it, and this
+<p>If Flockdeck does not start, the window says &quot;Flockdeck did not start&quot;,
+with the error, and &quot;Flockdeck keeps trying to start it, and this
 window shows Flockdeck as soon as it does.&quot; Without a state folder to start
 it from, it says &quot;Start Flockdeck again once that is put right.&quot;</p>
+<p>If Flockdeck stops and the app cannot start it again, a system notification
+says &quot;Flockdeck stopped and could not be started again&quot;, with why and when it
+tries again, also with the window closed. The app waits longer after each
+failed start, up to 5 minutes. A copy of Flockdeck run from the temporary
+folder, such as a build being tried, leaves starting at sign-in alone.</p>
+<p>If Flockdeck has not answered for 2 minutes, the tray offers &quot;Restart
+Flockdeck…&quot; and a notification, &quot;Flockdeck is not answering&quot;, says so once,
+with how many sessions will stop and resume. Restart asks first, &quot;Restart
+Flockdeck?&quot;, with Cancel as the default. The app ends only the Flockdeck that
+stopped answering, and if it answered or another took its place meanwhile,
+leaves it running. Flockdeck is never ended without your asking.</p>
 <p>The taskbar button on Windows and the dock icon on a Mac show how many
 sessions need you.</p>
 <p>When a session waits, the app shows a system notification if the window is not
@@ -501,7 +514,7 @@ Pair a device... and Quit Flockdeck (Cmd+Q), View has the tool windows and
 Split right, and Go has the rest of the <a href="keys.html">shortcuts</a>, each with the
 keys Settings gives it. File, Edit and Window are the usual ones, and Cmd+W
 closes the window.</p>
-<p>An update replaces the desktop app along with the host. An app left open
+<p>An update replaces the desktop app along with Flockdeck. An app left open
 through it restarts into the new version by itself: at once when its window
 is closed to the tray, or once the window has been out of focus for two
 minutes, so nothing you are typing is lost. Restart to update, in the tray
@@ -511,30 +524,30 @@ removed the next time the app starts.</p>
 <p>Settings, Updates, &quot;Quit Flockdeck&quot;, then Quit. The dialog says how many
 sessions are busy; their current turns are lost. The sessions running then
 start again, each in its conversation, the next time Flockdeck starts. The
-host exits and the page shows a &quot;Lost connection to <em>computer</em>&quot; box. To use
-Flockdeck again, run <code>flockdeck serve</code> and open the address it prints. A new
-host has a new token, so the old tab asks for that address. In the desktop
-app, open Flockdeck again, which starts the host. With the host quit, closing
+Flockdeck exits and the page shows a &quot;Lost connection to <em>machine</em>&quot; box. To use
+Flockdeck again, run <code>flockdeck serve</code> and open the address it prints. Started
+again, it has a new token, so the old tab asks for that address. In the desktop
+app, open Flockdeck again, which starts it. With Flockdeck quit, closing
 the window quits the app as well.</p>
 <p>Quit Flockdeck in the desktop app's tray menu, or Cmd+Q on a Mac, opens the
 same question.</p>
-<p>Ctrl+C in the window where <code>flockdeck serve</code> runs also quits the host, and so
+<p>Ctrl+C in the window where <code>flockdeck serve</code> runs also quits Flockdeck, and so
 do stopping its service, signing out and shutting down. The sessions start
-again with the next host in each case. To end a session for good, use End
+again with the next Flockdeck in each case. To end a session for good, use End
 session on its row.</p>
 <h2 id="reset">Reset</h2>
 <p>Everything the IDE keeps is in one folder: <code>%APPDATA%\flockdeck-ide</code> on
 Windows, <code>~/.config/flockdeck-ide</code> on Linux and
 <code>~/Library/Application Support/flockdeck-ide</code> on macOS. It holds open projects,
 sessions, settings, the audit log, logs, device keys and the images attached to
-sessions. To start again from the first screen on Windows, stop the host, then:</p>
+sessions. To start again from the first screen on Windows, stop Flockdeck, then:</p>
 <div class="code"><pre><code class="language-powershell">Remove-Item -Recurse -Force &quot;$env:APPDATA\flockdeck-ide&quot;
 </code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>Worktree folders are not in it; remove them in Worktrees or with
 <code>git worktree remove</code>. Claude's own settings and sign-in are not touched.</p>
 <h2 id="commands">Commands</h2>
-<p><code>flockdeck -h</code> lists the commands in four groups: opening and running the
-host (<code>start</code>, <code>serve</code>, <code>autostart</code>), checking and updating (<code>doctor</code>,
+<p><code>flockdeck -h</code> lists the commands in four groups: opening and running
+Flockdeck (<code>start</code>, <code>serve</code>, <code>autostart</code>), checking and updating (<code>doctor</code>,
 <code>update</code>, <code>version</code>), remote access (<code>remote</code>), and the two that Claude Code
 runs (<code>hook</code>, <code>mcp</code>). <code>flockdeck &lt;command&gt; -h</code> prints a command's flags, and
 <code>flockdeck remote -h</code> lists the remote access, device and account commands.
@@ -542,7 +555,7 @@ Help goes to standard output; a mistake in a command goes to standard error
 with where its help is.</p>
 <p>Every command exits 0 when it is done, 1 when it failed and 2 when the
 command was not understood. Two say more: <code>flockdeck doctor</code> exits 1 when a
-check fails, and <code>flockdeck serve</code> exits 3 when a host is already running for
+check fails, and <code>flockdeck serve</code> exits 3 when Flockdeck is already running for
 this user, which the systemd unit counts as a clean stop. An error is one
 line: what went wrong, then what to do.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -551,33 +564,34 @@ line: what went wrong, then what to do.</p>
 <code>bind: Only one usage of each socket address ... is normally permitted</code>, and
 <code>serve</code> says to pick another port with <code>--addr</code>, or leave <code>--addr</code> out to use a
 free one.</p>
-<h3 id="a-host-is-already-running">A host is already running</h3>
+<h3 id="flockdeck-is-already-running">Flockdeck is already running</h3>
 <p>A second <code>serve</code> stops with
-<code>a Flockdeck host is already running for this user</code> and names the address it
+<code>Flockdeck is already running for this user</code> and names the address it
 listens on, without the token. Run <code>flockdeck</code> with no command to open it, or
-stop it first. To run a second, separate host for testing, set <code>APPDATA</code> to an empty
+stop it first. To run a second, separate Flockdeck for testing, set <code>APPDATA</code> to an empty
 folder in that window so it has its own state folder.</p>
 <h3 id="claude-was-not-found">Claude was not found</h3>
 <p>The first screen, and a project with no sessions, say &quot;Claude Code isn't
-installed on <em>computer</em>&quot; before you start one. Install Claude Code, then
-choose Check again. Flockdeck looks on the PATH it started with and in
-<code>~/.local/bin</code>, where Claude Code's installer puts it, so an install there is
-found without a restart. If Claude Code is somewhere else, New session shows
-&quot;Claude did not start: Claude Code was not found. Install Claude Code from
-https://code.claude.com/docs/en/setup. If Flockdeck still does not find it,
-restart Flockdeck so that it reads the new PATH.&quot; Check <code>claude --version</code> in
-a new window, and start the host from a window where that works.</p>
+installed on <em>machine</em>&quot; before you start one. Install Claude Code, then
+choose Check again. At each check Flockdeck looks on the PATH it started
+with, in <code>~/.local/bin</code>, where Claude Code's installer puts it, and where npm
+installs it (<code>%APPDATA%\npm</code> on Windows, npm's global prefix elsewhere) and
+Homebrew on a Mac, so an install in any of them is found without a restart.
+The banner says &quot;Sessions run Claude Code. Install it from
+https://code.claude.com/docs/en/setup, then choose Check again.&quot; If Claude
+Code is somewhere else, check <code>claude --version</code> in a new window, and start
+Flockdeck from a window where that works.</p>
 <h3 id="signing-in">Signing in</h3>
 <p>When Claude Code is not signed in, the first screen and New session say
-&quot;Claude Code isn't signed in on <em>computer</em>&quot; with Sign in, which opens a terminal that runs
+&quot;Claude Code isn't signed in on <em>machine</em>&quot; with Sign in, which opens a terminal that runs
 <code>claude auth login</code>, with the steps beside it. Sign in to Claude in the F1
 list does the same. Open the address it prints, sign in, and paste the code
 into the terminal. Done checks the sign-in, and keeps the steps open until
-Claude Code says it is signed in. On the phone, sign in from the computer, or
+Claude Code says it is signed in. On the phone, sign in from the machine, or
 run <code>claude auth login</code> in a terminal there. Flockdeck never
-asks for your Claude password. An <code>ANTHROPIC_API_KEY</code> in the host's
+asks for your Claude password. An <code>ANTHROPIC_API_KEY</code> in Flockdeck's
 environment overrides a subscription sign-in.</p>
-<p>An API key counts as signed in: one in the computer's environment, an
+<p>An API key counts as signed in: one in the machine's environment, an
 <code>apiKeyHelper</code> in Claude's settings, or a key saved in Settings, &quot;Claude and
 API keys&quot;, for a project, which counts for that project. The first screen,
 New session and <code>flockdeck doctor</code> then say &quot;an API key is set&quot; instead of
@@ -601,7 +615,7 @@ says so.</p>
 </code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>A local build prints <code>dev</code>. Start it as in <a href="#start">start</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-36">Flockdeck v1.0.36</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-38">Flockdeck v1.0.38</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/install.html"><span class="eyebrow">Previous</span> Install</a>
       <a class="next" href="/ide/first-hour.html"><span class="eyebrow">Next</span> Your first hour</a>

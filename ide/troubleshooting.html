@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Troubleshooting | Flockdeck docs</title>
-<meta name="description" content="The Flockdeck log is under Settings, &#34;Help and logs&#34;. The file is logs/host.log in the state directory: %APPDATA%\flockdeck-ide on Windows, ~/.config/flockdeck-ide on Linux and ~/Library/Application Support/flockdeck-ide on macOS. First run has more on starting the host.">
+<meta name="description" content="The Flockdeck log is under Settings, &#34;Help and logs&#34;. The file is logs/host.log in the state directory: %APPDATA%\flockdeck-ide on Windows, ~/.config/flockdeck-ide on Linux and ~/Library/Application Support/flockdeck-ide on macOS. First run has more on starting Flockdeck.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Troubleshooting | Flockdeck docs">
-<meta property="og:description" content="The Flockdeck log is under Settings, &#34;Help and logs&#34;. The file is logs/host.log in the state directory: %APPDATA%\flockdeck-ide on Windows, ~/.config/flockdeck-ide on Linux and ~/Library/Application Support/flockdeck-ide on macOS. First run has more on starting the host.">
+<meta property="og:description" content="The Flockdeck log is under Settings, &#34;Help and logs&#34;. The file is logs/host.log in the state directory: %APPDATA%\flockdeck-ide on Windows, ~/.config/flockdeck-ide on Linux and ~/Library/Application Support/flockdeck-ide on macOS. First run has more on starting Flockdeck.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/troubleshooting.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.c43f76d488.json" hidden>
+  <div class="search" role="search" data-index="/search.44608ba336.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html" aria-current="page">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.36</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.38</a></li>
       
     </ol>
   </div>
@@ -96,7 +96,7 @@
 in the state directory: <code>%APPDATA%\flockdeck-ide</code> on Windows,
 <code>~/.config/flockdeck-ide</code> on Linux and
 <code>~/Library/Application Support/flockdeck-ide</code> on macOS.
-<a href="first-run.html#troubleshooting">First run</a> has more on starting the host.</p>
+<a href="first-run.html#troubleshooting">First run</a> has more on starting Flockdeck.</p>
 
     <nav class="page-toc" aria-label="On this page">
       <p class="eyebrow">On this page</p>
@@ -109,26 +109,26 @@ in the state directory: <code>%APPDATA%\flockdeck-ide</code> on Windows,
     </nav>
 
 <h2 id="check-this-machine">Check this machine</h2>
-<p><code>flockdeck doctor</code> checks the computer Flockdeck runs on and prints a line for
+<p><code>flockdeck doctor</code> checks the machine Flockdeck runs on and prints a line for
 each check, marked <code>ok</code>, <code>warn</code> or <code>fail</code>. Under each warn and fail is what to
 do. It exits 1 when a check fails. It looks at:</p>
 <ul>
 <li>Claude Code: that it is installed, that it is 2.1.269 or later, and that it
 is signed in or has an API key, when Claude Code says.</li>
 <li>git, and its version.</li>
-<li>The host: whether it is running, and on which port.</li>
-<li>The data folder: that the host can write to it, that other users cannot open
-it on macOS and Linux, and the free space on its drive. Less than 5 GB is a
-warn and less than 1 GB a fail. A file the host could not read and moved
+<li>Flockdeck: whether it is running, and on which port.</li>
+<li>The data folder: that Flockdeck can write to it, that other users cannot open
+it, and the free space on its drive. Less than 5 GB is a
+warn and less than 1 GB a fail. A file Flockdeck could not read and moved
 aside is a warn, named, with &quot;Flockdeck started without it. Open it if you
 need what it held, then delete it.&quot;</li>
 <li>Start at sign-in: whether it is on.</li>
 <li>The relay, when remote access is on: how long it takes to answer, and this
-computer's clock against the relay's. A clock more than a minute off is a
+machine's clock against the relay's. A clock more than a minute off is a
 warn, and more than five minutes a fail.</li>
 <li>Updates: the version, whether a later release is out, and whether one is
 downloaded and waiting to be installed.</li>
-<li>Background work: any of the host's background work, such as the file
+<li>Background work: any of Flockdeck's background work, such as the file
 watcher or the update check, that failed five times running and was left
 stopped. Each failure is in the Flockdeck log, and each piece starts again on
 its own until then.</li>
@@ -137,11 +137,11 @@ a folder of repositories, whether an API key is saved for it, and the
 language server for each language it holds.</li>
 </ul>
 <p><code>flockdeck doctor --json</code> prints the same report as JSON, to send to support.
-The relay is the only computer it asks over the network, and only when remote
+The relay is the only server it asks over the network, and only when remote
 access is on. The report has folder paths and project names, and no token,
 credential or account email.</p>
 <p>&quot;Check this machine&quot;, in Settings &gt; Help and logs, shows the same report for
-the host's computer, marked OK, Warning or Problem. Only an Owner device shows
+the machine, marked OK, Warning or Problem. Only an Owner device shows
 it.</p>
 <h2 id="common-problems">Common problems</h2>
 <table>
@@ -157,28 +157,32 @@ it.</p>
 <td>The page has no access token. Use the address <code>flockdeck serve</code> printed, or run <code>flockdeck</code> with no command, which opens the page with its token.</td>
 </tr>
 <tr>
-<td><code>serve</code> says a host is already running</td>
-<td>One host runs per user. Run <code>flockdeck</code> with no command to open it, or stop it first.</td>
+<td><code>serve</code> says &quot;Flockdeck is already running for this user&quot;</td>
+<td>One Flockdeck runs per user. Run <code>flockdeck</code> with no command to open it, or stop it first.</td>
 </tr>
 <tr>
 <td><code>flockdeck remote status</code> says &quot;Remote access is off, or Flockdeck is not running&quot; while it is on</td>
-<td>The command and the host use different config directories. Set <code>XDG_CONFIG_HOME</code> the same for both.</td>
+<td>The command and Flockdeck use different config directories. Set <code>XDG_CONFIG_HOME</code> the same for both.</td>
 </tr>
 <tr>
 <td>Remote shows &quot;Not connected to the relay&quot;</td>
 <td>Read the reason shown with it. If the relay wants a join code or an invite, enter it when you turn remote access on.</td>
 </tr>
 <tr>
-<td>The desktop says &quot;Sign in again to reach <em>name</em> from your devices&quot;</td>
-<td>The relay no longer accepts this desktop's sign-in, as after the relay is restored from a backup. Press Sign in again and confirm your email address. Paired devices connect again by themselves, without pairing again.</td>
+<td>The machine says &quot;Sign in again to reach <em>name</em> from your devices&quot;</td>
+<td>The relay no longer accepts this machine's sign-in, as after the relay is restored from a backup. Press Sign in again and confirm your email address. Paired devices connect again by themselves, without pairing again.</td>
 </tr>
 <tr>
 <td>A phone or browser says &quot;<em>name</em> isn't available right now&quot;</td>
-<td>The desktop turned the device away, as while it signs in to the relay again. The device keeps trying, every 30 seconds after the first two minutes, and connects by itself once the desktop is back. From two minutes on it also offers Forget <em>name</em>, and says &quot;If <em>name</em> was signed out of Flockdeck Remote or remote access was turned off, turn it on there. If this device was removed from <em>name</em>, forget <em>name</em> here and pair again.&quot;</td>
+<td>The machine turned the device away, as while it signs in to the relay again. The device keeps trying, every 30 seconds after the first two minutes, and connects by itself once the machine is back. From two minutes on it also offers Forget <em>name</em>, and says &quot;If <em>name</em> was signed out of Flockdeck Remote or remote access was turned off, turn it on there. If this device was removed from <em>name</em>, forget <em>name</em> here and pair again.&quot;</td>
 </tr>
 <tr>
 <td>A phone or browser says &quot;Flockdeck Remote's trial or subscription has ended for this account&quot;</td>
-<td>Subscribe in Flockdeck on the desktop, under Settings &gt; Remote and account. The device connects again by itself.</td>
+<td>Subscribe in Flockdeck on the machine, under Settings &gt; Remote and account. The device connects again by itself.</td>
+</tr>
+<tr>
+<td>A banner says &quot;Flockdeck cannot save&quot;</td>
+<td>The disk holding Flockdeck's folder is full or read-only, and the banner names it and what was not saved, on the machine and the phone. Free some space, or make the disk writable: Flockdeck saves again once it can, with no restart, and the banner goes.</td>
 </tr>
 <tr>
 <td>&quot;this copy cannot be replaced&quot; on update</td>
@@ -198,23 +202,23 @@ it.</p>
 </tr>
 <tr>
 <td>&quot;This link no longer works. Check that Flockdeck is running on your desktop, then make a new link there with Pair a device or flockdeck remote pair.&quot;</td>
-<td>The link has been used or has expired. Make a new one on the desktop.</td>
+<td>The link has been used or has expired. Make a new one on the machine.</td>
 </tr>
 <tr>
 <td>&quot;<em>name</em> did not accept this device. To pair it, make a new link on <em>name</em> with Pair a device or flockdeck remote pair.&quot;</td>
-<td>The desktop answered no to this device's safety code. Make a new link, and compare the codes again.</td>
+<td>The machine answered no to this device's safety code. Make a new link, and compare the codes again.</td>
 </tr>
 <tr>
 <td>&quot;The pairing expired before <em>name</em> verified this device.&quot;</td>
-<td>Nobody confirmed the safety code on the desktop in time. Make a new link, and confirm the code there while the device shows it.</td>
+<td>Nobody confirmed the safety code on the machine in time. Make a new link, and confirm the code there while the device shows it.</td>
 </tr>
 <tr>
 <td>&quot;Could not reach <em>name</em> before the pairing expired. Check that Flockdeck is running there, then go back and choose Continue pairing with <em>name</em>.&quot;</td>
-<td>Start Flockdeck on that desktop, go back, and choose Continue pairing with <em>name</em>.</td>
+<td>Start Flockdeck on that machine, go back, and choose Continue pairing with <em>name</em>.</td>
 </tr>
 <tr>
 <td>&quot;This is not the machine you paired with&quot;</td>
-<td>The link leads to a different computer from the one this device paired with. Nothing was sent. Make a new link on your desktop and open that one.</td>
+<td>The link leads to a different machine from the one this device paired with. Nothing was sent. Make a new link on your machine and open that one.</td>
 </tr>
 <tr>
 <td>Pairing by email says &quot;Too many tries. Wait a few minutes, then try again.&quot;</td>
@@ -226,11 +230,11 @@ it.</p>
 </tr>
 <tr>
 <td>Pairing by email says &quot;Pairing by email is not available. Scan the code that Pair a device shows on your desktop instead.&quot;</td>
-<td>Pair with the QR code from Settings, Devices, Pair a device on the desktop.</td>
+<td>Pair with the QR code from Settings, Devices, Pair a device on the machine.</td>
 </tr>
 <tr>
 <td>Pairing by email says &quot;This desktop did not pair. Check that Flockdeck is running on it, then ask for a new link.&quot;</td>
-<td>Start Flockdeck on that desktop, then ask for a new link.</td>
+<td>Start Flockdeck on that machine, then ask for a new link.</td>
 </tr>
 <tr>
 <td>&quot;Flockdeck was updated since this page opened. Reload the page to open this view.&quot; or &quot;... Reload to use the new version.&quot;</td>
@@ -238,7 +242,7 @@ it.</p>
 </tr>
 <tr>
 <td>A phone or browser says &quot;Update Flockdeck on <em>name</em> to answer in your own words.&quot; or &quot;Update Flockdeck on <em>name</em> to read files outside the project.&quot;</td>
-<td>The device runs a newer Flockdeck than that desktop, and the desktop's version lacks the feature. Update Flockdeck on the desktop. Until then the device hides or turns off what the desktop cannot do.</td>
+<td>The device runs a newer Flockdeck than that machine, and the machine's version lacks the feature. Update Flockdeck on the machine. Until then the device hides or turns off what the machine cannot do.</td>
 </tr>
 <tr>
 <td>&quot;Update failed&quot;</td>
@@ -246,7 +250,7 @@ it.</p>
 </tr>
 <tr>
 <td>&quot;this folder's .git file points to a network location, so Flockdeck does not run git here&quot;</td>
-<td>Flockdeck doesn't run git in a folder whose .git file points to a network location. Work in a checkout whose repository is on this computer.</td>
+<td>Flockdeck doesn't run git in a folder whose .git file points to a network location. Work in a checkout whose repository is on this machine.</td>
 </tr>
 <tr>
 <td>&quot;This machine has <em>X</em> GB free. Each Claude Code session uses about <em>Y</em> MB.&quot;</td>
@@ -254,23 +258,23 @@ it.</p>
 </tr>
 <tr>
 <td>&quot;Claude Code isn't installed&quot; or &quot;Claude Code was not found&quot;</td>
-<td>Install Claude Code and choose Check again. Flockdeck looks in <code>~/.local/bin</code>, where Claude Code's installer puts it, as well as on its PATH. For an install elsewhere, add its directory to the PATH of whatever starts the host, then restart the host, which reads PATH when it starts.</td>
+<td>Install Claude Code from https://code.claude.com/docs/en/setup, then choose Check again. At each check Flockdeck looks on its PATH, in <code>~/.local/bin</code>, where Claude Code's installer puts it, and where npm and Homebrew install it, with no restart. For an install elsewhere, add its directory to the PATH of whatever starts Flockdeck, then restart Flockdeck, which reads PATH when it starts.</td>
 </tr>
 <tr>
 <td>&quot;Your session list was damaged and has been reset.&quot; (or another list or setting)</td>
-<td>The host could not read that file, so it moved it aside and started without it. The notice says where the old file is kept; Open folder, on the computer, shows it. Open the old file if you need what it held, then delete it, and press Dismiss. <code>flockdeck doctor</code> names every file moved aside.</td>
+<td>Flockdeck could not read that file, so it moved it aside and started without it. The notice says where the old file is kept; Open folder, on the machine, shows it. Open the old file if you need what it held, then delete it, and press Dismiss. <code>flockdeck doctor</code> names every file moved aside.</td>
 </tr>
 <tr>
-<td>&quot;Cannot reach <em>computer</em>&quot; with &quot;Check that it is on, awake and online. Still trying.&quot;</td>
-<td>The computer did not answer. Wake it or bring it online; the page connects by itself once it answers. &quot;Last seen&quot; gives the time, and the day when it was not today.</td>
+<td>&quot;Cannot reach <em>machine</em>&quot; with &quot;Check that it is on, awake and online. Still trying.&quot;</td>
+<td>The machine did not answer. Wake it or bring it online; the page connects by itself once it answers. &quot;Last seen&quot; gives the time, and the day when it was not today.</td>
 </tr>
 <tr>
 <td>&quot;Cannot reach Flockdeck Remote&quot; with &quot;Check that this device is online. It connects by itself once it is. Still trying.&quot;</td>
-<td>This device could not reach the relay, so the trouble is its own connection, not the desktop. Bring it online; it tries again at once when it is.</td>
+<td>This device could not reach the relay, so the trouble is its own connection, not the machine. Bring it online; it tries again at once when it is.</td>
 </tr>
 <tr>
 <td>&quot;That pairing link is incomplete. Copy all of it, or make a new one on your desktop with Pair a device.&quot;</td>
-<td>The link was cut short when it was copied or sent. Copy the whole link, or press Pair a device on the desktop for a new one.</td>
+<td>The link was cut short when it was copied or sent. Copy the whole link, or press Pair a device on the machine for a new one.</td>
 </tr>
 <tr>
 <td>&quot;Too many changed files to list: commit or ignore some to see them here&quot;</td>
@@ -278,7 +282,7 @@ it.</p>
 </tr>
 <tr>
 <td>&quot;Claude Code <em>X</em> is too old on <em>machine</em>&quot;</td>
-<td>Flockdeck needs Claude Code 2.1.269 or later. Choose Update Claude Code, which runs <code>claude update</code> in a shell in the dock, then Check again. On the phone, run <code>claude update</code> in a terminal on that computer.</td>
+<td>Flockdeck needs Claude Code 2.1.269 or later. Choose Update Claude Code, which runs <code>claude update</code> in a shell in the dock, then Check again. On the phone, run <code>claude update</code> in a terminal on that machine.</td>
 </tr>
 <tr>
 <td>&quot;The repository is locked&quot;</td>
@@ -294,11 +298,11 @@ it.</p>
 </tr>
 <tr>
 <td>&quot;Couldn't refresh the worktrees, so these are as last read&quot;</td>
-<td>git did not answer, as on a loaded computer or with a lock held. Worktrees shows the forecast it last read, and reads again on the next change. A worktree whose status cannot be read says &quot;its state cannot be read&quot;.</td>
+<td>git did not answer, as on a loaded machine or with a lock held. Worktrees shows the forecast it last read, and reads again on the next change. A worktree whose status cannot be read says &quot;its state cannot be read&quot;.</td>
 </tr>
 <tr>
 <td>&quot;Flockdeck stopped following this session's screen; restart the session to follow it again.&quot;</td>
-<td>The part of the host that follows the session's screen failed, so the session's waiting and finished states no longer change. Restart the session. The failure is in the Flockdeck log.</td>
+<td>The part of Flockdeck that follows the session's screen failed, so the session's waiting and finished states no longer change. Restart the session. The failure is in the Flockdeck log.</td>
 </tr>
 <tr>
 <td>&quot;The file or folder is in use: another program may have it open, such as a virus scanner, the search indexer, an editor or a build. Close it or wait a moment, then try again.&quot;</td>
@@ -306,7 +310,7 @@ it.</p>
 </tr>
 <tr>
 <td>&quot;git was not found&quot;</td>
-<td>Install git and make sure it is on the PATH of whatever starts the host, then restart Flockdeck.</td>
+<td>Install git and make sure it is on the PATH of whatever starts Flockdeck, then restart Flockdeck.</td>
 </tr>
 <tr>
 <td>&quot;Something went wrong on <em>machine</em>. Try again. If it happens again, the Flockdeck log, under Settings, Help and logs, has error <em>id</em>&quot;</td>
@@ -314,15 +318,15 @@ it.</p>
 </tr>
 <tr>
 <td>&quot;<em>name</em> was not found. Install it and make sure it is on PATH, then restart Flockdeck.&quot;</td>
-<td>A program Flockdeck runs, such as a language server or a debugger, is not on the PATH of whatever starts the host. Install it or add its folder to that PATH, then restart Flockdeck.</td>
+<td>A program Flockdeck runs, such as a language server or a debugger, is not on the PATH of whatever starts Flockdeck. Install it or add its folder to that PATH, then restart Flockdeck.</td>
 </tr>
 <tr>
 <td>&quot;Flockdeck is not allowed to read <em>path</em>&quot; or &quot;Flockdeck is not allowed to change <em>path</em>&quot;</td>
-<td>The file's permissions refuse the host's user. Check them, then try again.</td>
+<td>The file's permissions refuse the user Flockdeck runs as. Check them, then try again.</td>
 </tr>
 <tr>
-<td>The desktop app says &quot;Flockdeck's host did not start&quot;</td>
-<td>The error under it says why. Put that right; the app keeps trying and shows Flockdeck once the host starts. Run <code>flockdeck doctor</code> for more.</td>
+<td>The desktop app says &quot;Flockdeck did not start&quot;</td>
+<td>The error under it says why. Put that right; the app keeps trying and shows Flockdeck once it starts. Run <code>flockdeck doctor</code> for more.</td>
 </tr>
 <tr>
 <td>&quot;A name cannot contain &lt; &gt; &quot; | ? * or a control character&quot;</td>
@@ -338,7 +342,7 @@ it.</p>
 </tr>
 <tr>
 <td>&quot;<em>host</em> could not be found&quot;, &quot;<em>host</em> could not be reached&quot; or &quot;<em>host</em> did not answer in time&quot;</td>
-<td>Check the computer's internet connection, then try again.</td>
+<td>Check the machine's internet connection, then try again.</td>
 </tr>
 <tr>
 <td>&quot;<em>host</em> refused the connection&quot;</td>
@@ -353,8 +357,8 @@ it.</p>
 <td>The debug adapter, such as Delve or js-debug, crashed. Start the debug session again.</td>
 </tr>
 <tr>
-<td>A local provider says &quot;Not running: Ollama is not installed. Get it from ollama.com, then try again.&quot;, or a start or move says &quot;Ollama is not installed on this machine. Get it from ollama.com, then start the session again.&quot; (or &quot;move the session again&quot;)</td>
-<td>Install Ollama from ollama.com on the computer that runs Flockdeck. Flockdeck looks for <code>ollama</code> on the host's PATH and, on Windows, where the Ollama installer puts it. For an install elsewhere, add its folder to the PATH of whatever starts the host, then restart the host. See <a href="settings.html#add-a-local-model-with-ollama">add a local model with Ollama</a>.</td>
+<td>A local provider says &quot;Not running: Ollama is not installed. Install it from ollama.com. Flockdeck looks for it again at the next Test or session, with no restart.&quot;, or a start or move says &quot;Ollama is not installed on this machine. Get it from ollama.com, then start the session again.&quot; (or &quot;move the session again&quot;)</td>
+<td>Install Ollama from ollama.com on the machine that runs Flockdeck. Flockdeck looks for <code>ollama</code> on its PATH and, on Windows, where the Ollama installer puts it. For an install elsewhere, add its folder to the PATH of whatever starts Flockdeck, then restart Flockdeck. See <a href="settings.html#add-a-local-model-with-ollama">add a local model with Ollama</a>.</td>
 </tr>
 <tr>
 <td>A local provider says &quot;the model is not downloaded&quot;</td>
@@ -366,7 +370,7 @@ it.</p>
 </tr>
 <tr>
 <td>A local provider says &quot;not enough free memory to load a model&quot;</td>
-<td>Less than 6 GB of the computer's memory is free. Close programs or end sessions you no longer need, then start the session again.</td>
+<td>Less than 6 GB of the machine's memory is free. Close programs or end sessions you no longer need, then start the session again.</td>
 </tr>
 <tr>
 <td>A local provider says &quot;port <em>N</em> is already in use by another program&quot; or &quot;port <em>N</em> is in use by the Ollama provider <em>name</em>&quot;</td>
@@ -409,17 +413,17 @@ merge and resolve each file in the merge editor. Abort merge
 puts the project's branch back. See
 <a href="review.html#when-git-stops-for-conflicts">when git stops for conflicts</a>.</p>
 <p><strong>Do sessions keep running when I close the window?</strong> Yes. The desktop app
-stays in the tray, and the host and its sessions keep running. Quitting ends
+stays in the tray, and Flockdeck and its sessions keep running. Quitting ends
 their current turns, and the next start resumes each conversation. See
 <a href="first-run.html#stop">stop</a>.</p>
 <p><strong>Why can't my phone change anything?</strong> A newly paired device joins as
 Watch, which can look. Make it an Owner with Make Owner... on its row in
 Settings, &quot;Devices&quot;. A device paired by email needs its safety code compared
-at the computer first. See <a href="pairing.html">pairing and roles</a>.</p>
-<p><strong>Does my code leave my computer?</strong> Flockdeck runs on your computer and
+at the machine first. See <a href="pairing.html">pairing and roles</a>.</p>
+<p><strong>Does my code leave my machine?</strong> Flockdeck runs on your machine and
 doesn't collect your code. Claude Code talks to Anthropic as it does in a
 terminal. A session on a <a href="settings.html#providers">local provider</a> sends its
-requests to the Ollama server Flockdeck runs on this computer, and one on
+requests to the Ollama server Flockdeck runs on this machine, and one on
 another service sends them to that service. Traffic to a paired phone is encrypted end to end, so the relay
 can't read it. See <a href="security.html">security and encryption</a>.</p>
 <p><strong>Is Flockdeck free?</strong> The app is, for good: it's free, with its source
@@ -429,10 +433,10 @@ Flockdeck's shared relay has a free trial, then a subscription; see the
 Billing in Settings, &quot;Remote and account&quot;. See
 <a href="first-run.html#subscribe">subscribe</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-36">Flockdeck v1.0.36</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-38">Flockdeck v1.0.38</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/security.html"><span class="eyebrow">Previous</span> Security and encryption</a>
-      <a class="next" href="/ide/release-notes.html"><span class="eyebrow">Next</span> Release notes for v1.0.36</a>
+      <a class="next" href="/ide/release-notes.html"><span class="eyebrow">Next</span> Release notes for v1.0.38</a>
     </nav>
   </article>
 </main>
