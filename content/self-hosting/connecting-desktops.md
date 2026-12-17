@@ -43,7 +43,8 @@ flockdeck remote enable --relay https://relay.example.com --client-origin https:
 
 This registers the computer with your relay and turns remote access on.
 Pairing links then point at your client. The relay can also be changed in
-Settings, "Remote and account", at the computer itself; the client origin is
+Settings, "Remote and account", at the machine itself, where "Use the
+default relay" puts the default back in the field before Change relay...; the client origin is
 set only by the command.
 
 If the relay runs with `-registration invite`, a new account needs an invite
@@ -61,8 +62,7 @@ Pairing a phone or browser then works as in
 
 A plain `flockdeck remote enable` on a second computer creates a separate
 account. To add it to an existing account, make a join code on the first
-computer: Settings, "Remote and account", "Join code for another desktop",
-Create code, or run `flockdeck remote join-code`. On the second computer,
+computer: Settings, "Remote and account", "Add another desktop", Create code, or run `flockdeck remote join-code`. On the second computer,
 enter the code under "Join code from another desktop", or set
 `FLOCKDECK_REMOTE_JOIN` for the `enable` command.
 Joining needs no invite and works with `-registration closed`. A join fails

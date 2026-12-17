@@ -65,6 +65,8 @@ To add one, choose a kind under Add and press Add provider...:
 
 - Local (Ollama): a model on this machine. Flockdeck runs the Ollama server
   for it.
+- mlx-asm (local): Qwen4-35B-A3B from a file on this Mac, served by an mlx-asm
+  you built. Flockdeck runs mlx-asm for it.
 - Anthropic-compatible service: any server that speaks Anthropic's Messages
   API, at an address you give.
 
@@ -164,6 +166,54 @@ After you change a provider's settings, its server keeps the old ones while
 sessions run on it, and a new session is refused until they have ended. If the Ollama app has a model of its own loaded, the status
 warns that both models are using GPU memory.
 
+### Add a local model with mlx-asm
+
+mlx-asm serves Qwen4-35B-A3B from a .gguf file on a Mac's GPU. Flockdeck
+starts and stops it, and downloads neither mlx-asm nor a model for it:
+Download model says "*name* runs the model file it was given; Flockdeck
+downloads none for it".
+
+1. Build mlx-asm from github.com/lintware/mlx-asm, and get a Qwen4-35B-A3B
+   .gguf file onto the Mac.
+2. In Settings, Providers, choose "mlx-asm (local)" under Add and press Add
+   provider.... Other than on a Mac it says "mlx-asm serves models only on a
+   Mac. Use it on a Mac, or add a Local (Ollama) provider."
+3. Fill in the form:
+   - mlx-asm program: the full path of the mlx-asm you built, in its
+     checkout's build folder. Empty finds mlx-asm on PATH.
+   - Model file: the full path of a Qwen4-35B-A3B .gguf file on the machine,
+     the model mlx-asm serves; for a model in parts, its first part.
+   - Draft model file, optional: a smaller draft model's .gguf file, which
+     makes answers faster. Draft tokens, shown with one, is how many tokens it
+     guesses at a time, 1 to 7; empty is 7.
+   - 4-bit weights, off by default: about half the GPU memory, and faster.
+   - Context length, and Stop the server after, as for Ollama.
+   - Port: the port mlx-asm answers on, on the machine only; 11436 unless you
+     change it.
+
+   There is no address, token or model field: the model is the one mlx-asm
+   serves. Save refuses a model that is not the full path of a .gguf file.
+4. The list shows "mlx-asm (local), port 11436, *model file*", and Test says
+   "Ready, serving qwen4-35b-a3b".
+
+The status says "Starting mlx-asm and loading the model...", then "Ready",
+or "Not running:" with the reason, each saying what to put right in Settings >
+Providers:
+
+- "mlx-asm is not installed on this machine": build it and give its path.
+- "There is no mlx-asm program at *path*", or "There is no model file at
+  *path*" (or draft model file).
+- "mlx-asm's Metal shaders are not at *path*": give the path of the mlx-asm
+  built in its checkout, such as `mlx-asm/build/mlx-asm`.
+- "*file* is a *kind* model, and mlx-asm serves only Qwen4-35B-A3B
+  (qwen4exp)", or "*file* names no architecture", or "mlx-asm cannot read
+  *file*: it is not a GGUF file": give the path of a Qwen4-35B-A3B .gguf file.
+- "mlx-asm stopped (exit status *N*)", with its last line.
+
+Paths in your home folder show as `~`. After you change its settings,
+running sessions keep the old ones until they restart, and mlx-asm starts
+again with the new settings once none of its sessions are running.
+
 ### Add an Anthropic-compatible service
 
 Choose "Anthropic-compatible service" under Add, then give:
@@ -202,7 +252,7 @@ cannot take it up, start a new session on that provider.
 "Screen reader mode", in Settings, Terminal, gives a screen reader the
 terminals' text as lines it can read. While it is off, a screen reader on a
 terminal hears "To have its output read, turn on Screen reader mode in
-Settings, Terminal." Each device keeps its own, so turning
+Settings, Terminal." The phone has the same switch under More, Settings. Each device keeps its own, so turning
 it on for your screen reader changes nothing on another device. Before
 v1.0.14 it was one setting for every device; Flockdeck drops the old setting
 from its settings file the first time it starts.

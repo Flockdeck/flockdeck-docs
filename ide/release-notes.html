@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes for v1.0.38 | Flockdeck docs</title>
-<meta name="description" content="The desktop app says when Flockdeck stopped and could not be started again, and its tray says when Flockdeck is not running. It is a normal update from v1.0.37.">
+<title>Release notes for v1.0.39 | Flockdeck docs</title>
+<meta name="description" content="Settings search goes to every setting it lists, Remote and account shows one row for adding another desktop, and the Relay field names the default relay. Flockdeck can run a local model with mlx-asm on a Mac. It is a normal update from v1.0.38.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
-<meta property="og:title" content="Release notes for v1.0.38 | Flockdeck docs">
-<meta property="og:description" content="The desktop app says when Flockdeck stopped and could not be started again, and its tray says when Flockdeck is not running. It is a normal update from v1.0.37.">
+<meta property="og:title" content="Release notes for v1.0.39 | Flockdeck docs">
+<meta property="og:description" content="Settings search goes to every setting it lists, Remote and account shows one row for adding another desktop, and the Relay field names the default relay. Flockdeck can run a local model with mlx-asm on a Mac. It is a normal update from v1.0.38.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/release-notes.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.44608ba336.json" hidden>
+  <div class="search" role="search" data-index="/search.d7b5cf3136.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.38</a></li>
+      <li><a href="/ide/release-notes.html" aria-current="page">Release notes for v1.0.39</a></li>
       
     </ol>
   </div>
@@ -91,21 +91,19 @@
 
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
-<h1 id="release-notes-for-v1038">Release notes for v1.0.38</h1>
-<p class="doc-lede">The desktop app says when Flockdeck stopped and could not be started again,
-and its tray says when Flockdeck is not running. It is a normal update from
-v1.0.37.</p>
+<h1 id="release-notes-for-v1039">Release notes for v1.0.39</h1>
+<p class="doc-lede">Settings search goes to every setting it lists, Remote and account shows one
+row for adding another desktop, and the Relay field names the default relay.
+Flockdeck can run a local model with mlx-asm on a Mac. It is a normal update
+from v1.0.38.</p>
 
     <nav class="page-toc" aria-label="On this page">
       <p class="eyebrow">On this page</p>
       <ol>
-        <li><a href="#desktop-app">Desktop app</a></li>
-        <li><a href="#notifications">Notifications</a></li>
-        <li><a href="#sessions">Sessions</a></li>
+        <li><a href="#settings">Settings</a></li>
         <li><a href="#phone">Phone</a></li>
-        <li><a href="#accessibility">Accessibility</a></li>
-        <li><a href="#fixes">Fixes</a></li>
-        <li><a href="#security">Security</a></li>
+        <li><a href="#local-models">Local models</a></li>
+        <li><a href="#v1038">v1.0.38</a></li>
         <li><a href="#v1037">v1.0.37</a></li>
         <li><a href="#v1036">v1.0.36</a></li>
         <li><a href="#v1035">v1.0.35</a></li>
@@ -136,7 +134,53 @@ v1.0.37.</p>
       </ol>
     </nav>
 
-<h2 id="desktop-app">Desktop app</h2>
+<h2 id="settings">Settings</h2>
+<ul>
+<li>Searching settings goes to and marks every setting it lists, including rows
+whose name runs on, such as &quot;Claude Code on build-01&quot;, &quot;Add provider...&quot;
+and &quot;When a helper finishes&quot;. Before, they opened their page and nothing
+was marked.</li>
+<li>Remote and account shows &quot;Add another desktop&quot;, which &quot;Makes a join code
+that puts another desktop on this account.&quot;, once remote access is on, and
+search finds it by join code too. Before, a turned-off &quot;Join code for
+another desktop&quot; row sat above the field &quot;Join code from another desktop
+(optional)&quot;, and the two read as one setting.</li>
+<li>At the machine, the Relay field names the default relay, and &quot;Use the
+default relay&quot; puts it in the field, where Change relay... asks as for any
+other. Before, the field said to change it only for a relay you host
+yourself, and once changed there was no way back short of knowing the
+address.</li>
+<li>&quot;Push to this device&quot; says what it does and that it is off by default.
+Without remote access the section says &quot;Push needs remote access, through a
+relay that supports it.&quot;, and in a window at the machine it links to Remote
+and account.</li>
+</ul>
+<h2 id="phone">Phone</h2>
+<ul>
+<li>Screen reader mode is under More, Settings, with the same hint as Terminal
+settings. Before, a phone reached it only by opening the desktop layout
+from More.</li>
+</ul>
+<h2 id="local-models">Local models</h2>
+<ul>
+<li>&quot;mlx-asm (local)&quot; is a provider on a Mac: Flockdeck runs an mlx-asm you
+built, serving Qwen4-35B-A3B from a .gguf file on the machine. It takes the
+program, the model file, an optional draft model file with 1 to 7 draft
+tokens, 4-bit weights, the context length, when to stop the server and the
+port, and no address, token or model. Flockdeck downloads neither mlx-asm
+nor a model for it. Test starts it and says what it serves.</li>
+<li>Before mlx-asm starts, Flockdeck checks that the program, the model file
+and mlx-asm's Metal shaders are there and that the model is Qwen4-35B-A3B,
+and says what it found and what is needed. When mlx-asm stops, the status
+gives its last line. Other than on a Mac, the provider is listed with
+&quot;mlx-asm serves models only on a Mac. Use it on a Mac, or add a Local
+(Ollama) provider.&quot;</li>
+</ul>
+<h2 id="v1038">v1.0.38</h2>
+<p>The desktop app says when Flockdeck stopped and could not be started again,
+and its tray says when Flockdeck is not running. It is a normal update from
+v1.0.37.</p>
+<h3 id="desktop-app">Desktop app</h3>
 <ul>
 <li>When Flockdeck stops and cannot be started again, the app says &quot;Flockdeck
 stopped and could not be started again&quot; in a system notification, with why
@@ -155,7 +199,7 @@ device and Start at sign-in, which could not work until it is back.</li>
 tried, no longer changes starting at sign-in.</li>
 <li>The app's own log has tokens removed, as Flockdeck's log does.</li>
 </ul>
-<h2 id="notifications">Notifications</h2>
+<h3 id="notifications">Notifications</h3>
 <ul>
 <li>A browser window says when a session may be stuck, as the desktop app and
 phone pushes already did: &quot;Fix the form may be stuck: restart it to resume
@@ -175,7 +219,7 @@ it needs, such as &quot;Docs asked a question&quot;. They never show a prompt or
 file. Off, they say only that something needs you, as on a locked screen,
 and pushes to phones always do.</li>
 </ul>
-<h2 id="sessions">Sessions</h2>
+<h3 id="sessions">Sessions</h3>
 <ul>
 <li>In a project folder that is not a git repository, New session offers Create
 a git repository under its note that sessions share the folder, so each
@@ -189,7 +233,7 @@ Check again.&quot;</li>
 up a task: its lead session starts helpers, each on a branch of its own,
 with your approval.&quot;</li>
 </ul>
-<h2 id="phone">Phone</h2>
+<h3 id="phone-1">Phone</h3>
 <ul>
 <li>While a phone waits to be verified, it keeps showing its safety code, also
 after a reload, and names the Verify button on the machine. Before, the
@@ -205,7 +249,7 @@ device again from the Home Screen if Flockdeck lists no desktop there.</li>
 you verified it.&quot; and does not ask you to compare a code the phone no
 longer shows. Make Owner from the list still compares the codes.</li>
 </ul>
-<h2 id="accessibility">Accessibility</h2>
+<h3 id="accessibility">Accessibility</h3>
 <ul>
 <li>After Allow, Deny or a choice in Needs you or on the phone's cards, the
 focus goes to the next request's Allow, or the phone's Next, instead of
@@ -222,7 +266,7 @@ only its title and words, not its buttons or the output it shows.</li>
 <li>A screen reader hears a permission request's outcome once, such as &quot;Allow:
 Bash make. Waiting for Claude to confirm.&quot;, without &quot;Sending...&quot; first.</li>
 </ul>
-<h2 id="fixes">Fixes</h2>
+<h3 id="fixes">Fixes</h3>
 <ul>
 <li>When the disk holding Flockdeck's folder is full or read-only, a banner on
 the machine and the phone says &quot;Flockdeck cannot save&quot;, naming the disk and
@@ -240,7 +284,7 @@ quiet.</li>
 <li>Local history no longer gives a version to the wrong writer after the clock
 is set back.</li>
 </ul>
-<h2 id="security">Security</h2>
+<h3 id="security">Security</h3>
 <ul>
 <li>A link in a terminal shows on hover the address it opens, whatever its text
 says, and says when it is not a web address and does not open.</li>
@@ -329,7 +373,7 @@ Before, seeing another project's team meant switching project.</li>
 <li>At the machine's helper limit, Team says so only on sessions that start
 helpers. Before, every running helper's line repeated it.</li>
 </ul>
-<h3 id="local-models">Local models</h3>
+<h3 id="local-models-1">Local models</h3>
 <ul>
 <li>A local provider's port held by another program is reported as &quot;already in
 use by another program&quot; before Flockdeck starts Ollama there. Before, it
@@ -727,7 +771,7 @@ mid-turn. A Settings page can be put back to its defaults in one, and
 Settings search finds a setting by what it does. When git does not answer,
 the conflict forecast and the merge preview say so instead of &quot;no conflicts&quot;.
 It is a normal update from v1.0.33.</p>
-<h3 id="local-models-1">Local models</h3>
+<h3 id="local-models-2">Local models</h3>
 <ul>
 <li>A model's download has Cancel download on the provider's page in Settings
 and on the phone. Flockdeck then says &quot;The download of <em>model</em> was
@@ -769,7 +813,7 @@ by how many sessions wait.</li>
 <li>The Remote chip says on hover &quot;Leave <em>machine</em> and choose another machine&quot;,
 which is what clicking it does.</li>
 </ul>
-<h3 id="settings">Settings</h3>
+<h3 id="settings-1">Settings</h3>
 <ul>
 <li>General, Editor and Terminal each have &quot;Restore this page's defaults&quot;, with
 Undo. It restores the settings the page shows from the computer and says
@@ -997,7 +1041,7 @@ opens with its first conflict, and Flockdeck says &quot;The rebase of <em>worktr
 stopped on <em>n</em> conflicts. Resolve them in its Changes, then continue the
 rebase there.&quot;</li>
 </ul>
-<h3 id="phone-1">Phone</h3>
+<h3 id="phone-2">Phone</h3>
 <ul>
 <li>Under an open file's diff in Review, &quot;Stage hunks&quot; lists its changes not
 staged, each hunk with Stage, and those staged, each with Unstage. A partly
@@ -1032,7 +1076,7 @@ turned it away for a while, or a pairing link cut short. Settings say their
 defaults and confirm what saving did, the terminal has a key for Find, and
 windows load less and hold less in memory. It is a normal update from
 v1.0.29.</p>
-<h3 id="phone-2">Phone</h3>
+<h3 id="phone-3">Phone</h3>
 <ul>
 <li>When the phone cannot reach Flockdeck Remote itself, because it is offline
 or the relay is down, it says &quot;Cannot reach Flockdeck Remote&quot; and &quot;Check
@@ -1049,7 +1093,7 @@ seen on another day.</li>
 <li>A pairing link that is cut short says &quot;That pairing link is incomplete.
 Copy all of it, or make a new one on your desktop with Pair a device.&quot;</li>
 </ul>
-<h3 id="settings-1">Settings</h3>
+<h3 id="settings-2">Settings</h3>
 <ul>
 <li>Every switch in Settings says &quot;On by default.&quot; or &quot;Off by default.&quot; after
 its hint, and the default accent colour is marked &quot;(default)&quot;.</li>
@@ -1288,7 +1332,7 @@ session&quot;, with its helpers under it and their answers where they were.
 Before, the helpers moved to the top as if no one had started them, and
 their answers could not be read.</li>
 </ul>
-<h3 id="phone-3">Phone</h3>
+<h3 id="phone-4">Phone</h3>
 <ul>
 <li>Before any helper exists, Team is the last row of the session list, &quot;Start
 a team: a manager session splits the work among helpers&quot;. Its screen has
@@ -1388,7 +1432,7 @@ manager needs it.&quot;) and what the briefing is (&quot;Instructions every sess
 in this role gets before its task, such as what it may change and how it
 reports back.&quot;).</li>
 </ul>
-<h3 id="settings-2">Settings</h3>
+<h3 id="settings-3">Settings</h3>
 <ul>
 <li>Each list in Settings marks its default, such as &quot;30 days (default)&quot;: the
 terminal font size, cursor and scrollback, and the local history limits.</li>
@@ -1399,7 +1443,7 @@ terminal font size, cursor and scrollback, and the local history limits.</li>
 Before, on Windows they opened a bare window with no address bar, and on
 macOS and Linux they did nothing.</li>
 </ul>
-<h3 id="phone-4">Phone</h3>
+<h3 id="phone-5">Phone</h3>
 <ul>
 <li>Files search finds names on the host as you type, as Search on the computer
 does since v1.0.24.</li>
@@ -1481,7 +1525,7 @@ branch out. The stash waits in Stashes, to apply on either branch.</li>
 <li>Ctrl+Enter (Cmd+Enter) anywhere in the list of changed files moves to the
 commit message. A second press commits.</li>
 </ul>
-<h3 id="phone-5">Phone</h3>
+<h3 id="phone-6">Phone</h3>
 <ul>
 <li>A card's own answer, its reason for denying, and the own words for each of
 several questions are kept on the phone until the request is answered, so a
@@ -1512,7 +1556,7 @@ does. On the phone it still names the command to run on the computer.</li>
 with what that allows. Cancel leaves it Watch. Before, it stopped at Watch
 and Make Owner in Settings &gt; Devices asked for the codes again.</li>
 </ul>
-<h3 id="phone-6">Phone</h3>
+<h3 id="phone-7">Phone</h3>
 <ul>
 <li>A question card with several questions, or one that takes several
 choices, is answered on the phone as one form: each question with its
@@ -1586,7 +1630,7 @@ normal update from v1.0.21.</p>
 <li>Flockdeck is built with Go 1.27.5, which fixes known problems in the HTTP,
 TLS, certificate, JSON and HTML template code it uses.</li>
 </ul>
-<h3 id="phone-7">Phone</h3>
+<h3 id="phone-8">Phone</h3>
 <ul>
 <li>More has a section under the project's name with the project's provider
 and model for new sessions, and a row for each role that opens the role's
@@ -1692,7 +1736,7 @@ view is on screen.</li>
 <li>A button with a key shows the key when you hover over it, as the tool
 stripe's buttons do.</li>
 </ul>
-<h3 id="phone-8">Phone</h3>
+<h3 id="phone-9">Phone</h3>
 <ul>
 <li>More has an All settings row, which says what the desktop layout's
 Settings has and opens it there.</li>
@@ -1733,7 +1777,7 @@ that can't be reached is named by its address alone, never its full URL.</li>
 and gives the error's id, which the host log under Settings &gt; Help and logs
 has.</li>
 </ul>
-<h3 id="local-models-2">Local models</h3>
+<h3 id="local-models-3">Local models</h3>
 <ul>
 <li>Each Ollama refusal says the fix: get Ollama from ollama.com, lower the
 context length or choose a smaller model, close programs that use a lot of
@@ -1827,7 +1871,7 @@ page in your browser to enter your email address.</li>
 device</a>. Devices shows a banner with a Remote and account
 button while remote access is off.</li>
 </ul>
-<h3 id="phone-9">Phone</h3>
+<h3 id="phone-10">Phone</h3>
 <ul>
 <li>Tapping a push about a permission request opens the session on its Allow
 and Deny card, even on a slow connection.</li>
@@ -1946,7 +1990,7 @@ Anthropic.</li>
 <li>Push has a new kind, Out of Claude usage, on by default. Desktop notices say
 so too, and a helper that runs out reports to the session that started it.</li>
 </ul>
-<h3 id="phone-10">Phone</h3>
+<h3 id="phone-11">Phone</h3>
 <ul>
 <li>The phone can pick a provider and model on Start, shows provider names on
 sessions, and on an owner device lists, adds, edits, tests and downloads
@@ -2061,7 +2105,7 @@ reads &quot;starting again&quot;.</li>
 <li>A session in a folder reached through a symbolic link resumes its
 conversation, and Earlier, Read and search find that folder's conversations.</li>
 </ul>
-<h3 id="phone-11">Phone</h3>
+<h3 id="phone-12">Phone</h3>
 <ul>
 <li>Read in Start's Earlier opens a conversation over the list, a page at a
 time, with Resume, Fork and Export, as on the desktop.</li>
@@ -2170,7 +2214,7 @@ conversation to resume.</li>
 <li>On the first screen, Connect to another machine says it opens
 app.flockdeck.ai in your browser.</li>
 </ul>
-<h3 id="phone-12">Phone</h3>
+<h3 id="phone-13">Phone</h3>
 <ul>
 <li>The sessions list offers to notify the phone when a session needs you,
 under &quot;Know when Claude needs you&quot;, with Turn on notifications and Not now.
@@ -2259,7 +2303,7 @@ type the command, whether it can also run in the test runner and be
 debugged. Its folder field is &quot;Folder to run in, inside the checkout&quot;.</li>
 <li>On a Watch device, the Tests view's Rerun on save says why it is off.</li>
 </ul>
-<h3 id="settings-3">Settings</h3>
+<h3 id="settings-4">Settings</h3>
 <ul>
 <li>Settings has <a href="settings.html">Editor, Terminal and Keys</a> pages of their own,
 taken out of General, which keeps Appearance, Layout, Startup, Sessions and
@@ -2631,7 +2675,7 @@ moment, and screen readers hear it as a status.</li>
 <li>On a touch screen, the links under a code hint are 44 px tall, as other
 links are.</li>
 </ul>
-<h3 id="settings-4">Settings</h3>
+<h3 id="settings-5">Settings</h3>
 <ul>
 <li>Screen reader mode for terminals is each device's own, so a Watch device can
 turn it on too.</li>
@@ -2643,7 +2687,7 @@ one value are gone. Switches whose effect is not obvious say what they do.</li>
 relay moves to the end of that page.</li>
 <li>Search finds the words each page shows.</li>
 </ul>
-<h3 id="phone-13">Phone</h3>
+<h3 id="phone-14">Phone</h3>
 <ul>
 <li>With one session's cards answered, Next opens the session that has waited
 longest for an answer.</li>
@@ -3034,7 +3078,7 @@ the roles load.</li>
 <p>The full list is in
 <a href="https://github.com/Flockdeck/flockdeck/blob/main/ide/docs/changes.md">the changes file</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-38">Flockdeck v1.0.38</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-39">Flockdeck v1.0.39</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/troubleshooting.html"><span class="eyebrow">Previous</span> Troubleshooting</a>
       

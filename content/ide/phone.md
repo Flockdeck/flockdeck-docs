@@ -306,7 +306,9 @@ sets the size.
 Settings, Notifications, has "Push to this device", which sends a notification
 to the phone when a session waits for you, finishes its turn, a helper
 finishes, or a session stops with an error, even while the page is closed.
-Choose which of the four each device gets, and send a test to check it works. The sessions list offers to turn it on too, under "Know when Claude needs
+It is off by default. Without remote access through a relay that supports
+it, the section says "Push needs remote access, through a relay that supports
+it." Choose which of the four each device gets, and send a test to check it works. The sessions list offers to turn it on too, under "Know when Claude needs
 you".
 Helper done is on unless you turn it off, also for a device that had push on
 before, and a helper finishing is also sent to a device with Finished on. On an iPhone, add Flockdeck to the

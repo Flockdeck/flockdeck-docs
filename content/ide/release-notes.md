@@ -1,10 +1,59 @@
-# Release notes for v1.0.38
+# Release notes for v1.0.39
+
+Settings search goes to every setting it lists, Remote and account shows one
+row for adding another desktop, and the Relay field names the default relay.
+Flockdeck can run a local model with mlx-asm on a Mac. It is a normal update
+from v1.0.38.
+
+## Settings
+
+- Searching settings goes to and marks every setting it lists, including rows
+  whose name runs on, such as "Claude Code on build-01", "Add provider..."
+  and "When a helper finishes". Before, they opened their page and nothing
+  was marked.
+- Remote and account shows "Add another desktop", which "Makes a join code
+  that puts another desktop on this account.", once remote access is on, and
+  search finds it by join code too. Before, a turned-off "Join code for
+  another desktop" row sat above the field "Join code from another desktop
+  (optional)", and the two read as one setting.
+- At the machine, the Relay field names the default relay, and "Use the
+  default relay" puts it in the field, where Change relay... asks as for any
+  other. Before, the field said to change it only for a relay you host
+  yourself, and once changed there was no way back short of knowing the
+  address.
+- "Push to this device" says what it does and that it is off by default.
+  Without remote access the section says "Push needs remote access, through a
+  relay that supports it.", and in a window at the machine it links to Remote
+  and account.
+
+## Phone
+
+- Screen reader mode is under More, Settings, with the same hint as Terminal
+  settings. Before, a phone reached it only by opening the desktop layout
+  from More.
+
+## Local models
+
+- "mlx-asm (local)" is a provider on a Mac: Flockdeck runs an mlx-asm you
+  built, serving Qwen4-35B-A3B from a .gguf file on the machine. It takes the
+  program, the model file, an optional draft model file with 1 to 7 draft
+  tokens, 4-bit weights, the context length, when to stop the server and the
+  port, and no address, token or model. Flockdeck downloads neither mlx-asm
+  nor a model for it. Test starts it and says what it serves.
+- Before mlx-asm starts, Flockdeck checks that the program, the model file
+  and mlx-asm's Metal shaders are there and that the model is Qwen4-35B-A3B,
+  and says what it found and what is needed. When mlx-asm stops, the status
+  gives its last line. Other than on a Mac, the provider is listed with
+  "mlx-asm serves models only on a Mac. Use it on a Mac, or add a Local
+  (Ollama) provider."
+
+## v1.0.38
 
 The desktop app says when Flockdeck stopped and could not be started again,
 and its tray says when Flockdeck is not running. It is a normal update from
 v1.0.37.
 
-## Desktop app
+### Desktop app
 
 - When Flockdeck stops and cannot be started again, the app says "Flockdeck
   stopped and could not be started again" in a system notification, with why
@@ -23,7 +72,7 @@ v1.0.37.
   tried, no longer changes starting at sign-in.
 - The app's own log has tokens removed, as Flockdeck's log does.
 
-## Notifications
+### Notifications
 
 - A browser window says when a session may be stuck, as the desktop app and
   phone pushes already did: "Fix the form may be stuck: restart it to resume
@@ -43,7 +92,7 @@ v1.0.37.
   file. Off, they say only that something needs you, as on a locked screen,
   and pushes to phones always do.
 
-## Sessions
+### Sessions
 
 - In a project folder that is not a git repository, New session offers Create
   a git repository under its note that sessions share the folder, so each
@@ -57,7 +106,7 @@ v1.0.37.
   up a task: its lead session starts helpers, each on a branch of its own,
   with your approval."
 
-## Phone
+### Phone
 
 - While a phone waits to be verified, it keeps showing its safety code, also
   after a reload, and names the Verify button on the machine. Before, the
@@ -73,7 +122,7 @@ v1.0.37.
   you verified it." and does not ask you to compare a code the phone no
   longer shows. Make Owner from the list still compares the codes.
 
-## Accessibility
+### Accessibility
 
 - After Allow, Deny or a choice in Needs you or on the phone's cards, the
   focus goes to the next request's Allow, or the phone's Next, instead of
@@ -90,7 +139,7 @@ v1.0.37.
 - A screen reader hears a permission request's outcome once, such as "Allow:
   Bash make. Waiting for Claude to confirm.", without "Sending..." first.
 
-## Fixes
+### Fixes
 
 - When the disk holding Flockdeck's folder is full or read-only, a banner on
   the machine and the phone says "Flockdeck cannot save", naming the disk and
@@ -108,7 +157,7 @@ v1.0.37.
 - Local history no longer gives a version to the wrong writer after the clock
   is set back.
 
-## Security
+### Security
 
 - A link in a terminal shows on hover the address it opens, whatever its text
   says, and says when it is not a web address and does not open.
