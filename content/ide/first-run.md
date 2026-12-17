@@ -449,12 +449,16 @@ through it restarts into the new version by itself: at once when its window
 is closed to the tray, or once the window has been out of focus for two
 minutes, and not while the page has unsaved edits, which it waits for you to
 save. Restart to update, in the tray
-menu, restarts it straight away. On Windows the previous version's program is
+menu, restarts it straight away, but with unsaved edits it asks first:
+"Flockdeck has unsaved edits, and they will be lost. Cancel to go back and
+save them." Cancel is the default. On Windows the previous version's program is
 removed the next time the app starts.
 
 ## Stop
 
 Settings, Updates, "Quit Flockdeck", then Quit. The dialog says how many
+files have unsaved edits, such as "2 files have unsaved edits, which cannot be
+saved once Flockdeck quits. Cancel to save them first.", and how many
 sessions are busy; their current turns are lost. The sessions running then
 start again, each in its conversation, the next time Flockdeck starts. The
 Flockdeck exits and the page shows a "Lost connection to *machine*" box, which
@@ -466,7 +470,8 @@ app, open Flockdeck again, which starts it. With Flockdeck quit, closing
 the window quits the app as well.
 
 Quit Flockdeck in the desktop app's tray menu, or Cmd+Q on a Mac, opens the
-same question.
+same question. When it cannot reach Flockdeck to ask, and the page has
+unsaved edits, it asks the same question as Restart to update.
 
 Ctrl+C in the window where `flockdeck serve` runs also quits Flockdeck, and so
 do stopping its service, signing out and shutting down. The sessions start

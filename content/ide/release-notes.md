@@ -180,7 +180,13 @@ nothing is happening. It is a normal update from v1.0.39.
 - The desktop app does not restart into an update while the page has unsaved
   edits, with its window open or closed, and waits until they are saved.
   Before, a window left out of focus for two minutes restarted and the edits
-  were lost. Restart to update, in the tray, still restarts at once.
+  were lost.
+- While the page has unsaved edits, the tray's Restart to update and Quit ask
+  first: "Flockdeck has unsaved edits, and they will be lost. Cancel to go
+  back and save them.", with Cancel the default. The page's Quit question
+  starts with the files, such as "2 files have unsaved edits, which cannot be
+  saved once Flockdeck quits. Cancel to save them first." Before, both went
+  ahead and the edits were lost.
 - Formatting refused because the language server has not caught up with the
   file now says "Not formatted: the language server has not caught up with
   the file yet. Try again in a moment".
