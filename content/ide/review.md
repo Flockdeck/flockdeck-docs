@@ -396,7 +396,9 @@ while it was being shelved, as by a session writing it, is not reverted, and
 Flockdeck says "*file* changed while shelving, so it was left as it is."
 
 The Shelf list, under the changed files, has the repository's shelves,
-newest first:
+newest first, up to 200. With 200, shelving more says "this repository has
+200 shelves; drop some before shelving more", and nothing is taken out. Each
+shelf has:
 
 - Unshelve applies the shelf. When it applies cleanly the shelf is deleted.
   Otherwise git merges it three ways and the shelf is kept. A file left in

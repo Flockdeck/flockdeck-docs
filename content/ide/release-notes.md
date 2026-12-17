@@ -204,6 +204,13 @@ nothing is happening. It is a normal update from v1.0.39.
 - Formatting refused because the language server has not caught up with the
   file now says "Not formatted: the language server has not caught up with
   the file yet. Try again in a moment".
+- A repository keeps at most the 200 shelves it lists: shelving one more says
+  "this repository has 200 shelves; drop some before shelving more", before
+  any change is taken out. Before, shelves past 200 were kept on disk where
+  they could be neither seen nor dropped.
+- A Flockdeck left running for weeks clears old uploads and discarded refs
+  once a day, not only when it starts, and a lead keeps its 20 newest read
+  helper answers; unread ones stay.
 
 ## Security
 
