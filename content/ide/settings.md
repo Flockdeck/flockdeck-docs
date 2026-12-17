@@ -2,8 +2,8 @@
 
 Settings is the top one of the icons at the bottom left, above Problems, TODO,
 Bookmarks, Tests, Debug, Search and the terminal. Ctrl+, (Cmd+, on a Mac) opens it too. Changes save at once. Most settings
-are the host's, the same on every device. On a Watch device those pages
-start with "You can see these settings for *computer*. Only an Owner device
+are the machine's, the same on every device. On a Watch device those pages
+start with "You can see these settings for *machine*. Only an Owner device
 can change them." Notifications, the layout, and screen reader mode in
 Terminal, are each device's own, and a Watch device changes them too.
 
@@ -30,7 +30,7 @@ Each switch says "On by default." or "Off by default." after its hint, and
 the default accent colour is marked "(default)".
 
 General, Editor and Terminal each have "Restore this page's defaults", which
-puts back the computer's settings the page shows and says "Defaults restored,
+puts back the machine's settings the page shows and says "Defaults restored,
 on every device that reaches *machine*.", with Undo. Each device's own
 settings, the layout and screen reader mode, stay as they are.
 
@@ -40,30 +40,30 @@ settings, the layout and screen reader mode, stay as they are.
 | Editor | Fold markers, sticky lines and inlay hints; the [TODO](editor.md#todo) words; and where js-debug is. |
 | Terminal | The terminal's font size, cursor, scrollback and screen reader mode. |
 | Keys | The [keyboard shortcuts](keys.md). |
-| This project | For the open project, kept by the host for every device: the [provider](#providers) for new sessions, the model for new sessions (Claude's own default is the model Claude Code picks for your account, or the one its own settings name, and sessions already running keep theirs), whether to ask before a session starts a helper, whether saving a file reformats it with the language server, and whether saving a file runs the latest tests again. With no project open, it has Open a project. |
+| This project | For the open project, kept by Flockdeck for every device: the [provider](#providers) for new sessions, the model for new sessions (Claude's own default is the model Claude Code picks for your account, or the one its own settings name, and sessions already running keep theirs), whether to ask before a session starts a helper, whether saving a file reformats it with the language server, and whether saving a file runs the latest tests again. With no project open, it has Open a project. |
 | Live templates | Your [live templates](editor.md#live-templates), and the editor's own. |
 | Claude and API keys | The Claude Code sign-in and update, and API keys. |
 | Providers | The servers sessions can run on besides Anthropic: a local Ollama, or an Anthropic-compatible service. See [providers](#providers). |
-| Notifications | Notices in the page and from the browser, or in the desktop app from the system, when a session waits or finishes its turn or a helper finishes, and push to paired devices, including "Out of Claude usage" for a session that [ran out](sessions.md#when-claude-runs-out). "Notifications" in the status bar also lists the last 30 notices the window showed. A browser or desktop notification that a session needs you closes once the session is answered, except the desktop app's on Windows, which stays until dismissed. |
-| Remote and account | Remote access, an optional join code or invite, your relay account and billing, the [desktops on the account](pairing.md#desktops-on-your-account), a join code for another desktop, [deleting the account](pairing.md#deleting-the-account), and at the end the relay, which you change only for one you host. |
+| Notifications | Notices in the page and from the browser, or in the desktop app from the system, when a session waits, finishes its turn or may be stuck, or a helper finishes, and push to paired devices, including "Out of Claude usage" for a session that [ran out](sessions.md#when-claude-runs-out). "Notifications" in the status bar also lists the last 30 notices the window showed. With more than one project open, a notice names the project, such as "Docs in api asked a question". "Show session names in notifications", off by default, lets a browser or desktop notification name the session, such as "Docs is waiting", and never shows a prompt or a file's content; off, it says only that something needs you, as one on a locked screen should. Pushes to phones always say only that. In the desktop app, clicking a notification opens the session, and one shows while the window is not in front and with the window closed; a browser is reached only while Flockdeck is open in it. A browser or desktop notification that a session needs you closes once the session is answered, and a browser's "may be stuck" once the session works again, except the desktop app's on Windows, which stays until dismissed. |
+| Remote and account | Remote access, an optional join code or invite, your relay account and billing, the [desktops on the account](pairing.md#desktops-on-your-account), a join code for another machine, [deleting the account](pairing.md#deleting-the-account), and at the end the relay, which you change only for one you host. |
 | Devices | "Pair a device", paired devices and their roles, and whether a device can pair by email. |
 | Audit log | What was done and by whom: pairing and device changes, remote access, updates, merges and branches, API keys, providers, roles, helpers, runs, tests and the debugger. Filter it by action. |
-| Updates | The version, "Check now", "Check once a day", "Install a version" and "Restart Flockdeck". At the computer only, under "This computer": "Detach" and "Quit Flockdeck". |
+| Updates | The version, "Check now", "Check once a day", "Install a version" and "Restart Flockdeck". At the machine only, under "This machine": "Detach" and "Quit Flockdeck". |
 | Help and logs | This documentation, the version, What's new, the Flockdeck log, with its last lines folded under "Last lines of the Flockdeck log", "Check this machine" and a link to install Flockdeck on another machine. |
 
 ## Providers
 
 A provider is a server Claude Code runs against in place of Anthropic.
 Sessions run on Anthropic, which is Claude Code as it is set up on the
-computer, unless a session, its role or its project names another provider
+machine, unless a session, its role or its project names another provider
 (see [choose a provider](sessions.md#choose-a-provider)). Settings, Providers
 lists them, with what each runs, its status, and Test, Download model, Edit
-and Remove.... The list is the host's, the same in every project and every
+and Remove.... The list is the machine's, the same in every project and every
 window, and changing it needs an Owner device.
 
 To add one, choose a kind under Add and press Add provider...:
 
-- Local (Ollama): a model on this computer. Flockdeck runs the Ollama server
+- Local (Ollama): a model on this machine. Flockdeck runs the Ollama server
   for it.
 - Anthropic-compatible service: any server that speaks Anthropic's Messages
   API, at an address you give.
@@ -89,7 +89,7 @@ running.
 
 ### Add a local model with Ollama
 
-1. Install Ollama on the computer that runs Flockdeck. Flockdeck finds the
+1. Install Ollama on the machine that runs Flockdeck. Flockdeck finds the
    `ollama` program on the PATH, or on Windows where the Ollama installer
    puts it, and never installs it.
 2. In Settings, Providers, choose "Local (Ollama)" under Add and press Add
@@ -98,7 +98,9 @@ running.
    size, such as `qwen3-coder:30b`. Pick a model that fits wholly in your GPU's memory at the
    context length you set, with room for its cache.
 4. Save.
-5. Press Download model. The status shows the download as it goes. Nothing
+5. Press Download model. The status shows the download as it goes, such as
+   "Downloading the model: 2.0 GB of 19.0 GB, about 17 minutes left"; the
+   time left shows after about ten seconds, from the speed so far. Nothing
    is downloaded until you press it, and a Test or a session before then
    says the model is not downloaded.
 6. Press Test. Flockdeck starts Ollama, loads the model, and says
@@ -110,7 +112,9 @@ on 11434, which a provider cannot use. The form has:
 
 - Context length, in tokens, 65536 at first and 2048 to 1048576. Claude Code
   needs about 64k. A longer context takes more GPU memory.
-- KV cache type: `q8_0` at first, `f16` or `q4_0`.
+- KV cache type: `q8_0` at first, `f16` or `q4_0`: how the context is kept
+  in GPU memory. `q8_0` takes half the memory of `f16`, and `q4_0` a quarter,
+  with answers a little less good.
 - Parallel requests, 1 at first, up to 8. Each one holds its own cache in
   GPU memory; with 1, helpers on the same provider take turns.
 - Stop the server after, 10m at first, up to 24h: how long the server runs
@@ -128,16 +132,30 @@ the model takes, or "Not running:" and the reason.
 A session on a local provider does not start, and the status says why and
 what to do, when:
 
-- Ollama is not installed. The status says to get it from ollama.com, as a
-  link;
+- Ollama is not installed. The status says to install it from ollama.com,
+  as a link, and Download model stays off until it is. There is no need to
+  restart Flockdeck afterwards: the next Test or session looks for it again;
 - the model is not downloaded yet, or is downloading. Download model stays
   the main button until the model is there. A download that fails says to
-  check the model name at ollama.com/library and the connection;
+  check the model name at ollama.com/library and the connection. If Ollama
+  stops during the download, the status says "Ollama stopped before the
+  download of *model* finished", with Ollama's last words, and a download
+  that ends without finishing is not counted as done. A download under way
+  when Flockdeck restarts, as for an update, goes on after the restart,
+  unless the provider's model changed;
+- the session uses a model of its own, other than the provider's, and that
+  model is not downloaded. The status says "Download it with ollama pull
+  *model*", as the Providers page downloads only the provider's model;
+- Ollama already has another model loaded for the provider's other sessions.
+  Ollama loads one model at a time, so rather than swap them every turn the
+  session is refused with "Ollama is running *model* for this provider's
+  other sessions and loads one model at a time", saying to use that model or
+  end those sessions;
 - the model does not fit wholly in GPU memory at the context length set.
   Flockdeck unloads it again and says "This model doesn't fit in GPU memory
   at this context length", with how much fit, and to lower the context
   length or choose a smaller model;
-- less than 6 GB of the computer's memory is free. The status says to close
+- less than 6 GB of the machine's memory is free. The status says to close
   programs that use a lot of memory;
 - another program, or another Ollama provider, uses the port. The status
   says to choose another port in Settings > Providers.
@@ -154,7 +172,7 @@ Choose "Anthropic-compatible service" under Add, then give:
   the rest.
 - Model, the model id the server knows.
 - Token, optional, sent to the server as a bearer token. It is stored on the
-  computer and is not shown again. When you edit the provider, leave Token
+  machine and is not shown again. When you edit the provider, leave Token
   empty to keep it, or press "Remove the kept token". Changing the address,
   the models address or the other variables removes the kept token, since it
   was given for the old server; enter it again to keep using it.
@@ -186,7 +204,7 @@ terminals' text as lines it can read. While it is off, a screen reader on a
 terminal hears "To have its output read, turn on Screen reader mode in
 Settings, Terminal." Each device keeps its own, so turning
 it on for your screen reader changes nothing on another device. Before
-v1.0.14 it was one setting for every device; the host drops the old setting
+v1.0.14 it was one setting for every device; Flockdeck drops the old setting
 from its settings file the first time it starts.
 
 Whatever this setting, when a session on screen starts waiting, finishes or
@@ -205,7 +223,7 @@ one at a time, each resuming its conversation. "Wait until idle" restarts once
 no session is working.
 
 "Detach" closes the window and leaves sessions running. "Quit Flockdeck", then
-"Quit", stops the host and its sessions. The sessions running then start again
+"Quit", stops Flockdeck and its sessions. The sessions running then start again
 the next time Flockdeck starts.
 
 ## What's new
@@ -219,23 +237,25 @@ new".
 
 A window left open through an update, when it is shown again, says
 "Flockdeck was updated since this page opened. Reload to use the new
-version." with Reload. It never reloads by itself, since you may be typing,
+version." with Reload. A window that connects again to Flockdeck on a new
+version says "Flockdeck was updated to *version*. Reload this window to use
+the new version." It never reloads by itself, since you may be typing,
 and it offers once for each page.
 
 ## Startup
 
-"Start Flockdeck when you sign in", in General, is on from the first start. The
-host then starts in the background, with no window, each time you sign in to
-the computer, and the sessions that were running start again. Turning it off
+"Start Flockdeck when you sign in", in General, is on from the first start. Flockdeck
+then starts in the background, with no window, each time you sign in to
+the machine, and the sessions that were running start again. Turning it off
 removes the entry the system starts; `flockdeck autostart on|off|status` does
 the same from a terminal. A paired Owner device can turn it off, and only the
-computer itself can turn it on. [First run](first-run.md#start-at-sign-in)
+machine itself can turn it on. [First run](first-run.md#start-at-sign-in)
 says where each system keeps the entry.
 
 ## Check this machine
 
-"Check this machine", in Help and logs, checks the host's computer as
-`flockdeck doctor` does: Claude Code, git, the host, start at sign-in, the
+"Check this machine", in Help and logs, checks the machine as
+`flockdeck doctor` does: Claude Code, git, Flockdeck, start at sign-in, the
 relay, disk space, updates, and each project's folder and language servers.
 Each line says OK, Warning or Problem, and what to do about each warning and
 problem. [Troubleshooting](troubleshooting.md#check-this-machine) lists the

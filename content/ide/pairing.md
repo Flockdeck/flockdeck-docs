@@ -1,6 +1,6 @@
 # Pairing and roles
 
-Remote access is off until you turn it on at the computer: Settings, "Remote
+Remote access is off until you turn it on at the machine: Settings, "Remote
 and account", "Remote access", or `flockdeck remote enable`. If the relay asks
 for a join code or an invite, enter it there, or set `FLOCKDECK_REMOTE_JOIN` or
 `FLOCKDECK_REMOTE_INVITE` for the command. See
@@ -12,14 +12,23 @@ for a join code or an invite, enter it there, or set `FLOCKDECK_REMOTE_JOIN` or
    once, and the dialog counts down its 10 minutes, even if the relay
    restarts meanwhile. Once it has expired, New link makes another.
 2. Scan the code with the other device's camera, or open the link there, and
-   name the device. It shows a 40 digit safety code: when it matches the one
-   shown at the machine, the device is yours.
-3. At the computer, check the code. The Settings dialog moves on to it by
+   name the device. On an iPhone, add the page to the Home Screen before you
+   press Pair, as the naming step says. While the device makes its keys, it
+   says "Your browser may ask to save a passkey for Flockdeck. Save it: this
+   device uses it to confirm it is you before it grants access to another
+   device." It then shows a 40 digit safety code: when it matches the one
+   shown at the machine, the device is yours. The code stays shown while the
+   device waits, under "On *machine*, check that it shows this safety code,
+   then choose Verify. If the dialog there was closed, choose Verify beside
+   this device under Settings > Devices, or run flockdeck remote verify."
+3. At the machine, check the code. The Settings dialog moves on to it by
    itself once the device has opened the link; from a terminal, run
    `flockdeck remote verify`. Answer yes only if every digit matches. The
    device joins as Watch. In Settings, the dialog then moves on to "Make
    *device* an Owner?", which says what an Owner can do: Grant access makes
-   it one, and Cancel leaves it Watch.
+   it one, and Cancel leaves it Watch. Straight after Verify, it says "You
+   compared its safety code when you verified it." and does not ask for the
+   code again.
 
 While remote access is off, Devices says so, with a button to Remote and
 account, where it is turned on. Once it is on, "Remote and account" has Pair a
@@ -42,15 +51,19 @@ Settings, under "Devices", or with
 `flockdeck remote role <device> owner|watch`. `flockdeck remote list` shows
 the devices, and `flockdeck remote revoke <device>` removes one along with any
 device it added. A removed device disconnects at once, and can come back only
-by pairing again. Settings has the same list under "Devices", and what the
+by pairing again. For a device paired by email while pairing by email is on,
+the revoke says "It can pair again by email as Watch while email pairing is
+on. Turn it off to stop that." with Turn off email pairing. A revoke, rename
+or role change the disk could not save is saved again as soon as it can be,
+so it holds after a restart. Settings has the same list under "Devices", and what the
 devices did under "Audit log".
 
-Some things work only at the computer itself, among them turning remote access
-on, changing the relay and quitting the host.
+Some things work only at the machine itself, among them turning remote access
+on, changing the relay and quitting Flockdeck.
 
 ## Pairing by email
 
-A phone or browser can also pair without a link from the computer. On the
+A phone or browser can also pair without a link from the machine. On the
 remote page, open "Other ways to pair", enter your account's email address
 and press "Email me a link". The link works once, for 10 minutes, and only on the
 device that asked for it. Asking again, because the first email is slow, does
@@ -89,12 +102,12 @@ flockdeck remote email-pairing off
 ```
 
 An Owner device can turn it off too. Turning it back on happens only at the
-computer, with the switch or `flockdeck remote email-pairing on`.
+machine, with the switch or `flockdeck remote email-pairing on`.
 `flockdeck remote email-pairing` on its own says whether it is on.
 
 ## Desktops on your account
 
-Each computer that runs Flockdeck with remote access on is a desktop on your
+Each machine that runs Flockdeck with remote access on is a desktop on your
 relay account. Settings, "Remote and account", lists them under Desktops, each
 with its state: "This desktop", "Online", "Last seen" and a date, or "Not seen
 yet". From the command line:
@@ -106,7 +119,7 @@ flockdeck remote desktops
 prints one line for each desktop: its id, its name and its state, with "(this
 desktop)" after this one's name.
 
-To put another computer on the same account, press "Create code" under "Join
+To put another machine on the same account, press "Create code" under "Join
 code for another desktop". It shows a code that works once, when it expires,
 and the command to run on the other desktop:
 
@@ -125,6 +138,9 @@ desktop, and the code as a QR code. On the other desktop you can also enter
 the code in Settings, under "Join code from another desktop", before turning
 remote access on. Like a pairing link, a join code is not shown in a terminal
 inside Flockdeck: run the command over SSH or in a console outside it.
+`flockdeck remote enable` with a join code, another relay or another client
+origin is refused inside Claude Code and in Flockdeck's terminals too; a plain
+`flockdeck remote enable` works there.
 
 To take a desktop off the account, press Remove... beside it, or run
 `flockdeck remote remove <desktop>` with its name or id. Both ask first. Only
@@ -134,8 +150,8 @@ and its relay credential is deleted. Paired devices are kept, and
 `flockdeck remote enable` joins an account again. `remote remove` cannot be run
 inside Claude Code.
 
-Removing the computer you are connected to from a phone or browser ends that
-connection. Only someone at that computer can turn remote access on again.
+Removing the machine you are connected to from a phone or browser ends that
+connection. Only someone at that machine can turn remote access on again.
 
 ## Working in a remote window
 

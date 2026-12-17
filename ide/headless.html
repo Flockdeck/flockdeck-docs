@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Running on a machine with no screen | Flockdeck docs</title>
-<meta name="description" content="The host needs no screen: you reach it from another device through a relay. The machine needs git and Claude Code 2.1.269 or later, and you need a shell on it, over SSH or at the console. Use the latest release.">
+<meta name="description" content="Flockdeck needs no screen: you reach it from another device through a relay. The machine needs git and Claude Code 2.1.269 or later, and you need a shell on it, over SSH or at the console. Use the latest release.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Running on a machine with no screen | Flockdeck docs">
-<meta property="og:description" content="The host needs no screen: you reach it from another device through a relay. The machine needs git and Claude Code 2.1.269 or later, and you need a shell on it, over SSH or at the console. Use the latest release.">
+<meta property="og:description" content="Flockdeck needs no screen: you reach it from another device through a relay. The machine needs git and Claude Code 2.1.269 or later, and you need a shell on it, over SSH or at the console. Use the latest release.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/headless.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.c43f76d488.json" hidden>
+  <div class="search" role="search" data-index="/search.44608ba336.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.36</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.38</a></li>
       
     </ol>
   </div>
@@ -92,7 +92,7 @@
   <article class="prose">
     <p class="eyebrow">Using Flockdeck</p>
 <h1 id="running-on-a-machine-with-no-screen">Running on a machine with no screen</h1>
-<p class="doc-lede">The host needs no screen: you reach it from another device through a relay.
+<p class="doc-lede">Flockdeck needs no screen: you reach it from another device through a relay.
 The machine needs git and Claude Code 2.1.269 or later, and you need a shell
 on it, over SSH or at the console. Use the <a href="https://github.com/Flockdeck/flockdeck/releases/latest">latest release</a>.</p>
 
@@ -148,7 +148,7 @@ Every release, with its signed <code>checksums.txt</code>, is on
 <p>The <code>.deb</code> and <code>.rpm</code> packages install <code>/usr/bin/flockdeck</code> and a systemd user
 unit that runs it, and start nothing; see <a href="first-run.html#linux">first run</a>. The
 steps below use the archive.</p>
-<p>To build the program yourself instead, on a computer with Go and Node, in the
+<p>To build the program yourself instead, on a machine with Go and Node, in the
 repository:</p>
 <div class="code"><pre><code class="language-sh">make web
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o flockdeck-linux ./ide/cmd/flockdeck
@@ -169,7 +169,7 @@ here), <code>install.sh</code>, <code>flockdeck.service</code>, <code>LICENSE</c
 <code>--no-app</code> it also copies <code>flockdeck-app</code> from beside it, which a machine with
 no screen does not need. It installs <code>flockdeck.service</code> in
 <code>~/.config/systemd/user</code> (<code>$XDG_CONFIG_HOME/systemd/user</code> if that is set),
-starts it, and turns on lingering if it can, so that the host runs with nobody
+starts it, and turns on lingering if it can, so that Flockdeck runs with nobody
 logged in. It downloads nothing. A different program or unit already there is
 kept with <code>.old</code> added. <code>--no-service</code> installs the program only.</p>
 <p>Install Claude Code by its own instructions. If <code>command -v claude</code> or
@@ -195,17 +195,17 @@ discards standard output to keep it out of the journal.</p>
 your SSH session, such as tmux. If you redirect its output to a file, the token
 goes into the file.</p>
 <h2 id="4-turn-on-remote-access">4. Turn on remote access</h2>
-<p>With the host running:</p>
+<p>With Flockdeck running:</p>
 <div class="code"><pre><code class="language-sh">flockdeck remote enable
 flockdeck remote status
 </code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
-<p><code>status</code> says <code>connected</code> once the host has reached the relay. Both commands
+<p><code>status</code> says <code>connected</code> once Flockdeck has reached the relay. Both commands
 end with the remote page's address and, in a terminal, its QR code: scan it
 to open the remote page on your phone.</p>
 <p>The first time, the relay needs a verified email address to create an
 account, and <code>enable</code> prints three steps and then waits:</p>
 <ol>
-<li>Open the address it prints, on any computer with a browser, and type your
+<li>Open the address it prints, on any device with a browser, and type your
 email address there.</li>
 <li>Open the link the relay emails you.</li>
 <li>Enter the confirmation code <code>enable</code> printed, on the page that opens.</li>
@@ -219,7 +219,7 @@ environment: <code>FLOCKDECK_REMOTE_JOIN</code> (a code from a machine already o
 account) or <code>FLOCKDECK_REMOTE_INVITE</code>. Set it for the one command:</p>
 <div class="code"><pre><code class="language-sh">FLOCKDECK_REMOTE_JOIN=... flockdeck remote enable
 </code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
-<p>The <code>flockdeck remote</code> commands find the host through
+<p>The <code>flockdeck remote</code> commands find Flockdeck through
 <code>~/.config/flockdeck-ide</code>, or <code>$XDG_CONFIG_HOME/flockdeck-ide</code>. If your shell
 sets <code>XDG_CONFIG_HOME</code> and the service does not, they will not find each other.</p>
 <h2 id="5-pair-a-device">5. Pair a device</h2>
@@ -257,7 +257,7 @@ terminal in the bottom dock and run <code>claude</code>:</p>
 the service overrides a subscription sign-in. Claude asks you to trust each new
 folder, in the same terminal. Flockdeck never asks for your Claude password.</p>
 <h2 id="in-a-container">In a container</h2>
-<p><code>ide/deploy/Dockerfile</code> builds a host image and <code>ide/deploy/helm/flockdeck-ide-host</code>
+<p><code>ide/deploy/Dockerfile</code> builds an image of Flockdeck and <code>ide/deploy/helm/flockdeck-ide-host</code>
 installs it. The image opens no port, so turn remote access on and pair from a
 shell in the container:</p>
 <div class="code"><pre><code class="language-sh">docker build -f ide/deploy/Dockerfile -t flockdeck-ide-host .
@@ -282,7 +282,7 @@ npm run -s hash:remote -- hashes.txt   # after a second build: does it match?
 <h2 id="your-own-relay">Your own relay</h2>
 <p>A relay of your own needs a browser client built for it, hosted on its own
 origin, and the relay run with <code>-ide-client-origin</code> set to that origin. Build
-the client with <code>make web-remote RELAY=wss://relay.example</code>, then point the host
+the client with <code>make web-remote RELAY=wss://relay.example</code>, then point Flockdeck
 at both:</p>
 <div class="code"><pre><code class="language-sh">flockdeck remote enable --relay https://relay.example --client-origin https://app.relay.example
 </code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
@@ -300,7 +300,7 @@ rm ~/.config/systemd/user/flockdeck.service ~/.local/bin/flockdeck
 </code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>Device records and keys stay in <code>~/.config/flockdeck-ide</code> until you delete it.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-36">Flockdeck v1.0.36</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-38">Flockdeck v1.0.38</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/sessions.html"><span class="eyebrow">Previous</span> Sessions and worktrees</a>
       <a class="next" href="/ide/pairing.html"><span class="eyebrow">Next</span> Pairing and roles</a>

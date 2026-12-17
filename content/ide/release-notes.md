@@ -1,11 +1,292 @@
-# Release notes for v1.0.36
+# Release notes for v1.0.38
+
+The desktop app says when Flockdeck stopped and could not be started again,
+and its tray says when Flockdeck is not running. It is a normal update from
+v1.0.37.
+
+## Desktop app
+
+- When Flockdeck stops and cannot be started again, the app says "Flockdeck
+  stopped and could not be started again" in a system notification, with why
+  and when it tries again, even with its window closed. It waits longer after
+  each failed start, up to 5 minutes. Before, it tried every 15 seconds and
+  said nothing.
+- When Flockdeck has not answered for 2 minutes, the tray offers "Restart
+  Flockdeck…" and a notification says so once, with how many sessions will
+  stop and resume. Restart asks first, with Cancel as the default, and ends
+  only the Flockdeck that stopped answering. Nothing ends Flockdeck without
+  your asking. Before, a Flockdeck that stopped answering could not be
+  replaced.
+- While Flockdeck is not running, the tray says so and leaves out Pair a
+  device and Start at sign-in, which could not work until it is back.
+- A copy of Flockdeck run from the temporary folder, such as a build being
+  tried, no longer changes starting at sign-in.
+- The app's own log has tokens removed, as Flockdeck's log does.
+
+## Notifications
+
+- A browser window says when a session may be stuck, as the desktop app and
+  phone pushes already did: "Fix the form may be stuck: restart it to resume
+  its conversation", with a system notification when you are away. Several
+  join into one, as "2 sessions may be stuck: Fix the form and Write the
+  docs".
+- A session out of Claude usage, with no provider but Anthropic, says "add
+  another provider to continue it meanwhile, or wait". Before, it said to
+  continue it locally, which needs a provider.
+- With more than one project open, a notice names the project: "Docs in api
+  asked a question". With one open, it reads as before.
+- A browser's "may be stuck" notification is taken back once the session
+  works again, as one for a waiting session is once it is answered.
+- A new setting, "Show session names in notifications", off by default, has
+  the browser's and the desktop app's notifications name the session and what
+  it needs, such as "Docs asked a question". They never show a prompt or a
+  file. Off, they say only that something needs you, as on a locked screen,
+  and pushes to phones always do.
+
+## Sessions
+
+- In a project folder that is not a git repository, New session offers Create
+  a git repository under its note that sessions share the folder, so each
+  session can have a worktree of its own from the start. Before, it was only
+  under Changes.
+- Claude Code installed with npm, or with Homebrew on a Mac, is found at
+  Check again, with no restart. The banner now says "Sessions run Claude
+  Code. Install it from https://code.claude.com/docs/en/setup, then choose
+  Check again."
+- New session says what a team is under Start a team instead: "A team splits
+  up a task: its lead session starts helpers, each on a branch of its own,
+  with your approval."
+
+## Phone
+
+- While a phone waits to be verified, it keeps showing its safety code, also
+  after a reload, and names the Verify button on the machine. Before, the
+  code went just as the machine asked for it.
+- While the phone makes its keys, it says "Your browser may ask to save a
+  passkey for Flockdeck. Save it: this device uses it to confirm it is you
+  before it grants access to another device."
+- On an iPhone, the advice to add the page to the Home Screen shows while you
+  name the device, before Pair. Before, it showed after the keys were made.
+- In Safari on an iPhone or iPad, the notifications offer says to pair the
+  device again from the Home Screen if Flockdeck lists no desktop there.
+- Make Owner straight after Verify says "You compared its safety code when
+  you verified it." and does not ask you to compare a code the phone no
+  longer shows. Make Owner from the list still compares the codes.
+
+## Accessibility
+
+- After Allow, Deny or a choice in Needs you or on the phone's cards, the
+  focus goes to the next request's Allow, or the phone's Next, instead of
+  falling to the page.
+- While you take sides in a merge conflict, a screen reader hears each take
+  once, with the conflict it moved to, such as "Conflict 2 of 3". Taking the
+  last one moves the focus to Apply.
+- After Start in New session, the focus goes to the new session's terminal,
+  instead of falling to the page.
+- A line picked in a diff for its hunk's action keeps its + or − sign, with a
+  heavier outline and bold text, where it showed a check before.
+- An error banner with buttons, such as Claude exited or not saved, reads out
+  only its title and words, not its buttons or the output it shows.
+- A screen reader hears a permission request's outcome once, such as "Allow:
+  Bash make. Waiting for Claude to confirm.", without "Sending..." first.
+
+## Fixes
+
+- When the disk holding Flockdeck's folder is full or read-only, a banner on
+  the machine and the phone says "Flockdeck cannot save", naming the disk and
+  what was not saved. It says so once, not on every write.
+- A list of sessions that could not be saved is saved again as soon as there
+  is room, with no restart. Before, it was not tried again until something
+  else changed.
+- Flockdeck's log no longer runs lines together when the disk fills.
+- A clock set forward no longer deletes every upload at once, an image in a
+  prompt still queued included. An old upload goes only once a check at least
+  12 hours earlier also found it old.
+- A clock set back no longer stops git status updating, keeps right-click and
+  long-press menus from opening, or delays the check for a connection gone
+  quiet.
+- Local history no longer gives a version to the wrong writer after the clock
+  is set back.
+
+## Security
+
+- A link in a terminal shows on hover the address it opens, whatever its text
+  says, and says when it is not a web address and does not open.
+- A file, session or branch name with characters that change text direction
+  or are otherwise unseen shows them as codes in the file tree,
+  confirmations, the rename dialog and notices, so it cannot pass for another
+  name.
+- A project opened from a folder whose name has such characters is named
+  without them.
+- Pointing this machine at another relay, client origin or join code is
+  refused inside Claude Code and in Flockdeck's terminals, as pairing already
+  was. A plain `flockdeck remote enable` still works there.
+- Renaming a device checks that you are still an Owner at that moment.
+- A revoke, rename or role change the disk could not save is saved again as
+  soon as it can be, so a revoked device stays revoked after a restart.
+  Before, it was not saved again until another change came along.
+- Revoking a device paired by email, while pairing by email is on, says it
+  can pair again by email as Watch, and offers Turn off email pairing.
+
+## v1.0.37
+
+A conflict names each side by its branch or commit, an unshelve that
+conflicts says where to resolve it, and the phone says when a file has a
+conflict. It is a normal update from v1.0.36.
+
+### Conflicts
+
+- The merge editor, the phone's blocks and the take-whole questions name each
+  side by its branch, or by the commit being picked or reverted, instead of
+  yours and theirs. The panes are titled with those names, and the buttons
+  read, for example, "Take main", "Keep both" and "Take readme". Before, a
+  merge showed "Yours, HEAD".
+- In a rebase the sides are "the new base" and "your commit *id*", with a
+  line saying which is which. Before, "Take yours" took the new base, which
+  git calls ours.
+- Merging unsaved text with the file on disk names the sides "your unsaved
+  text" and "the file on disk".
+- A shelf or stash put back with conflicts names the sides "your files" and
+  "the shelf" or "the stash", with buttons such as Take the shelf. Before,
+  they were the branch and git's "theirs".
+- After a merge from a branch's card stops on conflicts, the card drops each
+  file as it is resolved. With none left it says "No conflicts are left:
+  commit the merge to finish it." and has Commit merge. Before, it kept every
+  file it stopped on and had no way to finish.
+- "Ask *helper* to resolve them" shows on that card once the merge is
+  aborted, as the helper's worktree cannot resolve a merge stopped in the
+  project folder.
+- On the phone, Sessions is headed by a merge or rebase stopped on conflicts,
+  such as "Merge in progress on main", with how many files are in conflict,
+  and a tap goes to Review.
+- An unshelve that leaves conflicts says which files and to resolve them in
+  Changes, keeps the shelf to delete once you are done, and offers Resolve,
+  which opens the first. When git took none of the shelf, it says nothing was
+  changed. Before, one sentence covered both cases, as an error.
+- On the phone, a conflicted file in Review says both sides changed it, and
+  that Resolve conflict keeps a side for each block; to edit by hand, open it
+  on a larger screen. Before, it said "No differences to show."
+
+### Sessions
+
+- A session whose Claude has exited has "Remove from list..." in its menu, on
+  its tab and on the phone, which asks 'Remove "*name*" from the list?' and
+  says its conversation can be resumed from Earlier. Before, End session was
+  turned off and the session stayed in the list.
+- On the machine, the Sessions list can act on several sessions at once.
+  Ctrl+click (Cmd+click on a Mac), Shift+click or Space and Shift+Up and Down
+  pick sessions without opening them, and a bar over the list offers End...,
+  Remove from list... and Move to a provider. Each asks once, naming the
+  sessions, and says which it leaves out and why, such as "Left out: Gone has
+  exited: remove it from the list instead." A picked session that the Show
+  filter, a search or a folded group hides is dropped, so the actions apply
+  only to sessions in view.
+- End finished... takes exited sessions too, as the Finished filter counts
+  them, and says how many only leave the list.
+- Grouped by state, sessions that may be stuck have their own group, "May be
+  stuck", after Waiting. A project's heading counts them, as "1 waiting, 1
+  may be stuck, 3". Before, they were listed under Working.
+- While any session may be stuck, the Sessions list's Show filter has "May be
+  stuck *N*", between Waiting and Working, which shows only those. Before, it
+  counted them under Working.
+- A session's tab says "may be stuck", marked like a waiting one, or
+  "exited", quietly. Before, a tab said only "waiting".
+- Once another open project has a team, the Team tool window has a Show
+  switch, "This project" and "All projects *N*". All projects lists each team
+  under its project's name with its helper counts, and Switch to for a
+  project not open. A helper's row opens its session in its own project.
+  Before, seeing another project's team meant switching project.
+- At the machine's helper limit, Team says so only on sessions that start
+  helpers. Before, every running helper's line repeated it.
+
+### Local models
+
+- A local provider's port held by another program is reported as "already in
+  use by another program" before Flockdeck starts Ollama there. Before, it
+  showed a raw error.
+- If Ollama stops during a download, the status says "Ollama stopped before
+  the download of *model* finished", with Ollama's last words. Before, it
+  showed a connection error and said to check the model name. A download that
+  ends without finishing no longer counts as done.
+- A session that uses a model of its own on an Ollama provider has that model
+  checked and loaded. While Ollama runs another model for the provider's
+  other sessions, it refuses the session's model by name, since Ollama loads
+  one model at a time and would swap them every turn. A model that is not
+  downloaded points to ollama pull.
+- A model download says how long it has left, as in "Downloading the model:
+  2.0 GB of 19.0 GB, about 17 minutes left", reckoned from its speed once it
+  has run ten seconds. Before, it showed only how much had come down.
+- While Ollama is not installed, Download model is off, with "Install Ollama
+  from ollama.com first", on the desktop layout and the phone. The status
+  links to ollama.com and says "Flockdeck looks for it again at the next Test
+  or session, with no restart." Before, Download model was offered and failed
+  when pressed.
+- The Ollama form's KV cache type has a hint: how the context is kept in GPU
+  memory. `q8_0` takes half the memory of `f16`, and `q4_0` a quarter, with
+  answers a little less good.
+- Once Claude's usage limit resets, "Move *N* sessions back" moves only
+  sessions between turns, and names the others as offered once their turn
+  ends.
+
+### Fixes
+
+- A helper approved after its manager ended, for example from the phone, is
+  not started, and the device that approved it is told nothing starts.
+- A helper's final answer is saved as the helper stops. If the machine stops
+  just then, the answer is stored when the team opens, and the manager gets
+  it.
+- A helper whose folder was deleted under it is reported to its manager with
+  its answer and with why what it changed could not all be read. Before, the
+  reason went only to the log.
+- Two managers asking for the same new branch at once no longer leave a
+  worktree Flockdeck does not recognise: worktrees are made one at a time.
+- A session in a turn when Flockdeck restarts, as for an update, comes back
+  saying "Flockdeck restarted during this session's turn, so the turn stopped
+  part way. Its conversation was resumed: tell it to carry on." Before, it
+  came back idle with no word.
+- A helper cut off this way, or interrupted, is reported to its manager as
+  stopped part way. Before, the manager waited for it until its time ran out.
+- A model download under way when Flockdeck restarts goes on after the
+  restart, unless the provider's model changed.
+- A window that connects again to Flockdeck on a new version says "Flockdeck
+  was updated to *version*. Reload this window to use the new version." It
+  never reloads by itself.
+- A prompt queued from one device is no longer replaced unseen by one queued
+  from another. The second is told the queue changed and to look again.
+  Before, a prompt already sent could even be sent again.
+- Merging a branch another device has just merged says it is already merged.
+  Before, it said the branch had new commits.
+- Discarding a worktree another device is discarding says the worktree is
+  already gone. Before, both could fail part way on git's locks.
+- On Linux, what Flockdeck writes to the system journal has tokens and keys
+  removed, as its log file already had. Before, a service's output reached
+  the journal unchanged.
+- One cleaner now removes tokens, keys, credentials in addresses, and join
+  codes and invites from the log, the audit log and the `flockdeck doctor`
+  report.
+- On Windows, Flockdeck's data folder is narrowed to you, SYSTEM and
+  Administrators if others could read it, and `flockdeck doctor` checks it.
+
+### Performance
+
+- The worktree list's conflict forecast keeps each worktree's snapshot
+  between refreshes, and makes a new one only for a worktree that changed. In
+  a repository of 100,000 files with 5 worktrees, a refresh with nothing
+  changed runs 24 git commands instead of 82.
+- The first load stays the size it was in v1.0.36 despite this release's
+  additions. Compressed, the phone's is 47,685 bytes (48,196 in v1.0.36), the
+  desktop layout's 131,946 (131,944), and the part they share 32,648
+  (32,696). Notices, What's new, provider names and other parts load when
+  they are first needed.
+
+## v1.0.36
 
 A view that cannot read what it shows says why and offers Try again, and
 empty lists say what is missing and how to get back. The keyboard keeps its
 place when you close a tab, dismiss a notice or delete a row. It is a normal
 update from v1.0.35.
 
-## Views
+### Views
 
 - A view whose first read fails, such as the git log, branches, stashes,
   push, shelves, the compare tabs, history, Structure, roles, devices or
@@ -43,7 +324,7 @@ update from v1.0.35.
 - Every button that tried a connection or a read again says Try again.
   Before, connections said Retry.
 
-## Undo
+### Undo
 
 - Deleting a file offers Undo, which writes back the version local history
   kept. A deleted folder's notice opens its local history. The question no
@@ -66,7 +347,7 @@ update from v1.0.35.
 - Deleting a shelf says its changes are lost and it cannot be undone.
   Revoking a device says it can come back only by pairing again.
 
-## Team
+### Team
 
 - A finished helper's tab says "Finished. Its answer went back to
   *manager*.", and a helper with a worktree of its own offers Review its
@@ -85,7 +366,7 @@ update from v1.0.35.
 - Team with no helpers says a manager is a session whose role can start
   helpers.
 
-## Accessibility
+### Accessibility
 
 - Closing a tab with Delete leaves the focus on the tab shown next. Before,
   it went to the page, where Tab starts again from the top.
@@ -98,7 +379,7 @@ update from v1.0.35.
 - A screen reader reads a session's state once. Before, the tab's header read
   it twice, as in "idle idle".
 
-## Fixes
+### Fixes
 
 - Taking a hunk, saving an attachment, a git status poll, and reading a
   version kept in local history no longer read a whole file into memory,
@@ -142,7 +423,7 @@ update from v1.0.35.
   memory for each message by announcing a large message and not sending it.
   The memory for a message now grows with what arrives.
 
-## Performance
+### Performance
 
 - The desktop window's first load is 134.1 KB compressed instead of 141.5 KB.
   The language status, the session's branch tab and the review tab's title no
@@ -2490,7 +2771,7 @@ search. Update from v1.0.11 as usual.
   on the computer is signed in.
 - Clearer messages when [Claude Code is
   missing](first-run.md#claude-was-not-found), when [a host is already
-  running](first-run.md#a-host-is-already-running), and when [the port is
+  running](first-run.md#flockdeck-is-already-running), and when [the port is
   taken](first-run.md#the-port-is-taken), each with what to do next.
 
 ### Terminal, navigation and Settings

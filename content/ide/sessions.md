@@ -31,6 +31,8 @@ Worktrees page where you review, merge and remove their branches.
   says whether it may start helpers." Choosing a role that can start helpers
   says that it starts a team and moves the session to the project folder, as
   Start a team does. See [roles and helpers](#roles-and-helpers).
+- "Start a team instead", with "A team splits up a task: its lead session
+  starts helpers, each on a branch of its own, with your approval."
 - Provider, under Options, once a provider besides Anthropic is set up. See
   [choose a provider](#choose-a-provider).
 - Model, Permission mode and Effort. "Claude's own default" and "Your
@@ -59,7 +61,7 @@ When starting a session would leave less than 1.5 GB of memory free,
 Flockdeck asks first, under "Memory is low". It says how much memory is free
 and about how much a Claude Code session uses, measured from the sessions
 running, with Start anyway and Cancel. Resume and Fork in Earlier ask the
-same, on the desktop and the phone, and so does moving a session that ran
+same, on the machine and the phone, and so does moving a session that ran
 out of Claude usage to another provider. A helper a session starts is not asked
 about. "Ask before starting a session when memory is low", in Settings,
 General, turns the question off.
@@ -78,26 +80,52 @@ state:
 | idle | Claude waits at its prompt: it has just started or was interrupted, or it ended its turn while work it started in the background still runs. |
 | finished | Claude ended its turn. |
 | out of Claude usage | Claude's usage limit is reached or its credit has run out, with the time it resets when Flockdeck knows it. See [when Claude runs out](#when-claude-runs-out). |
-| unknown since *time* | The host restarted, and the session has not yet said what it is doing. |
+| unknown since *time* | Flockdeck restarted, and the session has not yet said what it is doing. |
 | exited | The process has stopped. |
 | starting again | Flockdeck is starting the session again after a restart, resuming its conversation. |
 
 Sessions lists them by project, with a helper a step in under the session
 that started it. A project's heading says how many sessions it has and how
-many wait; click it to fold them, and the window keeps it folded. Fold all
+many wait or may be stuck, such as "1 waiting, 1 may be stuck, 3"; click it to fold them, and the window keeps it folded. Fold all
 and Unfold all fold every group at once. With five or more sessions, All,
 Waiting, Working and Finished show those in each state, with their counts,
+and May be stuck, between Waiting and Working, while any session may be,
 and the field below filters by name, folder, state or project name.
-Finished lists sessions whose turn ended and those that exited.
+Finished lists sessions whose turn ended and those that exited. A session's
+tab says "waiting" or "may be stuck" after its name, marked to catch your eye,
+or "exited", quietly.
 
 Group by, beside them, lists the sessions by Project or by State: Waiting
-first, with the session that has waited longest at the top, then Working,
-Idle and Finished. Grouped by state, each row names its project, Alt+Shift+J
+first, with the session that has waited longest at the top, then May be
+stuck, Working, Idle and Finished. Grouped by state, each row names its project, Alt+Shift+J
 goes through the sessions in that order, and the window keeps the choice. A
 waiting session's row says how long it has waited, such as "waiting:
 question, 4 min ago". End
-finished... ends every finished session the list shows, after one
-confirmation that names them; each conversation can be resumed from Earlier.
+finished... ends every finished session the list shows, those whose Claude
+has exited included, after one confirmation that names them and says how
+many only leave the list; each conversation can be resumed from Earlier. A
+session whose Claude has exited has "Remove from list..." in its menu, on its
+tab and on the phone, which asks 'Remove "*name*" from the list?' and says
+its conversation can be resumed from Earlier.
+
+On the machine, the Sessions list can act on several sessions at once.
+Ctrl+click (Cmd+click on a Mac) or Space picks a session without opening it.
+Shift+click or Shift+Up and Shift+Down pick a run from the last one picked,
+and Ctrl+Shift+click adds a run. A plain click opens a session and lets the
+picks go, and so does Esc. A picked session that the Show filter, a search
+or a folded group hides is dropped from the picks, and showing it again does
+not pick it, so the actions apply only to sessions in view. A screen reader
+hears "selected" with a picked session's name. A bar over the list says "*N* sessions selected",
+with End..., Remove from list..., Move to a provider with Move..., and Clear
+selection. Each asks once, as "End *N* sessions?", "Remove *N* sessions from
+the list?" or "Move *N* sessions to *provider*?", names the sessions, and
+says which are left out and why, such as "Left out: Gone has exited: remove
+it from the list instead." End leaves out sessions whose Claude has exited,
+Remove leaves out sessions that still run, and
+Move leaves out exited sessions, those already on that provider, and those
+in a turn, which can move once their turn ends, as "Left out: Lead is in a
+turn: it can move once its turn ends." A moved session starts again there
+and resumes its conversation.
 
 The status bar counts the sessions waiting, and the Sessions button, Next
 waiting, the tab's title and the desktop app's badge show the same number,
@@ -133,7 +161,7 @@ Queue prompt, in a session's header, its menu and Search, takes your next
 instruction while Claude works. Flockdeck types it into the session once Claude
 waits at its prompt, with or without a window open. Until then it shows under
 the header, with Clear. A permission request or a question is never answered
-with it, and a queued prompt is kept if the host restarts. It is dropped if the
+with it, and a queued prompt is kept if Flockdeck restarts. It is dropped if the
 session starts another conversation, as after /clear. On the phone, Queue next
 to Send does the same.
 
@@ -171,14 +199,18 @@ Fork and Export. Export saves a
 conversation as a Markdown file.
 
 Closing the window leaves the sessions running. The sessions and helpers
-running when the host stops start again the next time it starts, whatever
+running when Flockdeck stops start again the next time it starts, whatever
 stopped it: an update, Quit Flockdeck in Settings, Ctrl+C where
 `flockdeck serve` runs, stopping its service, signing out, shutting down the
-computer or a crash. They start one at a time, each resuming its conversation
+machine or a crash. They start one at a time, each resuming its conversation
 in the permission mode it was last in, so a session can still reach its
 helpers. Until it starts, a session says "Flockdeck is starting this session
-again" in place of its terminal, on the desktop and the phone, and its state
-reads "starting again". A session you ended stays stopped.
+again" in place of its terminal, on the machine and the phone, and its state
+reads "starting again". A session that was in a turn when Flockdeck stopped
+says "Flockdeck restarted during this session's turn, so the turn stopped
+part way. Its conversation was resumed: tell it to carry on." A helper cut
+off this way, or interrupted, is reported to its manager as stopped part
+way. A session you ended stays stopped.
 
 A session whose Claude Code ends unexpectedly, as when it crashes or its
 process is killed, starts again by itself, resuming its conversation, and its
@@ -193,7 +225,7 @@ phone: Claude Code missing or too old, its folder gone, its project closed, or
 a start that failed. A session whose conversation Claude no longer has starts
 a new one and says it started fresh. The notice goes at the next start or the
 next prompt.
-Flockdeck starts when you sign in, so after a restart of the computer the
+Flockdeck starts when you sign in, so after a restart of the machine the
 sessions come back on their own; see [Settings](settings.md#startup).
 
 ### A session that may be stuck
@@ -210,7 +242,10 @@ The session's tab and the phone show "This session may be stuck" with
 Restart and End, each asked about first. Restart resumes its conversation.
 After 10 minutes marked, the desktop app lists the session under Needs you
 in its tray and counts it in the badge, and a phone with push on for
-waiting sessions is told, as for a session that waits.
+waiting sessions is told, as for a session that waits. A browser window shows
+a notice, "*name* may be stuck: restart it to resume its conversation", and a
+system notification when you are away; several join into one, such as "2
+sessions may be stuck: *names*".
 
 Any output, hook event or CPU use takes the mark away at once. Flockdeck
 never restarts or ends a session on its own.
@@ -277,14 +312,14 @@ A session whose role can start helpers gets three tools from Flockdeck:
 - `result` reads a helper's state, final answer, branch, commits and changed
   files.
 
-A session runs at most four helpers at once, and the computer at most eight.
+A session runs at most four helpers at once, and the machine at most eight.
 A helper that has answered keeps running, and its place, until it is ended.
 At the limit, the lead's line in Team says so, such as "4 of 4 helpers
 running, the most at once: end *names*, finished, to start another", and
 "End 2 finished helpers" ends them in one. A lead asking for another is told
-which finished helpers to ask you to end. When the computer's limit is the one
+which finished helpers to ask you to end. When the machine's limit is the one
 reached, Team says "8 of 8 helpers on this machine, the most at once: another
-starts when one is ended". Each running helper has End in Team, and each
+starts when one is ended" on each session that starts helpers. Each running helper has End in Team, and each
 helper's line says what it has cost.
 
 A lead's tab says how many helpers run and names each one waiting or out of
@@ -333,7 +368,13 @@ helper's branch, and then Next finished opens the next, with "Reviewing 1 of
 for its menu: Rename, Session info, Review its branch, Merge its branch and
 the rest. In the Team tool window, a helper that has ended opens the Team
 page with it picked and what it returned, and Show in Team, beside the
-summary line such as "1 helper: 1 finished", opens the Team page. Under each
+summary line such as "1 helper: 1 finished", opens the Team page. Once
+another project has a team, the Team tool window has a Show switch, "This
+project" and "All projects *N*". All projects lists each team under its
+project's name with its helper count, such as "3 helpers: 1 waiting, 1
+working, 1 finished", and Switch to for a project that is not the one open.
+Clicking a helper opens its session in its own project, and an ended helper
+opens in its project's Team page. Under each
 session, three or more helpers that have ended fold into one row, such as
 "4 ended helpers"; click it to show them, and "Fold 4 ended helpers" to fold
 them again.
@@ -372,15 +413,15 @@ A session on another provider has the provider's name beside it in the
 Sessions list and in its tab's header. For a local provider, New session
 shows what its Ollama server is doing. A session whose server does not
 answer, or whose model cannot load, is refused with the reason. In Team on
-the computer and on the phone, a helper on another provider has its badge too.
+the machine and on the phone, a helper on another provider has its badge too.
 
 A model's download can be stopped with Cancel download, on the provider's
 page in Settings and on the phone; what came down is kept, so downloading it
 again goes on from there. At the first size Ollama gives, Flockdeck stops a
 download the disk has no room for, such as "*model* needs about 11.8 GB more,
 and the disk that holds *folder* has 5.0 GB free", and one larger than the
-computer's GPU memory, such as "*model* is about 18.0 GB, more than this
-computer's 8.0 GB of GPU memory, so it would download and then not load".
+machine's GPU memory, such as "*model* is about 18.0 GB, more than this
+machine's 8.0 GB of GPU memory, so it would download and then not load".
 Each says what to do. A disk that fills during the download is said so.
 
 When Ollama stops by itself, it is started again for the sessions still using
@@ -393,7 +434,8 @@ When a session's turn on Anthropic stops because Claude's usage limit is
 reached or its credit has run out, its state reads "out of Claude usage",
 with the reset time when known, and it counts with the sessions waiting for
 you. Flockdeck says so in a notice: "*name* is out of Claude usage: continue it locally or
-wait". The session's tab shows "Claude's usage limit is reached" or
+wait", or, with no provider but Anthropic, "add another provider to continue
+it meanwhile, or wait". The session's tab shows "Claude's usage limit is reached" or
 "Claude's credit has run out", with the time it resets when Flockdeck knows
 it. Flockdeck knows it from Claude Code's status line, once "Read limits from
 the status line" is on (see [usage](#usage)); a five-hour or seven-day window
@@ -421,8 +463,9 @@ or you move it.
 Once the limit resets, the Sessions list says "Claude's usage limit has
 reset" and names the sessions still on another provider, with "Move *N*
 sessions back", which starts each again on Anthropic, resuming its
-conversation, and Not now. Every session is tried, and any that can't be
-moved back is named with the reason.
+conversation, and Not now. Only sessions between turns move. One still in a
+turn is named as offered once its turn ends, and any that can't be moved
+back is named with the reason.
 
 While the limit is reached, New session and the phone's Start warn that a
 session on Anthropic would stop at its first prompt, and suggest another
@@ -534,8 +577,9 @@ branch is merged, the card offers Remove worktree..., which removes the
 worktree and its branch after the usual confirmation. Once you merge from the
 card, it also offers End session... for the sessions still running in that
 worktree, and Merge is no longer its main button. A merge that stops on
-conflicts lists the conflicting files on the card, each with Open, and
-offers "Ask *session* to resolve them" and Abort merge....
+conflicts lists the files still in conflict on the card, each with Open, and
+offers Abort merge..., then Commit merge once none are left. "Ask *session*
+to resolve them" comes back once the merge is aborted.
 
 A worktree in a worktree set has Merge all... on its card, which merges every
 repository's branch of the set after one confirmation (see [merge a worktree

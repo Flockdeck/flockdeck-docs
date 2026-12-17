@@ -3,7 +3,7 @@
 Errors, hover and quick documentation, completion, signatures, inlay hints, go
 to definition, implementations and type definition, find usages, call and type
 hierarchies, rename, quick fixes and refactorings, symbol search, a file's
-structure, formatting and folding come from language servers on the machine that runs the host. Flockdeck does not ship or download
+structure, formatting and folding come from language servers on the machine that runs Flockdeck. Flockdeck does not ship or download
 them.
 
 ## Install
@@ -14,7 +14,7 @@ Go, with gopls:
 go install golang.org/x/tools/gopls@latest
 ```
 
-The host looks on `PATH`, then in `GOBIN`, `GOPATH/bin` and `~/go/bin`.
+Flockdeck looks on `PATH`, then in `GOBIN`, `GOPATH/bin` and `~/go/bin`.
 
 TypeScript and JavaScript, with Node:
 
@@ -24,7 +24,7 @@ npm install -g typescript-language-server typescript@5
 
 Install `typescript@5`, not TypeScript 7, and use Node 22.22.2 or later.
 
-The host looks for `typescript-language-server` on `PATH`. A host run by
+Flockdeck looks for `typescript-language-server` on `PATH`. Flockdeck run by
 systemd has its own `PATH`; see [headless.md](headless.md) for adding to it.
 
 Python, with basedpyright:
@@ -33,7 +33,7 @@ Python, with basedpyright:
 pip install basedpyright
 ```
 
-The host runs `basedpyright-langserver` from `PATH` for `.py` and `.pyi` files.
+Flockdeck runs `basedpyright-langserver` from `PATH` for `.py` and `.pyi` files.
 It checks in standard mode unless the project's `pyrightconfig.json` or
 `pyproject.toml` sets another. It uses the first Python on `PATH` that is
 outside the project, never one inside it, such as the project's `.venv`. A
@@ -52,7 +52,7 @@ It follows the project's `pyproject.toml`, `ruff.toml` or `.ruff.toml`, and
 runs no other program. Its lint problems are not shown. Without ruff,
 Reformat code for a Python file says to install it.
 
-Restart the host after changing its `PATH`. A server installed into a folder
+Restart Flockdeck after changing its `PATH`. A server installed into a folder
 already on it is found the next time you open a file.
 
 ## What runs
@@ -64,7 +64,7 @@ click it to start the server again.
 
 A Watch device starts no server.
 
-The host runs only servers installed outside the project. The TypeScript
+Flockdeck runs only servers installed outside the project. The TypeScript
 server uses the TypeScript installed beside it, so install `typescript@5` as
 above.
 

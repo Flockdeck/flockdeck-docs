@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.c43f76d488.json" hidden>
+  <div class="search" role="search" data-index="/search.44608ba336.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.36</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.38</a></li>
       
     </ol>
   </div>
@@ -237,7 +237,8 @@ text back as unsaved edits.</li>
 lines are both kept, and the result stays unsaved, with &quot;Merged your
 unsaved text with the disk version. Check it, then save&quot; and Undo. Where
 both changed the same lines differently, the tab shows the merge view git
-conflicts use, with &quot;Your unsaved text&quot;, &quot;As you opened it&quot; and &quot;On disk&quot;;
+conflicts use, with &quot;your unsaved text&quot;, &quot;As you opened it&quot; and &quot;the file on
+disk&quot;;
 on the phone, its list of blocks. Done gives the file back to the editor
 once no conflict markers are left, and Cancel merge puts your unsaved text
 back. Until then, saving says &quot;Finish the merge first: Done takes you back
@@ -400,7 +401,7 @@ format only whole files: clear the selection first. The changes are one edit,
 which one undo takes back, and the file is left unsaved.</p>
 <p>To format every file as you save it, turn on &quot;Reformat files with the
 language server when they are saved&quot; in Settings, This project. It is kept for
-each project, on the host, so every device saves the same way. Saving a
+each project, on the machine, so every device saves the same way. Saving a
 changed file then formats it first. When its server cannot format it, the
 file is saved as it is, and Flockdeck says why.</p>
 <h2 id="optimize-imports">Optimize imports</h2>
@@ -528,7 +529,7 @@ variables, which can hold a token.</p>
 <p>A run configuration whose command is <code>go run</code> or <code>go test</code> has Debug beside
 Run. Debug runs the program under Delve, the Go debugger, in a terminal of the
 dock, where its output goes as with Run. Delve (<code>dlv</code>) has to be installed on
-the host's machine.</p>
+the machine.</p>
 <p>Click left of a line number, or press Ctrl+F8 on the line, to set a
 breakpoint; do it again to clear it. Breakpoints are kept for the project and
 move with their lines as you edit. The Debug view lists the project's
@@ -629,7 +630,7 @@ and with a test clicked, Rerun this runs that test. Rerun failed runs again each
 failure, with all its subtests. When only one subtest failed, it runs that
 subtest on its own. Stop ends a run.</p>
 <p>Tick &quot;Rerun on save&quot; to run the latest run again each time you save a file
-of the project. The host keeps it for the project, so it stays on after a
+of the project. Flockdeck keeps it for the project, so it stays on after a
 reload and on every device; Settings &gt; This project has it too. Saves made close together run it once, and nothing runs
 while the tests are still running.</p>
 <p>History lists the latest 20 test runs of the project, newest first: when each
@@ -722,7 +723,7 @@ template is written only after a whole word, so <code>x.iferr</code> stays as it
 abbreviation of letters, digits or <code>_</code>, the language it is for, or every
 language, and the text. In the text, <code>${1:name}</code> is a field that starts as
 &quot;name&quot;, and <code>${}</code> is where the caret ends. One of yours comes before the
-editor's own with the same abbreviation. The host keeps them for you; a
+editor's own with the same abbreviation. Flockdeck keeps them for you; a
 project's files never add one.</p>
 <h3 id="surround-with">Surround with</h3>
 <p>Alt+Shift+T (Cmd+Option+T on a Mac) puts a template round the selection.
@@ -759,8 +760,8 @@ go round exactly the text selected, or the line's text when nothing is. The
 template's fields, such as the condition of an <code>if</code>, are then filled in as a
 live template's are, with Tab.</p>
 <h2 id="local-history">Local history</h2>
-<p>The host keeps earlier versions of the text files in your open projects, on
-the computer it runs on. It keeps a version when a file is opened, saved,
+<p>Flockdeck keeps earlier versions of the text files in your open projects, on
+the machine it runs on. It keeps a version when a file is opened, saved,
 renamed or deleted, when a Claude session edits it, when git changes it (a
 revert, pull, merge or resolved conflict), and when it changes on disk, as
 from a command in a terminal. The first change from outside Flockdeck also
@@ -769,7 +770,7 @@ ignores, binary files and files over 1 MB are not kept.</p>
 <p>&quot;Local history&quot; in a file's menus (its tab, the editor and the file tree), or
 the Local history button of a file on a phone, lists the file's versions,
 newest first. Each says when it was written and by
-whom: You, the session's name, Git, or &quot;Changed on disk&quot; when the host cannot
+whom: You, the session's name, Git, or &quot;Changed on disk&quot; when Flockdeck cannot
 tell. A change made while a session's Bash command runs carries that
 session's name. The newest version is shown beside the file as it is now. Choose another
 to compare that one.</p>
@@ -787,7 +788,7 @@ versions are kept (7 to 365 days, 30 by default) and how much space they may
 take (64 MB to 4 GB, 256 MB by default). The oldest versions go first when
 either limit is reached.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-36">Flockdeck v1.0.36</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-38">Flockdeck v1.0.38</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/phone.html"><span class="eyebrow">Previous</span> Phone</a>
       <a class="next" href="/ide/review.html"><span class="eyebrow">Next</span> Git and review</a>

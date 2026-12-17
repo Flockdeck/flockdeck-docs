@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Language servers | Flockdeck docs</title>
-<meta name="description" content="Errors, hover and quick documentation, completion, signatures, inlay hints, go to definition, implementations and type definition, find usages, call and type hierarchies, rename, quick fixes and refactorings, symbol search, a file&#39;s structure, formatting and folding come from language servers on the machine that runs the host. Flockdeck does not ship or download them.">
+<meta name="description" content="Errors, hover and quick documentation, completion, signatures, inlay hints, go to definition, implementations and type definition, find usages, call and type hierarchies, rename, quick fixes and refactorings, symbol search, a file&#39;s structure, formatting and folding come from language servers on the machine that runs Flockdeck. Flockdeck does not ship or download them.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Language servers | Flockdeck docs">
-<meta property="og:description" content="Errors, hover and quick documentation, completion, signatures, inlay hints, go to definition, implementations and type definition, find usages, call and type hierarchies, rename, quick fixes and refactorings, symbol search, a file&#39;s structure, formatting and folding come from language servers on the machine that runs the host. Flockdeck does not ship or download them.">
+<meta property="og:description" content="Errors, hover and quick documentation, completion, signatures, inlay hints, go to definition, implementations and type definition, find usages, call and type hierarchies, rename, quick fixes and refactorings, symbol search, a file&#39;s structure, formatting and folding come from language servers on the machine that runs Flockdeck. Flockdeck does not ship or download them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/language-servers.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.c43f76d488.json" hidden>
+  <div class="search" role="search" data-index="/search.44608ba336.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.36</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.38</a></li>
       
     </ol>
   </div>
@@ -95,7 +95,7 @@
 <p class="doc-lede">Errors, hover and quick documentation, completion, signatures, inlay hints, go
 to definition, implementations and type definition, find usages, call and type
 hierarchies, rename, quick fixes and refactorings, symbol search, a file's
-structure, formatting and folding come from language servers on the machine that runs the host. Flockdeck does not ship or download
+structure, formatting and folding come from language servers on the machine that runs Flockdeck. Flockdeck does not ship or download
 them.</p>
 
     <nav class="page-toc" aria-label="On this page">
@@ -117,17 +117,17 @@ them.</p>
 <p>Go, with gopls:</p>
 <div class="code"><pre><code class="language-sh">go install golang.org/x/tools/gopls@latest
 </code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
-<p>The host looks on <code>PATH</code>, then in <code>GOBIN</code>, <code>GOPATH/bin</code> and <code>~/go/bin</code>.</p>
+<p>Flockdeck looks on <code>PATH</code>, then in <code>GOBIN</code>, <code>GOPATH/bin</code> and <code>~/go/bin</code>.</p>
 <p>TypeScript and JavaScript, with Node:</p>
 <div class="code"><pre><code class="language-sh">npm install -g typescript-language-server typescript@5
 </code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>Install <code>typescript@5</code>, not TypeScript 7, and use Node 22.22.2 or later.</p>
-<p>The host looks for <code>typescript-language-server</code> on <code>PATH</code>. A host run by
+<p>Flockdeck looks for <code>typescript-language-server</code> on <code>PATH</code>. Flockdeck run by
 systemd has its own <code>PATH</code>; see <a href="headless.html">headless.md</a> for adding to it.</p>
 <p>Python, with basedpyright:</p>
 <div class="code"><pre><code class="language-sh">pip install basedpyright
 </code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
-<p>The host runs <code>basedpyright-langserver</code> from <code>PATH</code> for <code>.py</code> and <code>.pyi</code> files.
+<p>Flockdeck runs <code>basedpyright-langserver</code> from <code>PATH</code> for <code>.py</code> and <code>.pyi</code> files.
 It checks in standard mode unless the project's <code>pyrightconfig.json</code> or
 <code>pyproject.toml</code> sets another. It uses the first Python on <code>PATH</code> that is
 outside the project, never one inside it, such as the project's <code>.venv</code>. A
@@ -141,7 +141,7 @@ files. Like basedpyright's Python, it is taken from <code>PATH</code> outside th
 It follows the project's <code>pyproject.toml</code>, <code>ruff.toml</code> or <code>.ruff.toml</code>, and
 runs no other program. Its lint problems are not shown. Without ruff,
 Reformat code for a Python file says to install it.</p>
-<p>Restart the host after changing its <code>PATH</code>. A server installed into a folder
+<p>Restart Flockdeck after changing its <code>PATH</code>. A server installed into a folder
 already on it is found the next time you open a file.</p>
 <h2 id="what-runs">What runs</h2>
 <p>A server starts when a file of its language is first opened, one for each
@@ -149,7 +149,7 @@ checkout, and stops after 10 minutes with no use. At most four run at once. A
 server that stops working shows &quot;<em>server</em> stopped. Restart&quot; in the status bar;
 click it to start the server again.</p>
 <p>A Watch device starts no server.</p>
-<p>The host runs only servers installed outside the project. The TypeScript
+<p>Flockdeck runs only servers installed outside the project. The TypeScript
 server uses the TypeScript installed beside it, so install <code>typescript@5</code> as
 above.</p>
 <h2 id="claude-codes-own-lsp-plugins">Claude Code's own LSP plugins</h2>
@@ -228,7 +228,7 @@ standard library, at its line, read only. The tab says the file is outside
 the project. To search TypeScript
 symbols, open one of the project's TypeScript files first.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-36">Flockdeck v1.0.36</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-38">Flockdeck v1.0.38</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/review.html"><span class="eyebrow">Previous</span> Git and review</a>
       <a class="next" href="/ide/keys.html"><span class="eyebrow">Next</span> Keys</a>

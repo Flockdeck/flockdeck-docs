@@ -133,7 +133,8 @@ disk version. The same notice shows on the phone.
   lines are both kept, and the result stays unsaved, with "Merged your
   unsaved text with the disk version. Check it, then save" and Undo. Where
   both changed the same lines differently, the tab shows the merge view git
-  conflicts use, with "Your unsaved text", "As you opened it" and "On disk";
+  conflicts use, with "your unsaved text", "As you opened it" and "the file on
+  disk";
   on the phone, its list of blocks. Done gives the file back to the editor
   once no conflict markers are left, and Cancel merge puts your unsaved text
   back. Until then, saving says "Finish the merge first: Done takes you back
@@ -331,7 +332,7 @@ which one undo takes back, and the file is left unsaved.
 
 To format every file as you save it, turn on "Reformat files with the
 language server when they are saved" in Settings, This project. It is kept for
-each project, on the host, so every device saves the same way. Saving a
+each project, on the machine, so every device saves the same way. Saving a
 changed file then formats it first. When its server cannot format it, the
 file is saved as it is, and Flockdeck says why.
 
@@ -483,7 +484,7 @@ variables, which can hold a token.
 A run configuration whose command is `go run` or `go test` has Debug beside
 Run. Debug runs the program under Delve, the Go debugger, in a terminal of the
 dock, where its output goes as with Run. Delve (`dlv`) has to be installed on
-the host's machine.
+the machine.
 
 Click left of a line number, or press Ctrl+F8 on the line, to set a
 breakpoint; do it again to clear it. Breakpoints are kept for the project and
@@ -601,7 +602,7 @@ failure, with all its subtests. When only one subtest failed, it runs that
 subtest on its own. Stop ends a run.
 
 Tick "Rerun on save" to run the latest run again each time you save a file
-of the project. The host keeps it for the project, so it stays on after a
+of the project. Flockdeck keeps it for the project, so it stays on after a
 reload and on every device; Settings > This project has it too. Saves made close together run it once, and nothing runs
 while the tests are still running.
 
@@ -672,7 +673,7 @@ Add your own in Settings, Live templates, with New template. Give an
 abbreviation of letters, digits or `_`, the language it is for, or every
 language, and the text. In the text, `${1:name}` is a field that starts as
 "name", and `${}` is where the caret ends. One of yours comes before the
-editor's own with the same abbreviation. The host keeps them for you; a
+editor's own with the same abbreviation. Flockdeck keeps them for you; a
 project's files never add one.
 
 ### Surround with
@@ -695,8 +696,8 @@ live template's are, with Tab.
 
 ## Local history
 
-The host keeps earlier versions of the text files in your open projects, on
-the computer it runs on. It keeps a version when a file is opened, saved,
+Flockdeck keeps earlier versions of the text files in your open projects, on
+the machine it runs on. It keeps a version when a file is opened, saved,
 renamed or deleted, when a Claude session edits it, when git changes it (a
 revert, pull, merge or resolved conflict), and when it changes on disk, as
 from a command in a terminal. The first change from outside Flockdeck also
@@ -706,7 +707,7 @@ ignores, binary files and files over 1 MB are not kept.
 "Local history" in a file's menus (its tab, the editor and the file tree), or
 the Local history button of a file on a phone, lists the file's versions,
 newest first. Each says when it was written and by
-whom: You, the session's name, Git, or "Changed on disk" when the host cannot
+whom: You, the session's name, Git, or "Changed on disk" when Flockdeck cannot
 tell. A change made while a session's Bash command runs carries that
 session's name. The newest version is shown beside the file as it is now. Choose another
 to compare that one.
