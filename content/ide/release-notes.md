@@ -78,6 +78,13 @@ nothing is happening. It is a normal update from v1.0.39.
   does, and either way out leaves the focus on the nearest control, such as
   the queued prompt's Clear.
 - A provider's Test result in Settings is read out, as on the phone.
+- When a lost connection comes back, the desk says "Connected to *machine*
+  again." to a screen reader, as the phone does. The phone says it only when
+  its band had shown, and no longer reads the whole band out again at each
+  retry.
+- A desk window whose first connection failed keeps saying so until one
+  works, with Try again staying put. Before, it switched between "Cannot
+  reach Flockdeck on *machine*" and "Connecting..." at every retry.
 
 ## Performance
 
@@ -110,6 +117,12 @@ nothing is happening. It is a normal update from v1.0.39.
 - Finished helpers of ended sessions are dropped a week after they finish,
   while Flockdeck runs. Before, they were dropped only when Flockdeck
   started, and each team update sent them all.
+- The lost-connection dialog says "Your sessions keep running there. If
+  Flockdeck restarted, they start again with it." Before, it said "Your
+  sessions are still running there.", though a restart, as for an update,
+  ends them until Flockdeck starts again.
+- On Windows, a read, a new file or a copy that would open a device in place
+  of a file is refused: "that name opens a device, not a file; rename it".
 - An error from the system names the file or program and says what to do,
   where it said "something went wrong": "*path* is not there: it may have
   been moved or deleted", "Flockdeck is not allowed to change or read *path*.

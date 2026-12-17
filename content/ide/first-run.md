@@ -456,7 +456,9 @@ removed the next time the app starts.
 Settings, Updates, "Quit Flockdeck", then Quit. The dialog says how many
 sessions are busy; their current turns are lost. The sessions running then
 start again, each in its conversation, the next time Flockdeck starts. The
-Flockdeck exits and the page shows a "Lost connection to *machine*" box. To use
+Flockdeck exits and the page shows a "Lost connection to *machine*" box, which
+says "Your sessions keep running there. If Flockdeck restarted, they start
+again with it." To use
 Flockdeck again, run `flockdeck serve` and open the address it prints. Started
 again, it has a new token, so the old tab asks for that address. In the desktop
 app, open Flockdeck again, which starts it. With Flockdeck quit, closing

@@ -287,7 +287,9 @@ the phone keeps the screen it was on, and the line at the top says
 "offline". A drop that lasts more than 4 seconds also shows a band above it
 that says the
 machine cannot be reached, when the page last heard from it, and "Try again"
-to try straight away. It says when the connection is back. Send and Queue say
+to try straight away. It says when the connection is back, and a screen
+reader hears "Connected to *machine* again." On the machine's own window, a
+screen reader hears the same once the lost-connection dialog goes. Send and Queue say
 why they are off: nothing typed, or no connection.
 
 The phone layout works either way up. On its side, the top line moves into
