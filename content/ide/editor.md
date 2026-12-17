@@ -57,7 +57,8 @@ the search it was opened from.
 
 Each device keeps its own layout, which is there the next time Flockdeck
 opens. Reset layout, in a pane's Options, in Search, and in Settings under
-General, puts every pane back where it started. The phone keeps its own
+General, puts every pane back where it started and says "The panes are back
+where they started", with Undo, which puts them back as they were. The phone keeps its own
 layout.
 
 ## The file tree

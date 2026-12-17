@@ -4,7 +4,8 @@ Settings is the top one of the icons at the bottom left, above Problems, TODO,
 Bookmarks, Tests, Debug, Search and the terminal. Ctrl+, (Cmd+, on a Mac) opens it too. Changes save at once. Most settings
 are the machine's, the same on every device. On a Watch device those pages
 start with "You can see these settings for *machine*. Only an Owner device
-can change them." Notifications, the layout, and screen reader mode in
+can change them. To act from this device, make it an Owner: on *machine* or
+an Owner device, open Settings > Devices and choose Make Owner." Notifications, the layout, and screen reader mode in
 Terminal, are each device's own, and a Watch device changes them too.
 
 "Search settings", above the list of sections, narrows the list to the
@@ -15,8 +16,9 @@ symbol, and opens Keys on its row. It finds the names and headings each page
 shows, and other words for a setting: theme finds Accent, keybindings finds
 Keyboard shortcuts, and format on save finds the project's reformat setting.
 It also finds a setting by what it does: blink finds the terminal's Cursor,
-parameter names finds Inlay hints, lost phone finds Revoke, and release notes
-finds What's new.
+parameter names finds Inlay hints, lost phone finds Revoke, release notes
+finds What's new, log out finds Sign-in, token finds API keys, disk space
+finds Space for versions, and security finds the Audit log.
 Pick a setting, or press Enter for the first, and the page opens on it, marks
 it a moment and puts the focus on it. Within a page, the settings most people
 change come first.

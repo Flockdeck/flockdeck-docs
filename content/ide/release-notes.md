@@ -83,6 +83,20 @@ nothing is happening. It is a normal update from v1.0.39.
   ends the download of its model. Before, the server was kept until Flockdeck
   restarted.
 
+## Settings
+
+- Reset layout, from Settings, a pane's Options or Search, says "The panes
+  are back where they started" with Undo, which puts the panes back as they
+  were and opens again the tabs of panes that were in the editor. Before, it
+  could not be undone.
+- Settings search finds "log out", "token", "disk space", "subagents", "read
+  only", "permissions" and "security": Sign-in, API keys, Space for versions,
+  Ask before a session starts a helper, Make Watch, Make Owner and the Audit
+  log.
+- On a Watch device, each settings page kept on the machine adds "To act from
+  this device, make it an Owner: on *machine* or an Owner device, open
+  Settings > Devices and choose Make Owner."
+
 ## Updates
 
 - "Update failed", in Settings, Updates, now says after the reason "Nothing
