@@ -45,6 +45,20 @@ nothing is happening. It is a normal update from v1.0.39.
   folder it is in". A path that is not a full one gets an example, such as
   ~/code/app.
 
+## Team
+
+- Team's summary line counts each helper once, in this order: waiting, which
+  includes out of Claude usage, may be stuck, working, idle, finished and
+  stopped. Before, a helper that was idle, out of usage or may be stuck
+  counted in the total and in no state, and one that may be stuck was counted
+  as working.
+- The question before a helper starts names its permission mode as New
+  session does, such as "Accept edits (acceptEdits)". Before, it gave Claude
+  Code's own value, such as "acceptEdits".
+- On the phone, each repository's Branch and merge of a helper in a worktree
+  set names the helper for a screen reader, as "Branch and merge web of
+  login".
+
 ## Review
 
 - Each merge card names its branch, such as "Merge fix into main", and its

@@ -75,7 +75,8 @@ which opens its Branch screen, and the answers its helpers returned. A
 running session also has the message box Team has on the machine, and End
 *name*, which asks first; a Watch device has neither. A
 helper in a worktree set has Branch and merge for each repository, such as
-Branch and merge api, each with that repository's merge card. Such a
+Branch and merge api, each with that repository's merge card. A screen
+reader hears whose it is, as "Branch and merge api of *helper*". Such a
 helper's Branch in the session list opens its first repository's branch,
 with Branch of web and so on for the others; Review there opens the
 repository shown.

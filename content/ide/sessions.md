@@ -287,7 +287,8 @@ A session whose role can start helpers gets three tools from Flockdeck:
 
 - `spawn` starts a helper session on a task, in a worktree of its own if the
   session asks for one. Flockdeck asks you first, showing the task, worktree,
-  model, role, provider and permission mode, with Start helper, Refuse and Later. With
+  model, role, provider and permission mode, named as in New session, such as
+  "Accept edits (acceptEdits)", with Start helper, Refuse and Later. With
   more than one waiting, it says how many more wait for an answer, and has
   Start all and Refuse all, which list the helpers and ask once. For a helper
   with no worktree of its own, the Worktree line says "none, so it works on
@@ -376,6 +377,8 @@ another project has a team, the Team tool window has a Show switch, "This
 project" and "All projects *N*". All projects lists each team under its
 project's name with its helper count, such as "3 helpers: 1 waiting, 1
 working, 1 finished", and Switch to for a project that is not the one open.
+The count names each helper once, in this order: waiting, which includes out
+of Claude usage, may be stuck, working, idle, finished and stopped.
 Clicking a helper opens its session in its own project, and an ended helper
 opens in its project's Team page. Under each
 session, three or more helpers that have ended fold into one row, such as
