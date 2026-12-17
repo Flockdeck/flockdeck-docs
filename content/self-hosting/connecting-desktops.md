@@ -43,7 +43,8 @@ flockdeck remote enable --relay https://relay.example.com --client-origin https:
 
 This registers the computer with your relay and turns remote access on.
 Pairing links then point at your client. The relay can also be changed in
-Settings, "Remote and account", at the computer itself; the client origin is
+Settings, "Remote and account", at the machine itself, where "Use the
+default relay" puts the default back in the field before Change relay...; the client origin is
 set only by the command.
 
 If the relay runs with `-registration invite`, a new account needs an invite
