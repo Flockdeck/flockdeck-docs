@@ -17,8 +17,9 @@ Worktrees page where you review, merge and remove their branches.
   "(shared)", runs the session in the project folder itself. Until something
   is committed, there is no worktree to offer, and the form says "Nothing is
   committed yet, so the session works in the project folder: a new worktree
-  starts from a commit and would have none of the files. Commit them first to
-  give sessions worktrees of their own."
+  starts from a commit and would have none of the files. Commit them first, in
+  Changes, to give sessions worktrees of their own." The phone's Start says
+  "in Review".
 - Also work in. In a folder of repositories, a box for each other
   repository. Each one ticked gets the same branch in its own worktree, in a
   worktree set, and each repository's branch is reviewed and merged on its
@@ -154,11 +155,13 @@ once. The desktop app's notice, badge and tray also count a session that ran
 out of Claude usage, under the same switch as a waiting session.
 
 Attach image..., in a session's header, says Uploading... until the picture
-is in Claude's input. Interrupt, in a session's header, sends Esc to Claude, which stops its
+is in Claude's input, then "*file* attached: its path is in Claude's prompt"
+for a screen reader. Interrupt, in a session's header, sends Esc to Claude, which stops its
 turn. While Claude is not working, Interrupt is dimmed and says so.
 
 Queue prompt, in a session's header, its menu and Search, takes your next
-instruction while Claude works. Flockdeck types it into the session once Claude
+instruction while Claude works. Its form opens with the focus in the field,
+and Escape closes it as Cancel does. Flockdeck types it into the session once Claude
 waits at its prompt, with or without a window open. Until then it shows under
 the header, with Clear. A permission request or a question is never answered
 with it, and a queued prompt is kept if Flockdeck restarts. It is dropped if the

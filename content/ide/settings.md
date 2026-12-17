@@ -80,8 +80,10 @@ with `ANTHROPIC_` or `CLAUDE_CODE_`, or is `MAX_THINKING_TOKENS`,
 those come from the provider's own fields.
 
 Test makes the provider ready as a session would, then lets it go, and says
-"Reachable" or why not. Remove... asks first; sessions running on the
-provider keep running. A provider that a project or a role names is not
+"Reachable" or why not, with the fix, and a screen reader hears it. Remove...
+asks first; sessions running on the provider keep running, and its local
+server stops once they end. Removing an Ollama provider ends its model's
+download. A provider that a project or a role names is not
 removed until they name another.
 
 A provider's edit form says "Sessions started after you save use these

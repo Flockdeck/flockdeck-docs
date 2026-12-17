@@ -203,7 +203,9 @@ returns to the one before. A Watch device can read all three but cannot
 restore a version.
 
 When Flockdeck runs on Windows with Claude Code 2.1.336 or later, you can answer
-Claude's permission requests and questions from the phone. Answer within 10
+Claude's permission requests and questions from the phone. When Claude asks
+with no card to answer, a screen reader hears, for example, "Claude is asking
+to use Bash. Answer below." Answer within 10
 minutes. After that the card says "Timed out", and you answer in the session's
 terminal. A card with one question, where one choice is the answer, has "Or
 your own answer" under its choices, with Send answer: what you type goes to
@@ -239,9 +241,11 @@ Below the terminal:
 
 - Find searches the terminal's output, shows "2 of 5" for the match you are
   on, and steps between matches. Past 1,000 matches it says to narrow the
-  search, and with none it says how many lines it looked through.
+  search, and with none it says how many lines it looked through. Escape in
+  its field closes it.
 - Select makes a drag select text instead of scrolling. Copy then copies it.
-- Text size steps through the sizes, and the phone keeps your choice.
+- Text size steps through the sizes, says the one it chose, such as "Text
+  size 16 px.", and the phone keeps your choice.
 - Attach photo sends a picture to Claude, and says Uploading... until it is
   in Claude's input.
 - Interrupt sends Esc to Claude, which stops its turn, as the session header's

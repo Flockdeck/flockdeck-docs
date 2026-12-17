@@ -31,7 +31,10 @@ for a join code or an invite, enter it there, or set `FLOCKDECK_REMOTE_JOIN` or
    code again.
 
 While remote access is off, Devices says so, with a button to Remote and
-account, where it is turned on. Once it is on, "Remote and account" has Pair a
+account, where it is turned on. There it says "Off: no device can reach
+*machine* from outside. Turn it on to use Flockdeck from your phone, then
+choose Pair a device." The Join code and Invite fields stay empty for a new
+account. Once it is on, "Remote and account" has Pair a
 device, with the remote page's address under it, which `flockdeck remote
 status` also prints. A phone
 that opens the remote page with no desktop paired says to scan the code from

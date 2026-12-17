@@ -196,7 +196,9 @@ It refuses an address other machines could reach.
    home folder. Click a folder to go into it, then press Choose this folder.
    You can also type the full path in the box (screen readers call it
    "Folder path") and press Enter. `~` stands for your home folder, as in
-   `~/code/app`. Projects you closed are listed below the box, with Reopen.
+   `~/code/app`. A folder that will not open is named as the machine read
+   it, with what to do, such as "there is no folder at *path*. Check the path,
+   or use Choose folder... to pick it". Projects you closed are listed below the box, with Reopen.
    Connect to another machine, on the same screen, opens app.flockdeck.ai in
    your browser.
 
@@ -524,8 +526,9 @@ choose Check again. At each check Flockdeck looks on the PATH it started
 with, in `~/.local/bin`, where Claude Code's installer puts it, and where npm
 installs it (`%APPDATA%\npm` on Windows, npm's global prefix elsewhere) and
 Homebrew on a Mac, so an install in any of them is found without a restart.
-The banner says "Sessions run Claude Code. Install it from
-https://code.claude.com/docs/en/setup, then choose Check again." If Claude
+The banner says "Sessions run Claude Code. Install it on *machine* from
+https://code.claude.com/docs/en/setup, then choose Check again.", naming the
+machine, so it reads the same on a phone. If Claude
 Code is somewhere else, check `claude --version` in a new window, and start
 Flockdeck from a window where that works.
 
