@@ -411,7 +411,7 @@ else its role's, else the provider of the session that started it.
 
 A session on another provider has the provider's name beside it in the
 Sessions list and in its tab's header. For a local provider, New session
-shows what its Ollama server is doing. A session whose server does not
+shows what its server, Ollama or mlx-asm, is doing. A session whose server does not
 answer, or whose model cannot load, is refused with the reason. In Team on
 the machine and on the phone, a helper on another provider has its badge too.
 
@@ -433,8 +433,8 @@ cannot go on: check Ollama, then restart them.
 When a session's turn on Anthropic stops because Claude's usage limit is
 reached or its credit has run out, its state reads "out of Claude usage",
 with the reset time when known, and it counts with the sessions waiting for
-you. Flockdeck says so in a notice: "*name* is out of Claude usage: continue it locally or
-wait", or, with no provider but Anthropic, "add another provider to continue
+you. Flockdeck says so in a notice: "*name* is out of Claude usage: continue
+it on *provider* or wait", naming the provider the tab offers first, or, with no provider but Anthropic, "add another provider to continue
 it meanwhile, or wait". The session's tab shows "Claude's usage limit is reached" or
 "Claude's credit has run out", with the time it resets when Flockdeck knows
 it. Flockdeck knows it from Claude Code's status line, once "Read limits from
@@ -452,20 +452,34 @@ The tab offers to continue on another provider meanwhile:
   model and shows the download's progress; Continue waits, saying "Download
   its model first" or "Its model is still downloading".
 - Wait leaves the session as it is and says "Waiting for Claude's usage to
-  reset at *time*. Send the session a message then to carry on.", with
-  Continue elsewhere instead to choose a provider again.
-- With no other provider, Add a provider opens Settings, Providers.
+  reset at *time*. Send the session a message then to carry on.", or, when
+  credit has run out, "Waiting for Claude's credit. Once you've added credit,
+  send the session a message to carry on.", with Continue elsewhere instead
+  to choose a provider again.
+- With no other provider, Add a provider opens Settings, Providers at the
+  Add field.
+
+After a move, a screen reader hears "*name* continues on *provider*", and
+the focus goes to the nearest control outside the notice.
 
 Nothing moves a session unless you choose to. A session that ran out
 stays so, after a restart too, until the limit resets, you send it a prompt,
 or you move it.
 
-Once the limit resets, the Sessions list says "Claude's usage limit has
-reset" and names the sessions still on another provider, with "Move *N*
+Once Claude can be used again, the Sessions list says "Claude can be used
+again" and names the sessions still on another provider, with "Move *N*
 sessions back", which starts each again on Anthropic, resuming its
 conversation, and Not now. Only sessions between turns move. One still in a
 turn is named as offered once its turn ends, and any that can't be moved
-back is named with the reason.
+back is named with the reason. After a move back, a screen reader hears
+"*name* is back on Anthropic".
+
+Credit that runs out has no reset time, so only you know when it is back.
+While it lasts and sessions have moved off, the Sessions list names them
+under "Claude's credit has run out", with "I've added credit". Press it once
+you have added credit, and the notice becomes the offer to move them back.
+A usage limit with no reset time offers "Claude's usage is back" in the same
+way. Only an Owner device can press either.
 
 While the limit is reached, New session and the phone's Start warn that a
 session on Anthropic would stop at its first prompt, and suggest another

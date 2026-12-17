@@ -153,7 +153,7 @@ at the machine first. See [pairing and roles](pairing.md).
 **Does my code leave my machine?** Flockdeck runs on your machine and
 doesn't collect your code. Claude Code talks to Anthropic as it does in a
 terminal. A session on a [local provider](settings.md#providers) sends its
-requests to the Ollama server Flockdeck runs on this machine, and one on
+requests to the Ollama or mlx-asm server Flockdeck runs on this machine, and one on
 another service sends them to that service. Traffic to a paired phone is encrypted end to end, so the relay
 can't read it. See [security and encryption](security.md).
 
