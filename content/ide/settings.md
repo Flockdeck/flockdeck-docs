@@ -272,7 +272,12 @@ Nothing installs by itself. "Install and restart" downloads the update, checks
 its signature and restarts. A restart ends any turn in progress. When
 Flockdeck is back, it starts the sessions and helpers that were running again,
 one at a time, each resuming its conversation. "Wait until idle" restarts once
-no session is working.
+no session is working, and meanwhile Updates says "Will restart when idle":
+"Flockdeck restarts as soon as no session is working. Sessions waiting on you
+do not hold it up." An update that fails says "Update failed" with the
+reason: nothing was changed, this version keeps running, and if it fails
+again the Flockdeck log, under Settings, Help and logs, says why. On the
+phone, More's Update and restart row says "Not updated:" with the reason.
 
 "Detach" closes the window and leaves sessions running. "Quit Flockdeck", then
 "Quit", stops Flockdeck and its sessions. The sessions running then start again

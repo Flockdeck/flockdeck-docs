@@ -447,7 +447,8 @@ closes the window.
 An update replaces the desktop app along with Flockdeck. An app left open
 through it restarts into the new version by itself: at once when its window
 is closed to the tray, or once the window has been out of focus for two
-minutes, so nothing you are typing is lost. Restart to update, in the tray
+minutes, and not while the page has unsaved edits, which it waits for you to
+save. Restart to update, in the tray
 menu, restarts it straight away. On Windows the previous version's program is
 removed the next time the app starts.
 

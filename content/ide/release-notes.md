@@ -83,6 +83,20 @@ nothing is happening. It is a normal update from v1.0.39.
   ends the download of its model. Before, the server was kept until Flockdeck
   restarted.
 
+## Updates
+
+- "Update failed", in Settings, Updates, now says after the reason "Nothing
+  was changed, and this version keeps running. Try again later. If it fails
+  again, the Flockdeck log, under Settings, Help and logs, says why."
+- "Will restart when idle" says "Flockdeck restarts as soon as no session is
+  working. Sessions waiting on you do not hold it up.", naming the version it
+  restarts into once one is downloaded. Before, it had only Cancel.
+- The download banner names the version as the rest of the page does, not by
+  its release tag.
+- On the phone, a failed update leaves the Update and restart row saying "Not
+  updated: *reason* Nothing was changed. Try again." until the next try.
+  Before, the row went back to offering the version with no reason.
+
 ## Accessibility
 
 - In a limit's notice, Wait and the way back from it put the focus on the
@@ -119,6 +133,8 @@ nothing is happening. It is a normal update from v1.0.39.
   devices, not one for each connection. With two windows and two watching
   devices each reading the status of 48 checkouts, it held 37.8 MiB for them
   and now holds 17.6 MiB.
+- Removing one of three worktrees runs git 8 times instead of 13, and making
+  a worktree 13 times instead of 16.
 - Since v1.0.39, a merge preview, a merge and a branch summary run git fewer
   times. Each checkout's commit and branch come from one run, and the merge
   preview counts the branch's commits and checks whether it can fast-forward
@@ -161,6 +177,13 @@ nothing is happening. It is a normal update from v1.0.39.
   could not be made ready: *reason*. Then test it again." on Test, or
   "...Then start the session again." on a start. Before, Test said "something
   went wrong" and a start gave the reason only in the detail.
+- The desktop app does not restart into an update while the page has unsaved
+  edits, with its window open or closed, and waits until they are saved.
+  Before, a window left out of focus for two minutes restarted and the edits
+  were lost. Restart to update, in the tray, still restarts at once.
+- Formatting refused because the language server has not caught up with the
+  file now says "Not formatted: the language server has not caught up with
+  the file yet. Try again in a moment".
 
 ## Security
 
