@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.44608ba336.json" hidden>
+  <div class="search" role="search" data-index="/search.d7b5cf3136.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html" aria-current="page">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.38</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.39</a></li>
       
     </ol>
   </div>
@@ -214,6 +214,8 @@ window, and changing it needs an Owner device.</p>
 <ul>
 <li>Local (Ollama): a model on this machine. Flockdeck runs the Ollama server
 for it.</li>
+<li>mlx-asm (local): Qwen4-35B-A3B from a file on this Mac, served by an mlx-asm
+you built. Flockdeck runs mlx-asm for it.</li>
 <li>Anthropic-compatible service: any server that speaks Anthropic's Messages
 API, at an address you give.</li>
 </ul>
@@ -308,6 +310,61 @@ says to choose another port in Settings &gt; Providers.</li>
 <p>After you change a provider's settings, its server keeps the old ones while
 sessions run on it, and a new session is refused until they have ended. If the Ollama app has a model of its own loaded, the status
 warns that both models are using GPU memory.</p>
+<h3 id="add-a-local-model-with-mlx-asm">Add a local model with mlx-asm</h3>
+<p>mlx-asm serves Qwen4-35B-A3B from a .gguf file on a Mac's GPU. Flockdeck
+starts and stops it, and downloads neither mlx-asm nor a model for it:
+Download model says &quot;<em>name</em> runs the model file it was given; Flockdeck
+downloads none for it&quot;.</p>
+<ol>
+<li>
+<p>Build mlx-asm from github.com/lintware/mlx-asm, and get a Qwen4-35B-A3B
+.gguf file onto the Mac.</p>
+</li>
+<li>
+<p>In Settings, Providers, choose &quot;mlx-asm (local)&quot; under Add and press Add
+provider.... Other than on a Mac it says &quot;mlx-asm serves models only on a
+Mac. Use it on a Mac, or add a Local (Ollama) provider.&quot;</p>
+</li>
+<li>
+<p>Fill in the form:</p>
+<ul>
+<li>mlx-asm program: the full path of the mlx-asm you built, in its
+checkout's build folder. Empty finds mlx-asm on PATH.</li>
+<li>Model file: the full path of a Qwen4-35B-A3B .gguf file on the machine,
+the model mlx-asm serves; for a model in parts, its first part.</li>
+<li>Draft model file, optional: a smaller draft model's .gguf file, which
+makes answers faster. Draft tokens, shown with one, is how many tokens it
+guesses at a time, 1 to 7; empty is 7.</li>
+<li>4-bit weights, off by default: about half the GPU memory, and faster.</li>
+<li>Context length, and Stop the server after, as for Ollama.</li>
+<li>Port: the port mlx-asm answers on, on the machine only; 11436 unless you
+change it.</li>
+</ul>
+<p>There is no address, token or model field: the model is the one mlx-asm
+serves. Save refuses a model that is not the full path of a .gguf file.</p>
+</li>
+<li>
+<p>The list shows &quot;mlx-asm (local), port 11436, <em>model file</em>&quot;, and Test says
+&quot;Ready, serving qwen4-35b-a3b&quot;.</p>
+</li>
+</ol>
+<p>The status says &quot;Starting mlx-asm and loading the model...&quot;, then &quot;Ready&quot;,
+or &quot;Not running:&quot; with the reason, each saying what to put right in Settings &gt;
+Providers:</p>
+<ul>
+<li>&quot;mlx-asm is not installed on this machine&quot;: build it and give its path.</li>
+<li>&quot;There is no mlx-asm program at <em>path</em>&quot;, or &quot;There is no model file at
+<em>path</em>&quot; (or draft model file).</li>
+<li>&quot;mlx-asm's Metal shaders are not at <em>path</em>&quot;: give the path of the mlx-asm
+built in its checkout, such as <code>mlx-asm/build/mlx-asm</code>.</li>
+<li>&quot;<em>file</em> is a <em>kind</em> model, and mlx-asm serves only Qwen4-35B-A3B
+(qwen4exp)&quot;, or &quot;<em>file</em> names no architecture&quot;, or &quot;mlx-asm cannot read
+<em>file</em>: it is not a GGUF file&quot;: give the path of a Qwen4-35B-A3B .gguf file.</li>
+<li>&quot;mlx-asm stopped (exit status <em>N</em>)&quot;, with its last line.</li>
+</ul>
+<p>Paths in your home folder show as <code>~</code>. After you change its settings,
+running sessions keep the old ones until they restart, and mlx-asm starts
+again with the new settings once none of its sessions are running.</p>
 <h3 id="add-an-anthropic-compatible-service">Add an Anthropic-compatible service</h3>
 <p>Choose &quot;Anthropic-compatible service&quot; under Add, then give:</p>
 <ul>
@@ -341,7 +398,7 @@ cannot take it up, start a new session on that provider.</p>
 <p>&quot;Screen reader mode&quot;, in Settings, Terminal, gives a screen reader the
 terminals' text as lines it can read. While it is off, a screen reader on a
 terminal hears &quot;To have its output read, turn on Screen reader mode in
-Settings, Terminal.&quot; Each device keeps its own, so turning
+Settings, Terminal.&quot; The phone has the same switch under More, Settings. Each device keeps its own, so turning
 it on for your screen reader changes nothing on another device. Before
 v1.0.14 it was one setting for every device; Flockdeck drops the old setting
 from its settings file the first time it starts.</p>
@@ -388,7 +445,7 @@ Each line says OK, Warning or Problem, and what to do about each warning and
 problem. <a href="troubleshooting.html#check-this-machine">Troubleshooting</a> lists the
 checks. A Watch device does not show it.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-38">Flockdeck v1.0.38</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-39">Flockdeck v1.0.39</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/keys.html"><span class="eyebrow">Previous</span> Keys</a>
       <a class="next" href="/ide/security.html"><span class="eyebrow">Next</span> Security and encryption</a>
