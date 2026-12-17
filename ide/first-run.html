@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.d7b5cf3136.json" hidden>
+  <div class="search" role="search" data-index="/search.80490113e3.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.39</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.40</a></li>
       
     </ol>
   </div>
@@ -286,7 +286,9 @@ a browser or the phone lists the machine's folders, starting at your
 home folder. Click a folder to go into it, then press Choose this folder.
 You can also type the full path in the box (screen readers call it
 &quot;Folder path&quot;) and press Enter. <code>~</code> stands for your home folder, as in
-<code>~/code/app</code>. Projects you closed are listed below the box, with Reopen.
+<code>~/code/app</code>. A folder that will not open is named as the machine read
+it, with what to do, such as &quot;there is no folder at <em>path</em>. Check the path,
+or use Choose folder... to pick it&quot;. Projects you closed are listed below the box, with Reopen.
 Connect to another machine, on the same screen, opens app.flockdeck.ai in
 your browser.</p>
 <p>When Claude Code is not installed on the machine, or not signed in, the
@@ -345,7 +347,7 @@ there is a message.</p>
 and press Enter, or click Create worktree. The new folder is made next to your project,
 named <code>&lt;project&gt;-&lt;branch&gt;</code>. Work in it (start a session there, or make your
 own commits), then click Review on its row. The left column shows &quot;Merge
-into main&quot; with Merge... and Ask for changes..., and a &quot;Confirm merge&quot; pane
+<em>branch</em> into main&quot; with Merge... and Ask for changes..., and a &quot;Confirm merge&quot; pane
 shows the commit count and files, with the same card and its checks.
 Merge... opens a dialog with the exact commit and the commit it goes into;
 Merge does it, and Fast-forward is there too when the branch can
@@ -517,20 +519,28 @@ closes the window.</p>
 <p>An update replaces the desktop app along with Flockdeck. An app left open
 through it restarts into the new version by itself: at once when its window
 is closed to the tray, or once the window has been out of focus for two
-minutes, so nothing you are typing is lost. Restart to update, in the tray
-menu, restarts it straight away. On Windows the previous version's program is
+minutes, and not while the page has unsaved edits, which it waits for you to
+save. Restart to update, in the tray
+menu, restarts it straight away, but with unsaved edits it asks first:
+&quot;Flockdeck has unsaved edits, and they will be lost. Cancel to go back and
+save them.&quot; Cancel is the default. On Windows the previous version's program is
 removed the next time the app starts.</p>
 <h2 id="stop">Stop</h2>
 <p>Settings, Updates, &quot;Quit Flockdeck&quot;, then Quit. The dialog says how many
+files have unsaved edits, such as &quot;2 files have unsaved edits, which cannot be
+saved once Flockdeck quits. Cancel to save them first.&quot;, and how many
 sessions are busy; their current turns are lost. The sessions running then
 start again, each in its conversation, the next time Flockdeck starts. The
-Flockdeck exits and the page shows a &quot;Lost connection to <em>machine</em>&quot; box. To use
+Flockdeck exits and the page shows a &quot;Lost connection to <em>machine</em>&quot; box, which
+says &quot;Your sessions keep running there. If Flockdeck restarted, they start
+again with it.&quot; To use
 Flockdeck again, run <code>flockdeck serve</code> and open the address it prints. Started
 again, it has a new token, so the old tab asks for that address. In the desktop
 app, open Flockdeck again, which starts it. With Flockdeck quit, closing
 the window quits the app as well.</p>
 <p>Quit Flockdeck in the desktop app's tray menu, or Cmd+Q on a Mac, opens the
-same question.</p>
+same question. When it cannot reach Flockdeck to ask, and the page has
+unsaved edits, it asks the same question as Restart to update.</p>
 <p>Ctrl+C in the window where <code>flockdeck serve</code> runs also quits Flockdeck, and so
 do stopping its service, signing out and shutting down. The sessions start
 again with the next Flockdeck in each case. To end a session for good, use End
@@ -577,8 +587,9 @@ choose Check again. At each check Flockdeck looks on the PATH it started
 with, in <code>~/.local/bin</code>, where Claude Code's installer puts it, and where npm
 installs it (<code>%APPDATA%\npm</code> on Windows, npm's global prefix elsewhere) and
 Homebrew on a Mac, so an install in any of them is found without a restart.
-The banner says &quot;Sessions run Claude Code. Install it from
-https://code.claude.com/docs/en/setup, then choose Check again.&quot; If Claude
+The banner says &quot;Sessions run Claude Code. Install it on <em>machine</em> from
+https://code.claude.com/docs/en/setup, then choose Check again.&quot;, naming the
+machine, so it reads the same on a phone. If Claude
 Code is somewhere else, check <code>claude --version</code> in a new window, and start
 Flockdeck from a window where that works.</p>
 <h3 id="signing-in">Signing in</h3>
@@ -615,7 +626,7 @@ says so.</p>
 </code></pre><button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>
 <p>A local build prints <code>dev</code>. Start it as in <a href="#start">start</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-39">Flockdeck v1.0.39</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-40">Flockdeck v1.0.40</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/install.html"><span class="eyebrow">Previous</span> Install</a>
       <a class="next" href="/ide/first-hour.html"><span class="eyebrow">Next</span> Your first hour</a>

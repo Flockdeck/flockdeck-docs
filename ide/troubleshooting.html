@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.d7b5cf3136.json" hidden>
+  <div class="search" role="search" data-index="/search.80490113e3.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html" aria-current="page">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.39</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.40</a></li>
       
     </ol>
   </div>
@@ -245,8 +245,8 @@ it.</p>
 <td>The device runs a newer Flockdeck than that machine, and the machine's version lacks the feature. Update Flockdeck on the machine. Until then the device hides or turns off what the machine cannot do.</td>
 </tr>
 <tr>
-<td>&quot;Update failed&quot;</td>
-<td>Nothing was changed. Press &quot;Check now&quot; and try again.</td>
+<td>&quot;Update failed&quot;, or &quot;Not updated:&quot; on the phone</td>
+<td>Nothing was changed, and this version keeps running. Press &quot;Check now&quot; and try again later. If it fails again, the Flockdeck log, under Settings, Help and logs, says why.</td>
 </tr>
 <tr>
 <td>&quot;this folder's .git file points to a network location, so Flockdeck does not run git here&quot;</td>
@@ -317,6 +317,22 @@ it.</p>
 <td>Try again. If it happens again, open the Flockdeck log in Settings &gt; Help and logs and find the lines with that id: they say what failed.</td>
 </tr>
 <tr>
+<td>&quot;<em>path</em> is not there: it may have been moved or deleted&quot;</td>
+<td>The file or folder was moved or deleted after Flockdeck listed it. Refresh the list, or open it from where it is now.</td>
+</tr>
+<tr>
+<td>&quot;Flockdeck is not allowed to change or read <em>path</em>. Check its permissions, then try again&quot;</td>
+<td>The account Flockdeck runs as may not read or change it. Give that account access, or choose a file it can reach, then try again.</td>
+</tr>
+<tr>
+<td>&quot;another program has <em>path</em> open. Close it there, then try again&quot;</td>
+<td>On Windows, another program holds the file open. Close it in that program, then try again.</td>
+</tr>
+<tr>
+<td>&quot;<em>program</em> is not installed on the machine, or is not on its PATH. Install it, then try again&quot;</td>
+<td>Install the program on the machine that runs Flockdeck, or add its folder to the PATH of whatever starts Flockdeck, then try again.</td>
+</tr>
+<tr>
 <td>&quot;<em>name</em> was not found. Install it and make sure it is on PATH, then restart Flockdeck.&quot;</td>
 <td>A program Flockdeck runs, such as a language server or a debugger, is not on the PATH of whatever starts Flockdeck. Install it or add its folder to that PATH, then restart Flockdeck.</td>
 </tr>
@@ -361,6 +377,10 @@ it.</p>
 <td>Install Ollama from ollama.com on the machine that runs Flockdeck. Flockdeck looks for <code>ollama</code> on its PATH and, on Windows, where the Ollama installer puts it. For an install elsewhere, add its folder to the PATH of whatever starts Flockdeck, then restart Flockdeck. See <a href="settings.html#add-a-local-model-with-ollama">add a local model with Ollama</a>.</td>
 </tr>
 <tr>
+<td>A provider says &quot;<em>name</em> could not be made ready: <em>reason</em>. Then test it again.&quot; (or &quot;start the session again&quot;)</td>
+<td>The reason names the fix where there is one, such as choosing another Port when another program holds it. Put that right in Settings &gt; Providers, then test it or start the session again.</td>
+</tr>
+<tr>
 <td>A local provider says &quot;the model is not downloaded&quot;</td>
 <td>Press Download model on the provider in Settings, Providers, or in More on the phone, and wait for the download to finish.</td>
 </tr>
@@ -382,7 +402,7 @@ it.</p>
 </tr>
 <tr>
 <td>A session says &quot;Claude's usage limit is reached&quot; or &quot;Claude's credit has run out&quot;</td>
-<td>Continue it on another provider, or wait for the reset. See <a href="sessions.html#when-claude-runs-out">when Claude runs out</a>.</td>
+<td>Continue it on another provider, or wait for the reset. For credit, add it, then press &quot;I've added credit&quot; in the Sessions list. See <a href="sessions.html#when-claude-runs-out">when Claude runs out</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -423,7 +443,7 @@ at the machine first. See <a href="pairing.html">pairing and roles</a>.</p>
 <p><strong>Does my code leave my machine?</strong> Flockdeck runs on your machine and
 doesn't collect your code. Claude Code talks to Anthropic as it does in a
 terminal. A session on a <a href="settings.html#providers">local provider</a> sends its
-requests to the Ollama server Flockdeck runs on this machine, and one on
+requests to the Ollama or mlx-asm server Flockdeck runs on this machine, and one on
 another service sends them to that service. Traffic to a paired phone is encrypted end to end, so the relay
 can't read it. See <a href="security.html">security and encryption</a>.</p>
 <p><strong>Is Flockdeck free?</strong> The app is, for good: it's free, with its source
@@ -433,10 +453,10 @@ Flockdeck's shared relay has a free trial, then a subscription; see the
 Billing in Settings, &quot;Remote and account&quot;. See
 <a href="first-run.html#subscribe">subscribe</a>.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-39">Flockdeck v1.0.39</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-40">Flockdeck v1.0.40</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/security.html"><span class="eyebrow">Previous</span> Security and encryption</a>
-      <a class="next" href="/ide/release-notes.html"><span class="eyebrow">Next</span> Release notes for v1.0.39</a>
+      <a class="next" href="/ide/release-notes.html"><span class="eyebrow">Next</span> Release notes for v1.0.40</a>
     </nav>
   </article>
 </main>

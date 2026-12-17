@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.d7b5cf3136.json" hidden>
+  <div class="search" role="search" data-index="/search.80490113e3.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.39</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.40</a></li>
       
     </ol>
   </div>
@@ -373,7 +373,8 @@ shows above the panes in three columns: one side, &quot;Before both changes&quot
 the other, each with Keep. Flockdeck asks git for it in every merge, rebase,
 cherry-pick, revert and stash it runs.</p>
 <p>Apply saves the result and marks the file resolved. It cannot be pressed
-while a conflict marker is left. &quot;Take <em>main</em> whole...&quot; and &quot;Take <em>readme</em>
+while a conflict marker is left. Once none is left, by a side taken or by
+hand, the editor says so and that Apply resolves the file. &quot;Take <em>main</em> whole...&quot; and &quot;Take <em>readme</em>
 whole...&quot; resolve the file with one side as it was before, after asking, for
 example, &quot;Take a.txt whole from readme?&quot;; the other side's changes to the
 file are dropped, including those git merged without a conflict. Once a file is resolved, the next conflicting file opens in its
@@ -463,7 +464,9 @@ changes together. Local history keeps each file first. A file that changed
 while it was being shelved, as by a session writing it, is not reverted, and
 Flockdeck says &quot;<em>file</em> changed while shelving, so it was left as it is.&quot;</p>
 <p>The Shelf list, under the changed files, has the repository's shelves,
-newest first:</p>
+newest first, up to 200. With 200, shelving more says &quot;this repository has
+200 shelves; drop some before shelving more&quot;, and nothing is taken out. Each
+shelf has:</p>
 <ul>
 <li>Unshelve applies the shelf. When it applies cleanly the shelf is deleted.
 Otherwise git merges it three ways and the shelf is kept. A file left in
@@ -669,13 +672,16 @@ changed only in whitespace are then not listed. While it is ticked, &quot;Undo t
 offered; untick it to use them. The device keeps the choice for every review.</p>
 <p>Confirm merge, beside the diff, says how many commits and files the merge
 takes, lists those commits under &quot;Commits to merge&quot;, newest first, and has
-the branch's merge card with Merge..., Ask for changes and, once merged,
+the branch's merge card, headed with both branches, such as &quot;Merge fix into
+main&quot;, or &quot;the checked-out commit&quot; for a detached checkout, with Merge..., Ask for changes and, once merged,
 Remove worktree. For a worktree in a worktree set, the card names the set's
 other repositories, each merged on its own card. When the merge would
 conflict, the merge card also has
 &quot;Rebase onto <em>branch</em>...&quot;, which replays the branch on the branch it merges
 into, so the conflicts are resolved in the worktree and the project folder is
-not left mid-merge, and &quot;Ask <em>session</em> to resolve them&quot;, which queues a
+not left mid-merge. Its confirmation says that if they conflict, the rebase
+stops in the worktree: resolve them in its Changes, then continue the rebase
+there. It also has &quot;Ask <em>session</em> to resolve them&quot;, which queues a
 prompt for the session that made the branch: rebase it onto the branch it
 merges into, resolve each conflict in its own worktree, run the tests and
 commit. The prompt names the conflicting files. A session's Merge... opens
@@ -854,7 +860,7 @@ outdated comments last, focus the comment, and say where it is, such as
 phone, the file the comment is in opens. Removing the worktree deletes its comments. Comments need an Owner
 device.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-39">Flockdeck v1.0.39</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-40">Flockdeck v1.0.40</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/editor.html"><span class="eyebrow">Previous</span> Editing</a>
       <a class="next" href="/ide/language-servers.html"><span class="eyebrow">Next</span> Language servers</a>
