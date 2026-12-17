@@ -17,8 +17,9 @@ Worktrees page where you review, merge and remove their branches.
   "(shared)", runs the session in the project folder itself. Until something
   is committed, there is no worktree to offer, and the form says "Nothing is
   committed yet, so the session works in the project folder: a new worktree
-  starts from a commit and would have none of the files. Commit them first to
-  give sessions worktrees of their own."
+  starts from a commit and would have none of the files. Commit them first, in
+  Changes, to give sessions worktrees of their own." The phone's Start says
+  "in Review".
 - Also work in. In a folder of repositories, a box for each other
   repository. Each one ticked gets the same branch in its own worktree, in a
   worktree set, and each repository's branch is reviewed and merged on its
@@ -154,11 +155,13 @@ once. The desktop app's notice, badge and tray also count a session that ran
 out of Claude usage, under the same switch as a waiting session.
 
 Attach image..., in a session's header, says Uploading... until the picture
-is in Claude's input. Interrupt, in a session's header, sends Esc to Claude, which stops its
+is in Claude's input, then "*file* attached: its path is in Claude's prompt"
+for a screen reader. Interrupt, in a session's header, sends Esc to Claude, which stops its
 turn. While Claude is not working, Interrupt is dimmed and says so.
 
 Queue prompt, in a session's header, its menu and Search, takes your next
-instruction while Claude works. Flockdeck types it into the session once Claude
+instruction while Claude works. Its form opens with the focus in the field,
+and Escape closes it as Cancel does. Flockdeck types it into the session once Claude
 waits at its prompt, with or without a window open. Until then it shows under
 the header, with Clear. A permission request or a question is never answered
 with it, and a queued prompt is kept if Flockdeck restarts. It is dropped if the
@@ -284,7 +287,8 @@ A session whose role can start helpers gets three tools from Flockdeck:
 
 - `spawn` starts a helper session on a task, in a worktree of its own if the
   session asks for one. Flockdeck asks you first, showing the task, worktree,
-  model, role, provider and permission mode, with Start helper, Refuse and Later. With
+  model, role, provider and permission mode, named as in New session, such as
+  "Accept edits (acceptEdits)", with Start helper, Refuse and Later. With
   more than one waiting, it says how many more wait for an answer, and has
   Start all and Refuse all, which list the helpers and ask once. For a helper
   with no worktree of its own, the Worktree line says "none, so it works on
@@ -373,6 +377,8 @@ another project has a team, the Team tool window has a Show switch, "This
 project" and "All projects *N*". All projects lists each team under its
 project's name with its helper count, such as "3 helpers: 1 waiting, 1
 working, 1 finished", and Switch to for a project that is not the one open.
+The count names each helper once, in this order: waiting, which includes out
+of Claude usage, may be stuck, working, idle, finished and stopped.
 Clicking a helper opens its session in its own project, and an ended helper
 opens in its project's Team page. Under each
 session, three or more helpers that have ended fold into one row, such as
@@ -411,7 +417,7 @@ else its role's, else the provider of the session that started it.
 
 A session on another provider has the provider's name beside it in the
 Sessions list and in its tab's header. For a local provider, New session
-shows what its Ollama server is doing. A session whose server does not
+shows what its server, Ollama or mlx-asm, is doing. A session whose server does not
 answer, or whose model cannot load, is refused with the reason. In Team on
 the machine and on the phone, a helper on another provider has its badge too.
 
@@ -433,8 +439,8 @@ cannot go on: check Ollama, then restart them.
 When a session's turn on Anthropic stops because Claude's usage limit is
 reached or its credit has run out, its state reads "out of Claude usage",
 with the reset time when known, and it counts with the sessions waiting for
-you. Flockdeck says so in a notice: "*name* is out of Claude usage: continue it locally or
-wait", or, with no provider but Anthropic, "add another provider to continue
+you. Flockdeck says so in a notice: "*name* is out of Claude usage: continue
+it on *provider* or wait", naming the provider the tab offers first, or, with no provider but Anthropic, "add another provider to continue
 it meanwhile, or wait". The session's tab shows "Claude's usage limit is reached" or
 "Claude's credit has run out", with the time it resets when Flockdeck knows
 it. Flockdeck knows it from Claude Code's status line, once "Read limits from
@@ -452,20 +458,34 @@ The tab offers to continue on another provider meanwhile:
   model and shows the download's progress; Continue waits, saying "Download
   its model first" or "Its model is still downloading".
 - Wait leaves the session as it is and says "Waiting for Claude's usage to
-  reset at *time*. Send the session a message then to carry on.", with
-  Continue elsewhere instead to choose a provider again.
-- With no other provider, Add a provider opens Settings, Providers.
+  reset at *time*. Send the session a message then to carry on.", or, when
+  credit has run out, "Waiting for Claude's credit. Once you've added credit,
+  send the session a message to carry on.", with Continue elsewhere instead
+  to choose a provider again.
+- With no other provider, Add a provider opens Settings, Providers at the
+  Add field.
+
+After a move, a screen reader hears "*name* continues on *provider*", and
+the focus goes to the nearest control outside the notice.
 
 Nothing moves a session unless you choose to. A session that ran out
 stays so, after a restart too, until the limit resets, you send it a prompt,
 or you move it.
 
-Once the limit resets, the Sessions list says "Claude's usage limit has
-reset" and names the sessions still on another provider, with "Move *N*
+Once Claude can be used again, the Sessions list says "Claude can be used
+again" and names the sessions still on another provider, with "Move *N*
 sessions back", which starts each again on Anthropic, resuming its
 conversation, and Not now. Only sessions between turns move. One still in a
 turn is named as offered once its turn ends, and any that can't be moved
-back is named with the reason.
+back is named with the reason. After a move back, a screen reader hears
+"*name* is back on Anthropic".
+
+Credit that runs out has no reset time, so only you know when it is back.
+While it lasts and sessions have moved off, the Sessions list names them
+under "Claude's credit has run out", with "I've added credit". Press it once
+you have added credit, and the notice becomes the offer to move them back.
+A usage limit with no reset time offers "Claude's usage is back" in the same
+way. Only an Owner device can press either.
 
 While the limit is reached, New session and the phone's Start warn that a
 session on Anthropic would stop at its first prompt, and suggest another

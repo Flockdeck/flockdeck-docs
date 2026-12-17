@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Settings | Flockdeck docs</title>
-<meta name="description" content="Settings is the top one of the icons at the bottom left, above Problems, TODO, Bookmarks, Tests, Debug, Search and the terminal. Ctrl&#43;, (Cmd&#43;, on a Mac) opens it too. Changes save at once. Most settings are the machine&#39;s, the same on every device. On a Watch device those pages start with &#34;You can see these settings for machine. Only an Owner device can change them.&#34; Notifications, the layout, and screen reader mode in Terminal, are each device&#39;s own, and a Watch device changes them too.">
+<meta name="description" content="Settings is the top one of the icons at the bottom left, above Problems, TODO, Bookmarks, Tests, Debug, Search and the terminal. Ctrl&#43;, (Cmd&#43;, on a Mac) opens it too. Changes save at once. Most settings are the machine&#39;s, the same on every device. On a Watch device those pages start with &#34;You can see these settings for machine. Only an Owner device can change them. To act from this device, make it an Owner: on machine or an Owner device, open Settings &gt; Devices and choose Make Owner.&#34; Notifications, the layout, and screen reader mode in Terminal, are each device&#39;s own, and a Watch device changes them too.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 96x96 128x128 256x256">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0F1418">
 <meta property="og:title" content="Settings | Flockdeck docs">
-<meta property="og:description" content="Settings is the top one of the icons at the bottom left, above Problems, TODO, Bookmarks, Tests, Debug, Search and the terminal. Ctrl&#43;, (Cmd&#43;, on a Mac) opens it too. Changes save at once. Most settings are the machine&#39;s, the same on every device. On a Watch device those pages start with &#34;You can see these settings for machine. Only an Owner device can change them.&#34; Notifications, the layout, and screen reader mode in Terminal, are each device&#39;s own, and a Watch device changes them too.">
+<meta property="og:description" content="Settings is the top one of the icons at the bottom left, above Problems, TODO, Bookmarks, Tests, Debug, Search and the terminal. Ctrl&#43;, (Cmd&#43;, on a Mac) opens it too. Changes save at once. Most settings are the machine&#39;s, the same on every device. On a Watch device those pages start with &#34;You can see these settings for machine. Only an Owner device can change them. To act from this device, make it an Owner: on machine or an Owner device, open Settings &gt; Devices and choose Make Owner.&#34; Notifications, the layout, and screen reader mode in Terminal, are each device&#39;s own, and a Watch device changes them too.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.flockdeck.ai/ide/settings.html">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.d7b5cf3136.json" hidden>
+  <div class="search" role="search" data-index="/search.80490113e3.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html" aria-current="page">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.39</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.40</a></li>
       
     </ol>
   </div>
@@ -96,7 +96,8 @@
 Bookmarks, Tests, Debug, Search and the terminal. Ctrl+, (Cmd+, on a Mac) opens it too. Changes save at once. Most settings
 are the machine's, the same on every device. On a Watch device those pages
 start with &quot;You can see these settings for <em>machine</em>. Only an Owner device
-can change them.&quot; Notifications, the layout, and screen reader mode in
+can change them. To act from this device, make it an Owner: on <em>machine</em> or
+an Owner device, open Settings &gt; Devices and choose Make Owner.&quot; Notifications, the layout, and screen reader mode in
 Terminal, are each device's own, and a Watch device changes them too.</p>
 
     <nav class="page-toc" aria-label="On this page">
@@ -120,8 +121,9 @@ symbol, and opens Keys on its row. It finds the names and headings each page
 shows, and other words for a setting: theme finds Accent, keybindings finds
 Keyboard shortcuts, and format on save finds the project's reformat setting.
 It also finds a setting by what it does: blink finds the terminal's Cursor,
-parameter names finds Inlay hints, lost phone finds Revoke, and release notes
-finds What's new.
+parameter names finds Inlay hints, lost phone finds Revoke, release notes
+finds What's new, log out finds Sign-in, token finds API keys, disk space
+finds Space for versions, and security finds the Audit log.
 Pick a setting, or press Enter for the first, and the page opens on it, marks
 it a moment and puts the focus on it. Within a page, the settings most people
 change come first.</p>
@@ -228,8 +230,10 @@ with <code>ANTHROPIC_</code> or <code>CLAUDE_CODE_</code>, or is <code>MAX_THINK
 <code>_SECRET</code> is refused, as are the variables for the address and the sign-in:
 those come from the provider's own fields.</p>
 <p>Test makes the provider ready as a session would, then lets it go, and says
-&quot;Reachable&quot; or why not. Remove... asks first; sessions running on the
-provider keep running. A provider that a project or a role names is not
+&quot;Reachable&quot; or why not, with the fix, and a screen reader hears it. Remove...
+asks first; sessions running on the provider keep running, and its local
+server stops once they end. Removing an Ollama provider ends its model's
+download. A provider that a project or a role names is not
 removed until they name another.</p>
 <p>A provider's edit form says &quot;Sessions started after you save use these
 settings; running ones keep theirs until they restart.&quot; Flockdeck's Ollama
@@ -412,7 +416,12 @@ updates&quot;, with the reason and Try again.</p>
 its signature and restarts. A restart ends any turn in progress. When
 Flockdeck is back, it starts the sessions and helpers that were running again,
 one at a time, each resuming its conversation. &quot;Wait until idle&quot; restarts once
-no session is working.</p>
+no session is working, and meanwhile Updates says &quot;Will restart when idle&quot;:
+&quot;Flockdeck restarts as soon as no session is working. Sessions waiting on you
+do not hold it up.&quot; An update that fails says &quot;Update failed&quot; with the
+reason: nothing was changed, this version keeps running, and if it fails
+again the Flockdeck log, under Settings, Help and logs, says why. On the
+phone, More's Update and restart row says &quot;Not updated:&quot; with the reason.</p>
 <p>&quot;Detach&quot; closes the window and leaves sessions running. &quot;Quit Flockdeck&quot;, then
 &quot;Quit&quot;, stops Flockdeck and its sessions. The sessions running then start again
 the next time Flockdeck starts.</p>
@@ -445,7 +454,7 @@ Each line says OK, Warning or Problem, and what to do about each warning and
 problem. <a href="troubleshooting.html#check-this-machine">Troubleshooting</a> lists the
 checks. A Watch device does not show it.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-39">Flockdeck v1.0.39</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-40">Flockdeck v1.0.40</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/keys.html"><span class="eyebrow">Previous</span> Keys</a>
       <a class="next" href="/ide/security.html"><span class="eyebrow">Next</span> Security and encryption</a>

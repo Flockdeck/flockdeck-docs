@@ -41,8 +41,8 @@ A [provider's](settings.md#providers) token is stored on the machine and
 never sent back to a window or a device. A session on a provider other than
 Anthropic starts without your Anthropic API key, sign-in token or custom
 headers, so they never reach that server, and a project's or the user's
-Claude Code settings cannot send it elsewhere. The Ollama server Flockdeck
-runs for a local provider listens on 127.0.0.1 only. Adding, changing,
+Claude Code settings cannot send it elsewhere. The Ollama or mlx-asm server
+Flockdeck runs for a local provider listens on 127.0.0.1 only. Adding, changing,
 removing and downloading for a provider are written to the audit log by the
 provider's name.
 

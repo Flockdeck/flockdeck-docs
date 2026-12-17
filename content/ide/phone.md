@@ -75,7 +75,8 @@ which opens its Branch screen, and the answers its helpers returned. A
 running session also has the message box Team has on the machine, and End
 *name*, which asks first; a Watch device has neither. A
 helper in a worktree set has Branch and merge for each repository, such as
-Branch and merge api, each with that repository's merge card. Such a
+Branch and merge api, each with that repository's merge card. A screen
+reader hears whose it is, as "Branch and merge api of *helper*". Such a
 helper's Branch in the session list opens its first repository's branch,
 with Branch of web and so on for the others; Review there opens the
 repository shown.
@@ -153,7 +154,7 @@ elsewhere.
 Once a provider besides Anthropic is set up, Start's Options have Provider
 and Model, as New session does on the machine (see [choose a
 provider](sessions.md#choose-a-provider)), and say what a local provider's
-Ollama server is doing. A session on another provider has its name beside
+server is doing. A session on another provider has its name beside
 it in Sessions, Team and the session's header. More lists the
 [providers](settings.md#providers); on an Owner device, tap one for Test,
 Download model, Edit and Remove..., or add one under Add.
@@ -170,8 +171,9 @@ A session that ran out of Claude usage offers to continue on another
 provider, and Wait,
 and Start warns while the limit is reached, as on the machine (see [when
 Claude runs out](sessions.md#when-claude-runs-out)). With no provider set
-up, Add a provider opens More. Once the limit resets, Sessions offers to
-move the sessions back to Anthropic.
+up, Add a provider opens More. Once Claude can be used again, Sessions
+offers to move the sessions back to Anthropic, and after credit runs out it
+offers "I've added credit" first.
 
 Earlier, on Start, lists the project's earlier conversations to resume or
 fork. Read opens one over the list, a page at a time, with Resume, Fork and
@@ -202,7 +204,9 @@ returns to the one before. A Watch device can read all three but cannot
 restore a version.
 
 When Flockdeck runs on Windows with Claude Code 2.1.336 or later, you can answer
-Claude's permission requests and questions from the phone. Answer within 10
+Claude's permission requests and questions from the phone. When Claude asks
+with no card to answer, a screen reader hears, for example, "Claude is asking
+to use Bash. Answer below." Answer within 10
 minutes. After that the card says "Timed out", and you answer in the session's
 terminal. A card with one question, where one choice is the answer, has "Or
 your own answer" under its choices, with Send answer: what you type goes to
@@ -238,9 +242,11 @@ Below the terminal:
 
 - Find searches the terminal's output, shows "2 of 5" for the match you are
   on, and steps between matches. Past 1,000 matches it says to narrow the
-  search, and with none it says how many lines it looked through.
+  search, and with none it says how many lines it looked through. Escape in
+  its field closes it.
 - Select makes a drag select text instead of scrolling. Copy then copies it.
-- Text size steps through the sizes, and the phone keeps your choice.
+- Text size steps through the sizes, says the one it chose, such as "Text
+  size 16 px.", and the phone keeps your choice.
 - Attach photo sends a picture to Claude, and says Uploading... until it is
   in Claude's input.
 - Interrupt sends Esc to Claude, which stops its turn, as the session header's
@@ -282,7 +288,9 @@ the phone keeps the screen it was on, and the line at the top says
 "offline". A drop that lasts more than 4 seconds also shows a band above it
 that says the
 machine cannot be reached, when the page last heard from it, and "Try again"
-to try straight away. It says when the connection is back. Send and Queue say
+to try straight away. It says when the connection is back, and a screen
+reader hears "Connected to *machine* again." On the machine's own window, a
+screen reader hears the same once the lost-connection dialog goes. Send and Queue say
 why they are off: nothing typed, or no connection.
 
 The phone layout works either way up. On its side, the top line moves into

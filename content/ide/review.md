@@ -289,7 +289,8 @@ the other, each with Keep. Flockdeck asks git for it in every merge, rebase,
 cherry-pick, revert and stash it runs.
 
 Apply saves the result and marks the file resolved. It cannot be pressed
-while a conflict marker is left. "Take *main* whole..." and "Take *readme*
+while a conflict marker is left. Once none is left, by a side taken or by
+hand, the editor says so and that Apply resolves the file. "Take *main* whole..." and "Take *readme*
 whole..." resolve the file with one side as it was before, after asking, for
 example, "Take a.txt whole from readme?"; the other side's changes to the
 file are dropped, including those git merged without a conflict. Once a file is resolved, the next conflicting file opens in its
@@ -395,7 +396,9 @@ while it was being shelved, as by a session writing it, is not reverted, and
 Flockdeck says "*file* changed while shelving, so it was left as it is."
 
 The Shelf list, under the changed files, has the repository's shelves,
-newest first:
+newest first, up to 200. With 200, shelving more says "this repository has
+200 shelves; drop some before shelving more", and nothing is taken out. Each
+shelf has:
 
 - Unshelve applies the shelf. When it applies cleanly the shelf is deleted.
   Otherwise git merges it three ways and the shelf is kept. A file left in
@@ -648,13 +651,16 @@ offered; untick it to use them. The device keeps the choice for every review.
 
 Confirm merge, beside the diff, says how many commits and files the merge
 takes, lists those commits under "Commits to merge", newest first, and has
-the branch's merge card with Merge..., Ask for changes and, once merged,
+the branch's merge card, headed with both branches, such as "Merge fix into
+main", or "the checked-out commit" for a detached checkout, with Merge..., Ask for changes and, once merged,
 Remove worktree. For a worktree in a worktree set, the card names the set's
 other repositories, each merged on its own card. When the merge would
 conflict, the merge card also has
 "Rebase onto *branch*...", which replays the branch on the branch it merges
 into, so the conflicts are resolved in the worktree and the project folder is
-not left mid-merge, and "Ask *session* to resolve them", which queues a
+not left mid-merge. Its confirmation says that if they conflict, the rebase
+stops in the worktree: resolve them in its Changes, then continue the rebase
+there. It also has "Ask *session* to resolve them", which queues a
 prompt for the session that made the branch: rebase it onto the branch it
 merges into, resolve each conflict in its own worktree, run the tests and
 commit. The prompt names the conflicting files. A session's Merge... opens

@@ -196,7 +196,9 @@ It refuses an address other machines could reach.
    home folder. Click a folder to go into it, then press Choose this folder.
    You can also type the full path in the box (screen readers call it
    "Folder path") and press Enter. `~` stands for your home folder, as in
-   `~/code/app`. Projects you closed are listed below the box, with Reopen.
+   `~/code/app`. A folder that will not open is named as the machine read
+   it, with what to do, such as "there is no folder at *path*. Check the path,
+   or use Choose folder... to pick it". Projects you closed are listed below the box, with Reopen.
    Connect to another machine, on the same screen, opens app.flockdeck.ai in
    your browser.
 
@@ -252,7 +254,7 @@ It refuses an address other machines could reach.
    and press Enter, or click Create worktree. The new folder is made next to your project,
    named `<project>-<branch>`. Work in it (start a session there, or make your
    own commits), then click Review on its row. The left column shows "Merge
-   into main" with Merge... and Ask for changes..., and a "Confirm merge" pane
+   *branch* into main" with Merge... and Ask for changes..., and a "Confirm merge" pane
    shows the commit count and files, with the same card and its checks.
    Merge... opens a dialog with the exact commit and the commit it goes into;
    Merge does it, and Fast-forward is there too when the branch can
@@ -445,23 +447,31 @@ closes the window.
 An update replaces the desktop app along with Flockdeck. An app left open
 through it restarts into the new version by itself: at once when its window
 is closed to the tray, or once the window has been out of focus for two
-minutes, so nothing you are typing is lost. Restart to update, in the tray
-menu, restarts it straight away. On Windows the previous version's program is
+minutes, and not while the page has unsaved edits, which it waits for you to
+save. Restart to update, in the tray
+menu, restarts it straight away, but with unsaved edits it asks first:
+"Flockdeck has unsaved edits, and they will be lost. Cancel to go back and
+save them." Cancel is the default. On Windows the previous version's program is
 removed the next time the app starts.
 
 ## Stop
 
 Settings, Updates, "Quit Flockdeck", then Quit. The dialog says how many
+files have unsaved edits, such as "2 files have unsaved edits, which cannot be
+saved once Flockdeck quits. Cancel to save them first.", and how many
 sessions are busy; their current turns are lost. The sessions running then
 start again, each in its conversation, the next time Flockdeck starts. The
-Flockdeck exits and the page shows a "Lost connection to *machine*" box. To use
+Flockdeck exits and the page shows a "Lost connection to *machine*" box, which
+says "Your sessions keep running there. If Flockdeck restarted, they start
+again with it." To use
 Flockdeck again, run `flockdeck serve` and open the address it prints. Started
 again, it has a new token, so the old tab asks for that address. In the desktop
 app, open Flockdeck again, which starts it. With Flockdeck quit, closing
 the window quits the app as well.
 
 Quit Flockdeck in the desktop app's tray menu, or Cmd+Q on a Mac, opens the
-same question.
+same question. When it cannot reach Flockdeck to ask, and the page has
+unsaved edits, it asks the same question as Restart to update.
 
 Ctrl+C in the window where `flockdeck serve` runs also quits Flockdeck, and so
 do stopping its service, signing out and shutting down. The sessions start
@@ -524,8 +534,9 @@ choose Check again. At each check Flockdeck looks on the PATH it started
 with, in `~/.local/bin`, where Claude Code's installer puts it, and where npm
 installs it (`%APPDATA%\npm` on Windows, npm's global prefix elsewhere) and
 Homebrew on a Mac, so an install in any of them is found without a restart.
-The banner says "Sessions run Claude Code. Install it from
-https://code.claude.com/docs/en/setup, then choose Check again." If Claude
+The banner says "Sessions run Claude Code. Install it on *machine* from
+https://code.claude.com/docs/en/setup, then choose Check again.", naming the
+machine, so it reads the same on a phone. If Claude
 Code is somewhere else, check `claude --version` in a new window, and start
 Flockdeck from a window where that works.
 

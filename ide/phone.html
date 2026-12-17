@@ -34,7 +34,7 @@
     <a href="https://github.com/Flockdeck/flockdeck-docs">Source</a>
   </nav>
   
-  <div class="search" role="search" data-index="/search.d7b5cf3136.json" hidden>
+  <div class="search" role="search" data-index="/search.80490113e3.json" hidden>
     <input id="search-q" type="search" placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
     <div class="search-panel" hidden>
       <ul id="search-results" role="listbox" aria-label="Search results"></ul>
@@ -65,7 +65,7 @@
       <li><a href="/ide/settings.html">Settings</a></li>
       <li><a href="/ide/security.html">Security and encryption</a></li>
       <li><a href="/ide/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="/ide/release-notes.html">Release notes for v1.0.39</a></li>
+      <li><a href="/ide/release-notes.html">Release notes for v1.0.40</a></li>
       
     </ol>
   </div>
@@ -176,7 +176,8 @@ which opens its Branch screen, and the answers its helpers returned. A
 running session also has the message box Team has on the machine, and End
 <em>name</em>, which asks first; a Watch device has neither. A
 helper in a worktree set has Branch and merge for each repository, such as
-Branch and merge api, each with that repository's merge card. Such a
+Branch and merge api, each with that repository's merge card. A screen
+reader hears whose it is, as &quot;Branch and merge api of <em>helper</em>&quot;. Such a
 helper's Branch in the session list opens its first repository's branch,
 with Branch of web and so on for the others; Review there opens the
 repository shown.</p>
@@ -248,7 +249,7 @@ elsewhere.</p>
 <p>Once a provider besides Anthropic is set up, Start's Options have Provider
 and Model, as New session does on the machine (see <a href="sessions.html#choose-a-provider">choose a
 provider</a>), and say what a local provider's
-Ollama server is doing. A session on another provider has its name beside
+server is doing. A session on another provider has its name beside
 it in Sessions, Team and the session's header. More lists the
 <a href="settings.html#providers">providers</a>; on an Owner device, tap one for Test,
 Download model, Edit and Remove..., or add one under Add.</p>
@@ -263,8 +264,9 @@ model.&quot;, and &quot;Only an Owner device can do this: change what it runs on
 provider, and Wait,
 and Start warns while the limit is reached, as on the machine (see <a href="sessions.html#when-claude-runs-out">when
 Claude runs out</a>). With no provider set
-up, Add a provider opens More. Once the limit resets, Sessions offers to
-move the sessions back to Anthropic.</p>
+up, Add a provider opens More. Once Claude can be used again, Sessions
+offers to move the sessions back to Anthropic, and after credit runs out it
+offers &quot;I've added credit&quot; first.</p>
 <p>Earlier, on Start, lists the project's earlier conversations to resume or
 fork. Read opens one over the list, a page at a time, with Resume, Fork and
 Export, and Back to Earlier. Search conversations finds words in what you or
@@ -290,7 +292,9 @@ differ. What they open, such as a commit or a diff, opens on top, and Back
 returns to the one before. A Watch device can read all three but cannot
 restore a version.</p>
 <p>When Flockdeck runs on Windows with Claude Code 2.1.336 or later, you can answer
-Claude's permission requests and questions from the phone. Answer within 10
+Claude's permission requests and questions from the phone. When Claude asks
+with no card to answer, a screen reader hears, for example, &quot;Claude is asking
+to use Bash. Answer below.&quot; Answer within 10
 minutes. After that the card says &quot;Timed out&quot;, and you answer in the session's
 terminal. A card with one question, where one choice is the answer, has &quot;Or
 your own answer&quot; under its choices, with Send answer: what you type goes to
@@ -322,9 +326,11 @@ such as src/app.ts:12, to open the file on Files at that line.</p>
 <ul>
 <li>Find searches the terminal's output, shows &quot;2 of 5&quot; for the match you are
 on, and steps between matches. Past 1,000 matches it says to narrow the
-search, and with none it says how many lines it looked through.</li>
+search, and with none it says how many lines it looked through. Escape in
+its field closes it.</li>
 <li>Select makes a drag select text instead of scrolling. Copy then copies it.</li>
-<li>Text size steps through the sizes, and the phone keeps your choice.</li>
+<li>Text size steps through the sizes, says the one it chose, such as &quot;Text
+size 16 px.&quot;, and the phone keeps your choice.</li>
 <li>Attach photo sends a picture to Claude, and says Uploading... until it is
 in Claude's input.</li>
 <li>Interrupt sends Esc to Claude, which stops its turn, as the session header's
@@ -359,7 +365,9 @@ the phone keeps the screen it was on, and the line at the top says
 &quot;offline&quot;. A drop that lasts more than 4 seconds also shows a band above it
 that says the
 machine cannot be reached, when the page last heard from it, and &quot;Try again&quot;
-to try straight away. It says when the connection is back. Send and Queue say
+to try straight away. It says when the connection is back, and a screen
+reader hears &quot;Connected to <em>machine</em> again.&quot; On the machine's own window, a
+screen reader hears the same once the lost-connection dialog goes. Send and Queue say
 why they are off: nothing typed, or no connection.</p>
 <p>The phone layout works either way up. On its side, the top line moves into
 the header and the tab bar takes less height.</p>
@@ -413,7 +421,7 @@ chosen project filter, tab, Ctrl key and selected rows show in the system's
 highlight colour, and the waiting, finished and failed dots keep their
 colours, ringed in the system's text colour.</p>
 
-    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-39">Flockdeck v1.0.39</a>.</p>
+    <p class="page-version">Last updated with <a href="https://flockdeck.ai/releases.html#v1-0-40">Flockdeck v1.0.40</a>.</p>
     <nav class="docs-pager" aria-label="Previous and next pages">
       <a class="prev" href="/ide/pairing.html"><span class="eyebrow">Previous</span> Pairing and roles</a>
       <a class="next" href="/ide/editor.html"><span class="eyebrow">Next</span> Editing</a>

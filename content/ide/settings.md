@@ -4,7 +4,8 @@ Settings is the top one of the icons at the bottom left, above Problems, TODO,
 Bookmarks, Tests, Debug, Search and the terminal. Ctrl+, (Cmd+, on a Mac) opens it too. Changes save at once. Most settings
 are the machine's, the same on every device. On a Watch device those pages
 start with "You can see these settings for *machine*. Only an Owner device
-can change them." Notifications, the layout, and screen reader mode in
+can change them. To act from this device, make it an Owner: on *machine* or
+an Owner device, open Settings > Devices and choose Make Owner." Notifications, the layout, and screen reader mode in
 Terminal, are each device's own, and a Watch device changes them too.
 
 "Search settings", above the list of sections, narrows the list to the
@@ -15,8 +16,9 @@ symbol, and opens Keys on its row. It finds the names and headings each page
 shows, and other words for a setting: theme finds Accent, keybindings finds
 Keyboard shortcuts, and format on save finds the project's reformat setting.
 It also finds a setting by what it does: blink finds the terminal's Cursor,
-parameter names finds Inlay hints, lost phone finds Revoke, and release notes
-finds What's new.
+parameter names finds Inlay hints, lost phone finds Revoke, release notes
+finds What's new, log out finds Sign-in, token finds API keys, disk space
+finds Space for versions, and security finds the Audit log.
 Pick a setting, or press Enter for the first, and the page opens on it, marks
 it a moment and puts the focus on it. Within a page, the settings most people
 change come first.
@@ -80,8 +82,10 @@ with `ANTHROPIC_` or `CLAUDE_CODE_`, or is `MAX_THINKING_TOKENS`,
 those come from the provider's own fields.
 
 Test makes the provider ready as a session would, then lets it go, and says
-"Reachable" or why not. Remove... asks first; sessions running on the
-provider keep running. A provider that a project or a role names is not
+"Reachable" or why not, with the fix, and a screen reader hears it. Remove...
+asks first; sessions running on the provider keep running, and its local
+server stops once they end. Removing an Ollama provider ends its model's
+download. A provider that a project or a role names is not
 removed until they name another.
 
 A provider's edit form says "Sessions started after you save use these
@@ -270,7 +274,12 @@ Nothing installs by itself. "Install and restart" downloads the update, checks
 its signature and restarts. A restart ends any turn in progress. When
 Flockdeck is back, it starts the sessions and helpers that were running again,
 one at a time, each resuming its conversation. "Wait until idle" restarts once
-no session is working.
+no session is working, and meanwhile Updates says "Will restart when idle":
+"Flockdeck restarts as soon as no session is working. Sessions waiting on you
+do not hold it up." An update that fails says "Update failed" with the
+reason: nothing was changed, this version keeps running, and if it fails
+again the Flockdeck log, under Settings, Help and logs, says why. On the
+phone, More's Update and restart row says "Not updated:" with the reason.
 
 "Detach" closes the window and leaves sessions running. "Quit Flockdeck", then
 "Quit", stops Flockdeck and its sessions. The sessions running then start again

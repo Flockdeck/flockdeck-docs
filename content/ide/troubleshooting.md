@@ -71,7 +71,7 @@ it.
 | Pairing by email says "This desktop did not pair. Check that Flockdeck is running on it, then ask for a new link." | Start Flockdeck on that machine, then ask for a new link. |
 | "Flockdeck was updated since this page opened. Reload the page to open this view." or "... Reload to use the new version." | Press Reload. The page loads the new version. A window shown again after an update offers this once, and never reloads by itself. |
 | A phone or browser says "Update Flockdeck on *name* to answer in your own words." or "Update Flockdeck on *name* to read files outside the project." | The device runs a newer Flockdeck than that machine, and the machine's version lacks the feature. Update Flockdeck on the machine. Until then the device hides or turns off what the machine cannot do. |
-| "Update failed" | Nothing was changed. Press "Check now" and try again. |
+| "Update failed", or "Not updated:" on the phone | Nothing was changed, and this version keeps running. Press "Check now" and try again later. If it fails again, the Flockdeck log, under Settings, Help and logs, says why. |
 | "this folder's .git file points to a network location, so Flockdeck does not run git here" | Flockdeck doesn't run git in a folder whose .git file points to a network location. Work in a checkout whose repository is on this machine. |
 | "This machine has *X* GB free. Each Claude Code session uses about *Y* MB." | Starting another session would leave less than 1.5 GB of memory free. End a session you no longer need, or close other programs, and start it again. Start anyway starts it now. "Ask before starting a session when memory is low", in Settings, General, turns the question off. |
 | "Claude Code isn't installed" or "Claude Code was not found" | Install Claude Code from https://code.claude.com/docs/en/setup, then choose Check again. At each check Flockdeck looks on its PATH, in `~/.local/bin`, where Claude Code's installer puts it, and where npm and Homebrew install it, with no restart. For an install elsewhere, add its directory to the PATH of whatever starts Flockdeck, then restart Flockdeck, which reads PATH when it starts. |
@@ -89,6 +89,10 @@ it.
 | "The file or folder is in use: another program may have it open, such as a virus scanner, the search indexer, an editor or a build. Close it or wait a moment, then try again." | On Windows, another program held the file for longer than the second Flockdeck waits. Close the program that has it open, or wait for the scan or build to finish, then try again. |
 | "git was not found" | Install git and make sure it is on the PATH of whatever starts Flockdeck, then restart Flockdeck. |
 | "Something went wrong on *machine*. Try again. If it happens again, the Flockdeck log, under Settings, Help and logs, has error *id*" | Try again. If it happens again, open the Flockdeck log in Settings > Help and logs and find the lines with that id: they say what failed. |
+| "*path* is not there: it may have been moved or deleted" | The file or folder was moved or deleted after Flockdeck listed it. Refresh the list, or open it from where it is now. |
+| "Flockdeck is not allowed to change or read *path*. Check its permissions, then try again" | The account Flockdeck runs as may not read or change it. Give that account access, or choose a file it can reach, then try again. |
+| "another program has *path* open. Close it there, then try again" | On Windows, another program holds the file open. Close it in that program, then try again. |
+| "*program* is not installed on the machine, or is not on its PATH. Install it, then try again" | Install the program on the machine that runs Flockdeck, or add its folder to the PATH of whatever starts Flockdeck, then try again. |
 | "*name* was not found. Install it and make sure it is on PATH, then restart Flockdeck." | A program Flockdeck runs, such as a language server or a debugger, is not on the PATH of whatever starts Flockdeck. Install it or add its folder to that PATH, then restart Flockdeck. |
 | "Flockdeck is not allowed to read *path*" or "Flockdeck is not allowed to change *path*" | The file's permissions refuse the user Flockdeck runs as. Check them, then try again. |
 | The desktop app says "Flockdeck did not start" | The error under it says why. Put that right; the app keeps trying and shows Flockdeck once it starts. Run `flockdeck doctor` for more. |
@@ -100,12 +104,13 @@ it.
 | A session reads "may be stuck" | It has written nothing, sent no events and used no CPU for 7 minutes. Restart it to resume its conversation, or End it. See [a session that may be stuck](sessions.md#a-session-that-may-be-stuck). |
 | A debug session ends with "the debugger stopped unexpectedly" | The debug adapter, such as Delve or js-debug, crashed. Start the debug session again. |
 | A local provider says "Not running: Ollama is not installed. Install it from ollama.com. Flockdeck looks for it again at the next Test or session, with no restart.", or a start or move says "Ollama is not installed on this machine. Get it from ollama.com, then start the session again." (or "move the session again") | Install Ollama from ollama.com on the machine that runs Flockdeck. Flockdeck looks for `ollama` on its PATH and, on Windows, where the Ollama installer puts it. For an install elsewhere, add its folder to the PATH of whatever starts Flockdeck, then restart Flockdeck. See [add a local model with Ollama](settings.md#add-a-local-model-with-ollama). |
+| A provider says "*name* could not be made ready: *reason*. Then test it again." (or "start the session again") | The reason names the fix where there is one, such as choosing another Port when another program holds it. Put that right in Settings > Providers, then test it or start the session again. |
 | A local provider says "the model is not downloaded" | Press Download model on the provider in Settings, Providers, or in More on the phone, and wait for the download to finish. |
 | A local provider says "This model doesn't fit in GPU memory at this context length" | Flockdeck loads a model only when all of it fits in GPU memory. Edit the provider and lower Context length, choose a smaller KV cache type, or name a smaller model. |
 | A local provider says "not enough free memory to load a model" | Less than 6 GB of the machine's memory is free. Close programs or end sessions you no longer need, then start the session again. |
 | A local provider says "port *N* is already in use by another program" or "port *N* is in use by the Ollama provider *name*" | Edit the provider and choose another Port in Settings > Providers. Each provider needs its own. |
 | "Ollama is running with this provider's earlier settings; end its sessions to use the new ones" | You changed the provider while sessions run on it. End those sessions, or wait for them to end, then start the new one. |
-| A session says "Claude's usage limit is reached" or "Claude's credit has run out" | Continue it on another provider, or wait for the reset. See [when Claude runs out](sessions.md#when-claude-runs-out). |
+| A session says "Claude's usage limit is reached" or "Claude's credit has run out" | Continue it on another provider, or wait for the reset. For credit, add it, then press "I've added credit" in the Sessions list. See [when Claude runs out](sessions.md#when-claude-runs-out). |
 
 ## Common questions
 
@@ -153,7 +158,7 @@ at the machine first. See [pairing and roles](pairing.md).
 **Does my code leave my machine?** Flockdeck runs on your machine and
 doesn't collect your code. Claude Code talks to Anthropic as it does in a
 terminal. A session on a [local provider](settings.md#providers) sends its
-requests to the Ollama server Flockdeck runs on this machine, and one on
+requests to the Ollama or mlx-asm server Flockdeck runs on this machine, and one on
 another service sends them to that service. Traffic to a paired phone is encrypted end to end, so the relay
 can't read it. See [security and encryption](security.md).
 
