@@ -45,6 +45,19 @@ nothing is happening. It is a normal update from v1.0.39.
   folder it is in". A path that is not a full one gets an example, such as
   ~/code/app.
 
+## Review
+
+- Each merge card names its branch, such as "Merge fix into main", and its
+  Merge... and Show the diff buttons name it for a screen reader. Before,
+  every card on the phone read "Merge into main". A detached checkout reads
+  "the checked-out commit" in place of "HEAD".
+- With the conflict markers edited away by hand, the bar under the editor
+  says "No conflict markers are left." and then what finishes the file, as
+  taking a side for the last conflict says "Apply resolves the file."
+- "Rebase onto *branch*..." on a merge card says before it starts that if the
+  commits conflict, the rebase stops in the worktree: resolve them in its
+  Changes, then continue the rebase there.
+
 ## Local models
 
 - Test on a provider that cannot start says the reason and the fix, then to

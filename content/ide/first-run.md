@@ -254,7 +254,7 @@ It refuses an address other machines could reach.
    and press Enter, or click Create worktree. The new folder is made next to your project,
    named `<project>-<branch>`. Work in it (start a session there, or make your
    own commits), then click Review on its row. The left column shows "Merge
-   into main" with Merge... and Ask for changes..., and a "Confirm merge" pane
+   *branch* into main" with Merge... and Ask for changes..., and a "Confirm merge" pane
    shows the commit count and files, with the same card and its checks.
    Merge... opens a dialog with the exact commit and the commit it goes into;
    Merge does it, and Fast-forward is there too when the branch can
